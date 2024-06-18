@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.direccion.mapper.TipoCalleCCMapper">
+
+    <insert id="save" parameterType="TipoCalleCCDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_SEQ_TIPO_CALLE.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_TIPO_CALLE (
+            COD_TIPO_CALLE,
+            TXT_TIPO_CALLE,
+            IND_DEFECTO
+        ) 
+        VALUES (
+                #{id},
+                #{name},
+                #{orden, javaType=integer, jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <update id="update" parameterType="TipoCalleCCDTO">
+        UPDATE CC_TIPO_CALLE
+        <set>
+            COD_TIPO_CALLE = #{id},
+            TXT_TIPO_CALLE = #{name},
+            IND_DEFECTO = #{orden, javaType=integer, jdbcType=NUMERIC}
+        </set>
+        WHERE COD_TIPO_CALLE = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="TipoCalleCCDTO">
+        DELETE FROM CC_TIPO_CALLE
+        WHERE COD_TIPO_CALLE = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="TipoCalleCCDTO" resultType="TipoCalleCCDTO">
+        SELECT
+             COD_TIPO_CALLE as "id",
+             TXT_TIPO_CALLE as "name",
+             IND_DEFECTO as "orden"
+        FROM CC_TIPO_CALLE 
+        WHERE COD_TIPO_CALLE = #{id}        
+    </select>
+    
+    <select id="getAll" resultType="TipoCalleCCDTO">
+        SELECT
+             COD_TIPO_CALLE as "id",
+             TXT_TIPO_CALLE as "name",
+             IND_DEFECTO as "orden"
+        FROM CC_TIPO_CALLE 
+        ORDER BY IND_DEFECTO, TXT_TIPO_CALLE
+    </select>
+    
+    <select id="find"  parameterType="TipoCalleCCDTO" resultType="TipoCalleCCDTO">
+        SELECT
+             COD_TIPO_CALLE as "id",
+             TXT_TIPO_CALLE as "name",
+             IND_DEFECTO as "orden"
+        FROM CC_TIPO_CALLE 
+        <where>
+            <if test="name != null">
+                TXT_TIPO_CALLE like #{name}
+            </if>
+        </where>
+        ORDER BY IND_DEFECTO, TXT_TIPO_CALLE
+    </select>
+    
+    <select id="exists" parameterType="TipoCalleCCDTO" resultType="long">
+		SELECT count(*)
+		  FROM CC_TIPO_CALLE 
+		 WHERE UPPER(TXT_TIPO_CALLE) = UPPER(#{name})
+		<if test="id != null">
+			<![CDATA[
+				AND COD_TIPO_CALLE <> #{id}
+			]]>
+		</if>
+	</select>
+	
+	<select id="erasable" parameterType="TipoCalleCCDTO" resultType="long">
+		SELECT COUNT (*)
+		  FROM (
+		        SELECT COD_DIRECCION FROM CC_DIRECCION WHERE COD_TIPO_CALLE = #{id}
+		)
+	</select>
+</mapper>
