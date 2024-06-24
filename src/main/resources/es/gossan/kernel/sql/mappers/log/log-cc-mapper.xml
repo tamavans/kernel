@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.log.mapper.LogCCMapper">
+
+
+    <insert id="save" parameterType="LogCCDTO">
+        INSERT INTO CC_LOG (FEC_OPERACION, TXT_USUARIO, TXT_OPERACION, COD_CLIENTE, COD_ABONADO, TXT_DETALLE) 
+        VALUES (
+            #{fecOperacion, jdbcType=TIMESTAMP},
+            #{txtUsuario},
+            #{txtOperacion},
+            #{codCliente,javaType=String,jdbcType=VARCHAR},
+            #{codAbonado,javaType=String,jdbcType=VARCHAR},
+            #{txtDetalle,javaType=String,jdbcType=VARCHAR}
+        )
+    </insert>
+    
+</mapper>
