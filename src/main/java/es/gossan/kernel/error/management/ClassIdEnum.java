@@ -1,12 +1,13 @@
 package es.gossan.kernel.error.management;
 
+import es.gossan.kernel.system.param.business.ParamGSBusiness;
+
 public enum ClassIdEnum implements IClassIdEnum {
 
     /**
      * Class: generic
      */
     CLASS_0000("0000", "generic"),
-
     // /**
     // * Class: {@link AbonadosDescTarifCCBusiness}
     // */
@@ -91,6 +92,32 @@ public enum ClassIdEnum implements IClassIdEnum {
     // * Class: {@link AsignacionesSPBusiness}
     // */
     // CLASS_0021("0021", AsignacionesSPBusiness.class.getName()),
+    // /**
+    // * Class: {@link PaquetesMKBusiness}
+    // */
+    // CLASS_0022("0022", PaquetesMKBusiness.class.getName()),
+    // /**
+    // * Class: {@link ServiciosMKBusiness}
+    // */
+    // CLASS_0023("0023", ServiciosMKBusiness.class.getName()),
+    // /**
+    // * Class: {@link PaqueteServicioMKBusiness}
+    // */
+    // CLASS_0024("0024", PaqueteServicioMKBusiness.class.getName()),
+    // /**
+    // * Class: {@link AsignacionesUsuariosSPBusiness}
+    // */
+    // CLASS_0025("0025", AsignacionesUsuariosSPBusiness.class.getName()),
+    // /**
+    // * Class: {@link TrabajosSPBusiness}
+    // */
+    // CLASS_0026("0026", TrabajosSPBusiness.class.getName()),
+    /**
+     * Class: {@link ParamGSBusiness}
+     */
+    CLASS_0027("0027", ParamGSBusiness.class.getName()),
+
+    // Importante!! Actualizar esta misma clase en el resto de proyectos (Gosbilling, be-gossan y kernal).
 
     ;
 

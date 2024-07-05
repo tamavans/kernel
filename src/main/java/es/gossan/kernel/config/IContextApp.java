@@ -7,6 +7,7 @@ import org.springframework.security.core.Authentication;
 
 import es.gossan.common.dto.security.DomainDTO;
 import es.gossan.common.utils.conn.ConnectionProfileEnum;
+import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.security.dto.GosUserDTO;
 
 public interface IContextApp {
@@ -33,4 +34,9 @@ public interface IContextApp {
      * @return Devuelve {@code true} si el perfil de conexión es válido, en caso contrario {@code false}.
      */
     boolean isValidConnectionProfile();
+
+    /**
+     * Obtiene un bean a partir de su nombre.
+     */
+    <T> T getBean(String name, Class<T> requiredType) throws BusinessException;
 }
