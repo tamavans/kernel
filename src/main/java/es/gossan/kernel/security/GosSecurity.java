@@ -85,12 +85,4 @@ public class GosSecurity {
 
         return true;
     }
-
-    /**
-     * @deprecated Inject ContextApp in class that use this
-     */
-    @Deprecated(forRemoval = true, since = "2024-07-30")
-    public IContextApp getContextApp() {
-        return contextApp;
-    }
 }
