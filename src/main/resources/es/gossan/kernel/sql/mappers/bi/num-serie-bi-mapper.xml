@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.NumSerieBIMapper">
+
+    <insert id="save" parameterType="NumSerieBIDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            SELECT BI_SEQ_NUM_SERIE.NEXTVAL AS ID FROM DUAL
+        </selectKey>
+        INSERT INTO BI_NUM_SERIE (ID,
+                                  TXT_NAME,
+                                  COD_EMPRESA,
+                                  IND_VISIBLE,
+                                  IND_INMEDIATA_VISIBLE,
+                                  ALIAS_PAYMEFY) 
+                          VALUES (#{id},
+                                  #{name},
+                                  #{empresa.id},
+                                  #{indVisible},
+                                  #{indInmediataVisible},
+                                  #{aliasPaymefy, javaType=String, jdbcType=VARCHAR})
+    </insert>
+
+    <update id="update" parameterType="NumSerieBIDTO">
+        UPDATE BI_NUM_SERIE
+        <set>
+             TXT_NAME = #{name},
+             COD_EMPRESA = #{empresa.id},
+             IND_VISIBLE = #{indVisible},
+             IND_INMEDIATA_VISIBLE = #{indInmediataVisible},
+             ALIAS_PAYMEFY = #{aliasPaymefy, javaType=String, jdbcType=VARCHAR}
+        </set>
+        WHERE ID = #{id}
+    </update>
+
+    <delete id="delete" parameterType="NumSerieBIDTO">
+        DELETE FROM BI_NUM_SERIE
+        WHERE ID = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="NumSerieBIDTO" resultMap="mapperDTO">
+        SELECT ID,
+               TXT_NAME,
+               COD_EMPRESA,
+               IND_VISIBLE,
+               IND_INMEDIATA_VISIBLE,
+               ALIAS_PAYMEFY
+          FROM BI_NUM_SERIE 
+         WHERE ID = #{id}
+    </select>
+    
+    <select id="getAll" resultMap="mapperDTO">
+        SELECT ID,
+               TXT_NAME,
+               COD_EMPRESA,
+               IND_VISIBLE,
+               IND_INMEDIATA_VISIBLE,
+               ALIAS_PAYMEFY
+          FROM BI_NUM_SERIE 
+      ORDER BY TXT_NAME
+    </select>
+    
+    <select id="find"  parameterType="NumSerieBIDTO" resultMap="mapperDTO">
+        SELECT ID,
+               TXT_NAME,
+               COD_EMPRESA,
+               IND_VISIBLE,
+               IND_INMEDIATA_VISIBLE,
+               ALIAS_PAYMEFY
+          FROM BI_NUM_SERIE 
+        <where>
+            <if test="name != null">
+                TXT_NAME like #{name}
+            </if>
+            <if test="empresa != null and empresa.id != null">
+                COD_EMPRESA = #{empresa.id}
+            </if>
+        </where>
+        ORDER BY TXT_NAME
+    </select>
+    
+    <select id="exists" parameterType="NumSerieBIDTO" resultType="long">
+        SELECT count(1)
+        FROM BI_NUM_SERIE 
+        WHERE TXT_NAME = #{name}
+        <if test="id != null">
+            <![CDATA[
+                 AND ID <> #{id}
+            ]]>
+        </if>
+    </select>
+    
+    <select id="erasable" parameterType="NumSerieBIDTO" resultType="long">
+        SELECT count (1)
+        FROM (
+          (SELECT COD_NUM_SERIE FROM bi_clientes WHERE  COD_NUM_SERIE= #{id})
+          UNION
+          (SELECT COD_NUM_SERIE FROM cc_clientes WHERE  COD_NUM_SERIE= #{id})
+          UNION
+          (SELECT COD_NUM_SERIE FROM CC_CLIENTE_FACTURAS WHERE  COD_NUM_SERIE= #{id})
+          UNION
+          (SELECT COD_NUM_SERIE FROM BI_FACTURA WHERE  COD_NUM_SERIE= #{id})
+        )
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="NumSerieBIDTO" id="mapperDTO">
+        <id     column="ID"                 	property="id"               	javaType="long"/>
+        <result column="TXT_NAME"           	property="name"             	javaType="String"/>
+        <result column="IND_VISIBLE"            property="indVisible"           javaType="Integer"/>
+        <result column="IND_INMEDIATA_VISIBLE"  property="indInmediataVisible"  javaType="Integer"/>
+        <result column="ALIAS_PAYMEFY"          property="aliasPaymefy"         javaType="String"/>
+        
+        <association property="empresa" javaType="EmpresaBIDTO">
+            <id property="id" column="COD_EMPRESA" />
+        </association>
+    </resultMap>
+</mapper>
