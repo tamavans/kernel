@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.ZonaImpositivaBIMapper">
+
+    <select id="getAll" resultMap="mapZonaImpositivaBI">
+       SELECT COD_ZONAIMPOSITIVA,
+              TXT_ZONAIMPOSITIVA
+         FROM BI_ZONAIMPOSITIVA 
+        ORDER BY TXT_ZONAIMPOSITIVA 
+    </select>
+    
+    <select id="obtenerZonaImpositivaDefault" resultMap="mapZonaImpositivaBI">
+       SELECT COD_ZONAIMPOSITIVA,
+              TXT_ZONAIMPOSITIVA
+         FROM BI_ZONAIMPOSITIVA
+         WHERE IND_DEFAULT =1
+    </select>
+    
+    <resultMap type="ZonaImpositivaBIDTO" id="mapZonaImpositivaBI">
+        <id column="COD_ZONAIMPOSITIVA" />
+        
+        <result column="COD_ZONAIMPOSITIVA"    property="id"      javaType="Long"/>
+        <result column="TXT_ZONAIMPOSITIVA"    property="name"    javaType="String"/>
+    </resultMap>
+</mapper>
