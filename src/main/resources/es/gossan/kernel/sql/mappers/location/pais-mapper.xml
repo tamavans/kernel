@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.direccion.mapper.PaisGEMapper">
+
+
+    <insert id="save" parameterType="PaisGEDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select GE_SEQ_PAIS.nextval as id from dual
+        </selectKey>
+        INSERT INTO GE_PAIS (COD_PAIS,TXT_PAIS,IND_DEFECTO, COD_ISO) 
+        VALUES (#{id},#{name},#{order, javaType=int,jdbcType=NUMERIC}, #{codIso, javaType=String, jdbcType=VARCHAR})
+    </insert>
+    
+
+    <update id="update" parameterType="PaisGEDTO">
+        UPDATE GE_PAIS
+        <set>
+             TXT_PAIS = #{name}, 
+             IND_DEFECTO = #{order, javaType=int,jdbcType=NUMERIC}, 
+             COD_ISO = #{codIso, javaType=String, jdbcType=VARCHAR}
+        </set>
+        WHERE COD_PAIS = #{id}
+    </update>
+
+    <delete id="delete" parameterType="PaisGEDTO">
+        DELETE FROM GE_PAIS
+        WHERE COD_PAIS = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="PaisGEDTO" resultType="PaisGEDTO">
+        SELECT
+             COD_PAIS as "id",
+             TXT_PAIS as "name",
+             IND_DEFECTO as "order",
+             COD_ISO as "codIso"
+        FROM GE_PAIS 
+        WHERE COD_PAIS = #{id}        
+    </select>
+    
+    
+    <select id="getAll" resultType="PaisGEDTO">
+        SELECT
+             COD_PAIS as "id",
+             TXT_PAIS as "name",
+             IND_DEFECTO as "order",
+             COD_ISO as "codIso"
+        FROM GE_PAIS 
+        ORDER BY IND_DEFECTO, TXT_PAIS
+    </select>
+    
+    <select id="find"  parameterType="PaisGEDTO" resultMap="samplePaisGE">
+        SELECT
+             COD_PAIS as "cod_pais",
+             TXT_PAIS as "txt_pais",
+             IND_DEFECTO as "ind_defecto",
+             COD_ISO as "codIso"
+        FROM GE_PAIS 
+        <where>
+            <if test="name != null">
+                TXT_PAIS like #{name}
+            </if>
+        </where>
+        ORDER BY IND_DEFECTO, TXT_PAIS
+    </select>
+    
+    <select id="exists" parameterType="PaisGEDTO" resultType="PaisGEDTO">
+        SELECT
+             COD_PAIS as "id",
+             TXT_PAIS as "name",
+             IND_DEFECTO as "order"
+        FROM GE_PAIS 
+        WHERE TXT_PAIS = #{name}
+        ORDER BY IND_DEFECTO, TXT_PAIS
+    </select>
+    
+    
+    <select id="erasable" parameterType="PaisGEDTO" resultType="int">
+        SELECT count (*)
+        FROM (
+          (SELECT prov.cod_pais FROM ge_provincia prov WHERE prov.cod_pais = #{id})
+          UNION (SELECT loc.cod_pais FROM ge_localidad loc WHERE loc.cod_pais = #{id})
+          UNION (SELECT bc.COD_PAIS FROM BI_CLIENTES bc WHERE bc.cod_pais = #{id})
+          UNION (SELECT bf.COD_PAIS FROM BI_FACTURA bf WHERE bf.cod_pais = #{id})
+          UNION (SELECT cc.COD_NACIONALIDAD FROM CC_CLIENTES cc WHERE cc.COD_NACIONALIDAD = #{id})
+          UNION (SELECT dc.COD_PAIS FROM CC_DIRECCION dc WHERE dc.cod_pais = #{id})
+        )
+    </select>
+    
+    <select id="obtenerPaisDefault" resultType="PaisGEDTO">
+        SELECT
+             COD_PAIS as "id",
+             TXT_PAIS as "name",
+             IND_DEFECTO as "order"
+        FROM GE_PAIS 
+        WHERE IND_DEFECTO = 1
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="PaisGEDTO" id="samplePaisGE">
+        <constructor>
+            <idArg column="cod_pais" javaType="long" />
+            <idArg column="txt_pais" javaType="String" />
+            <idArg column="ind_defecto" javaType="int" />
+        </constructor>
+        <id property="id" column="cod_pais" />
+    </resultMap>
+</mapper>
