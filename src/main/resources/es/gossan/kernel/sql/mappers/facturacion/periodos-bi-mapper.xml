@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.PeriodosBIMapper">
+    
+    
+    <insert id="save" parameterType="PeriodosBIDTO">
+        <!-- selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select BI_SEQ_PERIODOS.nextval as id from dual
+        </selectKey -->
+        INSERT INTO BI_PERIODOS (
+            COD_PERIODO,
+            COD_CICLO,
+            FEC_DESDE,
+            FEC_HASTA,
+            IND_FACTURADO,
+            FEC_GENERACION,
+            FEC_VENCIMIENTO,
+            FEC_DESDE_FACT,
+            FEC_HASTA_FACT,
+            FEC_DESDE_MOVIL,
+            FEC_HASTA_MOVIL,
+            FEC_DESDE_TRAFICO,
+            FEC_HASTA_TRAFICO,
+            IND_MOSTRAR
+        ) VALUES ( 
+            #{id},
+            #{codCiclo},
+            #{fecDesde},
+            #{fecHasta},
+            0,
+            null,
+            #{fecVencimiento},
+            #{fecDesdeFact},
+            #{fecHastaFact},
+            #{fecDesdeMovil},
+            #{fecHastaMovil},
+            #{fecDesdeTrafico},
+            #{fecHastaTrafico},
+            #{indMostrar}
+        )
+    </insert>
+    
+    <update id="update" parameterType="PeriodosBIDTO">
+        UPDATE BI_PERIODOS
+        <set>
+             IND_FACTURADO = #{indFacturado, javaType=int,jdbcType=NUMERIC}, 
+             IND_MOSTRAR = #{indMostrar, javaType=int,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_PERIODO = #{id}
+    </update>
+
+	<select id="getById" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
+        SELECT
+            COD_CICLO,
+            COD_PERIODO,
+            FEC_DESDE,
+            FEC_DESDE_FACT,
+            FEC_DESDE_MOVIL,
+            FEC_GENERACION,
+            FEC_HASTA,
+            FEC_HASTA_FACT,
+            FEC_HASTA_MOVIL,
+            FEC_VENCIMIENTO,
+            IND_FACTURADO,
+            IND_MOSTRAR,
+            FEC_DESDE_TRAFICO,
+            FEC_HASTA_TRAFICO
+        FROM BI_PERIODOS 
+         WHERE COD_PERIODO = #{id}
+    </select>
+
+    <select id="getAll" resultMap="mapCargosBI">
+        SELECT
+            COD_CICLO,
+            COD_PERIODO,
+            FEC_DESDE,
+            FEC_DESDE_FACT,
+            FEC_DESDE_MOVIL,
+            FEC_GENERACION,
+            FEC_HASTA,
+            FEC_HASTA_FACT,
+            FEC_HASTA_MOVIL,
+            FEC_VENCIMIENTO,
+            IND_FACTURADO,
+            IND_MOSTRAR,
+            FEC_DESDE_TRAFICO,
+            FEC_HASTA_TRAFICO
+        FROM BI_PERIODOS 
+        ORDER BY FEC_DESDE 
+    </select>
+    
+    <select id="find" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+        SELECT
+            COD_CICLO,
+            COD_PERIODO,
+            FEC_DESDE,
+            FEC_DESDE_FACT,
+            FEC_DESDE_MOVIL,
+            FEC_GENERACION,
+            FEC_HASTA,
+            FEC_HASTA_FACT,
+            FEC_HASTA_MOVIL,
+            FEC_VENCIMIENTO,
+            IND_FACTURADO,
+            IND_MOSTRAR,
+            FEC_DESDE_TRAFICO,
+            FEC_HASTA_TRAFICO
+        FROM BI_PERIODOS 
+        <where>
+            <if test="id != null">
+                COD_PERIODO = #{id}
+            </if>
+            
+            <if test="codCiclo != null">
+                AND COD_CICLO = #{codCiclo}
+            </if>
+            
+            <if test="indFacturado != null">
+                AND IND_FACTURADO = #{indFacturado}
+            </if>
+            
+            <if test="indMostrar != null">
+                AND IND_MOSTRAR = #{indMostrar}
+            </if>
+            <if test="fecDesde != null">
+                AND FEC_DESDE = #{fecDesde}
+            </if>
+                        
+            <if test="fecHasta != null">
+                AND FEC_HASTA = #{fecHasta}
+            </if>
+            
+            <if test="codClienteFacturado != null">
+                AND COD_PERIODO NOT IN (SELECT COD_PERIODO
+                               FROM BI_CLIENTES C
+                              WHERE COD_CLIENTE = #{codClienteFacturado}
+                                AND IND_FACTURADO = 1
+                                AND NOT EXISTS
+                                       (SELECT COD_PERIODO
+                                          FROM BI_CARGOS BC
+                                         WHERE BC.COD_CLIENTE = C.COD_CLIENTE
+                                           AND C.COD_PERIODO = BC.COD_PERIODO
+                                           AND (BC.NUM_FACTINTERNO = '0'
+                                             OR BC.NUM_FACTINTERNO IS NULL)))
+            </if>
+                        
+            <if test="fechaLimite != null">
+            	<![CDATA[
+            		AND FEC_DESDE < #{fechaLimite}
+            	]]> 
+            </if>
+        </where>
+        ORDER BY FEC_DESDE 
+    </select>
+    
+    <select id="findPeriodoCliente" parameterType="PeriodosBIDTO" resultType="Long" useCache="true">
+        SELECT cod_periodo
+        FROM (
+              SELECT cod_periodo
+              FROM BI_PERIODOS
+              WHERE IND_FACTURADO = 0
+              AND cod_periodo IN (
+                          SELECT c.cod_periodo
+                          FROM bi_clientes c 
+                          WHERE c.cod_cliente = #{codCliente}
+                                and c.ind_facturado = 0
+                                and c.cod_ciclo = (select cod_ciclo 
+                                            from cc_clientes cli
+                                            where cli.cod_cliente = c.cod_cliente
+                                                  and cli.cod_sec = ( select MAX (s.cod_sec) from cc_clientes s where s.cod_cliente = cli.cod_cliente)
+                                            )
+                       
+                        )
+              ORDER BY fec_desde ASC
+        )
+        WHERE <![CDATA[
+              rownum <2 
+        ]]>  
+    </select>
+    
+    
+    <select id="obtenerPeriodosPendienteCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+        SELECT cod_periodo,COD_CICLO, FEC_DESDE, FEC_HASTA
+        FROM BI_PERIODOS
+        WHERE IND_FACTURADO = 0
+              AND cod_periodo    IN
+                (SELECT c.cod_periodo
+                FROM bi_clientes c
+                WHERE c.cod_cliente = #{codCliente}
+                AND c.ind_facturado = 0
+                AND c.cod_ciclo     =
+                  (SELECT cod_ciclo
+                  FROM cc_clientes cli
+                  WHERE cli.cod_cliente = c.cod_cliente
+                  AND cli.cod_sec       =
+                    (SELECT MAX (s.cod_sec)
+                    FROM cc_clientes s
+                    WHERE s.cod_cliente = cli.cod_cliente
+                    )
+                  )
+                  AND TO_NUMBER(SUBSTR(cod_periodo, LENGTH( cod_periodo)-1,2) || SUBSTR(cod_periodo, LENGTH( cod_periodo)-3,2) || SUBSTR(cod_periodo, 0,LENGTH( cod_periodo)-4)) >= (
+                          
+                          SELECT NVL(MAX(TO_NUMBER(SUBSTR(c.cod_periodo, LENGTH(c.cod_periodo)-1,2) || SUBSTR(c.cod_periodo, LENGTH( c.cod_periodo)-3,2) || SUBSTR(c.cod_periodo, 0,LENGTH( c.cod_periodo)-4))), 0)
+                          FROM bi_clientes c
+                          WHERE c.cod_cliente = #{codCliente}
+                          AND c.ind_facturado = 1
+                          <![CDATA[
+                            AND C.COD_PERIODO<99999
+                          ]]>
+                          AND c.cod_ciclo     =
+                            (SELECT cod_ciclo
+                            FROM cc_clientes cli
+                            WHERE cli.cod_cliente = c.cod_cliente
+                            AND cli.cod_sec       =
+                              (SELECT MAX (s.cod_sec)
+                              FROM cc_clientes s
+                              WHERE s.cod_cliente = cli.cod_cliente
+                              )
+                            )
+                        )
+                )
+        ORDER BY fec_desde ASC 
+    </select>
+    
+    
+    <select id="obtenerPeriodosEnRAPorClientes" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+        SELECT
+            COD_CICLO,
+            COD_PERIODO,
+            FEC_DESDE,
+            FEC_DESDE_FACT,
+            FEC_DESDE_MOVIL,
+            FEC_GENERACION,
+            FEC_HASTA,
+            FEC_HASTA_FACT,
+            FEC_HASTA_MOVIL,
+            FEC_VENCIMIENTO,
+            IND_FACTURADO,
+            IND_MOSTRAR,
+            FEC_DESDE_TRAFICO,
+            FEC_HASTA_TRAFICO
+        FROM BI_PERIODOS
+        WHERE cod_periodo in ( SELECT distinct (cod_periodo)
+                                FROM RA_ACUMULADO
+                                WHERE cod_abonado = #{codAbonado}
+                                    and cod_cliente = #{codCliente} )
+        ORDER BY FEC_DESDE DESC
+    </select>
+    
+    
+    <select id="obtenerPeriodoActualCiclo" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+        SELECT
+            COD_CICLO,
+            COD_PERIODO,
+            FEC_DESDE,
+            FEC_DESDE_FACT,
+            FEC_DESDE_MOVIL,
+            FEC_GENERACION,
+            FEC_HASTA,
+            FEC_HASTA_FACT,
+            FEC_HASTA_MOVIL,
+            FEC_VENCIMIENTO,
+            IND_FACTURADO,
+            IND_MOSTRAR,
+            FEC_DESDE_TRAFICO,
+            FEC_HASTA_TRAFICO
+        FROM BI_PERIODOS
+        WHERE
+        <![CDATA[
+            fec_desde <= to_date(to_char(sysdate,'DD/MM/YYYY'),'DD/MM/YYYY') AND fec_hasta >= to_date(to_char(sysdate,'DD/MM/YYYY'),'DD/MM/YYYY')
+        ]]> 
+            AND cod_ciclo = #{codCiclo}
+        ORDER BY FEC_DESDE DESC
+    </select>
+    
+    <select id="obtenerPeriodoActual" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+        SELECT
+            COD_CICLO,
+            COD_PERIODO,
+            FEC_DESDE,
+            FEC_HASTA,
+            IND_FACTURADO,
+            IND_MOSTRAR
+        FROM BI_PERIODOS
+        WHERE
+        <![CDATA[
+            fec_desde <= to_date(to_char(sysdate,'DD/MM/YYYY'),'DD/MM/YYYY') AND fec_hasta >= to_date(to_char(sysdate,'DD/MM/YYYY'),'DD/MM/YYYY')
+        ]]>
+        ORDER BY FEC_DESDE DESC
+    </select>
+    
+    <select id="obtenerPrimerPeriodoNoFacturado" parameterType="PeriodosBIDTO" resultType="Long" useCache="true">
+        SELECT DISTINCT MIN(A.COD_PERIODO) 
+        FROM BI_CLIENTES A,CO_INTRO_CARTERA B 
+        WHERE B.COD_INTRO_CARTERA= #{codIntroCartera} 
+                AND A.COD_CLIENTE=B.COD_CLIENTE 
+                AND IND_FACTURADO=0
+    </select>
+    
+    <select id="obtenerFechaMaximaPeriodo" parameterType="PeriodosBIDTO" resultType="Date" useCache="true">
+        SELECT MAX(FEC_HASTA)
+        FROM BI_PERIODOS
+        WHERE COD_CICLO=#{codCiclo}
+    </select>
+    
+    <select id="obtenerPeriodoAlarma" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+        SELECT A.COD_PERIODO 
+        FROM BI_PERIODOS A,CC_CLIENTES B 
+        WHERE B.COD_CLIENTE = #{codCliente}
+              AND B.COD_SEC = ( SELECT MAX(COD_SEC) 
+                                FROM CC_CLIENTES 
+                                WHERE COD_CLIENTE=B.COD_CLIENTE) 
+              AND A.COD_CICLO= B.COD_CICLO 
+        <![CDATA[
+              AND A.FEC_DESDE<= SYSDATE 
+              AND A.FEC_HASTA> SYSDATE
+        ]]>
+    </select>
+    
+    <!--  siguiente periodo no creado, para crearlo!!! -->
+    <select id="obtenerSiguientePeriodoCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+            select cod_periodo, FEC_DESDE, FEC_HASTA 
+            from (
+                    select cod_periodo, FEC_DESDE, FEC_HASTA 
+                    from bi_periodos
+                    where 
+                      to_date(to_char(fec_hasta,'DD/MM/YYYY'),'DD/MM/YYYY') >= to_date(to_char(sysdate,'DD/MM/YYYY'),'DD/MM/YYYY')
+                      and cod_periodo not in (  select cod_periodo
+                                                from bi_clientes
+                                                where cod_cliente = #{codCliente} )
+                      and IND_FACTURADO = 0
+                      and cod_ciclo = (select c.cod_ciclo
+                                        from cc_clientes c
+                                        where c.cod_cliente = #{codCliente}
+                                              and c.cod_sec = (select MAX (s.cod_sec) from cc_clientes s where s.cod_cliente = c.cod_cliente ))
+                    order by fec_desde ASC
+                )
+            where 
+                <![CDATA[
+                    rownum <2
+                ]]> 
+    </select>
+    
+    <select id="obtenerPeriodoFechaCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    select cod_periodo, FEC_DESDE, FEC_HASTA 
+                    from bi_periodos
+                    where 
+                      #{fecDesde} >=TRUNC(FEC_DESDE) 
+                      <![CDATA[
+	                      AND #{fecDesde} <= TRUNC(FEC_HASTA)
+                      ]]>
+                      
+                      and cod_ciclo = (select c.cod_ciclo
+                                        from cc_clientes c
+                                        where c.cod_cliente = #{codCliente}
+                                              and c.cod_sec = (select MAX (s.cod_sec) from cc_clientes s where s.cod_cliente = c.cod_cliente ))
+                    order by fec_desde ASC
+    </select>
+    
+    <select id="obtenerSiguientePeriodoAFacturarCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+         select cod_periodo, FEC_DESDE, FEC_HASTA 
+            from (
+                    select cod_periodo, FEC_DESDE, FEC_HASTA 
+                    from bi_periodos
+                    WHERE 
+                      to_date(to_char(fec_hasta,'DD/MM/YYYY'),'DD/MM/YYYY') >= NVL((SELECT MAX (FEC_HASTA) FROM BI_CLIENTES WHERE COD_CLIENTE = #{codCliente} AND IND_FACTURADO = 1), to_date(to_char(sysdate,'DD/MM/YYYY'),'DD/MM/YYYY'))
+                      and cod_periodo  in (  select cod_periodo
+                                                FROM BI_CLIENTES
+                                                where cod_cliente = #{codCliente}
+                                                  and IND_FACTURADO = 0 )
+                      and IND_FACTURADO = 0
+                      and cod_ciclo = (select c.cod_ciclo
+                                        from cc_clientes c
+                                        where c.cod_cliente = #{codCliente}
+                                              and c.cod_sec = (select MAX (s.cod_sec) from cc_clientes s where s.cod_cliente = c.cod_cliente ))
+                    order by fec_desde ASC
+                )
+            where 
+                <![CDATA[
+                    rownum <2
+                ]]> 
+    </select>
+    
+    <select  id="obtenerPeriodosClienteFecDesde" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+            SELECT cod_periodo, fec_desde, fec_hasta
+            FROM bi_periodos p
+            WHERE cod_ciclo=#{codCiclo}
+            <![CDATA[
+                  AND to_date(to_char(fec_desde,'DD/MM/YYYY'),'DD/MM/YYYY') <= to_date(to_char(#{fecDesde},'DD/MM/YYYY'),'DD/MM/YYYY')
+                  AND to_date(to_char(fec_hasta,'DD/MM/YYYY'),'DD/MM/YYYY') >= to_date(to_char(#{fecDesde},'DD/MM/YYYY'),'DD/MM/YYYY')
+            ]]>
+                  AND NOT EXISTS ( SELECT c.cod_periodo 
+                                   FROM bi_clientes c 
+                                   WHERE c.cod_cliente = #{codCliente} 
+                                        AND c.cod_periodo= p.cod_periodo )
+            ORDER BY fec_desde asc
+    </select>
+    
+    <select id="obtenerPeriodosFecha" parameterType="PeriodosBIDTO" resultType="Long" useCache="true">
+        select cod_periodo from bi_periodos 
+        where 
+        <![CDATA[
+            fec_desde<= TRUNC(#{fecDesde}) and fec_hasta >= TRUNC(#{fecDesde})
+        ]]>
+    </select>
+    
+    <select id="obtenerPeriodoMes" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+        SELECT
+            COD_CICLO,
+            COD_PERIODO,
+            FEC_DESDE,
+            FEC_HASTA,
+            IND_FACTURADO,
+            IND_MOSTRAR
+        FROM BI_PERIODOS
+        WHERE
+        <![CDATA[
+            fec_desde <= #{fecDesde} AND fec_hasta >= #{fecDesde}   
+        ]]>
+            AND cod_ciclo = #{codCiclo}
+        ORDER BY FEC_DESDE DESC
+    </select>
+    
+       
+    <select id="obtenerPeriodosRangoFechas" parameterType="PeriodosBIDTO" resultType="Long" useCache="true">
+        select cod_periodo from bi_periodos 
+        where 
+        <![CDATA[
+            fec_desde<= TRUNC(#{fecHasta}) and fec_hasta >= TRUNC(#{fecDesde})
+        ]]>
+            <if test="codCiclo != null">
+                AND COD_CICLO = #{codCiclo}
+            </if>
+    </select>
+    
+    <resultMap id="mapCargosBI" type="PeriodosBIDTO">
+        <id column="COD_PERIODO" property="id" javaType="Long"/>
+        <result  column="COD_PERIODO" property="id" javaType="Long"/>
+        
+        <result  column="COD_CICLO" property="codCiclo" javaType="Long"/>
+        <result  column="FEC_DESDE" property="fecDesde" javaType="Date"/>
+        <result  column="FEC_DESDE_FACT" property="fecDesdeFact" javaType="Date"/>
+        <result  column="FEC_DESDE_MOVIL" property="fecDesdeMovil" javaType="Date"/>
+        <result  column="FEC_DESDE_TRAFICO" property="fecDesdeTrafico" javaType="Date"/>
+        <result  column="FEC_GENERACION" property="fecGeneracion" javaType="Date"/>
+        <result  column="FEC_HASTA" property="fecHasta" javaType="Date"/>
+        <result  column="FEC_HASTA_FACT" property="fecHastaFact" javaType="Date"/>
+        <result  column="FEC_HASTA_MOVIL" property="fecHastaMovil" javaType="Date"/>
+        <result  column="FEC_HASTA_TRAFICO" property="fecHastaTrafico" javaType="Date"/>
+        <result  column="FEC_VENCIMIENTO" property="fecVencimiento" javaType="Date"/>
+        <result  column="IND_FACTURADO" property="indFacturado" javaType="Integer"/>
+        <result  column="IND_MOSTRAR" property="indMostrar" javaType="Integer"/>
+    </resultMap>
+</mapper>
