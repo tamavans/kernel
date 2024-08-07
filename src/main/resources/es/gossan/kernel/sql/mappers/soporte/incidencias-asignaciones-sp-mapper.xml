@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.incidencias.mapper.IncidenciasAsignacionesSPMapper">
+
+    <insert id="save" parameterType="IncidenciasAsignacionesSPDTO">
+        INSERT INTO SP_INCIDENCIAS_ASIGNACIONES (
+            COD_INCIDENCIA,
+            COD_SEQ,
+            COD_ASIGNACION
+        )
+        VALUES (
+            #{incidenciaPaso.incidencia.id , javaType=long, jdbcType=NUMERIC},
+            #{incidenciaPaso.codSeq, javaType=long, jdbcType=NUMERIC},
+            #{asignacion.id, javaType=long,jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <insert id="actualizarIncidenciasAsignaciones" parameterType="IncidenciasAsignacionesSPDTO">
+        INSERT INTO SP_INCIDENCIAS_ASIGNACIONES ( COD_INCIDENCIA, COD_SEQ, COD_ASIGNACION) 
+        select cod_incidencia,cod_seq+1,COD_ASIGNACION 
+        from SP_INCIDENCIAS_ASIGNACIONES a 
+        where a.COD_INCIDENCIA=#{incidenciaPaso.incidencia.id , javaType=long, jdbcType=NUMERIC}
+                and COD_SEQ=#{incidenciaPaso.codSeq, javaType=long, jdbcType=NUMERIC}
+    </insert>
+    
+    <delete id="deleteIncidencia" parameterType="long">
+        DELETE FROM SP_INCIDENCIAS_ASIGNACIONES
+              WHERE COD_INCIDENCIA = #{id, jdbcType=NUMERIC}
+    </delete>
+</mapper>
