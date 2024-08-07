@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.ZonaImpositivaProvinciaBIMapper">
+
+
+    <insert id="save" parameterType="ZonaImpositivaProvinciaBIDTO">
+        INSERT INTO BI_ZONAIMPOSITIVA_PROVINCIA (
+          COD_PROVINCIA,
+          COD_SEC,
+          FEC_DESDE,
+          FEC_HASTA,
+          COD_ZONAIMPOSITIVA)
+       VALUES (
+          #{codProvincia,         javaType=long,    jdbcType=NUMERIC},
+          (SELECT NVL(MAX (COD_SEC),0)+1 FROM BI_ZONAIMPOSITIVA_PROVINCIA WHERE COD_PROVINCIA = #{codProvincia,    javaType=long,    jdbcType=NUMERIC}),
+          #{fecDesde,             javaType=Date,    jdbcType=TIMESTAMP},
+          #{fecHasta,             javaType=Date,    jdbcType=TIMESTAMP},
+          #{codZonaImpositiva,    javaType=long,    jdbcType=NUMERIC})
+    </insert>
+    
+    <update id="update" parameterType="ZonaImpositivaProvinciaBIDTO">
+        UPDATE BI_ZONAIMPOSITIVA_PROVINCIA
+        SET FEC_DESDE=#{fecDesde,    javaType=Date,    jdbcType=TIMESTAMP},
+            FEC_HASTA=#{fecHasta,    javaType=Date,    jdbcType=TIMESTAMP}
+        WHERE COD_PROVINCIA = #{codProvincia}
+          AND COD_ZONAIMPOSITIVA = #{codZonaImpositiva}
+          AND COD_SEC = #{codSec}
+    </update>
+    
+    <select id="find" parameterType="ZonaImpositivaProvinciaBIDTO" resultMap="mapZonaImpositivaProvinciaBI">
+        SELECT ZIP.COD_PROVINCIA,
+               ZIP.COD_SEC,
+               ZIP.FEC_DESDE,
+               ZIP.FEC_HASTA,
+               ZIP.COD_ZONAIMPOSITIVA
+          FROM BI_ZONAIMPOSITIVA_PROVINCIA ZIP
+        <where>
+            <if test="codProvincia != null">
+                AND ZIP.COD_PROVINCIA = #{codProvincia}
+            </if>
+            <if test="codZonaImpositiva != null">
+                AND ZIP.COD_ZONAIMPOSITIVA = #{codZonaImpositiva}
+            </if>
+            <if test="codSec == null">
+                AND ZIP.COD_SEC = (SELECT MAX(ZIP_.COD_SEC) FROM BI_ZONAIMPOSITIVA_PROVINCIA ZIP_ WHERE ZIP_.COD_PROVINCIA = ZIP.COD_PROVINCIA)
+            </if>
+            <if test="codSec != null">
+                AND ZIP.COD_SEC = #{codSec}
+            </if>
+        </where>
+    </select>
+    
+    <delete id="delete" parameterType="ZonaImpositivaProvinciaBIDTO">
+        DELETE BI_ZONAIMPOSITIVA_PROVINCIA
+        <where>
+            <if test="codProvincia != null">
+                AND COD_PROVINCIA = #{codProvincia}
+            </if>
+            <if test="codZonaImpositiva != null">
+                AND COD_ZONAIMPOSITIVA = #{codZonaImpositiva}
+            </if>
+        </where>
+    </delete>
+    
+    <resultMap type="ZonaImpositivaProvinciaBIDTO" id="mapZonaImpositivaProvinciaBI">
+        <id column="COD_PROVINCIA" />
+        <id column="COD_SEC" />
+        
+        <result column="COD_PROVINCIA"         property="codProvincia"         javaType="Long"/>
+        <result column="COD_SEC"               property="codSec"               javaType="Long"/>
+        <result column="FEC_DESDE"             property="fecDesde"             javaType="Date"/>
+        <result column="FEC_HASTA"             property="fecHasta"             javaType="Date"/>
+        <result column="COD_ZONAIMPOSITIVA"    property="codZonaImpositiva"    javaType="Long"/>
+    </resultMap>
+    
+</mapper>
