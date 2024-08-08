@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.direccion.mapper.ProvinciaGEMapper">
+
+
+    <insert id="save" parameterType="ProvinciaGEDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select GE_SEQ_PROVINCIA.nextval as id from dual
+        </selectKey>
+
+        INSERT INTO GE_PROVINCIA (COD_PAIS,COD_PROVINCIA,TXT_PROVINCIA,IND_DEFECTO,COD_EMPRESA)
+        VALUES (#{paisGEDTO.id},
+        #{id}, #{name}, #{order, javaType=int,jdbcType=NUMERIC}, null)
+    </insert>
+
+
+    <update id="update" parameterType="ProvinciaGEDTO">
+        UPDATE GE_PROVINCIA
+        <set>
+            TXT_PROVINCIA = #{name},
+            IND_DEFECTO = #{order, javaType=int,jdbcType=NUMERIC},
+            COD_PAIS = #{paisGEDTO.id}
+        </set>
+        WHERE COD_PROVINCIA = #{id}
+    </update>
+
+    <delete id="delete" parameterType="ProvinciaGEDTO">
+        DELETE FROM GE_PROVINCIA
+        WHERE COD_PROVINCIA = #{id}
+    </delete>
+
+    <select id="getById" parameterType="ProvinciaGEDTO" resultMap="provCountryMap">
+        SELECT P.COD_PROVINCIA AS "cod_prov",
+               P.TXT_PROVINCIA AS "txt_prov",
+               P.IND_DEFECTO AS "defecto_prov",
+               P.COD_PAIS AS "cod_pais",
+               PA.TXT_PAIS AS "txt_pais",
+               ZI.COD_ZONAIMPOSITIVA "cod_zonaimpositiva",
+               ZI.TXT_ZONAIMPOSITIVA "txt_zonaimpositiva"
+          FROM GE_PROVINCIA P
+               LEFT JOIN GE_PAIS PA ON P.COD_PAIS = PA.COD_PAIS
+               LEFT JOIN (SELECT *
+                            FROM BI_ZONAIMPOSITIVA_PROVINCIA ZIP_
+                           WHERE ZIP_.COD_SEC = (SELECT MAX (ZIP__.COD_SEC)
+                                                   FROM BI_ZONAIMPOSITIVA_PROVINCIA ZIP__
+                                                  WHERE ZIP__.COD_PROVINCIA = ZIP_.COD_PROVINCIA)) ZIP
+                  ON ZIP.COD_PROVINCIA = P.COD_PROVINCIA
+               LEFT JOIN BI_ZONAIMPOSITIVA ZI ON ZIP.COD_ZONAIMPOSITIVA = ZI.COD_ZONAIMPOSITIVA
+         WHERE P.COD_PROVINCIA = #{id}
+    </select>
+
+    <select id="getAll" resultMap="provCountryMap">
+          SELECT P.COD_PROVINCIA AS "cod_prov",
+                 P.TXT_PROVINCIA AS "txt_prov",
+                 P.IND_DEFECTO AS "defecto_prov",
+                 P.COD_PAIS AS "cod_pais",
+                 PA.TXT_PAIS AS "txt_pais",
+                 ZI.COD_ZONAIMPOSITIVA "cod_zonaimpositiva",
+                 ZI.TXT_ZONAIMPOSITIVA "txt_zonaimpositiva"
+            FROM GE_PROVINCIA P
+                 LEFT JOIN GE_PAIS PA ON P.COD_PAIS = PA.COD_PAIS
+                 LEFT JOIN (SELECT *
+                              FROM BI_ZONAIMPOSITIVA_PROVINCIA ZIP_
+                             WHERE ZIP_.COD_SEC = (SELECT MAX (ZIP__.COD_SEC)
+                                                     FROM BI_ZONAIMPOSITIVA_PROVINCIA ZIP__
+                                                    WHERE ZIP__.COD_PROVINCIA = ZIP_.COD_PROVINCIA)) ZIP
+                    ON ZIP.COD_PROVINCIA = P.COD_PROVINCIA
+                 LEFT JOIN BI_ZONAIMPOSITIVA ZI ON ZIP.COD_ZONAIMPOSITIVA = ZI.COD_ZONAIMPOSITIVA
+        ORDER BY P.IND_DEFECTO, P.TXT_PROVINCIA
+    </select>
+
+    <select id="find" parameterType="ProvinciaGEDTO" resultMap="provCountryMap">
+        SELECT P.COD_PROVINCIA AS "cod_prov",
+               P.TXT_PROVINCIA AS "txt_prov",
+               P.IND_DEFECTO AS "defecto_prov",
+               P.COD_PAIS AS "cod_pais",
+               PA.TXT_PAIS AS "txt_pais",
+               ZI.COD_ZONAIMPOSITIVA "cod_zonaimpositiva",
+               ZI.TXT_ZONAIMPOSITIVA "txt_zonaimpositiva"
+          FROM GE_PROVINCIA P
+               LEFT JOIN GE_PAIS PA ON P.COD_PAIS = PA.COD_PAIS
+               LEFT JOIN (SELECT *
+                            FROM BI_ZONAIMPOSITIVA_PROVINCIA ZIP_
+                           WHERE ZIP_.COD_SEC = (SELECT MAX (ZIP__.COD_SEC)
+                                                   FROM BI_ZONAIMPOSITIVA_PROVINCIA ZIP__
+                                                  WHERE ZIP__.COD_PROVINCIA = ZIP_.COD_PROVINCIA)) ZIP
+                  ON ZIP.COD_PROVINCIA = P.COD_PROVINCIA
+               LEFT JOIN BI_ZONAIMPOSITIVA ZI ON ZIP.COD_ZONAIMPOSITIVA = ZI.COD_ZONAIMPOSITIVA
+        <where>
+            <if test="paisGEDTO != null and paisGEDTO.id != null">
+                P.COD_PAIS = #{paisGEDTO.id}
+            </if>
+            <if test="paisGEDTO != null and paisGEDTO.name != null">
+                AND P.COD_PAIS IN ( SELECT COD_PAIS FROM GE_PAIS WHERE UPPER(TXT_PAIS) LIKE  UPPER(#{paisGEDTO.name}) ) 
+            </if>
+            <if test="name != null">
+                AND UPPER(P.TXT_PROVINCIA) LIKE UPPER(#{name})
+            </if>
+        </where>
+        ORDER BY P.IND_DEFECTO, P.TXT_PROVINCIA
+    </select>
+
+    <select id="exists" parameterType="ProvinciaGEDTO" resultMap="sampleProvinciaGE">
+        SELECT
+            prov.cod_provincia as "cod_prov",
+            prov.txt_provincia as "txt_prov",
+            prov.ind_defecto as "defecto_prov",
+            prov.cod_pais as "cod_pais"
+        FROM GE_PROVINCIA prov
+        WHERE prov.txt_provincia = #{name}
+    </select>
+
+    <select id="erasable" parameterType="ProvinciaGEDTO" resultType="int">
+        SELECT count (*)
+        FROM (
+          (SELECT COD_PROVINCIA FROM ge_localidad WHERE cod_provincia = #{id})
+          UNION  (SELECT COD_PROVINCIA FROM BI_CLIENTES WHERE cod_provincia = #{id})
+          UNION  (SELECT COD_PROVINCIA FROM BI_FACTURA WHERE cod_provincia = #{id})
+          UNION  (SELECT COD_PROVINCIA FROM CC_DIRECCION WHERE cod_provincia = #{id})
+        )
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap type="ProvinciaGEDTO" id="sampleProvinciaGE">
+        <constructor>
+            <idArg column="cod_prov" javaType="long" />
+            <idArg column="cod_pais" javaType="long" />
+            <idArg column="txt_prov" javaType="String" />
+            <idArg column="defecto_prov" javaType="int" />
+        </constructor>
+        <id property="id" column="cod_prov" />
+    </resultMap>
+
+    <resultMap type="ProvinciaGEDTO" id="provCountryMap">
+        <id property="id" column="cod_prov" />
+        <result column="cod_prov" property="id" javaType="Long" />
+        <result column="txt_prov" property="name" javaType="String" />
+        <result column="defecto_prov" property="order" javaType="int" />
+        
+        <association property="paisGEDTO" javaType="PaisGEDTO">
+            <id property="id" column="cod_pais" />
+            <result column="cod_pais" property="id" javaType="Long" />
+            <result column="txt_pais" property="name" javaType="String" />
+            <result column="defecto_pais" property="order" javaType="int" />
+        </association>
+        
+        <association property="zonaImpositiva" javaType="ZonaImpositivaBIDTO">
+            <id property="id" column="cod_zonaimpositiva" />
+            <result column="cod_zonaimpositiva" property="id" javaType="Long" />
+            <result column="txt_zonaimpositiva" property="name" javaType="String" />
+        </association>
+    </resultMap>
+</mapper>
