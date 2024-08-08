@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.data.mapper.BancosGEMapper">
+
+    <insert id="save" parameterType="BancosGEDTO">
+        INSERT INTO GE_BANCOS (COD_BANCO, TXT_DESCRIPCION, TXT_SWIFT) 
+        VALUES (#{codBanco},#{name}, #{txtSWIFT})
+    </insert>
+
+    <update id="update" parameterType="BancosGEDTO">
+        UPDATE GE_BANCOS
+        <set>
+          TXT_DESCRIPCION= #{name}, 
+          TXT_SWIFT =  #{txtSWIFT}
+        </set>
+        WHERE COD_BANCO = #{codBanco}
+    </update>
+
+    <delete id="delete" parameterType="BancosGEDTO">
+        DELETE FROM GE_BANCOS
+        WHERE COD_BANCO = #{codBanco}
+    </delete>
+    
+    <select id="getById" parameterType="BancosGEDTO" resultMap="mapBanco">
+        SELECT 
+          COD_BANCO,
+            TXT_DESCRIPCION,
+            TXT_SWIFT
+        FROM GE_BANCOS
+        WHERE COD_BANCO = #{codBanco}
+    </select>
+
+    <select id="getAll" resultMap="mapBanco">
+        SELECT 
+          COD_BANCO,
+            TXT_DESCRIPCION,
+            TXT_SWIFT
+        FROM GE_BANCOS
+        ORDER BY TXT_DESCRIPCION
+    </select>
+
+    <select id="find" parameterType="BancosGEDTO" resultMap="mapBanco">
+        SELECT 
+          COD_BANCO,
+            TXT_DESCRIPCION,
+            TXT_SWIFT
+        FROM GE_BANCOS
+        <where>
+            <if test="name != null">
+                TXT_DESCRIPCION like #{name}
+            </if>
+        </where>
+        ORDER BY TXT_DESCRIPCION
+    </select>
+    
+    <resultMap type="BancosGEDTO" id="mapBanco">
+        <id property="codBanco"                 column="COD_BANCO"  />
+        <result property="codBanco"             column="COD_BANCO"              javaType="String"/>
+        <result property="name"                 column="TXT_DESCRIPCION"        javaType="String"/>
+        <result property="txtSWIFT"             column="TXT_SWIFT"              javaType="String"/>
+    </resultMap>
+    
+</mapper>
