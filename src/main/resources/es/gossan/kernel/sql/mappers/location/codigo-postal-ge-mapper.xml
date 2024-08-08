@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.direccion.mapper.CodigoPostalGEMapper">
+
+    <insert id="save" parameterType="CodigoPostalGEDTO">
+        INSERT INTO GE_CODIGO_POSTAL (
+        	COD_POSTAL,
+        	COD_LOCALIDAD,
+    		COD_FELIX
+    	)
+        VALUES (
+        	#{codPostal, 			javaType=String,	jdbcType=VARCHAR},
+        	#{localidadGEDTO.id,	javaType=long,		jdbcType=NUMERIC},
+        	#{felixPRDTO.id,		javaType=long,		jdbcType=NUMERIC}
+        )
+    </insert>
+
+    <update id="update" parameterType="CodigoPostalGEDTO">
+        UPDATE GE_CODIGO_POSTAL
+        <set>
+            COD_FELIX = #{felixPRDTO.id,	javaType=long,	jdbcType=NUMERIC}
+        </set>
+        WHERE COD_POSTAL = #{codPostal}
+          AND COD_LOCALIDAD = #{localidadGEDTO.id}
+    </update>
+
+    <delete id="delete" parameterType="CodigoPostalGEDTO">
+        DELETE FROM GE_CODIGO_POSTAL
+        WHERE COD_POSTAL = #{codPostal}
+          AND COD_LOCALIDAD = #{localidadGEDTO.id}
+    </delete>
+
+    <select id="getAll" parameterType="CodigoPostalGEDTO" resultMap="basicMap">
+		SELECT
+			CP.COD_POSTAL,
+            LO.COD_LOCALIDAD,
+            LO.TXT_LOCALIDAD,
+            FE.COD_FELIX,
+            FE.TXT_NOMBRE FE_TXT_NOMBRE
+        FROM            GE_CODIGO_POSTAL CP
+             INNER JOIN GE_LOCALIDAD LO
+                     ON CP.COD_LOCALIDAD = LO.COD_LOCALIDAD
+              LEFT JOIN PR_FELIX FE
+                     ON CP.COD_FELIX = FE.COD_FELIX
+        ORDER BY COD_POSTAL
+    </select>
+    
+    <select id="find"  parameterType="CodigoPostalGEDTO" resultMap="basicMap">
+        SELECT
+			CP.COD_POSTAL,
+            LO.COD_LOCALIDAD,
+            LO.TXT_LOCALIDAD,
+            FE.COD_FELIX,
+            FE.TXT_NOMBRE FE_TXT_NOMBRE
+        FROM            GE_CODIGO_POSTAL CP
+             INNER JOIN GE_LOCALIDAD LO
+                     ON CP.COD_LOCALIDAD = LO.COD_LOCALIDAD
+              LEFT JOIN PR_FELIX FE
+                     ON CP.COD_FELIX = FE.COD_FELIX
+        <where>
+            <if test="codPostal != null">
+                AND UPPER(CP.COD_POSTAL) LIKE UPPER(#{codPostal})
+            </if>
+            <if test="localidadGEDTO != null and localidadGEDTO.id != null">
+                AND LO.COD_LOCALIDAD = #{localidadGEDTO.id}
+            </if>
+            <if test="localidadGEDTO != null and localidadGEDTO.id == null and localidadGEDTO.name != null">
+                AND UPPER(LO.TXT_LOCALIDAD) LIKE UPPER(#{localidadGEDTO.name})
+            </if>
+        </where>
+        ORDER BY CP.COD_POSTAL
+    </select>
+
+    <resultMap type="CodigoPostalGEDTO" id="basicMap">
+        <id column="COD_POSTAL" />
+        <id column="COD_LOCALIDAD" />
+        
+        <result column="COD_POSTAL"	property="codPostal"	javaType="String"/>
+        
+        <association property="localidadGEDTO" javaType="LocalidadGEDTO">
+            <result column="COD_LOCALIDAD"	property="id"	javaType="Long"/>
+            <result column="TXT_LOCALIDAD"	property="name"	javaType="String"/>
+        </association>
+        
+        <association property="felixPRDTO" javaType="FelixPRDTO">
+            <result column="COD_FELIX"		property="id"	javaType="Long"/>
+            <result column="FE_TXT_NOMBRE"	property="name"	javaType="String"/>
+        </association>
+    </resultMap>
+</mapper>

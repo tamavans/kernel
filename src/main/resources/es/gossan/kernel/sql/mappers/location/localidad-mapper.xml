@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.direccion.mapper.LocalidadGEMapper">
+
+    <insert id="save" parameterType="LocalidadGEDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select GE_SEQ_LOCALIDAD.nextval as id from dual
+        </selectKey>
+        INSERT INTO GE_LOCALIDAD (COD_PAIS,COD_PROVINCIA,COD_LOCALIDAD,TXT_LOCALIDAD,COD_POSTAL)
+        VALUES (#{paisGEDTO.id},#{provinciaGEDTO.id},#{id},#{name},#{postalCode})
+    </insert>
+
+    <update id="update" parameterType="LocalidadGEDTO">
+        UPDATE GE_LOCALIDAD
+        <set>
+            TXT_LOCALIDAD = #{name},
+            COD_POSTAL = #{postalCode},
+            COD_PROVINCIA = #{provinciaGEDTO.id},
+            COD_PAIS = #{paisGEDTO.id}
+        </set>
+        WHERE COD_LOCALIDAD = #{id}
+    </update>
+
+    <delete id="delete" parameterType="LocalidadGEDTO">
+        DELETE FROM GE_LOCALIDAD
+        WHERE COD_LOCALIDAD = #{id}
+    </delete>
+
+	<delete id="deleteCodigoPostal" parameterType="LocalidadGEDTO">
+        DELETE FROM GE_CODIGO_POSTAL
+        WHERE COD_LOCALIDAD = #{id}
+    </delete>
+
+    <select id="getById" parameterType="LocalidadGEDTO" resultMap="findViewTown">
+        SELECT
+        l.cod_localidad as "cod_localidad",
+        l.txt_localidad as "txt_localidad",
+        l.cod_postal as "cod_postal",
+        prov.cod_provincia as "cod_provincia",
+        prov.txt_provincia as "txt_provincia",
+        prov.ind_defecto as "defecto_prov",
+        p.cod_pais as "cod_pais",
+        p.txt_pais as "txt_pais",
+        p.ind_defecto as "defecto_pais"
+        FROM GE_LOCALIDAD l LEFT JOIN
+            GE_PROVINCIA prov ON (l.cod_provincia = prov.cod_provincia)
+            LEFT JOIN GE_PAIS p ON (l.cod_pais = p.cod_pais)
+        WHERE l.COD_LOCALIDAD = #{id}
+    </select>
+
+
+    <select id="getAll" parameterType="LocalidadGEDTO" resultMap="findViewTown">
+        SELECT
+            l.cod_localidad as "cod_localidad",
+            l.txt_localidad as "txt_localidad",
+            l.cod_postal as "cod_postal",
+            l.cod_pais as "cod_pais",
+            l.cod_provincia as "cod_provincia",
+            prov.txt_provincia as "txt_provincia",
+            p.txt_pais as "txt_pais"
+        FROM GE_LOCALIDAD l INNER JOIN GE_PROVINCIA prov ON (l.cod_provincia = prov.cod_provincia)
+            INNER JOIN GE_PAIS p ON (l.cod_pais = p.cod_pais)
+        ORDER BY p.IND_DEFECTO, prov.IND_DEFECTO, txt_localidad
+    </select>
+    
+    <select id="find"  parameterType="LocalidadGEDTO" resultMap="sampleTown">
+        SELECT
+            l.cod_localidad as "cod_localidad",
+            l.txt_localidad as "txt_localidad",
+            l.cod_postal as "cod_postal",
+            l.cod_pais as "cod_pais",
+            l.cod_provincia as "cod_provincia",
+            prov.txt_provincia as "txt_provincia",
+            p.txt_pais as "txt_pais"
+        FROM GE_LOCALIDAD l  INNER JOIN GE_PROVINCIA prov ON (l.cod_provincia = prov.cod_provincia)
+            INNER JOIN GE_PAIS p ON (l.cod_pais = p.cod_pais)
+        <where>
+            <if test="paisGEDTO != null and paisGEDTO.id != null">
+               l.cod_pais = #{paisGEDTO.id}
+            </if>
+            <if test="provinciaGEDTO != null and provinciaGEDTO.id != null">
+                AND l.cod_provincia = #{provinciaGEDTO.id}
+            </if>
+            <if test="provinciaGEDTO != null and provinciaGEDTO.name != null">
+                AND l.cod_provincia IN ( select cod_provincia 
+                                        from GE_PROVINCIA 
+                                        where UPPER(txt_provincia) like UPPER(#{provinciaGEDTO.name})
+                                            <if test="paisGEDTO != null and paisGEDTO.name != null">
+                                               AND cod_pais IN ( select cod_pais from GE_PAIS where UPPER(txt_pais) like  UPPER(#{paisGEDTO.name}) )
+                                            </if> 
+                                     )
+            </if>
+            <if test="name != null">
+                AND UPPER(l.txt_localidad) like UPPER(#{name})
+            </if>
+            <if test="postalCode != null">
+                AND l.cod_postal like #{postalCode}
+            </if>
+        </where>
+        ORDER BY txt_localidad, cod_postal
+    </select>
+    
+    <select id="obtenerCombo"  parameterType="LocalidadGEDTO" resultMap="sampleTown">
+        SELECT
+            l.cod_localidad,
+            l.txt_localidad
+        FROM GE_LOCALIDAD l
+        <where>
+            <if test="name != null">
+                l.txt_localidad like #{name}
+            </if>
+        </where>
+        ORDER BY l.txt_localidad
+    </select>
+    
+    <select id="exists" parameterType="LocalidadGEDTO" resultMap="sampleTown">
+        SELECT
+            l.cod_localidad as "cod_localidad",
+            l.txt_localidad as "txt_localidad",
+            l.cod_postal as "cod_postal",
+            l.cod_pais as "cod_pais",
+            l.cod_provincia as "cod_provincia"
+        FROM GE_LOCALIDAD l
+        WHERE UPPER(l.txt_localidad) = UPPER(#{name})
+    </select>
+    
+    <select id="existsPostalCode" parameterType="LocalidadGEDTO" resultType="int">
+        
+        SELECT COUNT(*)
+        FROM GE_LOCALIDAD l
+        WHERE l.cod_postal = #{postalCode}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+               <![CDATA[  AND cod_localidad <> #{id} ]]>
+        </if>
+         
+    </select>
+    
+    <select id="erasable" parameterType="LocalidadGEDTO" resultType="int">
+        SELECT COUNT(*)
+           FROM (
+          SELECT COD_LOCALIDAD
+            FROM BI_FACTURA
+           WHERE COD_LOCALIDAD = #{id}
+          UNION
+          SELECT COD_LOCALIDAD
+            FROM CC_CALLEJERO
+           WHERE COD_LOCALIDAD = #{id}
+          UNION
+          SELECT COD_LOCALIDAD
+            FROM BI_NUMFACTURA
+           WHERE COD_LOCALIDAD = #{id}
+          UNION
+          SELECT COD_LOCALIDAD
+            FROM BI_FACTURA_SIMULACION
+           WHERE COD_LOCALIDAD = #{id}
+          UNION
+          SELECT COD_LOCALIDAD
+            FROM BI_CLIENTES
+           WHERE COD_LOCALIDAD = #{id}
+          UNION
+          SELECT COD_LOCALIDAD
+            FROM CC_DIRECCION
+           WHERE COD_LOCALIDAD = #{id}
+          UNION
+          SELECT COD_LOCALIDAD
+            FROM PR_CALIX_RELACION
+           WHERE COD_LOCALIDAD = #{id})
+    </select>
+
+    <resultMap type="LocalidadGEDTO" id="sampleTown">
+        <id column="cod_localidad" />
+        <result column="cod_localidad" property="id" javaType="Long"/>
+        <result column="cod_postal" property="postalCode" javaType="String"/>
+        <result column="txt_localidad" property="name" javaType="String"/>
+        
+        <association property="provinciaGEDTO" javaType="ProvinciaGEDTO">
+            <result column="cod_provincia" property="id" javaType="Long"/>
+            <result column="txt_provincia" property="name" javaType="String"/>
+        </association>
+        
+        <association property="paisGEDTO" javaType="PaisGEDTO">
+            <result column="cod_pais" property="id" javaType="Long"/>
+            <result column="txt_pais" property="name" javaType="String"/>
+        </association>
+        
+    </resultMap>
+    
+    <resultMap type="LocalidadGEDTO" id="findViewTown">
+        <constructor>
+            <idArg column="cod_localidad" javaType="long" />
+            <idArg column="cod_postal" javaType="String" />
+            <idArg column="txt_localidad" javaType="String" />
+        </constructor>
+        <id property="id" column="cod_localidad" />
+        <association property="paisGEDTO" javaType="PaisGEDTO">
+            <id property="id" column="cod_pais" />
+            <result column="cod_pais" property="id" javaType="long"/>
+            <result column="txt_pais" property="name" javaType="String"/>
+        </association>
+        <association property="provinciaGEDTO" javaType="ProvinciaGEDTO">
+            <id property="id" column="cod_provincia" />
+            <result column="cod_provincia" property="id" javaType="long"/>
+            <result column="txt_provincia" property="name" javaType="String"/>
+        </association>
+    </resultMap>
+</mapper>
