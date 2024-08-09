@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.atributos.mapper.CATClienteMapper">
+
+
+    <insert id="save" parameterType="CATClienteDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_SEQ_CAT_CLIENTE.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_CAT_CLIENTE (COD_CAT_CLIENTE, TXT_CAT_CLIENTE, IND_DEFECTO, TXT_FICHERO,TXT_INFORME) 
+        VALUES (#{id},#{name},
+                #{order, javaType=int,jdbcType=NUMERIC},
+                #{txtFichero, javaType=String,jdbcType=VARCHAR},
+                #{txtInforme, javaType=String,jdbcType=VARCHAR})
+    </insert>
+    
+    <update id="update" parameterType="CATClienteDTO">
+        UPDATE CC_CAT_CLIENTE
+        <set>
+             TXT_CAT_CLIENTE = #{name},
+             IND_DEFECTO = #{order, javaType=int,jdbcType=NUMERIC},
+             TXT_FICHERO = #{txtFichero, javaType=String,jdbcType=VARCHAR},
+             TXT_INFORME = #{txtInforme, javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_CAT_CLIENTE = #{id}
+    </update>
+
+    <delete id="delete" parameterType="CATClienteDTO">
+        DELETE FROM CC_CAT_CLIENTE
+        WHERE COD_CAT_CLIENTE = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="CATClienteDTO" resultMap="basicCATCliente">
+        SELECT
+            COD_CAT_CLIENTE,
+            TXT_CAT_CLIENTE,
+            IND_DEFECTO,
+            TXT_FICHERO,
+            TXT_INFORME
+        FROM CC_CAT_CLIENTE 
+        WHERE COD_CAT_CLIENTE = #{id}
+    </select>
+    
+    
+    <select id="getAll" resultMap="basicCATCliente">
+        SELECT
+            COD_CAT_CLIENTE,
+            TXT_CAT_CLIENTE,
+            IND_DEFECTO,
+            TXT_FICHERO,
+            TXT_INFORME
+        FROM CC_CAT_CLIENTE 
+        ORDER BY IND_DEFECTO, TXT_CAT_CLIENTE
+    </select>
+    
+    <select id="find"  parameterType="CATClienteDTO" resultMap="basicCATCliente">
+        SELECT
+             COD_CAT_CLIENTE,
+             TXT_CAT_CLIENTE,
+             IND_DEFECTO,
+             TXT_FICHERO,
+            TXT_INFORME
+        FROM CC_CAT_CLIENTE 
+        <where>
+            <if test="name != null">
+                TXT_CAT_CLIENTE like #{name}
+            </if>
+            <if test="order != null">
+                AND IND_DEFECTO = #{order}
+            </if>
+        </where>
+        ORDER BY IND_DEFECTO, TXT_CAT_CLIENTE
+    </select>
+    
+    <select id="obtenerCatCliente"  parameterType="CATClienteDTO" resultMap="basicCATCliente">
+       SELECT COD_CAT_CLIENTE,
+             TXT_CAT_CLIENTE,
+             IND_DEFECTO,
+             TXT_FICHERO,
+            TXT_INFORME
+        FROM CC_CAT_CLIENTE 
+        WHERE 
+            COD_CAT_CLIENTE = (
+              SELECT c.COD_CATCLIENTE 
+              FROM CC_CLIENTES c 
+              WHERE c.COD_CLIENTE = #{codCliente}
+                    AND c.COD_CATCLIENTE IS NOT NULL
+                    AND c.cod_sec = ( SELECT MAX (sub.cod_sec) FROM CC_CLIENTES sub WHERE sub.cod_cliente = c.cod_cliente)
+              )
+    </select>
+    
+    <select id="obtenerCatClientePorNumFactInterno" parameterType="Long"  resultMap="basicCATCliente">
+        SELECT
+                COD_CAT_CLIENTE,
+                TXT_CAT_CLIENTE,
+                IND_DEFECTO,
+                TXT_FICHERO,
+                TXT_INFORME
+            FROM CC_CAT_CLIENTE 
+            WHERE COD_CAT_CLIENTE = 
+              (
+              select cod_catcliente
+            from cc_clientes c 
+            where c.cod_cliente = (select cod_cliente from bi_factura where num_factinterno = #{numFactInterno})
+              and c.cod_sec = (select max(sb.cod_sec) from cc_clientes sb where c.cod_cliente = sb.cod_cliente)
+              )
+    </select>
+    
+    
+    <select id="exists" parameterType="CATClienteDTO" resultType="int">
+        SELECT count(*)
+        FROM CC_CAT_CLIENTE 
+        WHERE TXT_CAT_CLIENTE = #{name}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_CAT_CLIENTE <> #{id} ]]>
+        </if>
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="CATClienteDTO" id="basicCATCliente">
+        <constructor>
+            <idArg column="COD_CAT_CLIENTE" javaType="long" />
+            <idArg column="TXT_CAT_CLIENTE" javaType="String" />
+            <idArg column="IND_DEFECTO" javaType="int" />
+        </constructor>
+        <id property="id" column="COD_CAT_CLIENTE" />
+        <result property="txtFichero" column="TXT_FICHERO" javaType="String" />
+        <result property="txtInforme" column="TXT_INFORME" javaType="String" />
+    </resultMap>
+</mapper>
