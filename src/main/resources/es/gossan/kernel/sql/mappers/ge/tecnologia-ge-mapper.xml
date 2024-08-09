@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.data.mapper.TecnologiaGEMapper">
+
+    <insert id="save" parameterType="TecnologiaGEDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select GE_SEQ_TECNOLOGIA.nextval as id from dual
+        </selectKey>
+        INSERT INTO GE_TECNOLOGIA (COD_TECNOLOGIA, DES_TECNOLOGIA, DES_KRILL) 
+        VALUES (#{id},#{name}, #{desKrill, javaType=String, jdbcType=VARCHAR})
+    </insert>
+
+    <update id="update" parameterType="TecnologiaGEDTO">
+        UPDATE GE_TECNOLOGIA
+        <set>
+             DES_TECNOLOGIA = #{name}, 
+             DES_KRILL = #{desKrill, javaType=String, jdbcType=VARCHAR}
+        </set>
+        WHERE COD_TECNOLOGIA = #{id}
+    </update>
+
+    <delete id="delete" parameterType="TecnologiaGEDTO">
+        DELETE FROM GE_TECNOLOGIA
+        WHERE COD_TECNOLOGIA = #{id}
+    </delete>
+    
+
+    <select id="getById" parameterType="TecnologiaGEDTO" resultType="TecnologiaGEDTO">
+        SELECT 
+            COD_TECNOLOGIA as "id",
+            DES_TECNOLOGIA as "name",
+            DES_KRILL as "desKrill"
+        FROM GE_TECNOLOGIA
+        WHERE COD_TECNOLOGIA = #{id}
+    </select>
+
+
+    <select id="getAll" resultType="TecnologiaGEDTO" >
+        SELECT 
+            COD_TECNOLOGIA as "id",
+            DES_TECNOLOGIA as "name",
+            DES_KRILL as "desKrill"
+        FROM GE_TECNOLOGIA
+        ORDER BY DES_TECNOLOGIA
+    </select>
+
+    <select id="find" parameterType="TecnologiaGEDTO" resultType="TecnologiaGEDTO">
+        SELECT 
+            COD_TECNOLOGIA as "id",
+            DES_TECNOLOGIA as "name",
+            DES_KRILL as "desKrill"
+        FROM GE_TECNOLOGIA
+        <where>
+            <if test="name != null">
+                DES_TECNOLOGIA like #{name}
+            </if>
+        </where>
+        ORDER BY DES_TECNOLOGIA
+    </select>
+
+</mapper>

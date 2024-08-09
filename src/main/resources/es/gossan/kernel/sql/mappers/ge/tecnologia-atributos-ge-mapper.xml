@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.data.mapper.TecnologiaAtributoGEMapper">
+
+    <insert id="save" parameterType="TecnologiaAtributoGEDTO">
+        INSERT INTO GE_TECNOLOGIA_ATRIBUTOS (COD_ATRIBUTO, COD_TECNOLOGIA) 
+        VALUES (#{codAtributo},#{codTecnologia})
+    </insert>
+
+    <delete id="delete" parameterType="TecnologiaAtributoGEDTO">
+        DELETE FROM GE_TECNOLOGIA_ATRIBUTOS
+        WHERE COD_TECNOLOGIA = #{codTecnologia}
+    </delete>
+    
+    <select id="find" parameterType="TecnologiaAtributoGEDTO" resultType="TecnologiaAtributoGEDTO">
+        SELECT 
+            COD_TECNOLOGIA as "codTecnologia",
+            COD_ATRIBUTO as "codAtributo"
+        FROM GE_TECNOLOGIA_ATRIBUTOS
+        <where>
+            <if test="codTecnologia != null">
+                COD_TECNOLOGIA like #{codTecnologia}
+            </if>
+            <if test="codAtributo != null">
+                AND COD_ATRIBUTO like #{codAtributo}
+            </if>
+        </where>
+    </select>
+
+</mapper>
