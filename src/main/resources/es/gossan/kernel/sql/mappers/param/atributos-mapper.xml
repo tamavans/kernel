@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.atributos.mapper.AtributosMapper">
+
+
+    <insert id="save" parameterType="AtributosDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_SEQ_ATRIBUTOS.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_ATRIBUTOS (COD_ATRIBUTO, TXT_ATRIBUTO, IND_HISTORICO, IND_TIPO, IND_TIPO_CAMPO, IND_VISIBLE, IND_OBLIGATORIO, IND_LECTURA, TXT_DEFECTO, IND_ZONA,TXT_VALORES) 
+        VALUES (
+        #{id}
+        , #{name}
+        , #{historico}
+        , #{tipo, javaType=int, jdbcType=NUMERIC}
+        , #{indTipoCampo, javaType=int, jdbcType=NUMERIC}
+        , #{indVisible, javaType=int, jdbcType=NUMERIC}
+        , #{indObligatorio, javaType=int, jdbcType=NUMERIC}
+        , #{indLectura, javaType=int, jdbcType=NUMERIC}
+        , #{defecto, javaType=String,jdbcType=VARCHAR}
+        , #{indZona, javaType=int, jdbcType=NUMERIC}
+        , #{txtValores, javaType=String,jdbcType=VARCHAR})
+    </insert>
+    
+
+   <update id="update" parameterType="AtributosDTO">
+      UPDATE CC_ATRIBUTOS
+      <set>
+          TXT_ATRIBUTO = #{name},
+             IND_HISTORICO = #{historico}, 
+             IND_TIPO = #{tipo, javaType=int,jdbcType=NUMERIC}, 
+             IND_TIPO_CAMPO = #{indTipoCampo, javaType=int, jdbcType=NUMERIC},
+             IND_VISIBLE = #{indVisible, javaType=int, jdbcType=NUMERIC}, 
+             IND_OBLIGATORIO = #{indObligatorio, javaType=int, jdbcType=NUMERIC},
+             IND_LECTURA = #{indLectura, javaType=int, jdbcType=NUMERIC},
+             TXT_DEFECTO = #{defecto, javaType=String,jdbcType=VARCHAR}, 
+             IND_ZONA =  #{indZona, javaType=int, jdbcType=NUMERIC},
+             TXT_VALORES = #{txtValores, javaType=String,jdbcType=VARCHAR}
+      </set>
+      WHERE COD_ATRIBUTO = #{id}
+   </update>
+
+   <delete id="delete" parameterType="AtributosDTO">
+      DELETE FROM CC_ATRIBUTOS
+      WHERE COD_ATRIBUTO = #{id}
+   </delete>
+   
+   <select id="getById" parameterType="AtributosDTO" resultMap="basicAtributo">
+        SELECT
+             COD_ATRIBUTO, 
+             TXT_ATRIBUTO, 
+             IND_HISTORICO, 
+             IND_TIPO,
+             IND_TIPO_CAMPO,
+             IND_VISIBLE, 
+             IND_OBLIGATORIO,
+             IND_LECTURA,
+             TXT_DEFECTO,
+             IND_ZONA,
+             TXT_VALORES
+        FROM CC_ATRIBUTOS 
+        WHERE COD_ATRIBUTO = #{id}
+    </select>
+    
+    
+    <select id="getAll" resultMap="basicAtributo">
+        SELECT
+             COD_ATRIBUTO, 
+             TXT_ATRIBUTO, 
+             IND_HISTORICO, 
+             IND_TIPO,
+             IND_TIPO_CAMPO,
+             IND_VISIBLE, 
+             IND_OBLIGATORIO,
+             IND_LECTURA,
+             TXT_DEFECTO,
+             IND_ZONA,
+             TXT_VALORES
+        FROM CC_ATRIBUTOS 
+        ORDER BY TXT_ATRIBUTO, IND_HISTORICO
+    </select>
+    
+    <select id="find"  parameterType="AtributosDTO" resultMap="basicAtributo">
+        SELECT
+             COD_ATRIBUTO, 
+             TXT_ATRIBUTO, 
+             IND_HISTORICO, 
+             IND_TIPO,
+             IND_TIPO_CAMPO,
+             IND_VISIBLE, 
+             IND_OBLIGATORIO,
+             IND_LECTURA,
+             TXT_DEFECTO,
+             IND_ZONA,
+             TXT_VALORES
+        FROM CC_ATRIBUTOS 
+        <where>
+            <if test="name != null">
+                TXT_ATRIBUTO like #{name}
+            </if>
+            <if test="historico != null">
+                AND IND_HISTORICO = #{historico}
+            </if>
+            <if test="tipo != null">
+                AND IND_TIPO = #{tipo}
+            </if>
+            <if test="excluir != null and excluir.size()>0">
+                AND COD_ATRIBUTO NOT IN 
+                <foreach item="item" index="index" collection="excluir" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="indVisible != null">
+                AND IND_VISIBLE = #{indVisible}
+            </if>
+            <if test="tecnologia != null">
+                AND COD_ATRIBUTO IN (
+                    SELECT COD_ATRIBUTO FROM GE_TECNOLOGIA_ATRIBUTOS WHERE COD_TECNOLOGIA = #{tecnologia}
+                )
+            </if>
+        </where>
+        ORDER BY TXT_ATRIBUTO, IND_HISTORICO
+    </select>
+    
+    <select id="exists" parameterType="AtributosDTO" resultType="int">
+        SELECT count(*)
+        FROM CC_ATRIBUTOS 
+        WHERE TXT_ATRIBUTO = #{name}
+        AND IND_HISTORICO = #{historico}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_ATRIBUTO <> #{id} ]]>
+        </if>
+    </select>
+    
+    <select id="validarBorrar" parameterType="AtributosDTO" resultType="int">
+        SELECT COUNT (*)
+        FROM CC_ATRIBUTOS atr
+        WHERE atr.COD_ATRIBUTO = #{id} AND
+             ( EXISTS ( SELECT abatr.COD_ATRIBUTO
+                      FROM CC_ABONADO_ATRIBUTO abatr
+                      WHERE abatr.COD_ATRIBUTO = atr.COD_ATRIBUTO 
+                      )
+              OR EXISTS ( SELECT cliatr.COD_ATRIBUTO
+                      FROM CC_CLIENTE_ATRIBUTO cliatr
+                      WHERE cliatr.COD_ATRIBUTO = atr.COD_ATRIBUTO 
+                      )
+              )
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="AtributosDTO" id="basicAtributo">
+        <id property="id" column="COD_ATRIBUTO" />
+        <result column="COD_ATRIBUTO"       property="id"                   javaType="long" />
+        <result column="TXT_ATRIBUTO"       property="name"                 javaType="String" />
+        <result column="TXT_VALORES"        property="txtValores"           javaType="String" />
+        <result column="IND_HISTORICO"      property="historico"            javaType="int" />
+        <result column="IND_TIPO"           property="tipo"                 javaType="int" />
+        <result column="IND_TIPO_CAMPO"     property="indTipoCampo"         javaType="int" />
+        <result column="IND_VISIBLE"        property="indVisible"           javaType="int" />
+        <result column="IND_OBLIGATORIO"    property="indObligatorio"       javaType="int" />
+        <result column="IND_LECTURA"        property="indLectura"           javaType="int" />
+        <result column="TXT_DEFECTO"        property="defecto"              javaType="String" />
+        <result column="IND_ZONA"        	property="indZona"              javaType="int" />
+    </resultMap>
+</mapper>
