@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.data.mapper.EstadosSPMapper">
+
+
+    <insert id="save" parameterType="EstadosSPDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select SP_SEQ_ESTADOS.nextval as id from dual
+        </selectKey>
+        INSERT INTO SP_ESTADOS (COD_ESTADO, TXT_DESCRIPCION, IND_DEFECTO, COLOR) 
+        VALUES (#{id},#{name},#{order, javaType=int,jdbcType=NUMERIC},#{color, javaType=String, jdbcType=VARCHAR})
+    </insert>
+    
+    <update id="update" parameterType="EstadosSPDTO">
+        UPDATE SP_ESTADOS
+        <set>
+             TXT_DESCRIPCION = #{name},
+             IND_DEFECTO = #{order, javaType=int,jdbcType=NUMERIC},
+             COLOR = #{color, javaType=String, jdbcType=VARCHAR}
+        </set>
+        WHERE COD_ESTADO = #{id}
+    </update>
+
+    <delete id="delete" parameterType="EstadosSPDTO">
+        DELETE FROM SP_ESTADOS
+        WHERE COD_ESTADO = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="EstadosSPDTO" resultMap="basicEstadosSP">
+        SELECT
+            COD_ESTADO,
+            TXT_DESCRIPCION,
+            IND_DEFECTO,
+            COLOR
+        FROM SP_ESTADOS 
+        WHERE COD_ESTADO = #{id}
+    </select>
+    
+    
+    <select id="getAll" resultMap="basicEstadosSP">
+        SELECT
+            COD_ESTADO,
+            TXT_DESCRIPCION,
+            IND_DEFECTO,
+            COLOR
+        FROM SP_ESTADOS 
+        ORDER BY IND_DEFECTO, TXT_DESCRIPCION
+    </select>
+    
+    <select id="find"  parameterType="EstadosSPDTO" resultMap="basicEstadosSP">
+        SELECT
+             COD_ESTADO,
+             TXT_DESCRIPCION,
+             IND_DEFECTO,
+             COLOR
+        FROM SP_ESTADOS 
+        <where>
+            <if test="name != null">
+                TXT_DESCRIPCION like #{name}
+            </if>
+            <if test="order != null">
+                AND IND_DEFECTO = #{order}
+            </if>
+            <if test="color != null">
+                AND COLOR = #{color}
+            </if>
+        </where>
+        ORDER BY IND_DEFECTO, TXT_DESCRIPCION
+    </select>
+    
+    <select id="exists" parameterType="EstadosSPDTO" resultType="int">
+        SELECT count(*)
+        FROM SP_ESTADOS 
+        WHERE TXT_DESCRIPCION = #{name}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_ESTADO <> #{id} ]]>
+        </if>
+    </select>
+    
+    <select id="erasable" parameterType="EstadosSPDTO" resultType="int">
+        select sum (TOTAL)
+        FROM (
+                SELECT count(1) AS TOTAL
+                FROM  SP_NOTIFICACION n
+                WHERE n.COD_ESTADO= #{id}
+            UNION
+                SELECT count(1) AS TOTAL
+                FROM  SP_INCIDENCIAS_PASOS p
+                WHERE p.IND_ESTADO= #{id}
+            UNION
+                SELECT count(1) AS TOTAL 
+                FROM  MK_PAQUETE_INCIDENCIA pi
+                WHERE pi.COD_ESTADO= #{id}
+            UNION
+                SELECT count(1) AS TOTAL
+                FROM  SP_PLANTILLA_INCIDENCIA spi
+                WHERE spi.COD_ESTADO= #{id}
+        )
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="EstadosSPDTO" id="basicEstadosSP">
+        <constructor>
+            <idArg column="COD_ESTADO" javaType="long" />
+            <idArg column="TXT_DESCRIPCION" javaType="String" />
+            <idArg column="IND_DEFECTO" javaType="int" />
+            <idArg column="COLOR" javaType="String" />
+        </constructor>
+        <id property="id" column="COD_ESTADO" />
+    </resultMap>
+</mapper>
