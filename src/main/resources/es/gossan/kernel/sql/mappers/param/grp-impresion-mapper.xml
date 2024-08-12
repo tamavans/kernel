@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.atributos.mapper.GRPImpresionMapper">
+
+
+    <insert id="save" parameterType="GRPImpresionDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_SEQ_GRP_IMPRESION.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_GRP_IMPRESION (COD_GRP_IMPRESION, TXT_GRP_IMPRESION, IND_DEFECTO) 
+        VALUES (#{id},#{name},#{order, javaType=int,jdbcType=NUMERIC})
+    </insert>
+    
+    <update id="update" parameterType="GRPImpresionDTO">
+        UPDATE CC_GRP_IMPRESION
+        <set>
+             TXT_GRP_IMPRESION = #{name},
+             IND_DEFECTO = #{order, javaType=int,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_GRP_IMPRESION = #{id}
+    </update>
+
+    <delete id="delete" parameterType="GRPImpresionDTO">
+        DELETE FROM CC_GRP_IMPRESION
+        WHERE COD_GRP_IMPRESION = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="GRPImpresionDTO" resultMap="basicGRPImpresion">
+        SELECT
+            COD_GRP_IMPRESION,
+            TXT_GRP_IMPRESION,
+            IND_DEFECTO
+        FROM CC_GRP_IMPRESION 
+        WHERE COD_GRP_IMPRESION = #{id}
+    </select>
+    
+    
+    <select id="getAll" resultMap="basicGRPImpresion">
+        SELECT
+            COD_GRP_IMPRESION,
+            TXT_GRP_IMPRESION,
+            IND_DEFECTO
+        FROM CC_GRP_IMPRESION 
+        ORDER BY IND_DEFECTO, TXT_GRP_IMPRESION
+    </select>
+    
+    <select id="find"  parameterType="GRPImpresionDTO" resultMap="basicGRPImpresion">
+        SELECT
+             COD_GRP_IMPRESION,
+             TXT_GRP_IMPRESION,
+             IND_DEFECTO
+        FROM CC_GRP_IMPRESION 
+        <where>
+            <if test="name != null">
+                TXT_GRP_IMPRESION like #{name}
+            </if>
+            <if test="order != null">
+                AND IND_DEFECTO = #{order}
+            </if>
+        </where>
+        ORDER BY IND_DEFECTO, TXT_GRP_IMPRESION
+    </select>
+    
+    <select id="exists" parameterType="GRPImpresionDTO" resultType="int">
+        SELECT count(*)
+        FROM CC_GRP_IMPRESION 
+        WHERE TXT_GRP_IMPRESION = #{name}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_GRP_IMPRESION <> #{id} ]]>
+        </if>
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="GRPImpresionDTO" id="basicGRPImpresion">
+        <constructor>
+            <idArg column="COD_GRP_IMPRESION" javaType="long" />
+            <idArg column="TXT_GRP_IMPRESION" javaType="String" />
+            <idArg column="IND_DEFECTO" javaType="int" />
+        </constructor>
+        <id property="id" column="COD_GRP_IMPRESION" />
+    </resultMap>
+</mapper>
