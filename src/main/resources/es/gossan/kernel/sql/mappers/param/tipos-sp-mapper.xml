@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.data.mapper.TiposSPMapper">
+
+
+    <insert id="save" parameterType="TiposSPDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select SP_SEQ_TIPOS.nextval as id from dual
+        </selectKey>
+        INSERT INTO SP_TIPOS (COD_TIPO, TXT_DESCRIPCION, TXT_POSIBILIDADES, FINALIZAR_SIN_DOCUMENTOS) 
+        VALUES (#{id},#{name},#{description, javaType=String,jdbcType=VARCHAR}, #{finalizarSinDocumentos})
+    </insert>
+    
+    <update id="update" parameterType="TiposSPDTO">
+        UPDATE SP_TIPOS
+        <set>
+             TXT_DESCRIPCION = #{name},
+             TXT_POSIBILIDADES = #{description, javaType=String,jdbcType=VARCHAR},
+             FINALIZAR_SIN_DOCUMENTOS = #{finalizarSinDocumentos}
+        </set>
+        WHERE COD_TIPO = #{id}
+    </update>
+
+    <delete id="delete" parameterType="TiposSPDTO">
+        DELETE FROM SP_TIPOS
+        WHERE COD_TIPO = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="TiposSPDTO" resultMap="basicTiposSP">
+        SELECT
+            COD_TIPO,
+            TXT_DESCRIPCION,
+            TXT_POSIBILIDADES,
+            FINALIZAR_SIN_DOCUMENTOS
+        FROM SP_TIPOS 
+        WHERE COD_TIPO = #{id}
+    </select>
+    
+    
+    <select id="getAll" resultMap="basicTiposSP">
+        SELECT
+            COD_TIPO,
+            TXT_DESCRIPCION,
+            TXT_POSIBILIDADES,
+            FINALIZAR_SIN_DOCUMENTOS
+        FROM SP_TIPOS 
+        ORDER BY TXT_DESCRIPCION, COD_TIPO
+    </select>
+    
+    <select id="find"  parameterType="TiposSPDTO" resultMap="basicTiposSP">
+        SELECT
+             COD_TIPO,
+             TXT_DESCRIPCION,
+             TXT_POSIBILIDADES,
+             FINALIZAR_SIN_DOCUMENTOS
+        FROM SP_TIPOS 
+        <where>
+            <if test="name != null">
+                TXT_DESCRIPCION like #{name}
+            </if>
+            <if test="description != null">
+                AND TXT_POSIBILIDADES like #{description}
+            </if>
+        </where>
+        ORDER BY TXT_DESCRIPCION, COD_TIPO
+    </select>
+    
+    <select id="exists" parameterType="TiposSPDTO" resultType="int">
+        SELECT count(*)
+        FROM SP_TIPOS 
+        WHERE TXT_DESCRIPCION = #{name}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_TIPO <> #{id} ]]>
+        </if>
+    </select>
+    
+    <select id="erasable" parameterType="TiposSPDTO" resultType="int">
+        select sum (TOTAL)
+        FROM (
+                SELECT count(1) AS TOTAL
+                FROM  SP_NOTIFICACION n
+                WHERE n.cod_tipo= #{id}
+            UNION
+                SELECT count(1) AS TOTAL
+                FROM  SP_INCIDENCIAS_PASOS p
+                WHERE p.cod_tipo= #{id}
+            UNION 
+                SELECT count(1) AS TOTAL
+                FROM  MK_PAQUETE_INCIDENCIA pi
+                WHERE pi.cod_tipo= #{id}
+            UNION
+                SELECT count(1) AS TOTAL
+                FROM  SP_PLANTILLA_INCIDENCIA spi
+                WHERE spi.cod_tipo= #{id}
+        )
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="TiposSPDTO" id="basicTiposSP">
+        <constructor>
+            <idArg column="COD_TIPO" javaType="long" />
+            <idArg column="TXT_DESCRIPCION" javaType="String" />
+            <idArg column="TXT_POSIBILIDADES" javaType="String" />
+            <idArg column="FINALIZAR_SIN_DOCUMENTOS" javaType="Integer" />
+        </constructor>
+        <id property="id" column="COD_TIPO" />
+    </resultMap>
+</mapper>
