@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.data.mapper.RelTipoTrabajoSPMapper">
+
+    <insert id="save" parameterType="RelTipoTrabajoSPDTO">
+        INSERT INTO SP_REL_TIPO_TRABAJO (COD_TIPO, COD_TRABAJO) 
+        VALUES (#{tipo.id},#{trabajo.id})
+    </insert>
+
+    <delete id="delete" parameterType="RelTipoTrabajoSPDTO">
+        DELETE FROM SP_REL_TIPO_TRABAJO
+        <where>
+            <if test="tipo != null and tipo.id != null">
+                COD_TIPO = #{tipo.id}
+            </if>
+            <if test="trabajo != null and trabajo.id != null">
+                and COD_TRABAJO = #{trabajo.id}
+            </if>
+        </where>
+    </delete>
+    
+    <select id="getById" parameterType="RelTipoTrabajoSPDTO" resultMap="basic">
+        SELECT
+            COD_TIPO, COD_TRABAJO
+        FROM SP_REL_TIPO_TRABAJO
+        WHERE COD_TIPO = #{tipo.id}
+                and COD_TRABAJO = #{trabajo.id}
+    </select>
+    
+    
+    <select id="getAll" resultMap="basic">
+        SELECT
+            COD_TIPO, COD_TRABAJO
+        FROM SP_REL_TIPO_TRABAJO
+    </select>
+    
+    <select id="find"  parameterType="RelTipoTrabajoSPDTO" resultMap="basic">
+        SELECT
+            COD_TIPO, COD_TRABAJO
+        FROM SP_REL_TIPO_TRABAJO
+        <where>
+            <if test="tipo != null and tipo.id != null">
+                COD_TIPO = #{tipo.id}
+            </if>
+            <if test="trabajo != null and trabajo.id != null">
+                and COD_TRABAJO = #{trabajo.id}
+            </if>
+        </where>
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="RelTipoTrabajoSPDTO" id="basic">
+        <id column="COD_TIPO" />
+        <id column="COD_TRABAJO" />
+        
+        <association property="tipo" javaType="TiposSPDTO" >
+            <result column="COD_TIPO"      property="id" javaType="Long" />
+        </association>
+        <association property="trabajo" javaType="TrabajosSPDTO" >
+            <result column="COD_TRABAJO"      property="id" javaType="Long" />
+        </association>
+    </resultMap>
+</mapper>
