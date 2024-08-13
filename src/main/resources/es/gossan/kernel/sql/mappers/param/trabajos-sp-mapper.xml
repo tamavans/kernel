@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.data.mapper.TrabajosSPMapper">
+
+
+    <insert id="save" parameterType="TrabajosSPDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select SP_SEQ_TRABAJOS.nextval as id from dual
+        </selectKey>
+        INSERT INTO SP_TRABAJOS (COD_TRABAJOS, TXT_DESCRIPCION, IND_DEFECTO, NUM_TIEMPO_PREDEFINIDO) 
+        VALUES (#{id},#{name},#{order, javaType=int,jdbcType=NUMERIC},#{presetTime, javaType=int,jdbcType=NUMERIC})
+    </insert>
+    
+    <update id="update" parameterType="TrabajosSPDTO">
+        UPDATE SP_TRABAJOS
+        <set>
+             TXT_DESCRIPCION = #{name},
+             IND_DEFECTO = #{order, javaType=int,jdbcType=NUMERIC},
+             NUM_TIEMPO_PREDEFINIDO  = #{presetTime, javaType=int,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_TRABAJOS = #{id}
+    </update>
+
+    <delete id="delete" parameterType="TrabajosSPDTO">
+        DELETE FROM SP_TRABAJOS
+        WHERE COD_TRABAJOS = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="TrabajosSPDTO" resultMap="basicTrabajosSP">
+        SELECT
+            COD_TRABAJOS,
+            TXT_DESCRIPCION,
+            IND_DEFECTO,
+            NUM_TIEMPO_PREDEFINIDO
+        FROM SP_TRABAJOS 
+        WHERE COD_TRABAJOS = #{id}
+    </select>
+    
+    
+    <select id="getAll" resultMap="basicTrabajosSP">
+        SELECT
+            COD_TRABAJOS,
+            TXT_DESCRIPCION,
+            IND_DEFECTO,
+            NUM_TIEMPO_PREDEFINIDO
+        FROM SP_TRABAJOS 
+        ORDER BY IND_DEFECTO, TXT_DESCRIPCION
+    </select>
+    
+    <select id="find"  parameterType="TrabajosSPDTO" resultMap="basicTrabajosSP">
+        SELECT
+             SPT.COD_TRABAJOS,
+             SPT.TXT_DESCRIPCION,
+             SPT.IND_DEFECTO,
+             SPT.NUM_TIEMPO_PREDEFINIDO,
+             TT.COD_TIPO,
+             T.TXT_DESCRIPCION AS TXT_TIPO
+        FROM SP_TRABAJOS SPT LEFT JOIN SP_REL_TIPO_TRABAJO TT  ON (SPT.COD_TRABAJOS=TT.COD_TRABAJO) LEFT JOIN SP_TIPOS T ON (TT.COD_TIPO = T.COD_TIPO)
+          <where>
+            <if test="name != null">
+                TXT_DESCRIPCION like #{name}
+            </if>
+            <if test="order != null">
+                AND IND_DEFECTO = #{order}
+            </if> 
+        </where>
+        ORDER BY SPT.IND_DEFECTO, SPT.TXT_DESCRIPCION
+    </select>
+    
+    <select id="exists" parameterType="TrabajosSPDTO" resultType="int">
+        SELECT count(*)
+        FROM SP_TRABAJOS 
+        WHERE TXT_DESCRIPCION = #{name}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_TRABAJOS <> #{id} ]]>
+        </if>
+    </select>
+    
+    <select id="erasable" parameterType="TrabajosSPDTO" resultType="int">
+        select sum (TOTAL)
+        FROM (
+                SELECT count(1) AS TOTAL
+                FROM  SP_NOTIFICACION n
+                WHERE n.cod_trabajo= #{id}
+            UNION
+                SELECT count(1) AS TOTAL
+                FROM  SP_INCIDENCIAS_PASOS p
+                WHERE p.cod_trabajo= #{id}
+            UNION
+                SELECT count(1) AS TOTAL 
+                FROM  MK_PAQUETE_INCIDENCIA pi
+                WHERE pi.cod_trabajo= #{id}
+            UNION
+                SELECT count(1) AS TOTAL
+                FROM  SP_PLANTILLA_INCIDENCIA spi
+                WHERE spi.cod_trabajo= #{id}
+        )
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="TrabajosSPDTO" id="basicTrabajosSP">
+        <constructor>
+            <idArg column="COD_TRABAJOS" javaType="long" />
+            <idArg column="TXT_DESCRIPCION" javaType="String" />
+            <idArg column="IND_DEFECTO" javaType="int" />
+            <idArg column="NUM_TIEMPO_PREDEFINIDO" javaType="int" />
+        </constructor>
+        <id property="id" column="COD_TRABAJOS" />
+        
+        <collection property="tipos" ofType="TiposSPDTO" javaType="ArrayList">
+                <id column="COD_TIPO"/>
+                <result column="COD_TIPO" property="id" javaType="long" />
+                <result column="TXT_TIPO" property="name" javaType="String" />
+        </collection>
+    </resultMap>
+</mapper>
