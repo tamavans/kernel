@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.data.mapper.RelTipoResultadoSPMapper">
+
+    <insert id="save" parameterType="RelTipoResultadoSPDTO">
+        INSERT INTO SP_REL_TIPO_RESULTADO (COD_TIPO, COD_RESULTADO) 
+        VALUES (#{tipo.id},#{resultado.id})
+    </insert>
+
+    <delete id="delete" parameterType="RelTipoResultadoSPDTO">
+        DELETE FROM SP_REL_TIPO_RESULTADO
+        <where>
+            <if test="tipo != null and tipo.id != null">
+                COD_TIPO = #{tipo.id}
+            </if>
+            <if test="resultado != null and resultado.id != null">
+                and COD_RESULTADO = #{resultado.id}
+            </if>
+        </where>
+    </delete>
+    
+    <select id="getById" parameterType="RelTipoResultadoSPDTO" resultMap="basic">
+        SELECT
+            COD_TIPO, COD_RESULTADO
+        FROM SP_REL_TIPO_RESULTADO
+        <where>
+            <if test="tipo != null and tipo.id != null">
+                COD_TIPO = #{tipo.id}
+            </if>
+            <if test="resultado != null and resultado.id != null">
+                and COD_RESULTADO = #{resultado.id}
+            </if>
+        </where>
+    </select>
+    
+    <select id="getAll" resultMap="basic">
+        SELECT
+            COD_TIPO, COD_RESULTADO
+        FROM SP_REL_TIPO_RESULTADO
+    </select>
+    
+    <select id="find"  parameterType="RelTipoResultadoSPDTO" resultMap="basic">
+        SELECT
+            COD_TIPO, COD_RESULTADO
+        FROM SP_REL_TIPO_RESULTADO
+        <where>
+            <if test="tipo != null and tipo.id != null">
+                COD_TIPO = #{tipo.id}
+            </if>
+            <if test="resultado != null and resultado.id != null">
+                and COD_RESULTADO = #{resultado.id}
+            </if>
+        </where>
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="RelTipoResultadoSPDTO" id="basic">
+        <id column="COD_TIPO" />
+        <id column="COD_RESULTADO" />
+        
+        
+        <association property="tipo" javaType="TiposSPDTO" >
+            <result column="COD_TIPO"      property="id" javaType="Long" />
+        </association>
+        <association property="resultado" javaType="RelTipoResultadoSPDTO" >
+            <result column="COD_RESULTADO"      property="id" javaType="Long" />
+        </association>
+    </resultMap>
+</mapper>
