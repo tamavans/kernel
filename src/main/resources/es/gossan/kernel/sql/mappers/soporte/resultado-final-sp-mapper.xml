@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.incidencias.mapper.ResultadoFinalSPMapper">
+
+    <insert id="save" parameterType="ResultadoFinalSPDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select SP_SEQ_RESULTADO_FINAL.nextval as id from dual
+        </selectKey>
+        INSERT INTO SP_RESULTADO_FINAL (
+           COD_RESULTADO,
+           TXT_DESCRIPCION
+        )
+        VALUES (
+            #{id},
+            #{name, javaType=String, jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <update id="update" parameterType="ResultadoFinalSPDTO">
+        UPDATE SP_RESULTADO_FINAL
+        <set>
+               TXT_DESCRIPCION = #{name, javaType=String, jdbcType=VARCHAR}
+        </set>
+        WHERE COD_RESULTADO = #{id}
+    </update>
+
+    <delete id="delete" parameterType="ResultadoFinalSPDTO">
+        DELETE FROM SP_RESULTADO_FINAL
+        WHERE COD_RESULTADO = #{id}
+    </delete>
+
+    <select id="getById" parameterType="ResultadoFinalSPDTO" resultMap="incidenciasMap">
+        SELECT
+            COD_RESULTADO,
+           TXT_DESCRIPCION
+        FROM SP_RESULTADO_FINAL
+        WHERE COD_RESULTADO = #{id}
+    </select>
+
+    <select id="getAll"  resultMap="incidenciasMap">
+         SELECT
+            COD_RESULTADO,
+           TXT_DESCRIPCION
+        FROM SP_RESULTADO_FINAL
+        ORDER BY TXT_DESCRIPCION 
+    </select>
+
+    <select id="find"  parameterType="ResultadoFinalSPDTO" resultMap="incidenciasMap">
+         SELECT
+           R.COD_RESULTADO,
+           R.TXT_DESCRIPCION,
+           RT.COD_TIPO,
+           T.TXT_DESCRIPCION AS TXT_TIPO
+        FROM SP_RESULTADO_FINAL R LEFT JOIN SP_REL_TIPO_RESULTADO RT  ON (R.COD_RESULTADO=RT.COD_RESULTADO) LEFT JOIN SP_TIPOS T ON (RT.COD_TIPO = T.COD_TIPO)
+        <where>
+            <if test="name != null">
+               TXT_DESCRIPCION like #{name}
+            </if>
+        </where>
+        ORDER BY TXT_DESCRIPCION 
+    </select>
+     
+    <select id="existe"  parameterType="ResultadoFinalSPDTO" resultType="Long">
+        SELECT count (*)
+        FROM SP_RESULTADO_FINAL
+        <where>
+            <if test="name != null">
+               TXT_DESCRIPCION like #{name}
+            </if>
+            <if test="id != null">
+               <![CDATA[ AND  COD_RESULTADO <> #{id} ]]>
+            </if>
+        </where>
+    </select>
+    
+    <select id="erasable" parameterType="ResultadoFinalSPDTO" resultType="int">
+        select sum (TOTAL)
+        FROM (
+                SELECT count(1) AS TOTAL
+                FROM  SP_INCIDENCIAS_PASOS p
+                WHERE p.COD_RESULTADO= #{id}
+            UNION
+                SELECT count(1) AS TOTAL
+                FROM  MK_PAQUETE_INCIDENCIA pi
+                WHERE pi.COD_RESULTADO= #{id}
+            UNION
+                SELECT count(1) AS TOTAL
+                FROM  SP_PLANTILLA_INCIDENCIA spi
+                WHERE spi.COD_RESULTADO= #{id}
+        )
+    </select>
+    
+    <!-- Result Maps -->
+    <resultMap id="incidenciasMap" type="ResultadoFinalSPDTO">
+        <id property="id" column="COD_RESULTADO" />
+        <result column="COD_RESULTADO"      property="id" javaType="Long" />
+        <result column="TXT_DESCRIPCION"      property="name" javaType="String" />
+        
+        <collection property="tipos" ofType="TiposSPDTO" javaType="ArrayList">
+                <id column="COD_TIPO"/>
+                <result column="COD_TIPO" property="id" javaType="long" />
+                <result column="TXT_TIPO" property="name" javaType="String" />
+        </collection>
+    </resultMap>
+</mapper>
