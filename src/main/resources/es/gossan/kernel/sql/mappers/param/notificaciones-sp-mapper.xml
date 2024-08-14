@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.data.mapper.NotificacionesSPMapper">
+
+
+    <insert id="save" parameterType="NotificacionesSPDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select SP_SEQ_NOTIFICACIONES.nextval as id from dual
+        </selectKey>
+        INSERT INTO SP_NOTIFICACION (COD_NOTIFICACION, COD_ESTADO, COD_TIPO, COD_TRABAJO, TXT_INFORME, NUM_PAGINA, IND_CLIENTE, PLANTILLA, ASUNTO) 
+        VALUES (#{id},
+                #{estado.id, javaType=long,jdbcType=NUMERIC},
+                #{tipo.id, javaType=long,jdbcType=NUMERIC},
+                #{trabajo.id, javaType=long,jdbcType=NUMERIC},
+                #{informe.fichero, javaType=String,jdbcType=VARCHAR},
+                #{numPag, javaType=int,jdbcType=NUMERIC},
+                #{indCliente, javaType=int,jdbcType=NUMERIC},
+                #{plantilla, javaType=String,jdbcType=VARCHAR},
+                #{asunto, javaType=String,jdbcType=VARCHAR})
+    </insert>
+    
+    <update id="update" parameterType="NotificacionesSPDTO">
+        UPDATE SP_NOTIFICACION
+        <set>
+            COD_ESTADO =  #{estado.id, javaType=long,jdbcType=NUMERIC},
+            COD_TIPO = #{tipo.id, javaType=long,jdbcType=NUMERIC},
+            COD_TRABAJO = #{trabajo.id, javaType=long,jdbcType=NUMERIC},
+            TXT_INFORME = #{informe.fichero, javaType=String,jdbcType=VARCHAR},
+            NUM_PAGINA = #{numPag, javaType=int,jdbcType=NUMERIC},
+            IND_CLIENTE = #{indCliente, javaType=int,jdbcType=NUMERIC},
+            PLANTILLA = #{plantilla, javaType=String,jdbcType=VARCHAR},
+            ASUNTO = #{asunto, javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_NOTIFICACION = #{id}
+    </update>
+
+    <delete id="delete" parameterType="NotificacionesSPDTO">
+        DELETE FROM SP_NOTIFICACION
+        WHERE COD_NOTIFICACION = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="NotificacionesSPDTO" resultMap="completeNotificaionesSP">
+        SELECT n.COD_NOTIFICACION,
+          n.COD_ESTADO,
+          s.txt_descripcion as "desEstado",
+          n.COD_TIPO,
+          t.txt_descripcion as "desTipo",
+          n.cod_trabajo,
+          trab.txt_descripcion as "desTrabajo",
+          n.TXT_INFORME,
+          re.TXT_DESCRIPCION as "desInforme",
+          n.NUM_PAGINA,
+          n.IND_CLIENTE,
+          n.PLANTILLA,
+          n.ASUNTO
+        FROM SP_NOTIFICACION n 
+              LEFT JOIN RE_INFORMES re ON (re.TXT_FICHERO = n.TXT_INFORME)
+              LEFT JOIN SP_TIPOS t ON (n.cod_tipo = t.cod_tipo)
+              LEFT JOIN SP_ESTADOS s ON (n.cod_estado = s.cod_estado)
+              LEFT JOIN SP_TRABAJOS trab ON (n.cod_trabajo = trab.COD_TRABAJOS)
+        WHERE COD_NOTIFICACION = #{id}
+    </select>
+    
+    
+    <select id="getAll" resultMap="completeNotificaionesSP">
+        SELECT n.COD_NOTIFICACION,
+          n.COD_ESTADO,
+          s.txt_descripcion as "desEstado",
+          n.COD_TIPO,
+          t.txt_descripcion as "desTipo",
+          n.cod_trabajo,
+          trab.txt_descripcion as "desTrabajo",
+          n.TXT_INFORME,
+          re.TXT_DESCRIPCION as "desInforme",
+          n.NUM_PAGINA,
+          n.IND_CLIENTE,
+          n.PLANTILLA,
+          n.ASUNTO
+        FROM SP_NOTIFICACION n 
+              LEFT JOIN RE_INFORMES re ON (re.TXT_FICHERO = n.TXT_INFORME)
+              LEFT JOIN SP_TIPOS t ON (n.cod_tipo = t.cod_tipo)
+              LEFT JOIN SP_ESTADOS s ON (n.cod_estado = s.cod_estado)
+              LEFT JOIN SP_TRABAJOS trab ON (n.cod_trabajo = trab.COD_TRABAJOS)
+        ORDER BY COD_NOTIFICACION
+    </select>
+    
+    <select id="find"  parameterType="NotificacionesSPDTO" resultMap="basicNotificaionesSP">
+        SELECT
+             COD_NOTIFICACION, 
+             COD_ESTADO, 
+             COD_TIPO, 
+             COD_TRABAJO, 
+             TXT_INFORME, 
+             NUM_PAGINA,
+             IND_CLIENTE,
+             PLANTILLA,
+             ASUNTO
+        FROM SP_NOTIFICACION 
+        <where>
+            <if test="tipo != null and tipo.id != null">
+                ( COD_TIPO = #{tipo.id}
+                <if test="incluirNulos != null and incluirNulos">
+                    OR COD_TIPO IS NULL
+                </if>
+                ) 
+            </if>
+            <if test="estado != null and estado.id != null">
+                AND ( COD_ESTADO = #{estado.id}
+                <if test="incluirNulos != null and incluirNulos">
+                    OR COD_ESTADO IS NULL
+                </if>
+                ) 
+            </if>
+            <if test="trabajo != null and trabajo.id != null">
+                AND ( COD_TRABAJO = #{trabajo.id}
+                <if test="incluirNulos != null and incluirNulos">
+                    OR COD_TRABAJO IS NULL
+                </if>
+                )
+            </if>
+            <if test="informe != null and informe.fichero != null">
+                AND TXT_INFORME = #{informe.fichero}
+            </if>
+            <if test="plantilla != null and plantilla != ''">
+                AND PLANTILLA = #{plantilla}
+            </if>
+            <if test="asunto != null and asunto != ''">
+                AND ASUNTO = #{asunto}
+            </if>
+        </where>
+        ORDER BY COD_NOTIFICACION
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="NotificacionesSPDTO" id="basicNotificaionesSP">
+        <constructor>
+            <idArg column="COD_NOTIFICACION" javaType="long" />
+            <idArg column="COD_TIPO" javaType="long" />
+            <idArg column="COD_ESTADO" javaType="long" />
+            <idArg column="COD_TRABAJO" javaType="long" />
+            <idArg column="TXT_INFORME" javaType="String" />
+            <idArg column="NUM_PAGINA" javaType="int" />
+            <idArg column="IND_CLIENTE" javaType="int" />
+            <idArg column="PLANTILLA" javaType="String" />
+            <idArg column="ASUNTO" javaType="String" />
+        </constructor>
+        <id property="id" column="COD_NOTIFICACION" />
+    </resultMap>
+          
+    <resultMap type="NotificacionesSPDTO" id="completeNotificaionesSP">
+        <constructor>
+            <idArg column="COD_NOTIFICACION" javaType="long" />
+            <idArg column="COD_TIPO" javaType="long" />
+            <idArg column="desTipo" javaType="String" />
+            <idArg column="COD_ESTADO" javaType="long" />
+            <idArg column="desEstado" javaType="String" />
+            <idArg column="COD_TRABAJO" javaType="long" />
+            <idArg column="desTrabajo" javaType="String" />
+            <idArg column="TXT_INFORME" javaType="String" />
+            <idArg column="desInforme" javaType="String" />
+            <idArg column="NUM_PAGINA" javaType="int" />
+            <idArg column="IND_CLIENTE" javaType="int" />
+            <idArg column="PLANTILLA" javaType="String" />
+            <idArg column="ASUNTO" javaType="String" />
+        </constructor>
+        <id property="id" column="COD_NOTIFICACION" />
+    </resultMap>
+
+</mapper>
