@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.data.mapper.AsignacionesSPMapper">
+
+
+    <insert id="save" parameterType="AsignacionesSPDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select SP_SEQ_ASIGNACIONES.nextval as id from dual
+        </selectKey>
+        INSERT INTO SP_ASIGNACIONES (COD_ASIGNACION, TXT_NOMBRE, TXT_EMAIL_AVISO, COD_RESPONSABLE, TXT_CALENDARIO, IND_VISIBLE) 
+        VALUES (#{id},
+                #{name, javaType=String,jdbcType=VARCHAR},
+                #{email, javaType=String,jdbcType=VARCHAR},
+                #{manager.id, javaType=long,jdbcType=NUMERIC},
+                #{calendario, javaType=String,jdbcType=VARCHAR},
+                #{indVisible, javaType=int,jdbcType=NUMERIC})
+    </insert>
+    
+    <update id="update" parameterType="AsignacionesSPDTO">
+        UPDATE SP_ASIGNACIONES
+        <set>
+            TXT_NOMBRE =  #{name},
+            TXT_EMAIL_AVISO = #{email, javaType=String,jdbcType=VARCHAR},
+            COD_RESPONSABLE = #{manager.id, javaType=long,jdbcType=NUMERIC},
+            TXT_CALENDARIO  = #{calendario, javaType=String,jdbcType=VARCHAR},
+            IND_VISIBLE = #{indVisible, javaType=int,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_ASIGNACION = #{id}
+    </update>
+
+    <delete id="delete" parameterType="AsignacionesSPDTO">
+        DELETE FROM SP_ASIGNACIONES
+        WHERE COD_ASIGNACION = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="AsignacionesSPDTO" resultMap="basicAsigSP">
+        SELECT  a.cod_asignacion, 
+                a.cod_responsable, 
+                b.txt_nombre as "txt_responsable",
+                b.txt_email_aviso as "txt_resp_email_aviso", 
+                a.txt_email_aviso, 
+                a.txt_nombre,
+                a.txt_calendario,
+                a.IND_VISIBLE
+        FROM sp_asignaciones a LEFT JOIN sp_asignaciones b ON ( a.cod_responsable = b.cod_asignacion )
+        WHERE a.COD_ASIGNACION = #{id}
+    </select>
+    
+    <select id="getAll" resultMap="basicAsigSP">
+         SELECT  a.cod_asignacion, 
+                a.cod_responsable, 
+                b.txt_nombre as "txt_responsable",
+                b.txt_email_aviso as "txt_resp_email_aviso", 
+                a.txt_email_aviso, 
+                a.txt_nombre,
+                a.txt_calendario
+        FROM sp_asignaciones a LEFT JOIN sp_asignaciones b ON ( a.cod_responsable = b.cod_asignacion )
+        Where a.IND_VISIBLE = 1
+        ORDER BY a.txt_nombre
+    </select>
+    
+    <select id="find"  parameterType="AsignacionesSPDTO" resultMap="basicAsigSP">
+         SELECT  a.cod_asignacion, 
+                a.cod_responsable, 
+                b.txt_nombre as "txt_responsable",
+                b.txt_email_aviso as "txt_resp_email_aviso", 
+                a.txt_email_aviso, 
+                a.txt_nombre,
+                a.txt_calendario,
+                a.IND_VISIBLE
+        FROM sp_asignaciones a LEFT JOIN sp_asignaciones b ON ( a.cod_responsable = b.cod_asignacion )
+        <where>
+            <if test="name != null">
+                AND a.txt_nombre like #{name}
+            </if>
+            <if test="email != null ">
+                AND a.txt_email_aviso like #{email}
+            </if>
+            <if test="manager != null and manager.id != null">
+                AND a.cod_responsable = #{manager.id}
+            </if>
+            <if test="indVisible == null">
+                AND ( a.IND_VISIBLE = 1 
+                <if test="codIncidencia != null">
+                    or a.cod_asignacion in ( select cod_asignacion from sp_incidencias_asignaciones  where cod_incidencia = #{codIncidencia}
+                           and cod_seq = (select max(cod_seq) from sp_incidencias_pasos where cod_incidencia = #{codIncidencia})
+                        )
+                </if> 
+                )
+            </if>
+            <if test="indVisible != null and indVisible >=0">
+                AND a.IND_VISIBLE = #{indVisible}
+            </if>
+        </where>
+        ORDER BY a.txt_nombre
+    </select>
+    
+    <select id="obtenerAsignacionesIncidencias" parameterType="AsignacionesSPDTO" resultMap="minAsigSP">
+            SELECT a.TXT_NOMBRE, 
+                    a.cod_asignacion,
+                    a.txt_email_aviso as "txt_resp_email_aviso"
+            FROM SP_ASIGNACIONES a
+                 , SP_INCIDENCIAS_ASIGNACIONES b 
+            WHERE b.cod_seq= #{codSeq}
+                  AND b.cod_incidencia=#{codIncidencia}
+                  AND a.cod_asignacion=b.cod_asignacion 
+    </select>
+     
+    <select id="exists" parameterType="PrioridadesSPDTO" resultType="int">
+        SELECT count(*)
+        FROM SP_ASIGNACIONES 
+        WHERE TXT_NOMBRE = #{name}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_ASIGNACION <> #{id} ]]>
+        </if>
+    </select>
+    
+    
+    <select id="getComboManager"  parameterType="AsignacionesSPDTO" resultMap="comboAsigSP">
+        SELECT  a.TXT_NOMBRE, MIN(a.COD_ASIGNACION) as COD_ASIG
+        FROM SP_ASIGNACIONES a 
+        <where>
+            <if test="id != null">
+               <![CDATA[  AND a.COD_ASIGNACION <> #{id} ]]>
+            </if>
+            AND (IND_VISIBLE = 1
+                    <if test="id != null">
+                        OR A.COD_ASIGNACION IN (SELECT COD_RESPONSABLE FROM SP_ASIGNACIONES WHERE COD_ASIGNACION = #{id})
+                    </if>
+                 )
+        </where>
+        GROUP BY (a.TXT_NOMBRE)
+        ORDER BY TXT_NOMBRE ASC
+    </select>
+    
+    <select id="asignadoAccionAsistente"  parameterType="AsignacionesSPDTO" resultType="Long">
+        select count (1) from CL_ACCION_ASIGNACIONES where cod_asignacion =#{id}
+    </select>
+    
+    <select id="asignadoIncidenciaAsistente"  parameterType="AsignacionesSPDTO" resultType="Long">
+        select count(1) from CL_ASISTENTE_ASIGNACIONES where cod_asignacion =#{id}
+    </select>
+    
+    <select id="asignadoIncidencia"  parameterType="AsignacionesSPDTO" resultType="Long">
+        select count(1) from SP_INCIDENCIAS_ASIGNACIONES where cod_asignacion =#{id}
+    </select>
+    
+    <select id="asignadoPlanIncidencia"  parameterType="AsignacionesSPDTO" resultType="Long">
+        select count(1) from SP_PLAN_INC_ASIGNACIONES where cod_asignacion =#{id}
+    </select>
+    
+    <select id="asignadoGeoPosition"  parameterType="AsignacionesSPDTO" resultType="Long">
+        select count(1) from SP_PDA_GEOPOSITION where cod_tecnico =#{id}
+    </select>
+    
+    <select id="asignadoPaqueteIncidencia"  parameterType="AsignacionesSPDTO" resultType="Long">
+        select count(1) from MK_PAQUETE_INCIDENCIA where 
+                TXT_ASIGNACIONES like #{id}
+                or TXT_ASIGNACIONES like '%,'||#{id}
+                or TXT_ASIGNACIONES like '%'||#{id}||',%' 
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="AsignacionesSPDTO" id="basicAsigSP">
+        <constructor>
+            <idArg column="cod_asignacion" javaType="long" />
+            <idArg column="txt_nombre" javaType="String" />
+            <idArg column="txt_email_aviso" javaType="String" />
+            <idArg column="cod_responsable" javaType="long" />
+            <idArg column="txt_responsable" javaType="String" />
+            <idArg column="txt_resp_email_aviso" javaType="String" />
+        </constructor>
+        <id property="id" column="cod_asignacion" />
+        <result column="txt_calendario" property="calendario" javaType="String" />
+        <result column="IND_VISIBLE" property="indVisible" javaType="Integer" />
+    </resultMap>
+    
+    <resultMap type="AsignacionesSPDTO" id="minAsigSP">
+        <id property="id" column="cod_asignacion" />
+        <result property="name" column="TXT_NOMBRE"/>
+        <result property="email" column="txt_resp_email_aviso"/>
+    </resultMap>
+    
+    <resultMap type="AsignacionesSPDTO" id="comboAsigSP">
+        <id property="id" column="COD_ASIG" />
+        <result property="name" column="TXT_NOMBRE"/>
+    </resultMap>
+
+</mapper>
