@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.data.mapper.PrioridadesSPMapper">
+
+
+    <insert id="save" parameterType="PrioridadesSPDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select SP_SEQ_PRIORIDADES.nextval as id from dual
+        </selectKey>
+        INSERT INTO SP_PRIORIDADES (COD_PRIORIDADES, TXT_DESCRIPCION, IND_DEFECTO) 
+        VALUES (#{id},#{name},#{order, javaType=int,jdbcType=NUMERIC})
+    </insert>
+    
+    <update id="update" parameterType="PrioridadesSPDTO">
+        UPDATE SP_PRIORIDADES
+        <set>
+             TXT_DESCRIPCION = #{name},
+             IND_DEFECTO = #{order, javaType=int,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_PRIORIDADES = #{id}
+    </update>
+
+    <delete id="delete" parameterType="PrioridadesSPDTO">
+        DELETE FROM SP_PRIORIDADES
+        WHERE COD_PRIORIDADES = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="PrioridadesSPDTO" resultMap="basicPrioridadesSP">
+        SELECT
+            COD_PRIORIDADES,
+            TXT_DESCRIPCION,
+            IND_DEFECTO
+        FROM SP_PRIORIDADES 
+        WHERE COD_PRIORIDADES = #{id}
+    </select>
+    
+    <select id="getAll" resultMap="basicPrioridadesSP">
+        SELECT
+            COD_PRIORIDADES,
+            TXT_DESCRIPCION,
+            IND_DEFECTO
+        FROM SP_PRIORIDADES 
+        ORDER BY IND_DEFECTO, TXT_DESCRIPCION
+    </select>
+    
+    <select id="find"  parameterType="PrioridadesSPDTO" resultMap="basicPrioridadesSP">
+        SELECT
+             COD_PRIORIDADES,
+             TXT_DESCRIPCION,
+             IND_DEFECTO
+        FROM SP_PRIORIDADES 
+        <where>
+            <if test="name != null">
+                TXT_DESCRIPCION like #{name}
+            </if>
+            <if test="order != null">
+                AND IND_DEFECTO = #{order}
+            </if>
+        </where>
+        ORDER BY IND_DEFECTO, TXT_DESCRIPCION
+    </select>
+    
+    <select id="exists" parameterType="PrioridadesSPDTO" resultType="int">
+        SELECT count(*)
+        FROM SP_PRIORIDADES 
+        WHERE TXT_DESCRIPCION = #{name}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_PRIORIDADES <> #{id} ]]>
+        </if>
+    </select>
+    
+    <select id="erasable" parameterType="PrioridadesSPDTO" resultType="int">
+        select sum (TOTAL)
+        FROM (
+                SELECT count(1) AS TOTAL
+                FROM  SP_INCIDENCIAS_PASOS p
+                WHERE p.COD_PRIORIDAD= #{id}
+            UNION
+                SELECT count(1) AS TOTAL
+                FROM  MK_PAQUETE_INCIDENCIA pi
+                WHERE pi.COD_PRIORIDAD= #{id}
+            UNION
+                SELECT count(1) AS TOTAL
+                FROM  SP_PLANTILLA_INCIDENCIA spi
+                WHERE spi.COD_PRIORIDAD= #{id}
+        )
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="PrioridadesSPDTO" id="basicPrioridadesSP">
+        <constructor>
+            <idArg column="COD_PRIORIDADES" javaType="long" />
+            <idArg column="TXT_DESCRIPCION" javaType="String" />
+            <idArg column="IND_DEFECTO" javaType="int" />
+        </constructor>
+        <id property="id" column="COD_PRIORIDADES" />
+    </resultMap>
+</mapper>
