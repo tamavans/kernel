@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.data.mapper.AsignacionesUsuariosSPMapper">
+
+
+    <insert id="save" parameterType="AsignacionesUsuariosSPDTO">
+        INSERT INTO SP_ASIGNACIONES_USUARIOS (COD_ASIGNACION, USUARIO) 
+        VALUES (#{asignacion.id},
+                #{usuario})
+    </insert>
+
+    <delete id="delete" parameterType="AsignacionesUsuariosSPDTO">
+        DELETE FROM SP_ASIGNACIONES_USUARIOS
+        WHERE COD_ASIGNACION = #{asignacion.id}
+                AND USUARIO = #{usuario}
+    </delete>
+    
+    <select id="find"  parameterType="AsignacionesUsuariosSPDTO" resultMap="asigUsuarioBasico">
+        SELECT  COD_ASIGNACION, USUARIO
+        FROM SP_ASIGNACIONES_USUARIOS
+        <where>
+            <if test="usuario != null">
+                AND USUARIO like #{usuario}
+            </if>
+            <if test="asignacion != null and asignacion.id != null">
+                COD_ASIGNACION = #{asignacion.id}
+            </if>
+        </where>
+    </select>
+    
+    <select id="exists" parameterType="AsignacionesUsuariosSPDTO" resultType="int">
+        SELECT count(*)
+        FROM SP_ASIGNACIONES_USUARIOS 
+        WHERE COD_ASIGNACION = #{asignacion.id}
+                AND USUARIO = #{usuario}
+    </select>
+    
+     <!-- Result Maps  -->
+    <resultMap id="asigUsuarioBasico" type="AsignacionesUsuariosSPDTO">
+        <id column="USUARIO" />
+        <id column="COD_ASIGNACION" />
+        
+        <result property="usuario" column="USUARIO" javaType="String" />
+        
+        <association property="asignacion" javaType="AsignacionesSPDTO">
+            <result property="id" column="COD_ASIGNACION" javaType="long" />
+        </association>
+    </resultMap>
+
+</mapper>

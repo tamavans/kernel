@@ -1,6 +1,7 @@
 package es.gossan.kernel.error.management;
 
 import es.gossan.kernel.app.sp.data.business.AsignacionesSPBusiness;
+import es.gossan.kernel.app.sp.data.business.AsignacionesUsuariosSPBusiness;
 import es.gossan.kernel.system.param.business.ParamGSBusiness;
 
 public enum ClassIdEnum implements IClassIdEnum {
@@ -105,10 +106,10 @@ public enum ClassIdEnum implements IClassIdEnum {
     // * Class: {@link PaqueteServicioMKBusiness}
     // */
     // CLASS_0024("0024", PaqueteServicioMKBusiness.class.getName()),
-    // /**
-    // * Class: {@link AsignacionesUsuariosSPBusiness}
-    // */
-    // CLASS_0025("0025", AsignacionesUsuariosSPBusiness.class.getName()),
+    /**
+     * Class: {@link AsignacionesUsuariosSPBusiness}
+     */
+    CLASS_0025("0025", AsignacionesUsuariosSPBusiness.class.getName()),
     // /**
     // * Class: {@link TrabajosSPBusiness}
     // */
