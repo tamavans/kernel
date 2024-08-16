@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.ImpuestoBIMapper">
+
+
+    <select id="obtenerImpuestoConcepto" parameterType="ImpuestoBIDTO" resultMap="basicImpuesto">
+        SELECT IMP.COD_CATIMPOSITIVA,
+               IMP.COD_CONCEPTO,
+               IMP.COD_EMPESA,
+               IMP.COD_GRPSERVICIO,
+               IMP.COD_IMPUESTO,
+               IMP.COD_TIPIMPUESTO,
+               IMP.COD_ZONAIMPOSITIVA,
+               IMP.FEC_DESDE,
+               IMP.FEC_HASTA,
+               IMP.NUM_PRCIMPUESTO,
+               IMP.NUM_UMBRAL_MAX,
+               IMP.NUM_UMBRAL_MIN,
+               IMP.TXT_IMPUESTO
+        FROM BI_GRPSERVICIO_CONCEPTO B
+            , BI_IMPUESTO IMP 
+        WHERE B.COD_CONCEPTO = #{codConcepto}
+                <if test="codCatImpositiva != null">
+                      AND IMP.COD_CATIMPOSITIVA = #{codCatImpositiva}
+                </if>
+                <if test="codZonaImpositiva != null">
+                      AND IMP.COD_ZONAIMPOSITIVA = (select zi.cod_zonaimpositiva
+                                  from BI_ZONAIMPOSITIVA_PROVINCIA zi
+                                  where zi.COD_PROVINCIA = #{codZonaImpositiva}
+                                        and zi.FEC_HASTA is null) 
+                </if>
+              AND B.COD_GRPSERVICIO = IMP.COD_GRPSERVICIO
+              AND IMP.FEC_HASTA IS NULL
+              AND B.FEC_HASTA IS NULL
+    </select>
+
+    <select id="obtenerImpuestoServicio" parameterType="ImpuestoBIDTO" resultType="Double">
+        SELECT IMP.NUM_PRCIMPUESTO
+                  FROM BI_GRPSERVICIO_CONCEPTO B, BI_IMPUESTO IMP 
+                  WHERE B.COD_CONCEPTO = (SELECT COD_CONCEPTO_CARGO FROM MK_SERVICIOS SERV WHERE SERV.COD_SERVICIO = #{codServicio})
+                    AND B.COD_GRPSERVICIO = IMP.COD_GRPSERVICIO
+                    AND IMP.FEC_HASTA IS NULL
+                    AND B.FEC_HASTA IS NULL
+                    AND imp.cod_catimpositiva = #{codCatImpositiva}
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap type="ImpuestoBIDTO" id="basicImpuesto">
+        <result column="COD_CATIMPOSITIVA"  property="codCatImpositiva"     javaType="Long" />
+        <result column="COD_CONCEPTO"       property="codConcepto"          javaType="Long" />
+        <result column="COD_GRPSERVICIO"    property="codGRPServicio"       javaType="Long" />
+        <result column="COD_IMPUESTO"       property="codImpuesto"          javaType="Long" />
+        <result column="COD_TIPIMPUESTO"    property="codTipImpuesto"       javaType="Long" />
+        <result column="COD_ZONAIMPOSITIVA" property="codZonaImpositiva"    javaType="Long" />
+        <result column="FEC_DESDE"          property="fecDesde"             javaType="Date" />
+        <result column="FEC_HASTA"          property="fecHasta"             javaType="Date" />
+        <result column="NUM_PRCIMPUESTO"    property="numPRCImpuesto"       javaType="Double" />
+        <result column="NUM_UMBRAL_MAX"     property="numUmbralMax"         javaType="Long" />
+        <result column="NUM_UMBRAL_MIN"     property="numUmbralMin"         javaType="Long" />
+        <result column="TXT_IMPUESTO"       property="txtImpuesto"          javaType="String" />
+    </resultMap>
+
+</mapper>
