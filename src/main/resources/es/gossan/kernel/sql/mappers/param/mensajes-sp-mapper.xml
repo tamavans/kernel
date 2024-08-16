@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.data.mapper.MensajesSPMapper">
+
+
+    <insert id="save" parameterType="MensajesSPDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select SP_SEQ_MENSAJES.nextval as id from dual
+        </selectKey>
+        INSERT INTO SP_MENSAJES (COD_MENSAJE, TXT_MENSAJE) 
+        VALUES (#{id},#{name})
+    </insert>
+    
+    <update id="update" parameterType="MensajesSPDTO">
+        UPDATE SP_MENSAJES
+        <set>
+             TXT_MENSAJE = #{name}
+        </set>
+        WHERE COD_MENSAJE = #{id}
+    </update>
+
+    <delete id="delete" parameterType="MensajesSPDTO">
+        DELETE FROM SP_MENSAJES
+        WHERE COD_MENSAJE = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="MensajesSPDTO" resultType="MensajesSPDTO">
+        SELECT
+            COD_MENSAJE as "id",
+            TXT_MENSAJE as "name"
+        FROM SP_MENSAJES 
+        WHERE COD_MENSAJE = #{id}
+    </select>
+    
+    
+    <select id="getAll" resultType="MensajesSPDTO">
+        SELECT
+            COD_MENSAJE as "id",
+            TXT_MENSAJE as "name"
+        FROM SP_MENSAJES 
+        ORDER BY TXT_MENSAJE
+    </select>
+    
+    <select id="find"  parameterType="MensajesSPDTO" resultType="MensajesSPDTO">
+        SELECT
+            COD_MENSAJE as "id",
+            TXT_MENSAJE as "name"
+        FROM SP_MENSAJES 
+        <where>
+            <if test="name != null">
+                TXT_MENSAJE like #{name}
+            </if>
+        </where>
+        ORDER BY TXT_MENSAJE
+    </select>
+    
+    <select id="exists" parameterType="MensajesSPDTO" resultType="int">
+        SELECT count(*)
+        FROM SP_MENSAJES 
+        WHERE TXT_MENSAJE = #{name}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_MENSAJE <> #{id} ]]>
+        </if>
+    </select>
+    
+</mapper>
