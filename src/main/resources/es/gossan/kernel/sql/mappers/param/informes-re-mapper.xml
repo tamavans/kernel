@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.re.informes.mapper.InformesREMapper">
+
+    <insert id="save" parameterType="InformesREDTO">
+        INSERT INTO RE_INFORMES (TXT_FICHERO, TXT_DESCRIPCION, CLB_FICHERO, IND_DESCATALOGADO, COD_TIPO) 
+        VALUES (#{fichero}, #{description}, #{informe, jdbcType=CLOB}, #{indDescatalogado}, #{tipo.id})
+    </insert>
+    
+    <update id="update" parameterType="InformesREDTO">
+        UPDATE RE_INFORMES
+        <set>
+             IND_DESCATALOGADO = #{indDescatalogado}
+        </set>
+        WHERE TXT_FICHERO = #{fichero}
+    </update>
+
+    <update id="anadirPermiso" parameterType="InformesREDTO">
+        UPDATE RE_INFORMES
+        <set>
+             TXT_PERMISO = #{txtPermiso, jdbcType=VARCHAR}
+        </set>
+        WHERE TXT_FICHERO = #{fichero}
+    </update>
+    
+    <delete id="delete" parameterType="InformesREDTO">
+        DELETE FROM RE_INFORMES
+        WHERE TXT_FICHERO = #{fichero}
+    </delete>
+    
+    <select id="getById" parameterType="InformesREDTO" resultMap="basicInformesRE">
+        SELECT i.TXT_FICHERO,
+          i.TXT_DESCRIPCION,
+          i.CLB_FICHERO,
+          i.IND_DESCATALOGADO,
+          i.COD_TIPO,
+          t.txt_tipo,
+          i.TXT_PERMISO
+        FROM RE_INFORMES i INNER JOIN re_tipo_informe t ON (i.cod_tipo = t.cod_tipo)
+        WHERE TXT_FICHERO = #{fichero}
+    </select>
+    
+    <select id="getAll" resultType="InformesREDTO" resultMap="basicInformesRE">
+        SELECT i.TXT_FICHERO,
+          i.TXT_DESCRIPCION,
+          i.CLB_FICHERO,
+          i.IND_DESCATALOGADO,
+          i.COD_TIPO,
+          t.txt_tipo,
+          i.TXT_PERMISO
+        FROM RE_INFORMES i INNER JOIN re_tipo_informe t ON (i.cod_tipo = t.cod_tipo)
+        <![CDATA[
+        WHERE i.cod_tipo <> 99999
+        ]]>
+        ORDER BY TXT_FICHERO
+    </select>
+    
+    <select id="find"  parameterType="InformesREDTO" resultMap="basicInformesRE">
+        SELECT i.TXT_FICHERO,
+          i.TXT_DESCRIPCION,
+          i.CLB_FICHERO,
+          i.IND_DESCATALOGADO,
+          i.COD_TIPO,
+          t.txt_tipo,
+          i.TXT_PERMISO
+        FROM RE_INFORMES i INNER JOIN re_tipo_informe t ON (i.cod_tipo = t.cod_tipo)
+        <where>
+            <![CDATA[
+                i.cod_tipo <> 99999
+            ]]>
+            <if test="fichero != null">
+                AND i.TXT_FICHERO = #{fichero}
+            </if>
+            <if test="description != null">
+                AND i.TXT_DESCRIPCION like #{description}
+            </if>
+            <if test="indDescatalogado != null">
+                AND i.IND_DESCATALOGADO = #{indDescatalogado}
+            </if>
+            <if test="tipo !=null and tipo.id != null">
+                AND i.COD_TIPO = #{tipo.id}
+            </if>
+        </where>
+        ORDER BY TXT_FICHERO
+    </select>
+    
+    <select id="exists" parameterType="InformesREDTO" resultType="int">
+        SELECT count(*)
+        FROM RE_INFORMES 
+        WHERE TXT_FICHERO = #{fichero}
+    </select>
+    
+    
+    <select id="erasable" parameterType="InformesREDTO" resultType="int">
+        SELECT count(*)
+        FROM  SP_NOTIFICACION n
+        WHERE n.txt_informe= #{fichero}
+    </select>
+    
+    <select id="listarPermisos" resultType="String">
+        SELECT DISTINCT (TXT_PERMISO)
+        FROM RE_INFORMES 
+        WHERE TXT_PERMISO IS NOT NULL
+    </select>
+
+     <!-- Result Maps  -->
+    <resultMap type="InformesREDTO" id="basicInformesRE">
+        <id column="TXT_FICHERO" property="fichero" />
+        <result column="TXT_FICHERO" property="fichero" javaType="String"/>
+        <result column="TXT_DESCRIPCION" property="description" javaType="String"/>
+        <result column="CLB_FICHERO" property="informe" jdbcType="CLOB" />
+        <result column="IND_DESCATALOGADO" property="indDescatalogado" javaType="int"/>
+        <result column="TXT_PERMISO" property="txtPermiso" javaType="String"/>
+        
+        <association property="tipo" javaType="TipoInformeREDTO">
+            <result column="COD_TIPO" property="id" javaType="long"/>
+            <result column="TXT_TIPO" property="name" javaType="String"/>
+        </association>
+    </resultMap>
+</mapper>
