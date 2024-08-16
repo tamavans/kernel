@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.re.informes.mapper.TipoInformeREMapper">
+
+
+    <insert id="save" parameterType="TipoInformeREDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select RE_SEQ_TIPO_INFORME.nextval as id from dual
+        </selectKey>
+        INSERT INTO RE_TIPO_INFORME (COD_TIPO, TXT_TIPO) 
+        VALUES (#{id},#{name})
+    </insert>
+    
+    <update id="update" parameterType="TipoInformeREDTO">
+        UPDATE RE_TIPO_INFORME
+        <set>
+             TXT_TIPO = #{name}
+        </set>
+        WHERE COD_TIPO = #{id}
+    </update>
+
+    <delete id="delete" parameterType="TipoInformeREDTO">
+        DELETE FROM RE_TIPO_INFORME
+        WHERE COD_TIPO = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="TipoInformeREDTO" resultType="TipoInformeREDTO">
+        SELECT
+            COD_TIPO as "id",
+            TXT_TIPO as "name"
+        FROM RE_TIPO_INFORME 
+        WHERE COD_TIPO = #{id}
+    </select>
+    
+    
+    <select id="getAll" resultType="TipoInformeREDTO">
+        SELECT
+            COD_TIPO as "id",
+            TXT_TIPO as "name"
+        FROM RE_TIPO_INFORME
+        <![CDATA[
+        WHERE COD_TIPO <> 99999
+        ]]> 
+        ORDER BY TXT_TIPO
+    </select>
+    
+    <select id="find"  parameterType="TipoInformeREDTO" resultType="TipoInformeREDTO">
+        SELECT
+            COD_TIPO as "id",
+            TXT_TIPO as "name"
+        FROM RE_TIPO_INFORME 
+        <where>
+            <![CDATA[
+            COD_TIPO <> 99999
+            ]]>
+            <if test="name != null">
+               AND  TXT_TIPO like #{name}
+            </if>
+        </where>
+        ORDER BY TXT_TIPO
+    </select>
+    
+    <select id="exists" parameterType="TipoInformeREDTO" resultType="int">
+        SELECT count(*)
+        FROM RE_TIPO_INFORME 
+        WHERE TXT_TIPO = #{name}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_TIPO <> #{id} ]]>
+        </if>
+    </select>
+    
+    <select id="erasable" parameterType="TipoInformeREDTO" resultType="int">
+        SELECT count(*)
+        FROM  RE_INFORMES inf 
+        WHERE inf.cod_tipo = #{id}
+    </select>
+
+</mapper>
