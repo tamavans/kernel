@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.GRPServicioConceptoMapper">
+    
+    <insert id="save" parameterType="GRPServicioConceptoDTO">
+        INSERT INTO BI_GRPSERVICIO_CONCEPTO (
+            COD_CONCEPTO,
+            COD_GRPSERVICIO,
+            COD_SEC,
+            FEC_DESDE,
+            FEC_HASTA
+        )
+        VALUES (
+            #{concepto.id},
+            #{grupoServicio.id},
+            (SELECT NVL(MAX (COD_SEC),0)+1 FROM BI_GRPSERVICIO_CONCEPTO WHERE COD_CONCEPTO = #{concepto.id}),
+            #{fecDesde},
+            #{fecHasta, javaType=Date, jdbcType=TIMESTAMP}
+        )
+    </insert>
+    
+    <update id="update" parameterType="GRPServicioConceptoDTO">
+        UPDATE BI_GRPSERVICIO_CONCEPTO g
+        SET 
+            g.FEC_DESDE = #{fecDesde},
+            g.FEC_HASTA = #{fecHasta, javaType=Date, jdbcType=TIMESTAMP}
+        WHERE 
+          g.COD_CONCEPTO = #{concepto.id}
+          AND g.cod_sec = #{codSec}
+          AND g.COD_GRPSERVICIO = #{grupoServicio.id}
+    </update>
+    
+    <update id="actualizarUltima" parameterType="GRPServicioConceptoDTO">
+        UPDATE BI_GRPSERVICIO_CONCEPTO g
+        SET g.FEC_HASTA = #{fecHasta}
+        WHERE 
+          g.COD_CONCEPTO = #{concepto.id}
+          AND g.cod_sec = (   SELECT NVL(MAX (COD_SEC),0)
+              FROM BI_GRPSERVICIO_CONCEPTO 
+              WHERE COD_CONCEPTO = g.COD_CONCEPTO
+          )
+    </update>
+    
+    <select id="find"  parameterType="GRPServicioConceptoDTO" resultMap="grpServicioConceptoMap">
+        SELECT
+            g.COD_CONCEPTO,
+            g.COD_GRPSERVICIO,
+            g.COD_SEC,
+            g.FEC_DESDE,
+            g.FEC_HASTA,
+            gs.TXT_GRPSERVICIO
+        FROM BI_GRPSERVICIO_CONCEPTO g
+                INNER JOIN BI_GRPSERVICIO gs ON (g.COD_GRPSERVICIO= gs.COD_GRPSERVICIO)
+        <where>
+            <if test="concepto != null and concepto.id != null">
+                g.COD_CONCEPTO = #{concepto.id}
+            </if>
+            <if test="grupoServicio != null and grupoServicio.id != null">
+                AND g.COD_GRPSERVICIO = #{grupoServicio.id}
+            </if>
+            <if test="sinFecHasta != null and sinFecHasta">
+                AND g.FEC_HASTA is null
+            </if>
+           
+        </where>
+        ORDER BY FEC_DESDE
+    </select>
+    
+    <select id="obtenerIntervalo"  parameterType="GRPServicioConceptoDTO" resultMap="grpServicioConceptoMap">
+        SELECT MIN(g.FEC_DESDE) as FEC_DESDE, MAX(g.FEC_DESDE) as FEC_HASTA
+        FROM BI_GRPSERVICIO_CONCEPTO g
+        GROUP BY g.COD_CONCEPTO, g.COD_GRPSERVICIO
+        HAVING  g.COD_CONCEPTO = #{concepto.id}
+    </select>
+
+    <delete id="delete" parameterType="GRPServicioConceptoDTO">
+        DELETE
+        FROM BI_GRPSERVICIO_CONCEPTO
+        WHERE
+        <if test="concepto != null and concepto.id != null">
+            COD_CONCEPTO = #{concepto.id}
+        </if>
+        <if test="grupoServicio != null and grupoServicio.id != null">
+            AND cod_grpservicio = #{grupoServicio.id}
+        </if>
+    </delete>
+
+    <resultMap type="GRPServicioConceptoDTO" id="grpServicioConceptoMap">
+        <id column="COD_CONCEPTO" />
+        <id column="COD_GRPSERVICIO" />
+        <id column="COD_SEC" />
+            
+        <result column="COD_SEC"        property="codSec"               javaType="Long"/>
+        <result column="FEC_DESDE"      property="fecDesde"             javaType="Date"/>
+        <result column="FEC_HASTA"      property="fecHasta"             javaType="Date"/>
+        
+        <association property="concepto" javaType="ConceptosBIDTO">
+            <result column="COD_CONCEPTO"        property="id"          javaType="Long"/>
+        </association>
+        
+        <association property="grupoServicio" javaType="GRPServicioBIDTO">
+            <result column="COD_GRPSERVICIO"        property="id"       javaType="Long"/>
+            <result column="TXT_GRPSERVICIO"        property="name"     javaType="String"/>
+        </association>
+    </resultMap>
+    
+</mapper>

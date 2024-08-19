@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.ConceptosBIMapper">
+
+
+    <insert id="save" parameterType="ConceptosBIDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select BI_SEQ_CONCEPTO.nextval as id from dual
+        </selectKey>
+        INSERT INTO BI_CONCEPTOS (
+            COD_CONCEPTO, 
+            TXT_CONCEPTO, 
+            COD_CONCEPTO_ORIG, 
+            TIP_CONCEPTO, 
+            COD_PRODUCTO, 
+            IND_DEBE,
+            COD_CTACONTABLE, 
+            COD_MODULO, 
+            IND_ACTIVO, 
+            IND_ADELANTADO, 
+            COD_CONCEPTO_COBROS, 
+            IND_REDONDEO_FINAL,
+            IND_SINPRORRATEO,
+            NUM_IMPORTE
+        ) VALUES (
+            #{id},
+            #{name},
+            #{codConceptoOrig, javaType=long, jdbcType=NUMERIC},
+            #{tipConcepto},
+            #{producto.id},
+            #{indDebe},
+            #{codCtacontable, javaType=long, jdbcType=NUMERIC},
+            #{codModulo},
+            #{indActivo},
+            #{indAdelantado},
+            #{conceptoCobros.id, javaType=long, jdbcType=NUMERIC},
+            #{indRedondeoFinal},
+            #{indSinprorrateo, javaType=long, jdbcType=NUMERIC},
+            #{importe, javaType=Double, jdbcType=NUMERIC}
+        )
+    </insert>
+
+
+    <update id="update" parameterType="ConceptosBIDTO">
+        UPDATE BI_CONCEPTOS
+        <set>
+            TXT_CONCEPTO= #{name},
+            COD_CONCEPTO_ORIG = #{codConceptoOrig, javaType=long, jdbcType=NUMERIC},
+            TIP_CONCEPTO= #{tipConcepto},
+            COD_PRODUCTO= #{producto.id},
+            IND_DEBE = #{indDebe},
+            COD_CTACONTABLE = #{codCtacontable, javaType=long, jdbcType=NUMERIC},
+            COD_MODULO = #{codModulo},
+            IND_ACTIVO= #{indActivo},
+            IND_ADELANTADO = #{indAdelantado},
+            COD_CONCEPTO_COBROS = #{conceptoCobros.id, javaType=long, jdbcType=NUMERIC},
+            IND_REDONDEO_FINAL = #{indRedondeoFinal},
+            IND_SINPRORRATEO = #{indSinprorrateo, javaType=long, jdbcType=NUMERIC},
+            NUM_IMPORTE=#{importe, javaType=Double, jdbcType=NUMERIC}
+        </set>
+        WHERE COD_CONCEPTO = #{id}
+    </update>
+
+
+    <update id="actualizarPorServicio" parameterType="ConceptosBIDTO">
+        UPDATE BI_CONCEPTOS
+        <set>
+            TXT_CONCEPTO= #{name},
+            IND_ADELANTADO = #{indAdelantado},
+            COD_CTACONTABLE = #{codCtacontable, javaType=long, jdbcType=NUMERIC}
+        </set>
+        WHERE COD_CONCEPTO = #{id}
+    </update>
+
+    <update id="actualizarProducto" parameterType="ConceptosBIDTO">
+        UPDATE BI_CONCEPTOS
+        <set>
+            COD_PRODUCTO= #{producto.id}
+        </set>
+        WHERE COD_CONCEPTO = #{id}
+    </update>
+  
+
+    <delete id="delete" parameterType="ConceptosBIDTO">
+        DELETE FROM BI_CONCEPTOS
+        WHERE COD_CONCEPTO = #{id}
+    </delete>
+
+    <select id="getById" parameterType="ConceptosBIDTO" resultMap="basicBIConcepto">
+        SELECT
+            COD_CONCEPTO,
+            TXT_CONCEPTO,
+            COD_CONCEPTO_ORIG,
+            TIP_CONCEPTO,
+            COD_PRODUCTO,
+            IND_DEBE,
+            COD_CTACONTABLE,
+            COD_MODULO,
+            IND_ACTIVO,
+            IND_ADELANTADO,
+            COD_CONCEPTO_COBROS,
+            IND_REDONDEO_FINAL,
+            IND_SINPRORRATEO,
+            NUM_IMPORTE
+        FROM BI_CONCEPTOS
+        WHERE COD_CONCEPTO = #{id}
+    </select>
+
+
+    <select id="getAll" resultMap="basicBIConcepto">
+        SELECT
+            COD_CONCEPTO,
+            TXT_CONCEPTO,
+            COD_CONCEPTO_ORIG,
+            TIP_CONCEPTO,
+            COD_PRODUCTO,
+            IND_DEBE,
+            COD_CTACONTABLE,
+            COD_MODULO,
+            IND_ACTIVO,
+            IND_ADELANTADO,
+            COD_CONCEPTO_COBROS,
+            IND_REDONDEO_FINAL,
+            NUM_IMPORTE,
+            IND_SINPRORRATEO
+        FROM
+        BI_CONCEPTOS
+        ORDER BY TXT_CONCEPTO
+    </select>
+    
+     <select id="getComboAll" resultMap="comboBIConcepto">
+        SELECT
+        COD_CONCEPTO,
+        TXT_CONCEPTO
+        FROM
+            BI_CONCEPTOS
+        ORDER BY TXT_CONCEPTO
+    </select>
+
+    <select id="find" parameterType="ConceptosBIDTO" resultMap="basicBIConcepto">
+        SELECT
+            c.COD_CONCEPTO,
+            c.TXT_CONCEPTO,
+            c.COD_CONCEPTO_ORIG,
+            c.TIP_CONCEPTO,
+            c.COD_PRODUCTO,
+            c.IND_DEBE,
+            c.COD_CTACONTABLE,
+            c.COD_MODULO,
+            c.IND_ACTIVO,
+            c.IND_ADELANTADO,
+            c.COD_CONCEPTO_COBROS,
+            c.IND_REDONDEO_FINAL,
+            c.IND_SINPRORRATEO,
+            c.NUM_IMPORTE,
+            p.DES_PRODUCTO,
+            cob.TXT_CONCEPTO as TXT_CONCEPTO_COBROS
+        FROM BI_CONCEPTOS c
+             LEFT JOIN GE_PRODUCTO p ON (c.COD_PRODUCTO= p.COD_PRODUCTO)
+             LEFT JOIN CO_CONCEPTO cob ON (c.COD_CONCEPTO_COBROS = cob.COD_CONCEPTO)
+        <where>
+            <if test="name != null">
+                c.TXT_CONCEPTO like #{name}
+            </if>
+            <if test="codConceptoOrig != null">
+                AND c.COD_CONCEPTO_ORIG = #{codConceptoOrig}
+            </if>
+            <if test="tipConcepto != null">
+                AND c.TIP_CONCEPTO = #{tipConcepto}
+            </if>
+            <if test="producto != null and producto.id != null">
+                AND c.COD_PRODUCTO = #{producto.id}
+            </if>
+            <if test="indDebe != null">
+                AND c.IND_DEBE = #{indDebe}
+            </if>
+            <if test="codCtacontable != null">
+                AND c.COD_CTACONTABLE = #{codCtacontable}
+            </if>
+            <if test="codModulo != null">
+                AND c.COD_MODULO = #{codModulo}
+            </if>
+            <if test="indActivo != null">
+                AND c.IND_ACTIVO = #{indActivo}
+            </if>
+            <if test="indAdelantado != null">
+                AND c.IND_ADELANTADO = #{indAdelantado}
+            </if>
+            <if test="conceptoCobros != null and conceptoCobros.id != null">
+                AND c.COD_CONCEPTO_COBROS = #{conceptoCobros.id}
+            </if>
+            <if test="indRedondeoFinal != null">
+                AND c.IND_REDONDEO_FINAL = #{indRedondeoFinal}
+            </if>
+            <if test="indSinprorrateo != null">
+                AND c.IND_SINPRORRATEO = #{indSinprorrateo}
+            </if>
+        </where>
+        ORDER BY TXT_CONCEPTO
+    </select>
+
+
+     <select id="erasable" resultType="int" parameterType="ConceptosBIDTO">
+        SELECT sum (total)
+        FROM (
+	          SELECT Count (1) as total
+	                FROM CC_IV_ARTICULOS
+	                WHERE COD_CONCEPTO = #{id}
+	          UNION 
+	          SELECT Count (1) as total
+	                FROM BI_FACTURA_CONCEPTO
+	                WHERE COD_CONCEPTO = #{id}
+	          UNION
+	          SELECT Count (1) as total
+	                FROM BI_CARGOS
+	                WHERE COD_CONCEPTO = #{id}
+	          UNION
+	          SELECT Count (1) as total
+	                FROM MK_SERVICIOS
+	                WHERE COD_CONCEPTO_CARGO = #{id}
+	          UNION
+	          SELECT Count (1) as total
+	                FROM MK_SERVICIOS
+	                WHERE COD_CONCEPTO_DEVOLUCION = #{id}
+	          UNION
+	          SELECT Count (1) as total
+	                FROM MK_SERVICIOS
+	                WHERE COD_CONCEPTO_DESCUENTO = #{id}
+	          UNION
+	          SELECT Count (1) as total
+	                FROM MK_SERVICIOS
+	                WHERE COD_CONCEPTO_DEV_DESCUENTO = #{id}
+        	)
+    </select>
+    
+    <select id="obtenerCtaContables" parameterType="ConceptosBIDTO" resultType="long" >
+        SELECT DISTINCT cod_ctacontable
+        FROM BI_CONCEPTOS
+        WHERE cod_ctacontable IS NOT NULL
+    </select>
+    
+    <select id="obtenerConceptosPorTipo"  parameterType="ConceptosBIDTO" resultMap="basicBIConcepto">
+        SELECT
+               COD_CONCEPTO,
+               TXT_CONCEPTO
+        FROM BI_CONCEPTOS 
+        WHERE 
+        <![CDATA[
+            TIP_CONCEPTO = #{tipConcepto}
+        ]]>
+        ORDER BY TXT_CONCEPTO
+    </select>
+    
+    <select id="obtenerImpuesto" parameterType="ConceptosBIDTO" resultType="Double">
+    	SELECT IMP.NUM_PRCIMPUESTO
+            FROM BI_GRPSERVICIO_CONCEPTO B, BI_IMPUESTO IMP 
+            WHERE B.COD_CONCEPTO = #{id}
+                  AND B.COD_GRPSERVICIO = IMP.COD_GRPSERVICIO
+                  AND IMP.FEC_HASTA IS NULL
+                  AND B.FEC_HASTA IS NULL
+                  AND imp.cod_catimpositiva = #{catImpositiva}
+                  and IMP.COD_ZONAIMPOSITIVA = (select zi.cod_zonaimpositiva
+                                              from BI_ZONAIMPOSITIVA_PROVINCIA zi
+                                              where zi.COD_PROVINCIA = #{codProvincia}
+                                                    and zi.FEC_HASTA is null)
+    </select>
+
+
+    <!-- Result Maps -->
+    <resultMap type="ConceptosBIDTO" id="basicBIConcepto">
+        <id property="id" column="COD_CONCEPTO" />
+        <result column="COD_CONCEPTO"       property="id"               javaType="long" />
+        <result column="TXT_CONCEPTO"       property="name"             javaType="String" />
+        <result column="COD_CONCEPTO_ORIG"  property="codConceptoOrig"  javaType="long" />
+        <result column="TIP_CONCEPTO"       property="tipConcepto"      javaType="long" />
+        <result column="IND_DEBE"           property="indDebe"          javaType="long" />
+        <result column="COD_CTACONTABLE"    property="codCtacontable"   javaType="long" />
+        <result column="COD_MODULO"         property="codModulo"        javaType="long" />
+        <result column="IND_ACTIVO"         property="indActivo"        javaType="long" />
+        <result column="IND_ADELANTADO"     property="indAdelantado"    javaType="long" />
+        <result column="IND_REDONDEO_FINAL" property="indRedondeoFinal" javaType="long" />
+        <result column="IND_SINPRORRATEO"   property="indSinprorrateo"  javaType="long" />
+        <result column="NUM_IMPORTE"        property="importe"          javaType="double" />
+        
+        <association property="producto" javaType="ProductoGEDTO">
+            <result column="COD_PRODUCTO" property="id" javaType="long" />
+            <result column="DES_PRODUCTO" property="name" javaType="String" />
+        </association>
+        
+        <association property="conceptoCobros" javaType="ConceptosCODTO">
+            <result column="COD_CONCEPTO_COBROS" property="id" javaType="long" />
+            <result column="TXT_CONCEPTO_COBROS" property="name" javaType="String" />
+        </association>
+
+    </resultMap>
+    
+    <!-- Result Maps -->
+    <resultMap type="ConceptosBIDTO" id="comboBIConcepto">
+        <id property="id" column="COD_CONCEPTO" />
+        <result column="COD_CONCEPTO" property="id" javaType="long" />
+        <result column="TXT_CONCEPTO" property="name" javaType="String" />
+    </resultMap>
+</mapper>
