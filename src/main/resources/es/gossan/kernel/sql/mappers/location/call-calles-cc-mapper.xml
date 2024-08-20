@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.direccion.mapper.CallCallesCCMapper">
+    
+    
+    <insert id="save" parameterType="CallCallesCCDTO">
+        INSERT INTO CC_CALL_CALLES (TXT_CALLE)  VALUES (#{name})
+    </insert>
+
+    <delete id="delete" parameterType="CallCallesCCDTO">
+        DELETE FROM CC_CALL_CALLES WHERE TXT_CALLE = #{name}
+    </delete>
+    
+    <select id="getAll" resultType="CallCallesCCDTO">
+        SELECT
+             TXT_CALLE as "name"
+        FROM CC_CALL_CALLES 
+        ORDER BY TXT_CALLE
+    </select>
+    
+    <select id="find"  parameterType="CallCallesCCDTO" resultType="CallCallesCCDTO">
+        SELECT
+             TXT_CALLE as "name"
+        FROM CC_CALL_CALLES 
+        <where>
+            <if test="name != null">
+                TXT_CALLE like #{name}
+            </if>
+        </where>
+        ORDER BY TXT_CALLE
+    </select>
+    
+    
+    <select id="nombreUnico"  parameterType="CallCallesCCDTO" resultType="Long">
+        SELECT count (*)
+        FROM CC_CALL_CALLES
+        WHERE 
+                UPPER(TXT_CALLE) = UPPER(#{name})
+    </select>
+    
+</mapper>
