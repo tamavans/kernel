@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.direccion.mapper.DireccionCCMapper">
+	
+    <insert id="save" parameterType="DireccionCCDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            <!--  
+            select NEXT VALUE FOR CC_SEQ_DIRECCIONES  as ID FROM DUAL
+            -->
+            select CC_SEQ_DIRECCIONES.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_DIRECCION (
+           COD_DIRECCION,
+           COD_TIPO_DIRECCION,
+           COD_TIPO_CALLE,
+           TXT_SOLO_CALLE,
+           COD_LOCALIDAD,
+           COD_PROVINCIA,
+           COD_PAIS,
+           COD_POSTAL,
+           TXT_OBSERVACIONES,
+           TXT_ESCALERA,
+           TXT_PLANTA,
+           TXT_PUERTA,
+           TXT_NUMERO,
+           TXT_BLOQUE,
+           COD_CALLEJERO,
+           TXT_COORDENADAS_X,
+           TXT_COORDENADAS_Y,
+           TXT_CALLE,
+           TXT_LETRA
+        ) 
+        VALUES (
+            #{id},
+            #{tipoDireccion.id},
+            #{tipoCalle.id}, 
+            #{txtCalle},
+            #{localidad.id},
+            #{localidad.provinciaGEDTO.id},
+            #{localidad.paisGEDTO.id},
+            #{codPostal},
+            #{txtObservaciones,javaType=String,jdbcType=VARCHAR},
+            #{txtEscalera,javaType=String,jdbcType=VARCHAR},
+            #{txtPlanta,javaType=String,jdbcType=VARCHAR},
+            #{txtPuerta,javaType=String,jdbcType=VARCHAR},
+            #{txtNumero,javaType=String,jdbcType=VARCHAR},
+            #{txtBloque,javaType=String,jdbcType=VARCHAR},
+            #{callejero.codCallejero,javaType=String,jdbcType=VARCHAR},
+            #{txtCoordenadasX,javaType=String,jdbcType=VARCHAR},
+            #{txtCoordenadasY,javaType=String,jdbcType=VARCHAR},
+            #{txtFormatoCalle,javaType=String,jdbcType=VARCHAR},
+            #{txtLetra,javaType=String,jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <update id="update" parameterType="DireccionCCDTO">
+        UPDATE CC_DIRECCION
+        <set>
+           COD_TIPO_DIRECCION = #{tipoDireccion.id},
+           COD_TIPO_CALLE = #{tipoCalle.id},
+           TXT_SOLO_CALLE = #{txtCalle},
+           TXT_CALLE = #{txtFormatoCalle},
+           COD_LOCALIDAD = #{localidad.id},
+           COD_PROVINCIA = #{localidad.provinciaGEDTO.id},
+           COD_PAIS = #{localidad.paisGEDTO.id},
+           COD_POSTAL = #{codPostal},
+           TXT_OBSERVACIONES = #{txtObservaciones, javaType=String, jdbcType=VARCHAR},
+           TXT_ESCALERA = #{txtEscalera, javaType=String, jdbcType=VARCHAR},
+           TXT_PLANTA = #{txtPlanta, javaType=String, jdbcType=VARCHAR},
+           TXT_PUERTA = #{txtPuerta, javaType=String, jdbcType=VARCHAR},
+           TXT_NUMERO = #{txtNumero, javaType=String, jdbcType=VARCHAR},
+           TXT_BLOQUE = #{txtBloque, javaType=String, jdbcType=VARCHAR},
+           COD_CALLEJERO = #{callejero.codCallejero, javaType=String, jdbcType=VARCHAR},
+           TXT_COORDENADAS_X = #{txtCoordenadasX, javaType=String, jdbcType=VARCHAR},
+           TXT_COORDENADAS_Y = #{txtCoordenadasY, javaType=String, jdbcType=VARCHAR},
+           TXT_LETRA =  #{txtLetra,javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_DIRECCION = #{id}
+    </update>
+
+    <delete id="delete" parameterType="DireccionCCDTO">
+        DELETE FROM CC_DIRECCION
+        WHERE COD_DIRECCION = #{id}
+    </delete>
+    
+	<select id="getById" parameterType="DireccionCCDTO"  resultMap="direccionMap">
+        SELECT dir.COD_DIRECCION,
+          dir.COD_TIPO_DIRECCION,
+          dir.COD_TIPO_CALLE,
+          dir.TXT_SOLO_CALLE,
+          dir.TXT_CALLE,
+          dir.COD_LOCALIDAD,
+          dir.COD_PROVINCIA,
+          dir.COD_PAIS,
+          dir.COD_POSTAL,
+          dir.TXT_OBSERVACIONES,
+          dir.COD_EMPRESA,
+          dir.COD_UNIDAD,
+          dir.COD_NODO,
+          dir.TXT_ESCALERA,
+          dir.TXT_PLANTA,
+          dir.TXT_PUERTA,
+          dir.TXT_NUMERO,
+          dir.TXT_BLOQUE,
+          dir.COD_CALLEJERO,
+          dir.TXT_COORDENADAS_X,
+          dir.TXT_COORDENADAS_Y,
+          dir.TXT_LETRA,
+          tdir.TXT_TIPO_DIRECCION,
+          tcall.TXT_TIPO_CALLE,
+          pais.TXT_PAIS,
+          prov.TXT_PROVINCIA,
+          loc.TXT_LOCALIDAD
+        FROM CC_DIRECCION dir
+          INNER JOIN CC_TIPO_DIRECCION tdir
+              ON (dir.cod_tipo_direccion = tdir.cod_tipo_direccion)
+          INNER JOIN CC_TIPO_CALLE tcall
+            ON (dir.cod_tipo_calle = tcall.cod_tipo_calle)
+          INNER JOIN GE_PAIS pais
+            ON (dir.cod_pais = pais.cod_pais)
+          INNER JOIN GE_PROVINCIA prov
+            ON (dir.cod_provincia = prov.cod_provincia)
+          INNER JOIN GE_LOCALIDAD loc
+            ON (dir.cod_localidad = loc.cod_localidad)
+        WHERE COD_DIRECCION = #{id}
+    </select>
+    
+    
+    <select id="obtenerDireccionCliente" parameterType="ClienteCCDTO"  resultMap="direccionMap">
+        SELECT dir.COD_DIRECCION,
+          dir.COD_TIPO_DIRECCION,
+          dir.COD_TIPO_CALLE,
+          dir.TXT_SOLO_CALLE,
+          dir.TXT_CALLE,
+          dir.COD_LOCALIDAD,
+          dir.COD_PROVINCIA,
+          dir.COD_PAIS,
+          dir.COD_POSTAL,
+          dir.TXT_OBSERVACIONES,
+          dir.COD_EMPRESA,
+          dir.COD_UNIDAD,
+          dir.COD_NODO,
+          dir.TXT_ESCALERA,
+          dir.TXT_PLANTA,
+          dir.TXT_PUERTA,
+          dir.TXT_NUMERO,
+          dir.TXT_BLOQUE,
+          dir.COD_CALLEJERO,
+          dir.TXT_COORDENADAS_X,
+          dir.TXT_COORDENADAS_Y,
+          dir.TXT_LETRA,
+          tdir.TXT_TIPO_DIRECCION,
+          tcall.TXT_TIPO_CALLE,
+          pais.TXT_PAIS,
+          prov.TXT_PROVINCIA,
+          loc.TXT_LOCALIDAD
+        FROM CC_DIRECCION dir
+          INNER JOIN CC_TIPO_DIRECCION tdir
+              ON (dir.cod_tipo_direccion = tdir.cod_tipo_direccion)
+          INNER JOIN CC_TIPO_CALLE tcall
+            ON (dir.cod_tipo_calle = tcall.cod_tipo_calle)
+          INNER JOIN GE_PAIS pais
+            ON (dir.cod_pais = pais.cod_pais)
+          INNER JOIN GE_PROVINCIA prov
+            ON (dir.cod_provincia = prov.cod_provincia)
+          INNER JOIN GE_LOCALIDAD loc
+            ON (dir.cod_localidad = loc.cod_localidad)
+        WHERE COD_DIRECCION IN (SELECT COD_DIRECCION FROM CC_DIRECCION_CLIENTE WHERE COD_CLIENTE = #{id} )
+            AND DIR.COD_TIPO_DIRECCION = #{tipoDireccion}
+    </select>
+    
+    <select id="getAll" resultMap="direccionMap">
+         SELECT dir.COD_DIRECCION,
+          dir.COD_TIPO_DIRECCION,
+          dir.COD_TIPO_CALLE,
+          dir.TXT_SOLO_CALLE,
+          dir.TXT_CALLE,
+          dir.COD_LOCALIDAD,
+          dir.COD_PROVINCIA,
+          dir.COD_PAIS,
+          dir.COD_POSTAL,
+          dir.TXT_OBSERVACIONES,
+          dir.COD_EMPRESA,
+          dir.COD_UNIDAD,
+          dir.COD_NODO,
+          dir.TXT_ESCALERA,
+          dir.TXT_PLANTA,
+          dir.TXT_PUERTA,
+          dir.TXT_NUMERO,
+          dir.TXT_BLOQUE,
+          dir.COD_CALLEJERO,
+          dir.TXT_COORDENADAS_X,
+          dir.TXT_COORDENADAS_Y,
+          dir.TXT_LETRA,
+          tdir.TXT_TIPO_DIRECCION,
+          tcall.TXT_TIPO_CALLE,
+          pais.TXT_PAIS,
+          prov.TXT_PROVINCIA,
+          loc.TXT_LOCALIDAD
+        FROM CC_DIRECCION dir
+          INNER JOIN CC_TIPO_DIRECCION tdir
+              ON (dir.cod_tipo_direccion = tdir.cod_tipo_direccion)
+          INNER JOIN CC_TIPO_CALLE tcall
+            ON (dir.cod_tipo_calle = tcall.cod_tipo_calle)
+          INNER JOIN GE_PAIS pais
+            ON (dir.cod_pais = pais.cod_pais)
+          INNER JOIN GE_PROVINCIA prov
+            ON (dir.cod_provincia = prov.cod_provincia)
+          INNER JOIN GE_LOCALIDAD loc
+            ON (dir.cod_localidad = loc.cod_localidad)
+        ORDER BY COD_PAIS, COD_PROVINCIA, COD_LOCALIDAD, TXT_CALLE, TXT_NUMERO
+    </select>
+    
+    <select id="find"  parameterType="DireccionCCDTO" resultMap="direccionMap">
+        SELECT dir.COD_DIRECCION,
+          dir.COD_TIPO_DIRECCION,
+          dir.COD_TIPO_CALLE,
+          dir.TXT_SOLO_CALLE,
+          dir.TXT_CALLE,
+          dir.COD_LOCALIDAD,
+          dir.COD_PROVINCIA,
+          dir.COD_PAIS,
+          dir.COD_POSTAL,
+          dir.TXT_OBSERVACIONES,
+          dir.TXT_ESCALERA,
+          dir.TXT_PLANTA,
+          dir.TXT_PUERTA,
+          dir.TXT_NUMERO,
+          dir.TXT_BLOQUE,
+          dir.COD_CALLEJERO,
+          dir.TXT_COORDENADAS_X,
+          dir.TXT_COORDENADAS_Y,
+          dir.TXT_LETRA,
+          tdir.TXT_TIPO_DIRECCION,
+          tcall.TXT_TIPO_CALLE,
+          pais.TXT_PAIS,
+          prov.TXT_PROVINCIA,
+          loc.TXT_LOCALIDAD
+        FROM CC_DIRECCION dir
+          INNER JOIN CC_TIPO_DIRECCION tdir
+              ON (dir.cod_tipo_direccion = tdir.cod_tipo_direccion)
+          INNER JOIN CC_TIPO_CALLE tcall
+            ON (dir.cod_tipo_calle = tcall.cod_tipo_calle)
+          INNER JOIN GE_PAIS pais
+            ON (dir.cod_pais = pais.cod_pais)
+          INNER JOIN GE_PROVINCIA prov
+            ON (dir.cod_provincia = prov.cod_provincia)
+          INNER JOIN GE_LOCALIDAD loc
+            ON (dir.cod_localidad = loc.cod_localidad)
+        <where>
+            <if test="tipoDireccion != null and tipoDireccion.id != null">
+                dir.COD_TIPO_DIRECCION = #{tipoDireccion.id}
+            </if>
+            <if test="tipoDireccion != null and tipoDireccion.name != null">
+                AND tdir.TXT_TIPO_DIRECCION like #{tipoDireccion.name}
+            </if>
+            <if test="tipoCalle != null and tipoCalle.id != null">
+                AND dir.COD_TIPO_CALLE = #{tipoCalle.id}
+            </if>
+            <if test="tipoCalle != null and tipoCalle.name != null">
+                AND tcall.TXT_TIPO_CALLE like #{tipoCalle.name}
+            </if>
+            <if test="txtCalle != null">
+                AND dir.TXT_SOLO_CALLE like #{txtCalle}
+            </if>
+            <if test="localidad != null and localidad.id != null">
+                AND dir.COD_LOCALIDAD = #{localidad.id}
+            </if>
+            <if test="localidad != null and localidad.name != null">
+                AND loc.TXT_LOCALIDAD like #{localidad.name}
+            </if>
+            <if test="localidad != null and localidad.provinciaGEDTO != null and localidad.provinciaGEDTO.id != null">
+                AND dir.COD_PROVINCIA = #{localidad.provinciaGEDTO.id}
+            </if>
+            <if test="localidad != null and localidad.provinciaGEDTO != null and localidad.provinciaGEDTO.name != null">
+                AND prov.TXT_PROVINCIA like #{localidad.provinciaGEDTO.name}
+            </if>
+            <if test="localidad != null and localidad.paisGEDTO != null and localidad.paisGEDTO.id != null">
+                AND dir.COD_PAIS = #{localidad.paisGEDTO.id}
+            </if>
+            <if test="localidad != null and localidad.paisGEDTO != null and localidad.paisGEDTO.name != null">
+                AND pais.TXT_PAIS like #{localidad.paisGEDTO.name}
+            </if>
+            <if test="codPostal != null">
+                AND dir.COD_POSTAL like #{codPostal}
+            </if>
+            <if test="txtObservaciones != null">
+                AND dir.TXT_OBSERVACIONES like #{txtObservaciones}
+            </if>
+            <if test="txtBloque != null">
+                AND dir.TXT_BLOQUE like #{txtBloque}
+            </if>
+            <if test="txtEscalera != null">
+                AND dir.TXT_ESCALERA like #{txtEscalera}
+            </if>
+            <if test="txtPlanta != null">
+                AND dir.TXT_PLANTA like #{txtPlanta}
+            </if>
+            <if test="txtPuerta != null">
+                AND dir.TXT_PUERTA like #{txtPuerta}
+            </if>
+            <if test="txtNumero != null">
+                AND dir.TXT_NUMERO like #{txtNumero}
+            </if>
+            <if test="callejero != null and callejero.codCallejero!= null">
+                AND dir.COD_CALLEJERO like #{callejero.codCallejero}
+            </if>
+            <if test="txtCoordenadasX != null">
+                AND dir.TXT_COORDENADAS_X like #{txtCoordenadasX}
+            </if>
+            <if test="txtCoordenadasY != null">
+                AND dir.TXT_COORDENADAS_Y like #{txtCoordenadasY}
+            </if>
+        </where>
+        ORDER BY COD_PAIS, COD_PROVINCIA, COD_LOCALIDAD, TXT_CALLE, TXT_NUMERO
+        
+    </select>
+    
+    <!--  si modificas llevalo a direccion-clientes-cc-mappers ... -->
+    <resultMap type="DireccionCCDTO" id="direccionMap">
+        <id column="COD_DIRECCION" property="id" javaType="long" />
+        <result column="COD_DIRECCION" property="id" javaType="long" />
+        
+        <result  column="TXT_SOLO_CALLE" property="txtCalle" javaType="String"/>
+        <result  column="TXT_CALLE" property="txtFormatoCalle" javaType="String"/>
+        <result  column="COD_POSTAL" property="codPostal" javaType="String"/>
+        <result  column="TXT_OBSERVACIONES" property="txtObservaciones" javaType="String"/>
+        <result  column="TXT_ESCALERA" property="txtEscalera" javaType="String"/>
+        <result  column="TXT_PLANTA" property="txtPlanta" javaType="String"/>
+        <result  column="TXT_PUERTA" property="txtPuerta" javaType="String"/>
+        <result  column="TXT_NUMERO" property="txtNumero" javaType="String"/>
+        <result  column="TXT_BLOQUE" property="txtBloque" javaType="String"/>
+        <result  column="TXT_LETRA"  property="txtLetra"  javaType="String"/>
+        <result  column="TXT_COORDENADAS_X" property="txtCoordenadasX" javaType="String"/>
+        <result  column="TXT_COORDENADAS_Y" property="txtCoordenadasY" javaType="String"/>
+        
+        <association property="tipoDireccion" javaType="TipoDireccionCCDTO">
+            <id property="id" column="COD_TIPO_DIRECCION" />
+            <result column="COD_TIPO_DIRECCION" property="id" javaType="long" />
+            <result  column="TXT_TIPO_DIRECCION" property="name" javaType="String"/>
+        </association>
+        
+        <association property="tipoCalle" javaType="TipoCalleCCDTO">
+            <id property="id" column="COD_TIPO_CALLE" />
+            <result column="COD_TIPO_CALLE" property="id" javaType="long" />
+            <result  column="TXT_TIPO_CALLE" property="name" javaType="String"/>
+        </association>
+        
+        <association property="localidad" javaType="LocalidadGEDTO">
+            <id property="id" column="COD_LOCALIDAD" />
+            <result column="COD_LOCALIDAD" property="id" javaType="long" />
+            <result  column="TXT_LOCALIDAD" property="name" javaType="String"/>
+            
+            <association property="paisGEDTO" javaType="PaisGEDTO">
+                <id property="id" column="COD_PAIS" />
+                <result column="COD_PAIS" property="id" javaType="long" />
+                <result  column="TXT_PAIS" property="name" javaType="String"/>
+            </association>
+            
+            <association property="provinciaGEDTO" javaType="ProvinciaGEDTO">
+                <id property="id" column="COD_PROVINCIA" />
+                <result column="COD_PROVINCIA" property="id" javaType="long" />
+                <result  column="TXT_PROVINCIA" property="name" javaType="String"/>
+            </association>
+        </association>
+        
+        <association property="callejero" javaType="CallejeroCCDTO">
+            <result  column="COD_CALLEJERO" property="codCallejero" javaType="String"/>
+        </association>
+    </resultMap>
+</mapper>

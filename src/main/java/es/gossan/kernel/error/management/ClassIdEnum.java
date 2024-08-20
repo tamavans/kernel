@@ -1,6 +1,7 @@
 package es.gossan.kernel.error.management;
 
 import es.gossan.kernel.app.cc.almacen.business.IVAlmacenCCBusiness;
+import es.gossan.kernel.app.ge.direccion.business.DireccionCCBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesSPBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesUsuariosSPBusiness;
 import es.gossan.kernel.system.param.business.ParamGSBusiness;
@@ -119,10 +120,10 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link ParamGSBusiness}
      */
     CLASS_0027("0027", ParamGSBusiness.class.getName()),
-    // /**
-    // * Class: {@link DireccionCCBusiness}
-    // */
-    // CLASS_0028("0028", DireccionCCBusiness.class.getName()),
+    /**
+     * Class: {@link DireccionCCBusiness}
+     */
+    CLASS_0028("0028", DireccionCCBusiness.class.getName()),
 
     // Importante!! Actualizar esta misma clase en el resto de proyectos (Gosbilling, be-gossan y kernal).
 
