@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.direccion.mapper.CallejeroCCMapper">
+
+    <select id="getById" parameterType="CallejeroCCDTO" resultType="CallejeroCCDTO">
+        SELECT
+            COD_CALLEJERO as "codCallejero",
+            COD_VIA as "codVia",
+            TXT_NOMBREVIA as "txtNombrevia",
+            TXT_PRIMERNUMEROPOLICIA as "txtPrimernumeropolicia",
+            TXT_PRIMERALETRA as "txtPrimeraletra",
+            TXT_SEGUNDONUMEROPOLICIA as "txtSegundonumeropolicia",
+            TXT_SEGUNDALETRA as "txtSegundaletra",
+            NUM_KILOMETRO as "numKilometro",
+            TXT_BLOQUE as "txtBloque",
+            TXT_ESCALERA as "txtEscalera",
+            TXT_PLANTA as "txtPlanta",
+            TXT_PUERTA as "txtPuerta",
+            TXT_CODPOSTAL as "txtCodpostal",
+            TXT_TIPO as "txtTipo",
+            TXT_X as "txtX",
+            TXT_Y as "txtY",
+            TXT_COOR as "txtCoor",
+            TXT_X2 as "txtX2",
+            TXT_Y2 as "txtY2",
+            COD_LOCALIDAD as "codLocalidad"
+        FROM CC_CALLEJERO 
+        WHERE COD_CALLEJERO = #{codCallejero}
+    </select>
+    
+    <select id="getAll" resultType="CallejeroCCDTO">
+        SELECT
+            COD_CALLEJERO as "codCallejero",
+            COD_VIA as "codVia",
+            TXT_NOMBREVIA as "txtNombrevia",
+            TXT_PRIMERNUMEROPOLICIA as "txtPrimernumeropolicia",
+            TXT_PRIMERALETRA as "txtPrimeraletra",
+            TXT_SEGUNDONUMEROPOLICIA as "txtSegundonumeropolicia",
+            TXT_SEGUNDALETRA as "txtSegundaletra",
+            NUM_KILOMETRO as "numKilometro",
+            TXT_BLOQUE as "txtBloque",
+            TXT_ESCALERA as "txtEscalera",
+            TXT_PLANTA as "txtPlanta",
+            TXT_PUERTA as "txtPuerta",
+            TXT_CODPOSTAL as "txtCodpostal",
+            TXT_TIPO as "txtTipo",
+            TXT_X as "txtX",
+            TXT_Y as "txtY",
+            TXT_COOR as "txtCoor",
+            TXT_X2 as "txtX2",
+            TXT_Y2 as "txtY2",
+            COD_LOCALIDAD as "codLocalidad"
+        FROM CC_CALLEJERO 
+        ORDER BY TXT_NOMBREVIA
+    </select>
+    
+    <select id="find"  parameterType="CallejeroCCDTO" resultType="CallejeroCCDTO">
+        SELECT
+            COD_CALLEJERO as "codCallejero",
+            COD_VIA as "codVia",
+            TXT_NOMBREVIA as "txtNombrevia",
+            TXT_PRIMERNUMEROPOLICIA as "txtPrimernumeropolicia",
+            TXT_PRIMERALETRA as "txtPrimeraletra",
+            TXT_SEGUNDONUMEROPOLICIA as "txtSegundonumeropolicia",
+            TXT_SEGUNDALETRA as "txtSegundaletra",
+            NUM_KILOMETRO as "numKilometro",
+            TXT_BLOQUE as "txtBloque",
+            TXT_ESCALERA as "txtEscalera",
+            TXT_PLANTA as "txtPlanta",
+            TXT_PUERTA as "txtPuerta",
+            TXT_CODPOSTAL as "txtCodpostal",
+            TXT_TIPO as "txtTipo",
+            TXT_X as "txtX",
+            TXT_Y as "txtY",
+            TXT_COOR as "txtCoor",
+            TXT_X2 as "txtX2",
+            TXT_Y2 as "txtY2",
+            COD_LOCALIDAD as "codLocalidad"
+        FROM CC_CALLEJERO 
+        <where>
+            <if test="codCallejero != null">
+                COD_CALLEJERO = #{codCallejero}
+            </if>
+            <if test="codVia != null">
+                AND COD_VIA = #{codVia}
+            </if>
+            <if test="txtNombrevia != null">
+                AND TXT_NOMBREVIA like #{txtNombrevia}
+            </if>
+            <if test="txtPrimernumeropolicia != null">
+                AND TXT_PRIMERNUMEROPOLICIA like #{txtPrimernumeropolicia}
+            </if>
+            <if test="txtPrimeraletra != null">
+                AND TXT_PRIMERALETRA like #{txtPrimeraletra}
+            </if>
+            <if test="txtSegundonumeropolicia != null">
+                AND TXT_SEGUNDONUMEROPOLICIA like #{txtSegundonumeropolicia}
+            </if>
+            <if test="txtSegundaletra != null">
+                AND TXT_SEGUNDALETRA like #{txtSegundaletra}
+            </if>
+            <if test="numKilometro != null">
+                AND NUM_KILOMETRO like #{numKilometro}
+            </if>
+            <if test="txtBloque != null">
+                AND TXT_BLOQUE like #{txtBloque}
+            </if>
+            <if test="txtEscalera != null">
+                AND TXT_ESCALERA like #{txtEscalera}
+            </if>
+            <if test="txtPlanta != null">
+                AND TXT_PLANTA like #{txtPlanta}
+            </if>
+            <if test="txtPuerta != null">
+                AND TXT_PUERTA like #{txtPuerta}
+            </if>
+            <if test="txtCodpostal != null">
+                AND TXT_CODPOSTAL like #{txtCodpostal}
+            </if>
+            <if test="txtTipo != null">
+                AND TXT_TIPO like #{txtTipo}
+            </if>
+            <if test="txtX != null">
+                AND TXT_X like #{txtX}
+            </if>
+            <if test="txtY != null">
+                AND TXT_Y like #{txtY}
+            </if>
+            <if test="txtCoor != null">
+                AND TXT_COOR like #{txtCoor}
+            </if>
+            <if test="txtX2 != null">
+                AND TXT_X2 like #{txtX2}
+            </if>
+            <if test="txtY2 != null">
+                AND TXT_Y2 like #{txtY2}
+            </if>
+            <if test="codLocalidad != null">
+                AND COD_LOCALIDAD = #{codLocalidad}
+            </if>
+        </where>
+        ORDER BY TXT_NOMBREVIA
+    </select>
+</mapper>
