@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.almacen.mapper.IVAlmacenCCMapper">
+
+
+    <insert id="save" parameterType="IVAlmacenCCDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_SEQ_IV_ALMACEN.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_IV_ALMACEN (COD_ALMACEN, TXT_ALMACEN,TXT_DESCRIPCION) 
+        VALUES (#{id},#{name},#{description,javaType=String,jdbcType=VARCHAR})
+    </insert>
+    
+    <update id="update" parameterType="IVAlmacenCCDTO">
+        UPDATE CC_IV_ALMACEN
+        <set>
+             TXT_ALMACEN = #{name},
+             TXT_DESCRIPCION = #{description,javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_ALMACEN = #{id}
+    </update>
+
+    <delete id="delete" parameterType="IVAlmacenCCDTO">
+        DELETE FROM CC_IV_ALMACEN
+        WHERE COD_ALMACEN = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="IVAlmacenCCDTO" resultType="IVAlmacenCCDTO">
+        SELECT
+            COD_ALMACEN as "id",
+            TXT_ALMACEN as "name",
+            TXT_DESCRIPCION as "description"
+        FROM CC_IV_ALMACEN 
+        WHERE COD_ALMACEN = #{id}
+    </select>
+    
+    
+    <select id="getAll" resultType="IVAlmacenCCDTO">
+        SELECT
+            COD_ALMACEN as "id",
+            TXT_ALMACEN as "name",
+            TXT_DESCRIPCION as "description"
+        FROM CC_IV_ALMACEN 
+        ORDER BY TXT_ALMACEN
+    </select>
+    
+    <select id="find"  parameterType="IVAlmacenCCDTO" resultType="IVAlmacenCCDTO">
+        SELECT
+            COD_ALMACEN as "id",
+            TXT_ALMACEN as "name",
+            TXT_DESCRIPCION as "description"
+        FROM CC_IV_ALMACEN 
+        <where>
+            <if test="name != null">
+                TXT_ALMACEN like #{name}
+            </if>
+            <if test="description != null">
+                TXT_DESCRIPCION like #{description}
+            </if>
+        </where>
+        ORDER BY TXT_ALMACEN
+    </select>
+    
+    <select id="exists" parameterType="IVAlmacenCCDTO" resultType="int">
+        SELECT count(*)
+        FROM CC_IV_ALMACEN 
+        WHERE TXT_ALMACEN = #{name}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_ALMACEN <> #{id} ]]>
+        </if>
+    </select>
+    
+    <select id="obtenerAlmacenesPorAticulo"  parameterType="IVAlmacenCCDTO" resultType="IVAlmacenCCDTO">
+        select 
+            COD_ALMACEN as "id",
+            TXT_ALMACEN as "name",
+            TXT_DESCRIPCION as "description"
+        from cc_iv_almacen
+        where cod_almacen in (
+          select distinct (cod_almacen)
+          from cc_iv_stocks
+          where cod_articulo = #{codArticulo}
+          )
+    </select>
+    
+    <select id="enUso" parameterType="IVAlmacenCCDTO" resultType="int">
+        select SUM(total)
+        from (
+        
+            select count (1) as total
+            from cc_iv_ordenes
+            where 
+              (ind_orden = 1 and cod_destino = #{id} )
+              or (ind_orden = 2 and cod_origen = #{id})
+              or (ind_orden = 3 and ( cod_origen = #{id} or cod_destino = #{id}) )
+              or (ind_orden = 4 and cod_origen = #{id})
+              or (ind_orden = 5 and cod_destino = #{id})
+              
+            union 
+              
+            select count (1) as total
+            from cc_iv_stocks 
+            where cod_almacen = #{id}
+            
+            union
+            
+            select count (1) as total
+            from BI_CARGOS
+            where COD_ALMACEN = #{id}
+            
+            union
+            
+            select count (1) as total
+            from CC_ABONADO_ARTICULO
+            where COD_ALMACEN = #{id}
+        )
+    </select>
+</mapper>
