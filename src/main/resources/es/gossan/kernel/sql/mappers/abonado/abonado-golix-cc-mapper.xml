@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.abonados.mapper.AbonadoGolixCCMapper">
+
+
+    <insert id="save" parameterType="AbonadoGolixCCDTO">
+        INSERT INTO CC_ABONADO_GOLIX (
+        	COD_ABONADO,
+        	SERIAL_NUMBER,
+        	ID_HOGAR,
+        	PROCESS_STATUS,
+        	PROCESS_STATUS_DETAIL,
+        	PROVIDE
+        )
+        VALUES (
+	        #{abonado.id, 			javaType=long,		jdbcType=NUMERIC},
+	        #{serialNumber, 		javaType=String,	jdbcType=VARCHAR},
+	        #{idHogar, 				javaType=String,	jdbcType=VARCHAR},
+	        #{processStatus, 		javaType=integer,	jdbcType=NUMERIC},
+	        #{processStatusDetail, 	javaType=String,	jdbcType=VARCHAR},
+	        #{provide,				javaType=integer,	jdbcType=NUMERIC}
+        )
+    </insert>
+
+    <update id="update" parameterType="AbonadoGolixCCDTO">
+        UPDATE CC_ABONADO_GOLIX
+        <set>
+            SERIAL_NUMBER = 		#{serialNumber, 		javaType=String,	jdbcType=VARCHAR},
+            ID_HOGAR = 				#{idHogar, 				javaType=String,	jdbcType=VARCHAR},
+            PROCESS_STATUS = 		#{processStatus, 		javaType=integer,	jdbcType=NUMERIC},
+            PROCESS_STATUS_DETAIL = #{processStatusDetail, 	javaType=String,	jdbcType=VARCHAR},
+            PROVIDE = 				#{provide,				javaType=integer,	jdbcType=NUMERIC}
+        </set>
+        WHERE COD_ABONADO = #{abonado.id}
+    </update>
+
+    <delete id="delete" parameterType="AbonadoGolixCCDTO">
+        DELETE FROM CC_ABONADO_GOLIX
+        WHERE COD_ABONADO = #{abonado.id} 
+    </delete>
+
+    <select id="getById" parameterType="AbonadoGolixCCDTO" resultMap="defaultMap">
+        SELECT
+        	SERIAL_NUMBER,
+        	ID_HOGAR,
+        	PROCESS_STATUS,
+        	PROCESS_STATUS_DETAIL,
+        	PROVIDE
+        FROM CC_ABONADO_GOLIX
+        WHERE COD_ABONADO = #{abonado.id}
+    </select>
+
+    <select id="getAll" resultMap="defaultMap">
+        SELECT
+        	SERIAL_NUMBER,
+        	ID_HOGAR,
+        	PROCESS_STATUS,
+        	PROCESS_STATUS_DETAIL,
+        	PROVIDE
+        FROM CC_ABONADO_GOLIX
+    </select>
+
+    <select id="find" parameterType="AbonadoGolixCCDTO" resultMap="defaultMap">
+        SELECT
+        	SERIAL_NUMBER,
+        	ID_HOGAR,
+        	PROCESS_STATUS,
+        	PROCESS_STATUS_DETAIL,
+        	PROVIDE
+        FROM CC_ABONADO_GOLIX
+        <where>
+        	<if test="abonado != null and abonado.id != null">
+                AND COD_ABONADO = abonado.id
+            </if>
+            <if test="serialNumber != null">
+                AND SERIAL_NUMBER like #{serialNumber}
+            </if>
+        </where>
+    </select>
+
+    <resultMap type="AbonadoGolixCCDTO" id="defaultMap">        
+        <result column="SERIAL_NUMBER" 			property="serialNumber" 		javaType="String" />
+        <result column="ID_HOGAR" 				property="idHogar" 				javaType="String" />
+        <result column="PROCESS_STATUS" 		property="processStatus" 		javaType="integer" />
+        <result column="PROCESS_STATUS_DETAIL" 	property="processStatusDetail" 	javaType="String" />
+		<result column="PROVIDE" 				property="provide"		 		javaType="integer" />
+  
+        <association property="abonado" resultMap="abonadoMap">
+        </association>
+	</resultMap>
+
+    <resultMap type="AbonadosCCDTO" id="abonadoMap">
+        <id column="COD_ABONADO" property="id" javaType="long" />
+
+        <result column="COD_ABONADO" property="id" javaType="long" />
+    </resultMap>
+</mapper>
