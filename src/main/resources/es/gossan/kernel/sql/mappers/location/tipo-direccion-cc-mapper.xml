@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.direccion.mapper.TipoDireccionCCMapper">
+	
+	<select id="getById" parameterType="TipoDireccionCCDTO" resultType="TipoDireccionCCDTO">
+        SELECT
+             COD_TIPO_DIRECCION as "id",
+             TXT_TIPO_DIRECCION as "name"
+        FROM CC_TIPO_DIRECCION 
+        WHERE COD_TIPO_DIRECCION = #{id}        
+    </select>
+    
+    
+    <select id="getAll" resultType="TipoDireccionCCDTO">
+        SELECT
+             COD_TIPO_DIRECCION as "id",
+             TXT_TIPO_DIRECCION as "name"
+        FROM CC_TIPO_DIRECCION 
+        ORDER BY TXT_TIPO_DIRECCION
+    </select>
+    
+    <select id="find"  parameterType="TipoDireccionCCDTO" resultType="TipoDireccionCCDTO">
+        SELECT
+             COD_TIPO_DIRECCION as "id",
+             TXT_TIPO_DIRECCION as "name"
+        FROM CC_TIPO_DIRECCION 
+        <where>
+            <if test="name != null">
+                TXT_TIPO_DIRECCION like #{name}
+            </if>
+        </where>
+        ORDER BY TXT_TIPO_DIRECCION
+    </select>
+</mapper>
