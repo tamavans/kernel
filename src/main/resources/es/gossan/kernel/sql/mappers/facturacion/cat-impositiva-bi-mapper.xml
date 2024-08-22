@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.CatImpositivaBIMapper">
+
+    <select id="getById" parameterType="CatImpositivaBIDTO" resultType="CatImpositivaBIDTO">
+        SELECT 
+            COD_CATIMPOSITIVA as "id",
+            TXT_CATIMPOSITIVA as "name"
+        FROM BI_CATIMPOSITIVA
+        WHERE COD_CATIMPOSITIVA = #{id}
+    </select>
+
+    <select id="getAll" resultType="CatImpositivaBIDTO">
+         SELECT 
+            COD_CATIMPOSITIVA as "id",
+            TXT_CATIMPOSITIVA as "name"
+        FROM BI_CATIMPOSITIVA
+        ORDER BY TXT_CATIMPOSITIVA
+    </select>
+
+    <select id="find"  parameterType="CatImpositivaBIDTO" resultType="CatImpositivaBIDTO">
+        SELECT 
+            COD_CATIMPOSITIVA as "id",
+            TXT_CATIMPOSITIVA as "name"
+        FROM BI_CATIMPOSITIVA
+        <where>
+            <if test="name != null">
+               TXT_CATIMPOSITIVA like #{name}
+            </if>
+        </where>
+    </select>
+
+</mapper>
