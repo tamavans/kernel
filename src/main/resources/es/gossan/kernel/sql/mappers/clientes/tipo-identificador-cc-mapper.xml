@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.clientes.mapper.TipoIdentificadorCCMapper">
+
+
+    <select id="getById" parameterType="TipoIdentificadorCCDTO" resultType="TipoIdentificadorCCDTO">
+        SELECT 
+          t.COD_TIPO_IDENT as "id",
+          t.TXT_TIPO_IDENT as "name"
+        FROM CC_TIPO_IDENTIFICADOR t
+        WHERE t.COD_TIPO_IDENT = #{id}
+    </select>
+
+    <select id="getAll" resultType="TipoIdentificadorCCDTO">
+        SELECT 
+          t.COD_TIPO_IDENT as "id",
+          t.TXT_TIPO_IDENT as "name"
+        FROM CC_TIPO_IDENTIFICADOR t
+        ORDER BY t.TXT_TIPO_IDENT
+    </select>
+
+    <select id="find"  parameterType="TipoIdentificadorCCDTO" resultType="TipoIdentificadorCCDTO">
+        SELECT 
+          t.COD_TIPO_IDENT as "id",
+          t.TXT_TIPO_IDENT as "name"
+        FROM CC_TIPO_IDENTIFICADOR t
+        <where>
+            <if test="name != null">
+               t.TXT_TIPO_IDENT like #{name}
+            </if>
+        </where>
+    </select>
+    
+</mapper>
