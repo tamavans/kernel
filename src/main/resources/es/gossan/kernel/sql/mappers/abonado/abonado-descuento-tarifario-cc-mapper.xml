@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.abonados.mapper.AbonadosDescTarifCCMapper">
+
+    <insert id="save" parameterType="AbonadosDescTarifCCDTO">
+        INSERT INTO CC_ABONADOS_DESC_TARIF (
+            COD_ABONADO,
+            COD_SEC,
+            COD_DESCULLAM
+        ) 
+        VALUES (
+            #{abonado.id},
+            #{abonado.codSec},
+            #{descuento.id}
+        )
+    </insert>
+
+    <delete id="delete" parameterType="AbonadosDescTarifCCDTO">
+        DELETE FROM CC_ABONADOS_DESC_TARIF
+        WHERE COD_ABONADO = #{abonado.id}
+            AND COD_SEC = #{abonado.codSec}
+            AND COD_DESCULLAM = #{descuento.id}
+    </delete>
+    
+    <select id="find"  parameterType="AbonadosDescTarifCCDTO" resultMap="basicDescuento">
+        SELECT
+            COD_ABONADO,
+            COD_SEC,
+            COD_DESCULLAM
+        FROM CC_ABONADOS_DESC_TARIF c
+        <where>
+            <if test="abonado != null and  abonado.id != null">
+                COD_ABONADO = #{abonado.id}
+            </if>
+            <if test="abonado != null and abonado.codSec != null">
+                AND COD_SEC = #{abonado.codSec}
+            </if>
+            <if test="abonado != null and abonado.codSec == null">
+                AND  cod_SEC = (SELECT MAX (cod_sec) FROM BI_ABONADOS b WHERE b.cod_abonado = c.cod_abonado )
+            </if>
+        </where> 
+            
+    </select>
+
+    <select id="descuentosPorFechas"  parameterType="AbonadosDescTarifCCDTO" resultType="Long">
+        select dt.cod_descullam
+        from cc_abonados_desc_tarif dt inner join bi_abonados ab on (ab.cod_abonado = dt.cod_abonado and ab.cod_sec = dt.cod_sec)
+        <where>
+            dt.cod_abonado = #{abonado.id}
+            <![CDATA[
+            and ( 
+                  ( ab.fec_desde >= to_date(to_char(#{abonado.fecDesde} ,'DD/MM/YYYY'),'DD/MM/YYYY')
+                    and ( #{abonado.fecHasta, javaType=Date, jdbcType=TIMESTAMP} is null or  ab.fec_desde < to_date(to_char(#{abonado.fecHasta, javaType=Date, jdbcType=TIMESTAMP} ,'DD/MM/YYYY'),'DD/MM/YYYY') ) )
+                  or (ab.fec_hasta is not null  and ab.fec_hasta > to_date(to_char(#{abonado.fecDesde} ,'DD/MM/YYYY'),'DD/MM/YYYY')
+                    and ( #{abonado.fecHasta, javaType=Date, jdbcType=TIMESTAMP} is null or ab.fec_hasta < to_date(to_char(#{abonado.fecHasta, javaType=Date, jdbcType=TIMESTAMP} ,'DD/MM/YYYY'),'DD/MM/YYYY') ) )
+                )
+            ]]> 
+        </where> 
+    </select>
+
+    <select id="obtenerDescuentosAbonado"  parameterType="AbonadosDescTarifCCDTO" resultMap="basicDescuento">
+        SELECT DES.COD_PATRON_DESCUENTO, DES.TXT_PATRON_DESCUENTO
+        FROM RA_MK_PATDESCULLAM DES 
+            WHERE DES.COD_PATRON_DESCUENTO IN (SELECT Adt.COD_DESCULLAM
+                                                FROM CC_ABONADOS_DESC_TARIF adt
+                                                WHERE 
+                                                  adt.COD_ABONADO = #{abonado.id}
+                                                  AND adt.COD_SEC = (SELECT NVL(MAX (BAB.COD_SEC),1) FROM BI_ABONADOS BAB WHERE BAB.COD_ABONADO = ADT.COD_ABONADO)
+                                              )
+    </select>
+
+    
+     <resultMap type="AbonadosDescTarifCCDTO" id="basicDescuento">
+        <association property="abonado"     javaType="AbonadosCCDTO">
+            <result column="COD_ABONADO"    property="id"       javaType="Long" />
+            <result column="COD_SEC"        property="codSec"   javaType="Long" />
+        </association>
+
+        <association property="descuento" javaType="PatDescuLlamMKRADTO">
+            <result column="COD_DESCULLAM"              property="id"       javaType="long" />
+            <result column="TXT_PATRON_DESCUENTO"       property="name"     javaType="String" />
+        </association>
+    </resultMap>
+</mapper>
