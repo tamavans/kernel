@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.abonados.mapper.AbonadoObsCCMapper">
+
+    <insert id="save" parameterType="AbonadoObsCCDTO">
+        <selectKey keyProperty="codSec" resultType="Long" order="BEFORE">
+            (SELECT NVL(MAX (COD_SEC),0)+1 FROM CC_ABONADO_OBS WHERE COD_ABONADO = #{abonado.id})
+        </selectKey>
+        INSERT INTO CC_ABONADO_OBS (
+            COD_ABONADO,
+            COD_SEC,
+            COD_MOTIVO,
+            FEC_OPERACION,
+            TXT_OBSERVACION,
+            TXT_OPERACION
+        ) 
+        VALUES (
+            #{abonado.id},
+            (SELECT NVL(MAX (COD_SEC),0)+1 FROM CC_ABONADO_OBS WHERE COD_ABONADO = #{abonado.id}),
+            #{motivo.id},
+            #{fecOperacion, javaType=Date, jdbcType=TIMESTAMP},
+            #{txtObservacion, javaType=String,jdbcType=VARCHAR},
+            #{txtOperacion}
+        )
+    </insert>
+
+    <select id="find"  parameterType="AbonadoObsCCDTO" resultMap="basicAbonadoObs">
+         SELECT
+            A.COD_ABONADO,
+            A.COD_MOTIVO,
+            A.COD_SEC,
+            A.FEC_OPERACION,
+            A.TXT_OBSERVACION,
+            A.TXT_OPERACION,
+            M.TXT_MOTIVO
+        FROM CC_ABONADO_OBS A INNER JOIN GE_MOTIVOS_OPER M ON (A.COD_MOTIVO = M.COD_MOTIVO)
+        <where>
+            <if test="abonado != null and  abonado.id != null">
+                A.COD_ABONADO = #{abonado.id}
+            </if>
+            <if test="codSec != null">
+                <choose>
+                    <when test="codSec == 0">
+                        AND A.COD_SEC = ( SELECT MAX(S.COD_SEC) FROM CC_ABONADO_OBS S WHERE S.COD_ABONADO = A.COD_ABONADO ) 
+                    </when>
+                    <otherwise>
+                        AND A.COD_SEC = #{codSec}
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="txtOperacion != null">
+                AND A.TXT_OPERACION = #{txtOperacion}
+            </if>
+        </where> 
+            
+    </select>
+
+    
+     <resultMap type="AbonadoObsCCDTO" id="basicAbonadoObs">
+        <id column="COD_ABONADO"/>
+        <id column="COD_SEC"/>
+        
+        <result column="COD_SEC"            property="codSec"           javaType="Long" />
+        <result column="FEC_OPERACION"      property="fecOperacion"     javaType="Date" />
+        <result column="TXT_OBSERVACION"    property="txtObservacion"   javaType="String" />
+        <result column="TXT_OPERACION"      property="txtOperacion"     javaType="String" />
+        
+        <association property="abonado" javaType="AbonadosCCDTO">
+            <result column="COD_ABONADO"    property="id"               javaType="Long" />
+        </association>
+        
+        <association property="motivo" javaType="MotivosOperGEDTO">
+            <result column="COD_MOTIVO"         property="id"        javaType="Long" />
+            <result column="TXT_MOTIVO"         property="name"             javaType="String" />
+        </association>
+        
+        
+    </resultMap>
+</mapper>
