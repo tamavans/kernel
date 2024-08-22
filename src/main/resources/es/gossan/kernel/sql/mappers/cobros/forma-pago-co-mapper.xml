@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.FormaPagoCOMapper">
+
+    <insert id="save">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CO_SEQ_FORMAPAGO.nextval as id from dual
+        </selectKey>
+        INSERT INTO CO_FORMAPAGO (
+            COD_FORMAPAGO,
+            TXT_FORMAPAGO,
+            COD_N19,
+            COD_CCC_COBRO,
+            IND_FISCAL,
+            IND_SUFIJO_ENVIO,
+            TXT_PRESENTADOR,
+            TXT_DESCRIPCION_DEFECTO,
+            COD_OFICINA_N19,
+            COD_BANCO_N19,
+            IND_PAGO_COBRADO,
+            IND_PERSONA,
+            NUM_LIMITE_OPERACIONES,
+            BIC,
+            TXT_PRES_ALTER,
+            IND_FISCAL_ALTER,
+            IND_SUFIJO_ALTER,
+            IND_PERSONA_ALTER,
+            IND_VISIBLE,
+            TXT_PROPOSITO_PAGO,
+            IND_FINANCIACION,
+            IND_TIPO,
+            IND_ORDEN,
+            COD_EMPRESA,
+            TXT_PERMISO
+        ) 
+        VALUES (
+            #{id},
+            #{name},
+            #{codN19},  
+            #{codCCCCobro, javaType=String,jdbcType=VARCHAR},   
+            #{indFiscal, javaType=String,jdbcType=VARCHAR}, 
+            #{indSufijoEnvio, javaType=String,jdbcType=VARCHAR},    
+            #{txtPresentador, javaType=String,jdbcType=VARCHAR},    
+            #{txtDescripcionDefecto, javaType=String,jdbcType=VARCHAR}, 
+            #{codOficinaN19, javaType=int,jdbcType=NUMERIC},    
+            #{codBancoN19, javaType=int,jdbcType=NUMERIC},  
+            #{indPagoCobrado, javaType=int,jdbcType=NUMERIC},  
+            #{indPersona, javaType=int,jdbcType=NUMERIC},
+            #{limiteOperaciones, javaType=int,jdbcType=NUMERIC},
+            #{bic, javaType=String,jdbcType=VARCHAR},
+            #{txtPresentadorAlter, javaType=String,jdbcType=VARCHAR},
+            #{indFiscalAlter, javaType=String,jdbcType=VARCHAR},
+            #{indSufijoAlter, javaType=String,jdbcType=VARCHAR},
+            #{indPersonaAlter, javaType=int,jdbcType=NUMERIC},
+            #{indVisible, javaType=int,jdbcType=NUMERIC},
+            #{propositoPago, javaType=String,jdbcType=VARCHAR},
+            #{indFinanciacion, javaType=int,jdbcType=NUMERIC},
+            #{indTipo, javaType=int,jdbcType=NUMERIC},
+            #{indOrden, javaType=int,jdbcType=NUMERIC},
+            #{empresa.id, javaType=long,jdbcType=NUMERIC},
+            #{txtPermiso, javaType=String,jdbcType=VARCHAR}
+            )
+    </insert>
+    
+    <update id="update">
+        UPDATE CO_FORMAPAGO
+        <set>
+            TXT_FORMAPAGO           = #{name},
+            COD_N19                 = #{codN19},
+            COD_CCC_COBRO           = #{codCCCCobro, javaType=String,jdbcType=VARCHAR},
+            IND_FISCAL              = #{indFiscal, javaType=String,jdbcType=VARCHAR},
+            IND_SUFIJO_ENVIO        = #{indSufijoEnvio, javaType=String,jdbcType=VARCHAR},
+            TXT_PRESENTADOR         = #{txtPresentador, javaType=String,jdbcType=VARCHAR},
+            TXT_DESCRIPCION_DEFECTO = #{txtDescripcionDefecto, javaType=String,jdbcType=VARCHAR},
+            COD_OFICINA_N19         = #{codOficinaN19, javaType=int,jdbcType=NUMERIC},
+            COD_BANCO_N19           = #{codBancoN19, javaType=int,jdbcType=NUMERIC},
+            IND_PAGO_COBRADO        = #{indPagoCobrado, javaType=int,jdbcType=NUMERIC},
+            IND_PERSONA             = #{indPersona, javaType=int,jdbcType=NUMERIC},
+            NUM_LIMITE_OPERACIONES  = #{limiteOperaciones, javaType=int,jdbcType=NUMERIC},
+            BIC                     = #{bic, javaType=String,jdbcType=VARCHAR},
+            TXT_PRES_ALTER          = #{txtPresentadorAlter, javaType=String,jdbcType=VARCHAR},
+            IND_FISCAL_ALTER        = #{indFiscalAlter, javaType=String,jdbcType=VARCHAR},
+            IND_SUFIJO_ALTER        = #{indSufijoAlter, javaType=String,jdbcType=VARCHAR},
+            IND_PERSONA_ALTER       = #{indPersonaAlter, javaType=int,jdbcType=NUMERIC},
+            IND_VISIBLE             = #{indVisible, javaType=int,jdbcType=NUMERIC},
+            TXT_PROPOSITO_PAGO 		= #{propositoPago, javaType=String,jdbcType=VARCHAR},
+            IND_FINANCIACION 		= #{indFinanciacion, javaType=int,jdbcType=NUMERIC},
+            IND_TIPO                = #{indTipo, javaType=int,jdbcType=NUMERIC},
+            IND_ORDEN               = #{indOrden, javaType=int,jdbcType=NUMERIC},
+            COD_EMPRESA             = #{empresa.id, javaType=long,jdbcType=NUMERIC},
+            TXT_PERMISO             = #{txtPermiso, javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_FORMAPAGO = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="FormaPagoCODTO">
+        DELETE FROM CO_FORMAPAGO
+        WHERE COD_FORMAPAGO = #{id}
+    </delete>
+
+    <select id="getById" parameterType="FormaPagoCODTO" resultMap="formaPagoCOMap">
+        SELECT 
+            f.COD_FORMAPAGO,
+            f.TXT_FORMAPAGO,
+            f.COD_N19,
+            f.COD_CCC_COBRO,
+            f.IND_FISCAL,
+            f.IND_SUFIJO_ENVIO,
+            f.TXT_PRESENTADOR,
+            f.TXT_DESCRIPCION_DEFECTO,
+            f.COD_OFICINA_N19,
+            f.COD_BANCO_N19,
+            f.IND_PAGO_COBRADO,
+            f.IND_PERSONA,
+            f.NUM_LIMITE_OPERACIONES,
+            f.BIC,
+            f.TXT_PRES_ALTER,
+            f.IND_FISCAL_ALTER,
+            f.IND_SUFIJO_ALTER,
+            f.IND_PERSONA_ALTER,
+            f.IND_VISIBLE,
+            f.TXT_PROPOSITO_PAGO,
+            f.IND_FINANCIACION,
+            f.IND_TIPO,
+            f.IND_ORDEN,
+            f.TXT_PERMISO,
+            e.COD_EMPRESA EMPRESA_COD_EMPRESA,
+            e.TXT_RAZON_SOCIAL EMPRESA_TXT_RAZON_SOCIAL
+        FROM           CO_FORMAPAGO f
+             LEFT JOIN BI_EMPRESA e
+                    ON f.COD_EMPRESA = e.COD_EMPRESA
+        WHERE f.COD_FORMAPAGO = #{id}
+    </select>
+
+    <select id="getAll"  resultMap="formaPagoCOMap">
+         SELECT 
+            f.COD_FORMAPAGO,
+            f.TXT_FORMAPAGO,
+            f.COD_N19,
+            f.COD_CCC_COBRO,
+            f.IND_FISCAL,
+            f.IND_SUFIJO_ENVIO,
+            f.TXT_PRESENTADOR,
+            f.TXT_DESCRIPCION_DEFECTO,
+            f.COD_OFICINA_N19,
+            f.COD_BANCO_N19,
+            f.IND_PAGO_COBRADO,
+            f.IND_PERSONA,
+            f.NUM_LIMITE_OPERACIONES,
+            f.BIC,
+            f.TXT_PRES_ALTER,
+            f.IND_FISCAL_ALTER,
+            f.IND_SUFIJO_ALTER,
+            f.IND_PERSONA_ALTER,
+            f.IND_VISIBLE,
+            f.TXT_PROPOSITO_PAGO,
+            f.IND_FINANCIACION,
+            f.IND_TIPO,
+            f.IND_ORDEN,
+            f.TXT_PERMISO,
+            e.COD_EMPRESA EMPRESA_COD_EMPRESA,
+            e.TXT_RAZON_SOCIAL EMPRESA_TXT_RAZON_SOCIAL
+        FROM           CO_FORMAPAGO f
+             LEFT JOIN BI_EMPRESA e
+                    ON f.COD_EMPRESA = e.COD_EMPRESA
+        ORDER BY f.IND_ORDEN, f.TXT_FORMAPAGO
+    </select>
+
+    <select id="find"  parameterType="FormaPagoCODTO" resultMap="formaPagoCOMap">
+        SELECT 
+            f.COD_FORMAPAGO,
+            f.TXT_FORMAPAGO,
+            f.COD_N19,
+            f.COD_CCC_COBRO,
+            f.IND_FISCAL,
+            f.IND_SUFIJO_ENVIO,
+            f.TXT_PRESENTADOR,
+            f.TXT_DESCRIPCION_DEFECTO,
+            f.COD_OFICINA_N19,
+            f.COD_BANCO_N19,
+            f.IND_PAGO_COBRADO,
+            f.IND_PERSONA,
+            f.NUM_LIMITE_OPERACIONES,
+            f.BIC,
+            f.TXT_PRES_ALTER,
+            f.IND_FISCAL_ALTER,
+            f.IND_SUFIJO_ALTER,
+            f.IND_PERSONA_ALTER,
+            f.IND_VISIBLE,
+            f.TXT_PROPOSITO_PAGO,
+            f.IND_FINANCIACION,
+            f.IND_TIPO,
+            f.IND_ORDEN,
+            f.TXT_PERMISO,
+            e.COD_EMPRESA EMPRESA_COD_EMPRESA,
+            e.TXT_RAZON_SOCIAL EMPRESA_TXT_RAZON_SOCIAL
+        FROM           CO_FORMAPAGO f
+             LEFT JOIN BI_EMPRESA e
+                    ON f.COD_EMPRESA = e.COD_EMPRESA
+        <where>
+            <if test="name != null">
+               f.TXT_FORMAPAGO like #{name}
+            </if>
+            <if test="id != null">
+               AND f.COD_FORMAPAGO = #{id}
+            </if>
+            <if test="codN19 != null">
+               AND f.COD_N19 = #{codN19}
+            </if>
+            
+            <if test="filtroN19 != null and filtroN19">
+                AND f.COD_N19 >0
+            </if>
+            <if test="indVisible != null">
+                <choose>
+                    <when test="indVisible = 1">
+                        AND f.IND_VISIBLE = 1
+                    </when>
+                    <otherwise>
+                        AND (f.IND_VISIBLE = 0 or f.IND_VISIBLE is null )
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="indTipo != null">
+                AND f.IND_TIPO = #{indTipo}
+            </if>
+            <if test="empresa != null and empresa.id != null">
+                AND f.COD_EMPRESA = #{empresa.id}
+            </if>
+        </where>
+        ORDER BY f.IND_ORDEN, f.TXT_FORMAPAGO
+    </select>
+    
+    <select id="erasable" parameterType="FormaPagoCODTO" resultType="long">
+		SELECT COUNT (*)
+  		  FROM (
+	  		SELECT IND_FORMAPAGO FROM BI_FACTURA WHERE IND_FORMAPAGO = #{id}
+             UNION
+     		SELECT IND_FORMAPAGO FROM CC_CLIENTES WHERE IND_FORMAPAGO = #{id}
+		  )
+    </select>
+    
+    <!-- Result Maps -->
+    <resultMap id="formaPagoCOMap" type="FormaPagoCODTO">
+        <id property="id" column="COD_FORMAPAGO" />
+        <result column="COD_FORMAPAGO"              property="id"                       javaType="long" />
+        <result column="TXT_FORMAPAGO"              property="name"                     javaType="String" />
+        <result column="IND_PERSONA"                property="indPersona"               javaType="int" />
+        <result column="COD_N19"                    property="codN19"                   javaType="int" />
+        <result column="COD_CCC_COBRO"              property="codCCCCobro"              javaType="String" />
+        <result column="IND_FISCAL"                 property="indFiscal"                javaType="String" />
+        <result column="IND_SUFIJO_ENVIO"           property="indSufijoEnvio"           javaType="String" />
+        <result column="TXT_PRESENTADOR"            property="txtPresentador"           javaType="String" />
+        <result column="TXT_DESCRIPCION_DEFECTO"    property="txtDescripcionDefecto"    javaType="String" />
+        <result column="COD_OFICINA_N19"            property="codOficinaN19"            javaType="int" />
+        <result column="COD_BANCO_N19"              property="codBancoN19"              javaType="int" />
+        <result column="IND_PAGO_COBRADO"           property="indPagoCobrado"           javaType="int" />
+        <result column="IND_PERSONA"                property="indPersona"               javaType="int" />
+        <result column="NUM_LIMITE_OPERACIONES"     property="limiteOperaciones"        javaType="int" />
+        <result column="BIC"                        property="bic"                      javaType="String" />
+        <result column="TXT_PROPOSITO_PAGO"         property="propositoPago"            javaType="String" />
+        <result column="IND_FINANCIACION"    		property="indFinanciacion"        	javaType="int" />
+        
+        <result column="TXT_PRES_ALTER"             property="txtPresentadorAlter"      javaType="String" />
+        <result column="IND_FISCAL_ALTER"           property="indFiscalAlter"           javaType="String" />
+        <result column="IND_SUFIJO_ALTER"           property="indSufijoAlter"           javaType="String" />
+        <result column="IND_PERSONA_ALTER"          property="indPersonaAlter"          javaType="int" />
+        
+        <result column="IND_VISIBLE"                property="indVisible"               javaType="int" />
+        <result column="IND_TIPO"                   property="indTipo"                  javaType="int" />
+        <result column="IND_ORDEN"                  property="indOrden"                 javaType="int" />
+        
+        <result column="TXT_PERMISO"                property="txtPermiso"               javaType="String" />
+        
+        <association property="empresa" javaType="EmpresaBIDTO" columnPrefix="EMPRESA_">
+            <result column="COD_EMPRESA"     	property="id" javaType="Long" />
+            <result column="TXT_RAZON_SOCIAL" 	property="name" javaType="String" />
+        </association>
+    </resultMap>
+    
+</mapper>
