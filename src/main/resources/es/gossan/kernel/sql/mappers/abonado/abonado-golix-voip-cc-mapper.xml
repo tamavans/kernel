@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.abonados.mapper.AbonadoGolixVoipCCMapper">
+
+
+    <insert id="save" parameterType="AbonadoGolixVoipCCDTO">
+        INSERT INTO CC_ABONADO_GOLIX_VOIP (
+        	COD_ABONADO,
+			DIAL_CONTEXT,
+			SIP_DOMAIN,
+			RTP_INTERFACE,
+			MAILBOX_ACTIVE,
+			MAILBOX_PASSWORD,
+			SIP_USERNAME,
+			SIP_PASSWORD,
+			EXTERNAL_SIP_PROXY_ID
+        )
+        VALUES (
+	        #{abonado.id, 			javaType=long,		jdbcType=NUMERIC},
+	        #{dialContext, 			javaType=String,	jdbcType=VARCHAR},
+	        #{sipDomain, 			javaType=String,	jdbcType=VARCHAR},
+	        #{rtpInterface, 		javaType=String,	jdbcType=VARCHAR},
+	        #{mailboxActive, 		javaType=integer,	jdbcType=NUMERIC},
+	        #{mailboxPassword, 		javaType=String,	jdbcType=VARCHAR},
+	        #{sipUsername,			javaType=String,	jdbcType=VARCHAR},
+	        #{sipPassword,			javaType=String,	jdbcType=VARCHAR},
+	        #{externalSipProxyId,	javaType=String,	jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <update id="update" parameterType="AbonadoGolixVoipCCDTO">
+        UPDATE CC_ABONADO_GOLIX_VOIP
+        <set>
+	        DIAL_CONTEXT =				#{dialContext, 			javaType=String,	jdbcType=VARCHAR},
+	        SIP_DOMAIN =				#{sipDomain, 			javaType=String,	jdbcType=VARCHAR},
+	        RTP_INTERFACE =				#{rtpInterface, 		javaType=String,	jdbcType=VARCHAR},
+	        MAILBOX_ACTIVE =			#{mailboxActive, 		javaType=integer,	jdbcType=NUMERIC},
+	        MAILBOX_PASSWORD =			#{mailboxPassword, 		javaType=String,	jdbcType=VARCHAR},
+	        SIP_USERNAME =				#{sipUsername,			javaType=String,	jdbcType=VARCHAR},
+	        SIP_PASSWORD =				#{sipPassword,			javaType=String,	jdbcType=VARCHAR},
+	        EXTERNAL_SIP_PROXY_ID =		#{externalSipProxyId,	javaType=String,	jdbcType=VARCHAR}
+        </set>
+        WHERE COD_ABONADO = #{abonado.id}
+    </update>
+
+    <delete id="delete" parameterType="AbonadoGolixVoipCCDTO">
+        DELETE FROM CC_ABONADO_GOLIX_VOIP
+        WHERE COD_ABONADO = #{abonado.id} 
+    </delete>
+
+    <select id="getById" parameterType="AbonadoGolixVoipCCDTO" resultMap="defaultMap">
+        SELECT
+        	COD_ABONADO,
+			DIAL_CONTEXT,
+			SIP_DOMAIN,
+			RTP_INTERFACE,
+			MAILBOX_ACTIVE,
+			MAILBOX_PASSWORD,
+			SIP_USERNAME,
+			SIP_PASSWORD,
+			EXTERNAL_SIP_PROXY_ID
+        FROM CC_ABONADO_GOLIX_VOIP
+        WHERE COD_ABONADO = #{abonado.id}
+    </select>
+
+    <select id="getAll" resultMap="defaultMap">
+        SELECT
+        	COD_ABONADO,
+			DIAL_CONTEXT,
+			SIP_DOMAIN,
+			RTP_INTERFACE,
+			MAILBOX_ACTIVE,
+			MAILBOX_PASSWORD,
+			SIP_USERNAME,
+			SIP_PASSWORD,
+			EXTERNAL_SIP_PROXY_ID
+        FROM CC_ABONADO_GOLIX_VOIP
+    </select>
+
+    <select id="find" parameterType="AbonadoGolixVoipCCDTO" resultMap="defaultMap">
+        SELECT
+        	COD_ABONADO,
+			DIAL_CONTEXT,
+			SIP_DOMAIN,
+			RTP_INTERFACE,
+			MAILBOX_ACTIVE,
+			MAILBOX_PASSWORD,
+			SIP_USERNAME,
+			SIP_PASSWORD,
+			EXTERNAL_SIP_PROXY_ID
+        FROM CC_ABONADO_GOLIX_VOIP
+        <where>
+        	<if test="abonado != null and abonado.id != null">
+                AND COD_ABONADO = abonado.id
+            </if>
+        </where>
+    </select>
+
+    <resultMap type="AbonadoGolixVoipCCDTO" id="defaultMap">        
+        <result column="DIAL_CONTEXT" 				property="dialContext" 			javaType="String" />
+        <result column="SIP_DOMAIN" 				property="sipDomain" 			javaType="String" />
+        <result column="RTP_INTERFACE" 				property="rtpInterface" 		javaType="String" />
+		<result column="MAILBOX_ACTIVE" 			property="mailboxActive"		javaType="integer" />
+  		<result column="MAILBOX_PASSWORD" 			property="mailboxPassword" 		javaType="String" />
+  		<result column="SIP_USERNAME" 				property="sipUsername" 			javaType="String" />
+  		<result column="SIP_PASSWORD" 				property="sipPassword" 			javaType="String" />
+  		<result column="EXTERNAL_SIP_PROXY_ID"		property="externalSipProxyId" 	javaType="String" />
+  
+        <association property="abonado" resultMap="abonadoMap">
+        </association>
+	</resultMap>
+
+    <resultMap type="AbonadosCCDTO" id="abonadoMap">
+        <id column="COD_ABONADO" property="id" javaType="long" />
+
+        <result column="COD_ABONADO" property="id" javaType="long" />
+    </resultMap>
+</mapper>
