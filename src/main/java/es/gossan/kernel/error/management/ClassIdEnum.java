@@ -3,6 +3,7 @@ package es.gossan.kernel.error.management;
 import es.gossan.kernel.app.cc.abonados.business.AbonadosDescTarifCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVAlmacenCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVProveedorCCBusiness;
+import es.gossan.kernel.app.cc.clientes.business.ClienteAtributoCCBusiness;
 import es.gossan.kernel.app.ge.direccion.business.DireccionCCBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesSPBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesUsuariosSPBusiness;
@@ -82,10 +83,10 @@ public enum ClassIdEnum implements IClassIdEnum {
     // * Class: {@link CanceladoCOBusiness}
     // */
     // CLASS_0017("0017", CanceladoCOBusiness.class.getName()),
-    // /**
-    // * Class: {@link ClienteAtributoCCBusiness}
-    // */
-    // CLASS_0018("0018", ClienteAtributoCCBusiness.class.getName()),
+    /**
+     * Class: {@link ClienteAtributoCCBusiness}
+     */
+    CLASS_0018("0018", ClienteAtributoCCBusiness.class.getName()),
     // /**
     // * Class: {@link AbonadoAtributoCCBusiness}
     // */
