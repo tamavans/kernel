@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.data.mapper.TipoImpresionGEMapper">
+
+
+    <select id="getById" parameterType="TipoImpresionGEDTO" resultType="TipoImpresionGEDTO">
+        SELECT 
+          COD_TIPO_IMPRESION as "id",
+          DES_TIPO_IMPRESION as "name",
+          IND_ENTREGA as "indEntrega",
+          TXT_FICHERO as "txtFichero"
+        FROM GE_TIPO_IMPRESION
+        WHERE COD_TIPO_IMPRESION = #{id}
+    </select>
+
+
+    <select id="getAll" resultType="TipoImpresionGEDTO" >
+        SELECT 
+          COD_TIPO_IMPRESION as "id",
+          DES_TIPO_IMPRESION as "name",
+          IND_ENTREGA as "indEntrega",
+          TXT_FICHERO as "txtFichero"
+        FROM GE_TIPO_IMPRESION
+        ORDER BY DES_TIPO_IMPRESION
+    </select>
+
+    <select id="find" parameterType="TipoImpresionGEDTO" resultType="TipoImpresionGEDTO">
+        SELECT 
+          COD_TIPO_IMPRESION as "id",
+          DES_TIPO_IMPRESION as "name",
+          IND_ENTREGA as "indEntrega",
+          TXT_FICHERO as "txtFichero"
+        FROM GE_TIPO_IMPRESION
+        <where>
+            <if test="name != null">
+                DES_TIPO_IMPRESION like #{name}
+            </if>
+            <if test="indEntrega != null">
+                AND IND_ENTREGA = #{indEntrega}
+            </if>
+            <if test="txtFichero != null">
+                AND TXT_FICHERO like #{txtFichero}
+            </if>
+        </where>
+        ORDER BY DES_TIPO_IMPRESION
+    </select>
+
+</mapper>
