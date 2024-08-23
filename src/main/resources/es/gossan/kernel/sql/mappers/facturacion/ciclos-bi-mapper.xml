@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.CiclosBIMapper">
+
+    <insert id="save" parameterType="CiclosBIDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select BI_SEQ_CICLOS.nextval as id from dual
+        </selectKey>
+        INSERT INTO BI_CICLOS (COD_CICLO,DES_CICLO,IND_PERIODICIDAD) 
+        VALUES (#{id}, #{name}, #{periodicidad})
+    </insert>
+    
+    <update id="update" parameterType="CiclosBIDTO">
+        UPDATE BI_CICLOS
+        <set>
+             DES_CICLO = #{name}, 
+             IND_PERIODICIDAD = #{periodicidad}
+        </set>
+        WHERE COD_CICLO = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="CiclosBIDTO">
+        DELETE FROM BI_CICLOS
+        WHERE COD_CICLO = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="CiclosBIDTO" resultType="CiclosBIDTO">
+        SELECT 
+          COD_CICLO as "id",
+          DES_CICLO as "name",
+          IND_PERIODICIDAD as "periodicidad"
+        FROM BI_CICLOS
+        WHERE COD_CICLO = #{id}
+    </select>
+
+    <select id="getAll" resultType="CiclosBIDTO">
+        SELECT 
+          COD_CICLO as "id",
+          DES_CICLO as "name",
+          IND_PERIODICIDAD as "periodicidad"
+        FROM BI_CICLOS
+        ORDER BY DES_CICLO
+    </select>
+
+    <select id="find"  parameterType="CiclosBIDTO" resultType="CiclosBIDTO">
+        SELECT 
+          COD_CICLO as "id",
+          DES_CICLO as "name",
+          IND_PERIODICIDAD as "periodicidad"
+        FROM BI_CICLOS
+        <where>
+            <if test="name != null">
+               DES_CICLO like #{name}
+            </if>
+            <if test="periodicidad != null">
+                AND IND_PERIODICIDAD like #{periodicidad}
+            </if>
+        </where>
+        ORDER BY DES_CICLO
+    </select>
+    
+    <select id="validarBorrado" parameterType="CiclosBIDTO" resultType="Long">
+        SELECT count(*) 
+        FROM BI_PERIODOS 
+        WHERE cod_ciclo= #{id}
+    </select>
+
+</mapper>
