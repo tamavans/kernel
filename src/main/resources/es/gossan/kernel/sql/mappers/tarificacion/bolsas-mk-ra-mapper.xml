@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.tarificacion.mapper.BolsasMKRAMapper">
+
+    <insert id="save" parameterType="BolsasMKRADTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select RA_MK_SEQ_BOLSAS.nextval as id from dual
+        </selectKey>
+        INSERT INTO RA_MK_BOLSAS (
+            COD_BOLSA,
+            IMP_CONSUMOMINIMO,
+            NUM_MINUTOS,
+            TXT_NAME
+        ) VALUES (
+            #{id},
+            #{impConsumoMinimo, javaType=Double,jdbcType=NUMERIC},
+            #{numMinutos, javaType=long,jdbcType=NUMERIC},
+            #{name, javaType=String,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <select id="getById" parameterType="BolsasMKRADTO" resultMap="bolsasMKRAMapper">
+        SELECT 
+            COD_BOLSA,
+            IMP_CONSUMOMINIMO,
+            NUM_MINUTOS,
+            TXT_NAME
+        FROM RA_MK_BOLSAS
+        WHERE COD_BOLSA= #{id}
+    </select>
+
+    <select id="getAll" resultMap="bolsasMKRAMapper">
+        SELECT 
+            COD_BOLSA,
+            IMP_CONSUMOMINIMO,
+            NUM_MINUTOS,
+            TXT_NAME
+        FROM RA_MK_BOLSAS
+    </select>
+    
+    
+    <!-- Result Maps  -->
+    <resultMap type="BolsasMKRADTO" id="bolsasMKRAMapper">
+        <id property="id" column="COD_BOLSA" />
+        <result property="id"  column="COD_BOLSA" javaType="long"/>
+        <result property="impConsumoMinimo"  column="IMP_CONSUMOMINIMO" javaType="Double"/>
+        <result property="numMinutos"  column="NUM_MINUTOS" javaType="long"/>
+        <result property="name"  column="TXT_NAME" javaType="String"/>
+    </resultMap>
+    
+</mapper>
