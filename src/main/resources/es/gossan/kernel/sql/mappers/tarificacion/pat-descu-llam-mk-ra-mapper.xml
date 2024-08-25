@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.tarificacion.mapper.PatDescuLlamMKRAMapper">
+
+
+    <insert id="save" parameterType="PatDescuLlamMKRADTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select RA_MK_SEQ_PATDESCULLAM.nextval as id from dual
+        </selectKey>
+        INSERT INTO RA_MK_PATDESCULLAM (
+            COD_PATRON_DESCUENTO,
+            COD_PLANTARIF,
+            TXT_PATRON_DESCUENTO,
+            IMP_PRECIO,
+            IND_VISIBLE
+        ) VALUES (
+            #{id},
+            #{planTarifario.codPlantarif},
+            #{name},
+            #{impPrecio, javaType=double,jdbcType=NUMERIC},
+            #{indVisible, javaType=integer,jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <update id="update" parameterType="PatDescuLlamMKRADTO">
+        UPDATE RA_MK_PATDESCULLAM
+        <set>
+            COD_PLANTARIF = #{planTarifario.codPlantarif},
+            TXT_PATRON_DESCUENTO = #{name},
+            IMP_PRECIO = #{impPrecio, javaType=double,jdbcType=NUMERIC},
+            IND_VISIBLE = #{indVisible, javaType=integer,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_PATRON_DESCUENTO = #{id}
+    </update>
+    
+    <update id="updateSubnivel" parameterType="ClienteCCDTO">
+        UPDATE CC_CLIENTES c 
+        <set>
+            COD_TIPCLIENTE = #{codTipcliente}
+        </set>
+        WHERE COD_CLIENTE = #{codClienteP} 
+            AND c.COD_SEC = ( SELECT MAX (subC.COD_SEC)
+                                    FROM CC_CLIENTES subC
+                                    WHERE subC.COD_CLIENTE = c.COD_CLIENTE
+                                )
+    </update>
+
+    <select id="getById" parameterType="PatDescuLlamMKRADTO" resultMap="basicDatDescullam">
+        SELECT 
+            COD_PATRON_DESCUENTO
+            COD_PLANTARIF
+            TXT_PATRON_DESCUENTO,
+            IMP_PRECIO,
+            IND_VISIBLE
+        FROM RA_MK_PATDESCULLAM des
+                INNER JOIN RA_PLANTARIF pt ON (des.COD_PLANTARIF = pt.COD_PLANTARIF)
+        WHERE des.COD_PATRON_DESCUENTO = #{id}
+    </select>
+
+    <select id="getAll" resultMap="basicDatDescullam">
+        SELECT 
+            des.COD_PLANTARIF,
+            des.COD_PATRON_DESCUENTO,
+            des.TXT_PATRON_DESCUENTO,
+            pt.DES_PLANTARIF,
+            des.IMP_PRECIO,
+            des.IND_VISIBLE
+        FROM RA_MK_PATDESCULLAM des
+                INNER JOIN RA_PLANTARIF pt ON (des.COD_PLANTARIF = pt.COD_PLANTARIF)
+        ORDER BY des.TXT_PATRON_DESCUENTO
+    </select>
+
+    <select id="find"  parameterType="PatDescuLlamMKRADTO"  resultMap="basicDatDescullam">
+        SELECT 
+            des.COD_PLANTARIF,
+            des.COD_PATRON_DESCUENTO,
+            des.TXT_PATRON_DESCUENTO,
+            pt.DES_PLANTARIF,
+            des.IMP_PRECIO,
+            des.IND_VISIBLE
+        FROM RA_MK_PATDESCULLAM des
+                INNER JOIN RA_PLANTARIF pt ON (des.COD_PLANTARIF = pt.COD_PLANTARIF)
+        <where>
+            <if test="name != null">
+               des.TXT_PATRON_DESCUENTO like #{name}
+            </if>
+            <if test="planTarifario != null and planTarifario.codPlantarif != null">
+               AND des.COD_PLANTARIF = #{planTarifario.codPlantarif}
+            </if>
+            <if test="indVisible != null">
+               AND des.IND_VISIBLE = #{indVisible}
+            </if>
+        </where>
+        ORDER BY  des.TXT_PATRON_DESCUENTO
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="PatDescuLlamMKRADTO" id="basicDatDescullam">
+        <id property="id" column="COD_PATRON_DESCUENTO" />
+        <id property="id" column="COD_PLANTARIF" />
+        
+        <result property="id"  column="COD_PATRON_DESCUENTO" javaType="long"/>
+        <result property="name"  column="TXT_PATRON_DESCUENTO" javaType="String"/>
+        <result property="impPrecio"  column="IMP_PRECIO" javaType="Double"/>
+        <result property="indVisible"  column="IND_VISIBLE" javaType="Integer"/>
+
+        <association property="planTarifario" javaType="PlanTarifRADTO">
+            <id property="codPlantarif" column="COD_PLANTARIF" />
+            <result property="codPlantarif"  column="COD_PLANTARIF" javaType="String"/>
+            <result property="name"  column="DES_PLANTARIF" javaType="String"/>
+        </association>
+    </resultMap>
+    
+</mapper>
