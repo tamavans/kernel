@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.tarificacion.mapper.DescuLlamadaMKRAMapper">
+
+    <insert id="save" parameterType="DescuLlamadaMKRADTO">
+        INSERT INTO RA_MK_DESCULLAMADA (
+            COD_BOLSA,
+            COD_FRANHORASOC,
+            COD_PATRON_DESCUENTO,
+            COD_PLANTARIF,
+            COD_TIPLLAMADA,
+            FEC_DESDE,
+            FEC_HASTA,
+            IMP_DESCUENTO,
+            IMP_ESTABLECIMIENTO,
+            NUM_PREFIJO,
+            TIP_VALOR,
+            TXT_DESCUENTO
+        ) VALUES (
+            #{bolsa.id, javaType=long, jdbcType=NUMERIC},
+            #{franjaHoraria.id},
+            #{patronDescuento.id},
+            #{patronDescuento.planTarifario.codPlantarif},
+            #{tipoLlamada.id},
+            #{fecDesde},
+            #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            #{impDescuento},
+            #{impEstablecimiento, javaType=Double, jdbcType=NUMERIC},
+            #{numPrefijo},
+            #{tipValor.id},
+            #{name}
+        )
+    </insert>
+
+    <delete id="delete" parameterType="DescuLlamadaMKRADTO">
+        DELETE FROM RA_MK_DESCULLAMADA
+        WHERE 
+               COD_PATRON_DESCUENTO = #{patronDescuento.id}
+               AND COD_PLANTARIF = #{patronDescuento.planTarifario.codPlantarif}
+    </delete>
+        
+    <select id="getAll" resultMap="descullamadaMKMapper">
+        SELECT 
+            des.COD_BOLSA,
+            des.COD_FRANHORASOC,
+            des.COD_PATRON_DESCUENTO,
+            des.COD_PLANTARIF,
+            des.COD_TIPLLAMADA,
+            des.FEC_DESDE,
+            des.FEC_HASTA,
+            des.IMP_DESCUENTO,
+            des.IMP_ESTABLECIMIENTO,
+            des.NUM_PREFIJO,
+            des.TIP_VALOR,
+            des.TXT_DESCUENTO,
+            tip.DES_TIPLLAMADA,
+            h.DES_FRANHORASOC,
+            b.IMP_CONSUMOMINIMO,
+            b.NUM_MINUTOS,
+            b.TXT_NAME,
+            tval.TXT_VALUE,
+            tval.IND_BOLSA
+        FROM RA_MK_DESCULLAMADA des 
+                INNER JOIN RA_TIPLLAMADA tip ON (tip.COD_TIPLLAMADA = des.COD_TIPLLAMADA)
+                INNER JOIN RA_MK_TIP_VALOR tval ON (tval.COD_TIP_VALOR = des.TIP_VALOR)
+                LEFT JOIN RA_DESFRANHORASOC h ON (h.COD_FRANHORASOC = des.COD_FRANHORASOC)
+                LEFT JOIN RA_MK_BOLSAS b ON (des.COD_BOLSA = b.COD_BOLSA)
+    </select>
+    
+    <select id="find" resultMap="descullamadaMKMapper">
+        SELECT 
+            des.COD_BOLSA,
+            des.COD_FRANHORASOC,
+            des.COD_PATRON_DESCUENTO,
+            des.COD_PLANTARIF, 
+            des.COD_TIPLLAMADA,
+            des.FEC_DESDE,
+            des.FEC_HASTA,
+            des.IMP_DESCUENTO,
+            des.IMP_ESTABLECIMIENTO,
+            des.NUM_PREFIJO,
+            des.TIP_VALOR,
+            des.TXT_DESCUENTO,
+            tip.DES_TIPLLAMADA,
+            h.DES_FRANHORASOC,
+            b.IMP_CONSUMOMINIMO,
+            b.NUM_MINUTOS,
+            b.TXT_NAME,
+            tval.TXT_VALUE,
+            tval.IND_BOLSA
+        FROM RA_MK_DESCULLAMADA des 
+                INNER JOIN RA_TIPLLAMADA tip ON (tip.COD_TIPLLAMADA = des.COD_TIPLLAMADA)
+                INNER JOIN RA_MK_TIP_VALOR tval ON (tval.COD_TIP_VALOR = des.TIP_VALOR)
+                LEFT JOIN RA_DESFRANHORASOC h ON (h.COD_FRANHORASOC = des.COD_FRANHORASOC)
+                LEFT JOIN RA_MK_BOLSAS b ON (des.COD_BOLSA = b.COD_BOLSA)
+        <where>
+            <if test="patronDescuento != null and patronDescuento.id != null">
+               COD_PATRON_DESCUENTO = #{patronDescuento.id}
+            </if>
+            
+            <if test="patronDescuento != null and patronDescuento.planTarifario != null and  patronDescuento.planTarifario.codPlantarif != null">
+               AND COD_PLANTARIF = #{patronDescuento.planTarifario.codPlantarif}
+            </if>
+            
+        </where>
+    </select>
+    
+    <select id="obtenerPrefijos" resultType="String">
+        SELECT DISTINCT(cod_tarifa)
+        FROM ra_asig_importes
+        ORDER BY cod_tarifa ASC
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="DescuLlamadaMKRADTO" id="descullamadaMKMapper">
+        <id column="COD_PLANTARIF" />
+        <id column="COD_PATRON_DESCUENTO" />
+        <id column="COD_FRANHORASOC" />
+        <id column="COD_TIPLLAMADA" />
+        <id column="FEC_DESDE" />
+        <id column="NUM_PREFIJO" />
+        
+        <result property="fecDesde"                 column="FEC_DESDE"              javaType="Date"/>
+        <result property="fecHasta"                 column="FEC_HASTA"              javaType="Date"/>
+        <result property="impDescuento"             column="IMP_DESCUENTO"          javaType="Double"/>
+        <result property="impEstablecimiento"       column="IMP_ESTABLECIMIENTO"    javaType="Double"/>
+        <result property="numPrefijo"               column="NUM_PREFIJO"            javaType="String"/>
+        <result property="name"                     column="TXT_DESCUENTO"          javaType="String"/>
+
+        <association property="tipValor" javaType="TipValorMKRADTO">
+            <result property="id"                   column="TIP_VALOR"              javaType="Long"/>
+            <result property="name"                 column="TXT_VALUE"              javaType="String"/>
+            <result property="indBolsa"                 column="IND_BOLSA"              javaType="Integer"/>
+        </association>
+
+        <association property="bolsa" javaType="BolsasMKRADTO">
+            <result property="id"                   column="COD_BOLSA"              javaType="Long"/>
+            <result property="impConsumoMinimo"     column="IMP_CONSUMOMINIMO"      javaType="Double"/>
+            <result property="numMinutos"           column="NUM_MINUTOS"            javaType="Long"/>
+            <result property="name"                 column="TXT_NAME"               javaType="String"/>
+        </association>
+
+        <association property="franjaHoraria" javaType="DesFranHorAsocRADTO">
+            <result property="id"       column="COD_FRANHORASOC"      javaType="Long"/>
+            <result property="name"     column="DES_FRANHORASOC"      javaType="String"/>
+        </association>
+
+        <association property="patronDescuento" javaType="PatDescuLlamMKRADTO">
+            <result property="id"       column="COD_PATRON_DESCUENTO"      javaType="Long"/>
+            
+            <association property="planTarifario" javaType="PlanTarifRADTO">
+                <result property="codPlantarif"       column="COD_PLANTARIF"      javaType="String"/>
+            </association>
+        </association>
+        
+        <association property="tipoLlamada" javaType="TipLlamadaRADTO">
+            <result property="id"       column="COD_TIPLLAMADA"      javaType="Long"/>
+            <result property="name"     column="DES_TIPLLAMADA"      javaType="String"/>
+        </association>
+    </resultMap>
+    
+</mapper>
