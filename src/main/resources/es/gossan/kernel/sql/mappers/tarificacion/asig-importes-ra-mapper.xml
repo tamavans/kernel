@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.tarificacion.mapper.AsigImportesRAMapper">
+
+    <update id="update" parameterType="AsigImportesRADTO">
+        UPDATE RA_ASIG_IMPORTES
+        <set>
+             IMP_FRACCION = #{impFraccion}
+        </set>
+        WHERE 
+             cod_plantarif= #{plantarif.codPlantarif}
+             AND cod_producto = #{producto.id}
+             AND cod_tipllamada = #{tipollamada.id}
+             AND cod_tarifa = #{tarifa.codTarifa}
+             AND cod_franhorasoc= #{franHorariaAsociada.id}
+             AND cod_francons= #{consumo.codFranCons}
+             AND COD_TIP_IMPORTE= #{codTipImporte}
+             AND COD_VIGENCIA= #{codVigencia}
+    </update>
+
+<!--  PK - - Plan, TipLlamada, FranjaHoraria, codTarifa, consumo, vigencia,tipImporte, codProducto -->
+    <select id="find" parameterType="AsigImportesRADTO" resultMap="basicAsigImportMapper">
+        SELECT 
+          imp.COD_PRODUCTO,
+          imp.COD_PLANTARIF,
+          imp.COD_TIPLLAMADA,
+          imp.COD_FRANHORASOC,
+          imp.COD_TARIFA,
+          imp.COD_FRANCONS,
+          imp.COD_VIGENCIA,
+          imp.IMP_FRACCION,
+          imp.COD_TIP_IMPORTE,
+          imp.COD_FRACCION_TARIFA,
+          imp.NUM_PORCENT_VENTA,
+          tl.des_tipllamada,
+          fh.DES_FRANHORASOC
+        FROM RA_ASIG_IMPORTES imp 
+              LEFT JOIN ra_tipllamada tl on (tl.COD_TIPLLAMADA = imp.COD_TIPLLAMADA)
+              LEFT JOIN ra_desfranhorasoc fh on (fh.COD_FRANHORASOC = imp.COD_FRANHORASOC)
+        <where>
+                imp.cod_vigencia = (
+                                    SELECT MAX(subimp.cod_vigencia) 
+                                    FROM RA_ASIG_IMPORTES subimp 
+                                    WHERE subimp.cod_plantarif= imp.cod_plantarif 
+                                        and subimp.cod_producto = imp.cod_producto 
+                                        and subimp.cod_tipllamada = imp.cod_tipllamada
+                                        and subimp.cod_tarifa = imp.cod_tarifa
+                                        and subimp.cod_franhorasoc= imp.cod_franhorasoc
+                                        and subimp.cod_francons=imp.cod_francons
+                                        and subimp.COD_TIP_IMPORTE=imp.COD_TIP_IMPORTE
+                                  )
+               <if test="plantarif != null and plantarif.codPlantarif != null">
+                    and imp.cod_plantarif = #{plantarif.codPlantarif}
+               </if>
+        </where>  
+        ORDER BY COD_PRODUCTO,des_tipllamada,COD_TARIFA,DES_FRANHORASOC,COD_FRANCONS
+    </select>
+    
+    
+    <select id="findExportar"  parameterType="AsigImportesRADTO" resultMap="basicAsigImportMapper">
+        SELECT 
+            A.COD_FRACCION_TARIFA,
+            A.COD_FRANCONS,
+            A.COD_FRANHORASOC,
+            A.COD_PLANTARIF,
+            A.COD_PRODUCTO,
+            A.COD_TARIFA,
+            A.COD_TIP_IMPORTE,
+            A.COD_TIPLLAMADA,
+            A.COD_VIGENCIA,
+            A.IMP_FRACCION,
+            A.IMP_FRACCION2,
+            A.NUM_PORCENT_VENTA,
+            B.DES_FRANHORASOC
+        FROM RA_ASIG_IMPORTES A INNER JOIN
+                RA_DESFRANHORASOC B ON (A.COD_FRANHORASOC = B.COD_FRANHORASOC)
+        WHERE 
+        A.COD_PLANTARIF       = #{plantarif.codPlantarif}
+        AND A.COD_TIP_IMPORTE   = #{codTipImporte}
+
+        <if test="filtrarTipoLlamada">
+            AND COD_TIPLLAMADA !=3
+            AND COD_TIPLLAMADA !=6
+        </if>
+        
+        AND A.COD_VIGENCIA      =
+          (SELECT MAX(E.COD_VIGENCIA)
+          FROM RA_ASIG_IMPORTES E
+          WHERE E.COD_PLANTARIF = A.COD_PLANTARIF
+          AND E.COD_TARIFA      =A.COD_TARIFA
+          AND E.COD_TIP_IMPORTE =A.COD_TIP_IMPORTE
+          AND E.COD_TIPLLAMADA  = A.COD_TIPLLAMADA
+          AND E.COD_FRANHORASOC = A.COD_FRANHORASOC
+          AND E.COD_FRANCONS    = A.COD_FRANCONS
+          )
+        ORDER BY A.COD_TIPLLAMADA
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="AsigImportesRADTO" id="basicAsigImportMapper">
+        <id column="COD_TARIFA" />
+        <id column="COD_PLANTARIF" />
+        <id column="COD_PRODUCTO" />
+        <id column="COD_TIPLLAMADA" />
+        <id column="COD_FRANHORASOC" />
+        <id column="COD_FRANCONS" />
+        
+        <result property="codFraccionTarifa"    column="COD_FRACCION_TARIFA"    javaType="Long" />
+        <result property="codTipImporte"        column="COD_TIP_IMPORTE"        javaType="Long" />
+        <result property="codVigencia"          column="COD_VIGENCIA"           javaType="Integer" />
+        <result property="impFraccion"          column="IMP_FRACCION"           javaType="Double" />
+        <result property="impFraccion2"         column="IMP_FRACCION2"          javaType="Double" />
+        <result property="numPorcentVenta"      column="NUM_PORCENT_VENTA"      javaType="Double" />
+
+        <association property="tarifa" javaType="ClasTariOperRADTO">
+            <id property="codTarifa" column="COD_TARIFA" />
+            <result  column="COD_TARIFA"        property="codTarifa"            javaType="String" />
+            <result  column="des_tarifa"  property="name"     javaType="String" />
+        </association>
+        
+        <association property="plantarif" javaType="PlanTarifRADTO">
+            <id property="codPlantarif" column="COD_PLANTARIF" />
+            <result  column="COD_PLANTARIF"     property="codPlantarif"         javaType="String" />
+            <result  column="des_plantarif"  property="name"     javaType="String" />
+        </association>
+        
+        <association property="producto" javaType="ProductoGEDTO">
+            <id property="id" column="COD_PRODUCTO" />
+            <result  column="COD_PRODUCTO"      property="id"                   javaType="long" />
+        </association>
+        
+        <association property="tipollamada" javaType="TipLlamadaRADTO">
+            <id property="id" column="COD_TIPLLAMADA" />
+            <result  column="COD_TIPLLAMADA"  property="id"       javaType="Long" />
+            <result  column="des_tipllamada"  property="name"     javaType="String" />
+        </association>
+        
+        <association property="franHorariaAsociada" javaType="DesFranHorAsocRADTO">
+            <id property="id" column="COD_FRANHORASOC" />
+            <result  column="COD_FRANHORASOC"  property="id"       javaType="long" />
+            <result  column="DES_FRANHORASOC"  property="name"     javaType="String" />
+        </association>
+        
+        <association property="consumo" javaType="FranConsumoRADTO">
+            <id property="codFranCons" column="COD_FRANCONS" />
+            <result  column="COD_FRANCONS"       property="codFranCons"       javaType="String" />
+            <result  column="des_francons"      property="name"     javaType="String" />
+        </association>
+    </resultMap>
+</mapper>
