@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.be.app.ra.tarificacion.mapper.VigenciaImportesRAMapper">
+
+    <select id="findExportar"  parameterType="VigenciaImportesRADTO" resultType="Date">
+        SELECT FEC_VIGENCIA
+        FROM RA_VIGENCIAIMPORTES
+        WHERE 
+            COD_PRODUCTO = 2
+            AND COD_PLANTARIF  = #{codPlanTarif}
+            AND COD_TIPLLAMADA = #{codTipLlamada}
+            AND COD_VIGENCIA   = #{codVigencia}
+            AND ROWNUM = 1
+    </select>
+    
+</mapper>
