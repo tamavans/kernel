@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.tarificacion.mapper.RedondeoRAMapper">
+    
+    
+    <insert id="save" parameterType="RedondeoRADTO">
+        INSERT INTO RA_REDONDEO (
+            COD_PRODUCTO,
+            COD_PLANTARIF,
+            COD_TIPLLAMADA,
+            COD_VIGENCIA,
+            COD_TIPREDONDEO,
+            IMP_ESTABLECIMIENTO,
+            COD_SEGUNDO,
+            COD_TIP_IMPORTE,
+            COD_TARIFA,
+            COD_NRN ) 
+        VALUES (#{producto.id},
+                #{plantarif.codPlantarif},
+                #{tipoLlamada.id},
+                #{codVigencia},
+                #{tipRedondeo},
+                #{impEstablecimiento},
+                #{segundo.id},
+                #{tipoImporte},
+                #{tarifa.codTarifa, javaType=String, jdbcType=VARCHAR},
+                #{codNRN, javaType=long, jdbcType=NUMERIC}
+               )
+    </insert>
+    
+    <update id="update" parameterType="RedondeoRADTO">
+        UPDATE RA_REDONDEO r 
+        <set>
+             IMP_ESTABLECIMIENTO = #{impEstablecimiento}
+        </set>
+        WHERE 
+                COD_PLANTARIF = #{plantarif.codPlantarif}
+                and COD_TIPLLAMADA = #{tipoLlamada.id}
+                and COD_PRODUCTO = #{producto.id}
+                and COD_TARIFA = #{tarifa.codTarifa, javaType=String, jdbcType=VARCHAR}
+                AND COD_VIGENCIA = (SELECT MAX (sr.COD_VIGENCIA) 
+                                FROM RA_REDONDEO sr 
+                                WHERE sr.COD_PLANTARIF =r.COD_PLANTARIF
+                                      AND sr.COD_TIPLLAMADA = r.COD_TIPLLAMADA
+                                      AND sr.COD_PRODUCTO = r.COD_PRODUCTO
+                                      AND sr.COD_TARIFA = r.COD_TARIFA)
+                and COD_TIP_IMPORTE = #{tipoImporte}
+    </update>
+    
+    <select id="find"  parameterType="RedondeoRADTO" resultMap="redondeoMapper">
+        SELECT
+            COD_PRODUCTO,
+            COD_PLANTARIF,
+            COD_TIPLLAMADA,
+            COD_VIGENCIA,
+            COD_TIPREDONDEO,
+            IMP_ESTABLECIMIENTO,
+            COD_SEGUNDO,
+            COD_TIP_IMPORTE,
+            COD_TARIFA,
+            COD_NRN 
+        FROM RA_REDONDEO r
+        <where>
+            COD_VIGENCIA = (SELECT MAX (sr.COD_VIGENCIA) 
+                                FROM RA_REDONDEO sr 
+                                WHERE sr.COD_PLANTARIF =r.COD_PLANTARIF
+                                      AND sr.COD_TIPLLAMADA = r.COD_TIPLLAMADA
+                                      AND sr.COD_PRODUCTO = r.COD_PRODUCTO
+                                        <if test="tarifa != null and tarifa.codTarifa != null">
+                                            and COD_TARIFA = #{tarifa.codTarifa}
+                                        </if>
+                                        <if test="tarifa == null or tarifa.codTarifa == null">
+                                            and COD_TARIFA is null
+                                        </if>
+                                      )
+            <if test="plantarif != null">
+                AND COD_PLANTARIF = #{plantarif.codPlantarif}
+            </if>
+            <if test="tipoLlamada != null and  tipoLlamada.id!= null">
+                and COD_TIPLLAMADA = #{tipoLlamada.id}
+            </if>
+            <if test="producto != null and producto.id != null">
+                and COD_PRODUCTO = #{producto.id}
+            </if>
+            <if test="tarifa != null and tarifa.codTarifa != null">
+                and COD_TARIFA = #{tarifa.codTarifa}
+            </if>
+            <if test="tarifa == null or tarifa.codTarifa == null">
+                and COD_TARIFA is null
+            </if>
+        </where>
+    </select>
+
+    <resultMap id="redondeoMapper" type="RedondeoRADTO">
+        <id column="COD_PRODUCTO"   />
+        <id column="COD_PLANTARIF"  />
+        <id column="COD_TIPLLAMADA" />
+        
+        <result column="COD_VIGENCIA"           property="codVigencia"          javaType="Integer"/>
+        <result column="COD_TIPREDONDEO"        property="tipRedondeo"          javaType="String"/>
+        <result column="IMP_ESTABLECIMIENTO"    property="impEstablecimiento"   javaType="Double"/>
+        <result column="COD_TIP_IMPORTE"        property="tipoImporte"          javaType="Integer"/>
+        <result column="COD_NRN"                property="codNRN"               javaType="Long"/>
+        
+        <association property="producto" javaType="ProductoGEDTO">
+            <id column="COD_PRODUCTO" property="id" />
+            <result column="COD_PRODUCTO" property="id" javaType="Long" />
+        </association>
+        
+        <association property="plantarif" javaType="PlanTarifRADTO">
+            <id column="COD_PLANTARIF" property="codPlantarif" />
+            <result column="COD_PLANTARIF" property="codPlantarif"      javaType="String"/>
+        </association>
+        
+        <association property="tipoLlamada" javaType="TipLlamadaRADTO">
+            <id column="COD_TIPLLAMADA" property="id" />
+            <result column="COD_TIPLLAMADA" property="id" javaType="Long" />
+        </association>
+        
+        <association property="tarifa" javaType="ClasTariOperRADTO">
+            <id property="codTarifa" column="COD_TARIFA" />
+            <result  column="COD_TARIFA"        property="codTarifa"            javaType="String" />
+        </association>
+        
+        <association property="segundo" javaType="FracSegundoRADTO">
+            <id column="COD_SEGUNDO" property="id" />
+            <result column="COD_SEGUNDO" property="id" javaType="Long" />
+        </association>
+    </resultMap>
+</mapper>
