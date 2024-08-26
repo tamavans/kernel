@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.data.mapper.MotivosOperGEMapper">
+
+	<insert id="save" parameterType="MotivosOperGEDTO">
+		<selectKey keyProperty="id" resultType="Long" order="BEFORE">
+			SELECT GE_SEQ_MOTIVOS_OPER.nextval AS ID FROM DUAL
+		</selectKey>
+		INSERT INTO GE_MOTIVOS_OPER (
+		    COD_MOTIVO,
+		    COD_OPERACION,
+		    TXT_MOTIVO,
+		    IND_VISIBLE
+		) VALUES (
+		    #{id,			javaType=Long,		jdbcType=NUMERIC},
+		    #{codOperacion,	javaType=Long,		jdbcType=NUMERIC},
+		    #{name,			javaType=String,	jdbcType=VARCHAR},
+		    #{indVisible,	javaType=Integer,	jdbcType=NUMERIC}
+		)
+	</insert>
+
+	<update id="update" parameterType="MotivosOperGEDTO">
+		UPDATE GE_MOTIVOS_OPER
+		<set>
+			COD_OPERACION =	#{codOperacion,	javaType=Long,		jdbcType=NUMERIC},
+			TXT_MOTIVO =	#{name,			javaType=String,	jdbcType=VARCHAR},
+			IND_VISIBLE =	#{indVisible,	javaType=Integer,	jdbcType=NUMERIC}
+		</set>
+		WHERE COD_MOTIVO = #{id}
+	</update>
+
+	<select id="getById" parameterType="MotivosOperGEDTO" resultMap="mapMotivoOper">
+		SELECT COD_MOTIVO",
+		       COD_OPERACION",
+		       TXT_MOTIVO,
+		       IND_VISIBLE
+		  FROM GE_MOTIVOS_OPER
+		 WHERE COD_MOTIVO = #{id}
+	</select>
+
+	<select id="getAll" resultMap="mapMotivoOper">
+		  SELECT COD_MOTIVO,
+		         COD_OPERACION,
+		         TXT_MOTIVO,
+		         IND_VISIBLE
+		    FROM GE_MOTIVOS_OPER
+		ORDER BY TXT_MOTIVO
+	</select>
+
+	<select id="find" parameterType="MotivosOperGEDTO" resultMap="mapMotivoOper">
+		  SELECT COD_MOTIVO,
+		         COD_OPERACION,
+		         TXT_MOTIVO,
+		         IND_VISIBLE
+		    FROM GE_MOTIVOS_OPER
+		<where>
+			<if test="codOperacion != null">
+				AND COD_OPERACION = #{codOperacion}
+			</if>
+			<if test="name != null">
+				AND TXT_MOTIVO LIKE #{name}
+			</if>
+			<if test="indVisible != null">
+				AND IND_VISIBLE = #{indVisible}
+			</if>
+		</where>
+		ORDER BY TXT_MOTIVO
+	</select>
+	
+	<delete id="delete" parameterType="MotivosOperGEDTO">
+		DELETE FROM GE_MOTIVOS_OPER
+		 WHERE COD_MOTIVO = #{id}
+	</delete>
+	
+	<select id="exists" parameterType="MotivosOperGEDTO" resultType="long">
+		SELECT count(*)
+		  FROM GE_MOTIVOS_OPER 
+		 WHERE UPPER(TXT_MOTIVO) = UPPER(#{name})
+		   AND COD_OPERACION = #{codOperacion}
+		<if test="id != null">
+			<![CDATA[
+				AND COD_MOTIVO <> #{id}
+			]]>
+		</if>
+	</select>
+	
+	<select id="erasable" parameterType="FormaPagoCODTO" resultType="long">
+		SELECT COUNT (*)
+		  FROM (
+		        SELECT COD_ABONADO FROM CC_ABONADO_OBS WHERE COD_MOTIVO = #{id}
+		        UNION
+		        SELECT COD_ABONADO FROM CC_ABONADO_SERVICIO WHERE COD_MOTIVO_OPER = #{id}
+		)
+	</select>
+	
+	<resultMap type="MotivosOperGEDTO" id="mapMotivoOper">
+		<id column="COD_MOTIVO" />
+		
+		<result column="COD_MOTIVO"			property="id"				javaType="Long" />
+		<result column="COD_OPERACION"		property="codOperacion"		javaType="Long" />
+		<result column="TXT_MOTIVO"			property="name"				javaType="String" />
+		<result column="IND_VISIBLE"		property="indVisible"		javaType="Integer" />
+	</resultMap>
+</mapper>
