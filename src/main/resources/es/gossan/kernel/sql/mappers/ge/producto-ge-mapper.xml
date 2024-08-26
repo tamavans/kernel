@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.data.mapper.ProductoGEMapper">
+
+    <insert id="save" parameterType="ProductoGEDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select GE_SEQ_PRODUCTO.nextval as id from dual
+        </selectKey>
+        INSERT INTO GE_PRODUCTO (COD_PRODUCTO,DES_PRODUCTO) 
+        VALUES (#{id},#{name})
+    </insert>
+
+    <update id="update" parameterType="ProductoGEDTO">
+        UPDATE GE_PRODUCTO
+        <set>
+             DES_PRODUCTO = #{name}, 
+        </set>
+        WHERE COD_PRODUCTO = #{id}
+    </update>
+
+    <delete id="delete" parameterType="ProductoGEDTO">
+        DELETE FROM GE_PRODUCTO
+        WHERE COD_PRODUCTO = #{id}
+    </delete>
+    
+
+    <select id="getById" parameterType="ProductoGEDTO" resultType="ProductoGEDTO">
+        SELECT 
+          COD_PRODUCTO as "id",
+            DES_PRODUCTO as "name"
+        FROM GE_PRODUCTO
+        WHERE COD_PRODUCTO = #{id}
+    </select>
+
+
+    <select id="getAll" resultType="ProductoGEDTO" >
+        SELECT 
+          COD_PRODUCTO as "id",
+            DES_PRODUCTO as "name"
+        FROM GE_PRODUCTO
+        ORDER BY DES_PRODUCTO
+    </select>
+
+    <select id="find" parameterType="ProductoGEDTO" resultType="ProductoGEDTO">
+        SELECT 
+          COD_PRODUCTO as "id",
+            DES_PRODUCTO as "name"
+        FROM GE_PRODUCTO
+        <where>
+            <if test="name != null">
+                DES_PRODUCTO like #{name}
+            </if>
+        </where>
+        ORDER BY DES_PRODUCTO
+    </select>
+    
+    
+    <select id="existenProductosNombre" parameterType="ProductoGEDTO" resultType="Long">
+        SELECT count(1)
+          FROM GE_PRODUCTO 
+        WHERE 
+            DES_PRODUCTO like #{name}
+            <if test="id != null">
+                <![CDATA[
+                    AND COD_PRODUCTO <> #{id}
+                ]]>
+            </if>
+    </select>
+    
+    <select id="existenProductosServicios" parameterType="ProductoGEDTO" resultType="Long">
+        SELECT count(1)
+          FROM MK_SERVICIOS 
+        WHERE COD_PRODUCTO = #{id}
+    </select>
+    
+    <select id="existenProductosPaquetes" parameterType="ProductoGEDTO" resultType="Long">
+        SELECT count(1)
+          FROM MK_PAQUETES 
+        WHERE COD_PRODUCTO = #{id}
+    </select>
+    
+    <select id="existenProductosPlanTarif" parameterType="ProductoGEDTO" resultType="Long">
+        SELECT count(1)
+          FROM RA_PLANTARIF 
+        WHERE COD_PRODUCTO = #{id}
+    </select>
+     
+    <select id="existenProductosConcepto" parameterType="ProductoGEDTO" resultType="Long">
+        SELECT count(1)
+          FROM BI_CONCEPTOS 
+        WHERE COD_PRODUCTO = #{id}
+    </select>
+    
+
+</mapper>
