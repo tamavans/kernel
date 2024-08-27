@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.abonados.mapper.AbonadoAtributoCCMapper">
+
+    <insert id="save" parameterType="AbonadoAtributoCCDTO">
+        INSERT INTO CC_ABONADO_ATRIBUTO (
+            COD_ABONADO,
+            COD_ATRIBUTO,
+            COD_SEC,
+            TXT_VALOR,
+            FEC_VALOR,
+            NOM_USUARORA,
+            FEC_SISTEMA,
+            COD_PASS_TOKEN
+        ) 
+        VALUES (
+            #{abonado.id},
+            #{atributo.id},
+            #{id},
+            #{value, javaType=String, jdbcType=VARCHAR},
+            #{fecValor, javaType=Date, jdbcType=TIMESTAMP},
+            #{username, javaType=String, jdbcType=VARCHAR},
+            #{fecSistema, javaType=Date, jdbcType=TIMESTAMP},
+        	#{codPassTokenSave, javaType=long,jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <update id="update" parameterType="AbonadoAtributoCCDTO">
+        UPDATE CC_ABONADO_ATRIBUTO
+        <set>
+            TXT_VALOR = #{value, javaType=String, jdbcType=VARCHAR},
+            FEC_VALOR = #{fecValor, javaType=Date, jdbcType=TIMESTAMP},
+            NOM_USUARORA = #{username, javaType=String, jdbcType=VARCHAR},
+            FEC_SISTEMA = #{fecSistema, javaType=Date, jdbcType=TIMESTAMP},
+            COD_PASS_TOKEN = #{codPassTokenSave, javaType=long,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_ABONADO = #{abonado.id}
+            AND COD_ATRIBUTO = #{atributo.id}
+            AND COD_SEC = #{id}
+    </update>
+
+    <delete id="delete" parameterType="AbonadoAtributoCCDTO">
+        DELETE FROM CC_ABONADO_ATRIBUTO 
+        WHERE COD_ABONADO = #{abonado.id} 
+            AND COD_ATRIBUTO = #{atributo.id} 
+    </delete>
+    
+    <delete id="deleteAllByAttrib" parameterType="AbonadoAtributoCCDTO">
+        DELETE FROM CC_ABONADO_ATRIBUTO
+        WHERE COD_ABONADO = #{abonado.id}
+            AND COD_ATRIBUTO = #{atributo.id}
+    </delete>
+
+    <select id="getById" parameterType="AbonadoAtributoCCDTO" resultMap="abonadoAtributoMap">
+        SELECT 
+            c.COD_ABONADO,
+            c.COD_ATRIBUTO,
+            c.COD_SEC,
+            c.TXT_VALOR,
+            c.FEC_VALOR,
+            c.FEC_SISTEMA,
+            c.NOM_USUARORA,
+        	c.COD_PASS_TOKEN,
+            a.TXT_ATRIBUTO,
+            a.IND_HISTORICO,
+            a.IND_TIPO_CAMPO,
+            a.IND_TIPO,
+            a.IND_LECTURA,
+            a.TXT_VALORES,
+            a.IND_ZONA
+        FROM CC_ABONADO_ATRIBUTO c
+             INNER JOIN CC_ATRIBUTOS a ON (c.COD_ATRIBUTO = a.COD_ATRIBUTO)
+        WHERE c.COD_ABONADO = #{abonado.id}
+            AND c.COD_ATRIBUTO = #{atributo.id}
+            <if test="id != null">
+                AND c.COD_SEC = #{id}
+            </if>
+            <if test="id == null" >
+                AND c.COD_SEC = ( SELECT MAX(S.COD_SEC) FROM CC_ABONADO_ATRIBUTO S WHERE C.COD_ABONADO = S.COD_ABONADO AND C.COD_ATRIBUTO = S.COD_ATRIBUTO)
+            </if>
+            
+    </select>
+
+    <select id="getAll" resultType="AbonadoAtributoCCDTO" resultMap="abonadoAtributoMap">
+        SELECT 
+            c.COD_ABONADO,
+            c.COD_ATRIBUTO,
+            c.COD_SEC,
+            c.TXT_VALOR,
+            c.FEC_VALOR,
+            c.FEC_SISTEMA,
+            c.NOM_USUARORA,
+        	c.COD_PASS_TOKEN,
+            a.TXT_ATRIBUTO,
+            a.IND_HISTORICO,
+            a.IND_TIPO_CAMPO,
+            a.IND_TIPO,
+            a.IND_VISIBLE, 
+            a.IND_OBLIGATORIO,
+            a.IND_LECTURA,
+            a.TXT_VALORES,
+            a.IND_ZONA
+        FROM CC_ABONADO_ATRIBUTO c
+             INNER JOIN CC_ATRIBUTOS a ON (c.COD_ATRIBUTO = a.COD_ATRIBUTO)
+        ORDER BY c.COD_ABONADO, a.TXT_ATRIBUTO
+    </select>
+
+    <select id="find"  parameterType="AbonadoAtributoCCDTO" resultMap="abonadoAtributoMap">
+        SELECT 
+            c.COD_ABONADO,
+            c.COD_ATRIBUTO,
+            c.COD_SEC,
+            c.TXT_VALOR,
+            c.FEC_VALOR,
+            c.FEC_SISTEMA,
+            c.NOM_USUARORA,
+        	c.COD_PASS_TOKEN,
+            a.TXT_ATRIBUTO,
+            a.IND_HISTORICO,
+            a.IND_TIPO_CAMPO,
+            a.IND_TIPO,
+            a.IND_VISIBLE, 
+            a.IND_OBLIGATORIO,
+            a.IND_LECTURA,
+            a.TXT_VALORES,
+            a.IND_ZONA
+        FROM CC_ABONADO_ATRIBUTO c
+             INNER JOIN CC_ATRIBUTOS a ON (c.COD_ATRIBUTO = a.COD_ATRIBUTO)
+        <where>
+            <if test="value != null">
+               c.TXT_VALOR like #{value}
+            </if>
+            <if test="abonado != null and abonado.id != null">
+               AND c.COD_ABONADO = #{abonado.id}
+            </if>
+            <if test="atributo != null and atributo.id != null">
+               AND c.COD_ATRIBUTO = #{atributo.id}
+            </if>
+        </where>
+    </select>
+
+    <select id="obtenerAtributosAbonado"  parameterType="AbonadoAtributoCCDTO" resultMap="abonadoAtributoMap">
+       SELECT 
+            c.COD_ABONADO,
+            c.COD_ATRIBUTO,
+            c.COD_SEC,
+            c.TXT_VALOR,
+            c.FEC_VALOR,
+            c.FEC_SISTEMA,
+            c.NOM_USUARORA,
+        	c.COD_PASS_TOKEN,
+            a.TXT_ATRIBUTO,
+            a.IND_HISTORICO,
+            a.IND_TIPO,
+            a.IND_TIPO_CAMPO,
+            a.IND_VISIBLE, 
+            a.IND_OBLIGATORIO,
+            a.IND_LECTURA,
+            a.TXT_VALORES,
+            a.IND_ZONA
+        FROM CC_ABONADO_ATRIBUTO c
+            INNER JOIN CC_ATRIBUTOS a ON (c.COD_ATRIBUTO = a.COD_ATRIBUTO)
+        WHERE c.COD_ABONADO = #{abonado.id} 
+                        and c.COD_SEC = ( SELECT MAX(subAb.COD_SEC)
+                                          FROM  CC_ABONADO_ATRIBUTO subAb
+                                          WHERE subAb.COD_ATRIBUTO = c.COD_ATRIBUTO
+                                                          AND subAb.COD_ABONADO = c.COD_ABONADO)
+        ORDER BY a.TXT_ATRIBUTO
+    </select>
+    
+    
+    <select id="exists" parameterType="AbonadoAtributoCCDTO" resultType="long">
+        SELECT  NVL(MAX(COD_SEC),-1) as SEC_INTERNA
+        FROM CC_ABONADO_ATRIBUTO c
+        WHERE c.COD_ABONADO = #{abonado.id}
+            AND c.COD_ATRIBUTO = #{atributo.id}
+    </select>
+    
+    <select id="obtenerHistoricoAtributosAbonado"  parameterType="AbonadoAtributoCCDTO" resultMap="abonadoAtributoMap">
+       SELECT 
+            c.COD_ABONADO,
+            c.COD_ATRIBUTO,
+            c.COD_SEC,
+            c.TXT_VALOR,
+            c.FEC_VALOR,
+            c.FEC_SISTEMA,
+            c.NOM_USUARORA,
+        	c.COD_PASS_TOKEN,
+            a.TXT_ATRIBUTO,
+            a.IND_HISTORICO,
+            a.IND_TIPO,
+            a.IND_TIPO_CAMPO,
+            a.IND_VISIBLE, 
+            a.IND_OBLIGATORIO,
+            a.IND_LECTURA,
+            a.TXT_VALORES,
+            a.IND_ZONA
+        FROM CC_ABONADO_ATRIBUTO c
+            INNER JOIN CC_ATRIBUTOS a ON (c.COD_ATRIBUTO = a.COD_ATRIBUTO)
+        WHERE c.COD_ABONADO = #{abonado.id} 
+                AND c.COD_ATRIBUTO = #{atributo.id}
+                        
+    </select>
+    
+    
+    <select id="obtenerContratosPortabilidadesMasMovil" parameterType="AbonadoAtributoCCDTO" resultMap="abonadoAtributoMap">
+	    select cod_abonado, txt_valor from cc_abonado_atributo c 
+	        where  c.cod_abonado in (select cod_abonado 
+	                from cc_abonado_atributo where cod_atributo = #{atributo.id} and txt_valor ='1' and cod_sec =1)
+	        and c.cod_atributo = #{id}
+	        and c.cod_sec = 1
+    </select>
+    
+    <resultMap type="AbonadoAtributoCCDTO" id="abonadoAtributoMap">
+        <id column="COD_SEC" />
+        <id column="COD_ABONADO" />
+        <id column="COD_ATRIBUTO" />
+        
+        <result column="COD_SEC" property="id" javaType="long" />
+        <result column="TXT_VALOR" property="value" javaType="String" />
+        <result column="FEC_VALOR" property="fecValor" javaType="Date" />
+        <result column="FEC_SISTEMA" property="fecSistema" javaType="Date" />
+        <result column="NOM_USUARORA" property="username" javaType="String" />
+        <result column="COD_PASS_TOKEN"		property="codPassToken"		javaType="Long" />
+        
+        <association property="abonado" javaType="AbonadosCCDTO">
+            <result column="COD_ABONADO" property="id" javaType="long" />
+        </association>
+        <association property="atributo" javaType="AtributosDTO">
+            <result column="COD_ATRIBUTO"       property="id"               javaType="long" />
+            <result column="TXT_ATRIBUTO"       property="name"             javaType="String" />
+            <result column="IND_HISTORICO"      property="historico"        javaType="int" />
+            <result column="IND_TIPO"           property="tipo"             javaType="int" />
+            <result column="IND_TIPO_CAMPO"     property="indTipoCampo"     javaType="int" />
+            <result column="IND_VISIBLE"        property="indVisible"       javaType="int" />
+            <result column="IND_OBLIGATORIO"    property="indObligatorio"   javaType="int" />
+            <result column="IND_LECTURA"        property="indLectura"       javaType="int" />
+            <result column="IND_ZONA"        	property="indZona"       	javaType="int" />
+            <result column="TXT_VALORES"        property="txtValores"       javaType="String" />
+        </association>
+    </resultMap>
+    
+</mapper>
