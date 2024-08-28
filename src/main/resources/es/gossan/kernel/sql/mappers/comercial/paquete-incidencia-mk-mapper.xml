@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.PaqueteIncidenciaMKMapper">
+
+
+    <insert id="save" parameterType="PaqueteIncidenciaMKDTO">
+        INSERT INTO MK_PAQUETE_INCIDENCIA (
+            COD_PAQUETE,
+            COD_ESTADO,
+            COD_TRABAJO,
+            COD_PRIORIDAD,
+            COD_RESULTADO,
+            COD_TIPO,
+            TXT_ASIGNACIONES,
+            IND_ACCION 
+        ) VALUES (
+            #{id, javaType=Long, jdbcType=NUMERIC},
+            #{codEstado, javaType=Long, jdbcType=NUMERIC},
+            #{codTrabajo, javaType=Long, jdbcType=NUMERIC},
+            #{codPrioridad, javaType=Long, jdbcType=NUMERIC},
+            #{codResultado, javaType=Long, jdbcType=NUMERIC},
+            #{codTipo, javaType=Long, jdbcType=NUMERIC},
+            #{asignaciones, javaType=String,jdbcType=VARCHAR},
+            #{indAccion, javaType=Integer, jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <update id="update" parameterType="PaqueteIncidenciaMKDTO">
+         UPDATE MK_PAQUETE_INCIDENCIA
+        <set>
+            COD_ESTADO          = #{codEstado, javaType=Long, jdbcType=NUMERIC},
+            COD_TRABAJO         = #{codTrabajo, javaType=Long, jdbcType=NUMERIC},
+            COD_PRIORIDAD       = #{codPrioridad, javaType=Long, jdbcType=NUMERIC},
+            COD_RESULTADO       = #{codResultado, javaType=Long, jdbcType=NUMERIC},
+            COD_TIPO            = #{codTipo, javaType=Long, jdbcType=NUMERIC},
+            TXT_ASIGNACIONES    = #{asignaciones, javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_PAQUETE = #{id} 
+                AND IND_ACCION  = #{indAccion} 
+    </update>
+    
+    <delete id="delete" parameterType="PaqueteIncidenciaMKDTO">
+        DELETE FROM MK_PAQUETE_INCIDENCIA
+        WHERE 
+            COD_ESTADO              = #{codEstado, javaType=Long, jdbcType=NUMERIC}
+            AND COD_TRABAJO         = #{codTrabajo, javaType=Long, jdbcType=NUMERIC}
+            AND COD_PRIORIDAD       = #{codPrioridad, javaType=Long, jdbcType=NUMERIC}
+            AND COD_TIPO            = #{codTipo, javaType=Long, jdbcType=NUMERIC}
+            
+            <choose>
+                    <when test="id != null">
+                        AND COD_PAQUETE= #{id}
+                    </when>
+                    <otherwise>
+                        AND COD_PAQUETE is null
+                    </otherwise>
+            </choose>
+            
+            <choose>
+                    <when test="codResultado != null">
+                        AND COD_RESULTADO = #{codResultado}
+                    </when>
+                    <otherwise>
+                        AND COD_RESULTADO is null
+                    </otherwise>
+            </choose>
+            
+            <choose>
+                    <when test="indAccion != null">
+                        AND IND_ACCION  = #{indAccion}
+                    </when>
+                    <otherwise>
+                        AND IND_ACCION is null
+                    </otherwise>
+            </choose>
+    </delete>
+
+    <select id="getById" parameterType="PaqueteIncidenciaMKDTO"  resultMap="simpleMap">
+        SELECT 
+            COD_PAQUETE,
+            COD_ESTADO,
+            COD_TRABAJO,
+            COD_PRIORIDAD,
+            COD_RESULTADO,
+            COD_TIPO,
+            TXT_ASIGNACIONES,
+            IND_ACCION 
+        FROM MK_PAQUETE_INCIDENCIA
+        WHERE COD_PAQUETE = #{id} 
+                AND IND_ACCION  = #{indAccion}
+    </select>
+
+    <select id="find" parameterType="PaqueteIncidenciaMKDTO" resultMap="simpleMap">
+        SELECT 
+            COD_PAQUETE,
+            COD_ESTADO,
+            COD_TRABAJO,
+            COD_PRIORIDAD,
+            COD_RESULTADO,
+            COD_TIPO,
+            TXT_ASIGNACIONES,
+            IND_ACCION 
+        FROM MK_PAQUETE_INCIDENCIA
+        WHERE COD_PAQUETE = #{id}
+        <if test="indAccion != null">
+                AND IND_ACCION  = #{indAccion}
+        </if>
+    </select>
+
+    <select id="getAll" resultMap="simpleMap">
+        SELECT 
+            COD_PAQUETE,
+            COD_ESTADO,
+            COD_TRABAJO,
+            COD_PRIORIDAD,
+            COD_RESULTADO,
+            COD_TIPO,
+            TXT_ASIGNACIONES,
+            IND_ACCION 
+        FROM MK_PAQUETE_INCIDENCIA
+    </select>
+
+    
+    <!-- Result Maps -->
+    <resultMap id="simpleMap" type="PaqueteIncidenciaMKDTO">
+        <id column="COD_PAQUETE" />
+        <id column="IND_ACCION" />
+        <result column="COD_PAQUETE"        property="id"               javaType="long" />
+        <result column="COD_ESTADO"         property="codEstado"        javaType="long" />
+        <result column="COD_TRABAJO"        property="codTrabajo"       javaType="long" />
+        <result column="COD_PRIORIDAD"      property="codPrioridad"     javaType="long" />
+        <result column="COD_RESULTADO"      property="codResultado"     javaType="long" />
+        <result column="COD_TIPO"           property="codTipo"          javaType="long" />
+        <result column="IND_ACCION"         property="indAccion"        javaType="Integer" />
+        <result column="TXT_ASIGNACIONES"   property="asignaciones"     javaType="String" />
+    </resultMap>
+    
+
+</mapper>
