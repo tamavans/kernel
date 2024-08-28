@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.ServicioGolixPRMapper">
+
+    <insert id="save" parameterType="ServicioGolixPRDTO">
+        INSERT INTO PR_SERVICIO_GOLIX (
+  			COD_SERVICIO,
+  			TEMPLATE,
+			VOIP,
+			IPTV,
+			CATV,
+			CUSTOM1,
+			CUSTOM2,
+			CUSTOM3
+        ) VALUES (
+            #{servicio.id},
+            #{template,	javaType=String, 	jdbcType=NUMERIC},
+            #{voip, 	javaType=int,		jdbcType=NUMERIC},
+            #{iptv, 	javaType=int,		jdbcType=NUMERIC},
+            #{catv, 	javaType=int, 		jdbcType=NUMERIC},
+            #{custom1,	javaType=int,		jdbcType=NUMERIC},
+            #{custom2,	javaType=int,		jdbcType=NUMERIC},
+            #{custom3,	javaType=int,		jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <update id="update" parameterType="ServicioGolixPRDTO">
+        UPDATE PR_SERVICIO_GOLIX
+        <set>
+            TEMPLATE =	#{template,	javaType=String, 	jdbcType=NUMERIC},
+            VOIP =		#{voip, 	javaType=int,		jdbcType=NUMERIC},
+			IPTV =		#{iptv, 	javaType=int,		jdbcType=NUMERIC},
+			CATV =		#{catv, 	javaType=int, 		jdbcType=NUMERIC},
+			CUSTOM1 =	#{custom1,	javaType=int,		jdbcType=NUMERIC},
+			CUSTOM2 =	#{custom2,	javaType=int,		jdbcType=NUMERIC},
+			CUSTOM3 =	#{custom3,	javaType=int,		jdbcType=NUMERIC}
+        </set>
+        WHERE COD_SERVICIO = #{servicio.id}
+    </update>
+    
+    <select id="getById" parameterType="ServicioGolixPRDTO" resultMap="mapServicioGolixPR">
+        SELECT 
+            PS.COD_SERVICIO,
+            PS.TEMPLATE,
+            PS.VOIP,
+			PS.IPTV,
+			PS.CATV,
+			PS.CUSTOM1,
+			PS.CUSTOM2,
+			PS.CUSTOM3,
+            S.TXT_SERVICIO
+        FROM PR_SERVICIO_GOLIX PS
+             INNER JOIN MK_SERVICIOS S ON PS.COD_SERVICIO = S.COD_SERVICIO
+        WHERE PS.COD_SERVICIO = #{servicio.id}
+    </select>
+
+    <select id="getAll" resultMap="mapServicioGolixPR">
+        SELECT 
+            PS.COD_SERVICIO,
+            PS.TEMPLATE,
+            PS.VOIP,
+			PS.IPTV,
+			PS.CATV,
+			PS.CUSTOM1,
+			PS.CUSTOM2,
+			PS.CUSTOM3,
+            S.TXT_SERVICIO
+        FROM PR_SERVICIO_GOLIX PS
+             INNER JOIN MK_SERVICIOS S ON PS.COD_SERVICIO = S.COD_SERVICIO
+    </select>
+
+    <select id="find" parameterType="ServicioGolixPRDTO" resultMap="mapServicioGolixPR">
+        SELECT 
+            PS.COD_SERVICIO,
+            PS.TEMPLATE,
+            PS.VOIP,
+			PS.IPTV,
+			PS.CATV,
+			PS.CUSTOM1,
+			PS.CUSTOM2,
+			PS.CUSTOM3,
+            S.TXT_SERVICIO
+        FROM PR_SERVICIO_GOLIX PS
+             INNER JOIN MK_SERVICIOS S ON PS.COD_SERVICIO = S.COD_SERVICIO
+        <where>
+            <if test="servicio != null and servicio.id != null">
+                AND PS.COD_SERVICIO = #{servicio.id}
+            </if>
+			<if test="template != null">
+                AND PS.TEMPLATE LIKE #{template}
+            </if>
+            <if test="voip != null">
+                AND PS.VOIP = #{voip}
+            </if>
+            <if test="iptv != null">
+                AND PS.IPTV = #{iptv}
+            </if>
+            <if test="catv != null">
+                AND PS.CATV = #{catv}
+            </if>
+            <if test="custom1 != null">
+                AND PS.CUSTOM1 = #{custom1}
+            </if>
+            <if test="custom2 != null">
+                AND PS.CUSTOM2 = #{custom2}
+            </if>
+            <if test="custom3 != null">
+                AND PS.CUSTOM3 = #{custom3}
+            </if>
+        </where>
+    </select>
+    
+    <delete id="delete" parameterType="ServicioGolixPRDTO">
+        DELETE FROM PR_SERVICIO_GOLIX
+		<where>
+            <if test="servicio != null and servicio.id != null">
+                AND COD_SERVICIO = #{servicio.id}
+            </if>
+        </where>
+    </delete>
+    
+    <!-- Result Maps -->
+    <resultMap id="mapServicioGolixPR" type="ServicioGolixPRDTO">
+        <id column="COD_SERVICIO" />
+        
+        <result column="TEMPLATE"	property="template" javaType="String" />
+        <result column="VOIP"		property="voip" 	javaType="int" />
+        <result column="IPTV"		property="iptv" 	javaType="int" />
+        <result column="CATV"		property="catv" 	javaType="int" />
+        <result column="CUSTOM1"	property="custom1"	javaType="int" />
+        <result column="CUSTOM2"	property="custom2"	javaType="int" />
+        <result column="CUSTOM3"	property="custom3"	javaType="int" />
+
+        <association property="servicio" javaType="ServiciosMKDTO">
+            <id property="id" column="COD_SERVICIO" />
+            <result column="COD_SERVICIO"	property="id"	javaType="long" />
+            <result column="TXT_SERVICIO"	property="name"	javaType="String" />
+        </association>
+    </resultMap>
+</mapper>
