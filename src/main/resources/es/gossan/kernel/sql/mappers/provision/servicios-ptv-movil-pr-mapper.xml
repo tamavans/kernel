@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.ServicioPTVMovilPRMapper">
+    <select id="getAll" resultType="ServicioPTVMovilPRDTO"  resultMap="mapProvision">
+        SELECT
+            COD_SERVICIO,
+            ID_PTV,
+            IND_TIPO
+        FROM PR_SERVICIO_PTV_MOVIL
+    </select>
+    
+    <select id="find" parameterType="ServicioPTVMovilPRDTO" resultMap="mapProvision">
+        SELECT
+            COD_SERVICIO,
+            ID_PTV,
+            IND_TIPO
+        FROM PR_SERVICIO_PTV_MOVIL
+        <where>
+            <if test="codServicio != null">
+                AND COD_SERVICIO = #{codServicio}
+            </if>
+            <if test="idPTV != null">
+                AND ID_PTV LIKE #{idPTV}
+            </if>
+            <if test="indTipo != null">
+                AND IND_TIPO = #{indTipo}
+            </if>
+        </where>
+        ORDER BY COD_SERVICIO, ID_PTV, IND_TIPO
+    </select>
+    
+    <delete id="delete" parameterType="ServicioPTVMovilPRDTO">
+        DELETE FROM PR_SERVICIO_PTV_MOVIL
+        WHERE COD_SERVICIO = #{codServicio}
+          AND ID_PTV LIKE #{idPTV}
+          AND IND_TIPO = #{indTipo}
+    </delete>
+    
+    <insert id="save" parameterType="ServicioPTVMovilPRDTO">
+        INSERT INTO PR_SERVICIO_PTV_MOVIL (
+            COD_SERVICIO,
+            ID_PTV,
+            IND_TIPO
+        ) VALUES (
+        	#{codServicio},
+			#{idPTV},
+			#{indTipo}
+        )
+    </insert>
+    
+    <!-- Result Maps  -->
+    <resultMap type="ServicioPTVMovilPRDTO" id="mapProvision">
+        <id column="COD_SERVICIO" />
+        <id column="ID_PTV" />
+        <id column="IND_TIPO" />
+                                                                                
+        <result column="COD_SERVICIO"          property="codServicio"                   javaType="Long" />
+        <result column="ID_PTV"                property="idPTV"                         javaType="String" />
+        <result column="IND_TIPO"              property="indTipo"                       javaType="Integer" />
+	</resultMap>
+</mapper>
