@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.PaqueteDominioMKMapper">
+
+    <insert id="save" parameterType="PaqueteDominioMKDTO">        
+        INSERT INTO MK_PAQUETE_DOMINIO (
+            COD_PAQUETE,
+			COD_EMPRESA
+        ) VALUES (
+            #{paquete.id},
+            #{dominio}
+        )
+    </insert>
+    
+    <select id="getAll" resultMap="mapPaqueteDominioMK">
+    	SELECT 
+			COD_PAQUETE,
+			COD_EMPRESA
+		FROM MK_PAQUETE_DOMINIO
+    </select>
+    
+    <select id="find" parameterType="PaqueteDominioMKDTO" resultMap="mapPaqueteDominioMK">
+		SELECT 
+			COD_PAQUETE,
+			COD_EMPRESA
+		FROM MK_PAQUETE_DOMINIO
+        <where>
+            <if test="paquete != null and paquete.id != null">
+                COD_PAQUETE = #{paquete.id}
+            </if>
+            <if test="dominio != null">
+                AND COD_EMPRESA = #{dominio}
+            </if>
+        </where>
+    </select>
+
+	<select id="getById" parameterType="PaqueteDominioMKDTO" resultMap="mapPaqueteDominioMK">
+        SELECT 
+			COD_PAQUETE,
+			COD_EMPRESA
+		FROM MK_PAQUETE_DOMINIO
+        WHERE COD_PAQUETE = #{paquete.id}
+          AND COD_EMPRESA = #{dominio}
+    </select>
+
+	<delete id="delete" parameterType="PaqueteDominioMKDTO">
+		DELETE FROM MK_PAQUETE_DOMINIO
+		<where>
+			<if test="paquete != null and paquete.id != null">
+				COD_PAQUETE = #{paquete.id}
+			</if>
+			<if test="dominio != null">
+		  		AND COD_EMPRESA = #{dominio}
+		  	</if>
+		</where>
+    </delete>
+
+    <!-- Result Maps -->
+    <resultMap id="mapPaqueteDominioMK" type="PaqueteDominioMKDTO">
+        <id column="COD_PAQUETE" />
+        <id column="COD_EMPRESA" />
+        
+        <result column="COD_EMPRESA"                property="dominio"		javaType="Long"/>
+          
+        <association property="paquete" javaType="PaquetesMKDTO">
+            <id property="id" column="COD_PAQUETE" />
+            
+            <result column="COD_PAQUETE"			property="id"			javaType="long" />
+        </association>
+    </resultMap>
+</mapper>

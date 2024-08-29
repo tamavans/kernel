@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.RegCuadranteDescuentoMKMapper">
+
+   <insert id="save" parameterType="RegCuadranteDescuentoMKDTO">
+        INSERT INTO MK_REG_CUADRANTE_DESCUENTO (
+            COD_CUADRANTE,
+            COD_LINEA,
+            IMP_DESCUENTO,
+            IND_TIPO_DESCUENTO,
+            NUM_DESDE,
+            NUM_HASTA
+        ) VALUES (
+            #{cuadrante.id},
+            #{codLinea},
+            #{impDescuento},
+            #{indTipoDescuento},
+            #{numDesde, javaType=Double, jdbcType=NUMERIC},
+            #{numHasta, javaType=Double, jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <update id="update" parameterType="RegCuadranteDescuentoMKDTO">
+        UPDATE MK_REG_CUADRANTE_DESCUENTO
+        <set>
+            IMP_DESCUENTO           = #{impDescuento},
+            IND_TIPO_DESCUENTO      = #{indTipoDescuento},
+            NUM_DESDE               = #{numDesde, javaType=Double, jdbcType=NUMERIC},
+            NUM_HASTA               = #{numHasta, javaType=Double, jdbcType=NUMERIC}
+        </set>
+        WHERE COD_CUADRANTE = #{cuadrante.id}
+                AND COD_LINEA = #{codLinea}
+    </update>
+    
+    <select id="find" parameterType="RegCuadranteDescuentoMKDTO" resultMap="mapRegCuadranteDescuentoMK">
+       SELECT 
+            reg.COD_CUADRANTE,
+            reg.COD_LINEA,
+            reg.IMP_DESCUENTO,
+            reg.IND_TIPO_DESCUENTO,
+            reg.NUM_DESDE,
+            reg.NUM_HASTA
+        FROM MK_REG_CUADRANTE_DESCUENTO reg
+        <where>
+            <if test="cuadrante != null and cuadrante.id != null">
+               reg.COD_CUADRANTE = #{cuadrante.id}
+            </if>
+            <if test="codLinea != null">
+                AND  reg.COD_LINEA = #{codLinea}
+            </if>
+        </where>
+    </select>
+    
+    
+    <resultMap id="mapRegCuadranteDescuentoMK" type="RegCuadranteDescuentoMKDTO">
+        <result column="COD_LINEA"              property="codLinea"                 javaType="Long"/>
+        <result column="IMP_DESCUENTO"          property="impDescuento"             javaType="Double"/>
+        <result column="IND_TIPO_DESCUENTO"     property="indTipoDescuento"         javaType="String"/>
+        <result column="NUM_DESDE"              property="numDesde"                 javaType="Double"/>
+        <result column="NUM_HASTA"              property="numHasta"                 javaType="Double"/>
+                
+        <association property="cuadrante" javaType="CuadrantesDescuentoMKDTO">
+            <result column="COD_CUADRANTE"         property="id" javaType="long" />
+        </association>
+    </resultMap>
+    
+</mapper>
