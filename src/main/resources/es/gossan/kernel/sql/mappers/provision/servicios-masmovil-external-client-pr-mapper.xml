@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.ServicioMasmovilExternalClientPRMapper">
+    <select id="getAll" resultType="ServicioMasmovilExternalClientPRDTO"  resultMap="mapProvision">
+        SELECT
+            COD_PAQUETE,
+            COD_SERVICIO,
+            PACKAGE_ID,
+            PACKAGE_TYPE
+        FROM PR_SERVICIO_MASMOVIL_EC
+    </select>
+    
+    <select id="find" parameterType="ServicioMasmovilExternalClientPRDTO" resultMap="mapProvision">
+        SELECT
+            COD_PAQUETE,
+            COD_SERVICIO,
+            PACKAGE_ID,
+            PACKAGE_TYPE
+        FROM PR_SERVICIO_MASMOVIL_EC
+        <where>
+            <if test="codPaquete != null">
+                AND COD_PAQUETE = #{codPaquete}
+            </if>
+            <if test="codServicio != null">
+                AND COD_SERVICIO LIKE #{codServicio}
+            </if>
+            <if test="packageId != null">
+                AND PACKAGE_ID = #{packageId}
+            </if>
+            <if test="intPackageType != null">
+                AND PACKAGE_TYPE = #{intPackageType}
+            </if>
+        </where>
+        ORDER BY COD_PAQUETE, COD_SERVICIO, PACKAGE_ID
+    </select>
+    
+    <delete id="delete" parameterType="ServicioMasmovilExternalClientPRDTO">
+        DELETE FROM PR_SERVICIO_MASMOVIL_EC
+        WHERE COD_PAQUETE = #{codPaquete}
+          AND COD_SERVICIO LIKE #{codServicio}
+          AND PACKAGE_ID = #{packageId}
+    </delete>
+    
+    <insert id="save" parameterType="ServicioMasmovilExternalClientPRDTO">
+        INSERT INTO PR_SERVICIO_MASMOVIL_EC (
+            COD_PAQUETE,
+            COD_SERVICIO,
+            PACKAGE_ID,
+            PACKAGE_TYPE
+        ) VALUES (
+        	#{codPaquete},
+			#{codServicio},
+			#{packageId},
+			#{intPackageType}
+        )
+    </insert>
+    
+    <!-- Result Maps  -->
+    <resultMap type="ServicioMasmovilExternalClientPRDTO" id="mapProvision">
+    	<id     column="COD_PAQUETE" />
+        <id     column="COD_SERVICIO" />
+        <id     column="PACKAGE_ID" />
+                                                                                
+        <result column="COD_PAQUETE"           property="codPaquete"                    javaType="Long" />
+        <result column="COD_SERVICIO"          property="codServicio"                   javaType="Long" />
+        <result column="PACKAGE_ID"            property="packageId"                     javaType="String" />
+        <result column="PACKAGE_TYPE"          property="intPackageType"                javaType="Integer" />
+    </resultMap>
+</mapper>
