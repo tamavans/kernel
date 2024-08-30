@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.CtasPagosCOMapper">
+
+
+    <insert id="save" parameterType="CtasPagosCODTO">
+        INSERT INTO CO_CTAS_PAGOS (
+            COD_CTA_PAGO,
+            TXT_CUENTA
+            ) 
+        VALUES (
+            #{id},
+            #{name}
+            )
+    </insert>
+    
+    <update id="update" parameterType="CtasPagosCODTO">
+        UPDATE CO_CTAS_PAGOS
+        <set>
+            TXT_CUENTA=#{name, javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_CTA_PAGO=#{id}
+    </update>
+    
+    
+    <select id="getById" parameterType="CtasPagosCODTO" resultMap="cuentasPagosMapper">
+        SELECT 
+            COD_CTA_PAGO,
+            TXT_CUENTA
+        FROM CO_CTAS_PAGOS
+        where
+            COD_CTA_PAGO = #{id}
+            
+    </select>
+    
+    
+    <select id="getAll" parameterType="CtasPagosCODTO" resultMap="cuentasPagosMapper">
+        SELECT 
+            COD_CTA_PAGO,
+            TXT_CUENTA
+        FROM CO_CTAS_PAGOS 
+        ORDER BY TXT_CUENTA
+    </select>
+    
+    <select id="find" parameterType="CtasPagosCODTO" resultMap="cuentasPagosMapper">
+        SELECT 
+            COD_CTA_PAGO,
+            TXT_CUENTA
+        FROM CO_CTAS_PAGOS 
+        <where>
+            <if test="name != null">
+                TXT_CUENTA = #{name}
+            </if>
+        </where>
+         ORDER BY TXT_CUENTA
+    </select>
+    
+    <resultMap id="cuentasPagosMapper"  type="CtasPagosCODTO">
+        <id column="COD_CTA_PAGO"               property="id" javaType="long"/>
+        <result column="COD_CTA_PAGO"           property="id" javaType="Long" />
+        <result column="TXT_CUENTA"             property="name" javaType="String" />
+    </resultMap>
+</mapper>
