@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.MotivosDevCOMapper">
+
+
+    <select id="getAll" resultMap="motivosMapperDev">
+        SELECT 
+            COD_MOTIVO_DEV,
+            COD_SEPA,
+            TXT_DESCRIPCION
+        FROM CO_MOTIVOS_DEV
+    </select>
+    
+    <resultMap id="motivosMapperDev" type="MotivosDevCODTO">
+        <id column="COD_MOTIVO_DEV" />
+        <result column="COD_MOTIVO_DEV" property="id" javaType="long" />
+        <result column="TXT_DESCRIPCION" property="name" javaType="String" />
+    </resultMap>
+
+</mapper>
