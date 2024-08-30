@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.PaqueteAgrupacionesMKMapper">
+
+
+    <insert id="save" parameterType="PaqueteAgrupacionesMKDTO">
+        INSERT INTO MK_PAQUETE_AGRUPACIONES (
+            COD_AGRUPACION,
+            COD_PAQUETE
+        ) VALUES (
+            #{agrupacion.id},
+            #{paquete.id}
+        )
+    </insert>
+    
+    <delete id="delete" parameterType="PaqueteAgrupacionesMKDTO">
+        DELETE FROM MK_PAQUETE_AGRUPACIONES
+        WHERE COD_AGRUPACION = #{agrupacion.id}
+              AND COD_PAQUETE = #{paquete.id}
+    </delete>
+    
+    <delete id="borrarPorPaquete" parameterType="PaqueteAgrupacionesMKDTO">
+        DELETE
+        FROM MK_PAQUETE_AGRUPACIONES
+        WHERE COD_PAQUETE = #{paquete.id}
+    </delete>
+    
+    <select id="find" parameterType="PaqueteAgrupacionesMKDTO" resultMap="mapperPAgrupaciones">
+        SELECT 
+           pa.COD_AGRUPACION,
+           pa.COD_PAQUETE,
+           a.TXT_AGRUPACION,
+           p.TXT_PAQUETE
+        FROM MK_PAQUETE_AGRUPACIONES pa INNER JOIN MK_PAQUETES p ON (p.COD_PAQUETE = pa.COD_PAQUETE)
+                INNER JOIN MK_AGRUPACIONES a ON (pa.COD_AGRUPACION = a.COD_AGRUPACION)
+        <where>
+            <if test="agrupacion != null and agrupacion.id != null">
+                COD_AGRUPACION = #{agrupacion.id}
+            </if>
+            
+            <if test="paquete != null and paquete.id != null">
+                AND COD_PAQUETE = #{paquete.id}
+            </if>
+        </where>
+    </select>
+    
+    <resultMap id="mapperPAgrupaciones" type="PaqueteAgrupacionesMKDTO">
+        <association property="agrupacion" javaType="AgrupacionesMKDTO">
+            <result column="COD_AGRUPACION"        property="id" javaType="long" />
+            <result column="TXT_AGRUPACION"        property="name" javaType="String" />
+        </association>
+        
+        <association property="paquete" javaType="PaquetesMKDTO">
+            <result column="COD_PAQUETE"         property="id" javaType="long" />
+            <result column="TXT_PAQUETE"         property="name" javaType="String" />
+        </association>
+    </resultMap>
+    
+</mapper>

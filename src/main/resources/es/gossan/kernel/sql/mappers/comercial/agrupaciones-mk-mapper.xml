@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.AgrupacionesMKMapper">
+
+    <insert id="save" parameterType="AgrupacionesMKDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select MK_SEQ_AGRUPACION.nextval as id from dual
+        </selectKey>
+        INSERT INTO MK_AGRUPACIONES  (
+           COD_AGRUPACION,
+            TXT_AGRUPACION,
+            IND_TIPO_REF
+        ) VALUES (
+            #{id},
+            #{name},
+            #{indTipoRef, javaType=String, jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <update id="update" parameterType="AgrupacionesMKDTO">
+        UPDATE MK_AGRUPACIONES
+        <set>
+            TXT_AGRUPACION     = #{name}
+        </set>
+        WHERE COD_AGRUPACION  = #{id}
+    </update>
+
+    <select id="getById" parameterType="AgrupacionesMKDTO" resultType="AgrupacionesMKDTO">
+        SELECT 
+            COD_AGRUPACION as "id",
+            TXT_AGRUPACION as "name",
+            IND_TIPO_REF as "indTipoRef"
+        FROM MK_AGRUPACIONES
+        WHERE COD_AGRUPACION = #{id}
+    </select>
+
+
+    <select id="getAll" resultType="AgrupacionesMKDTO" >
+        SELECT 
+            COD_AGRUPACION as "id",
+            TXT_AGRUPACION as "name",
+            IND_TIPO_REF as "indTipoRef"
+        FROM MK_AGRUPACIONES
+        ORDER BY TXT_AGRUPACION
+    </select>
+
+    <select id="find" parameterType="AgrupacionesMKDTO" resultType="AgrupacionesMKDTO">
+        SELECT 
+            COD_AGRUPACION as "id",
+            TXT_AGRUPACION as "name",
+            IND_TIPO_REF as "indTipoRef"
+        FROM MK_AGRUPACIONES
+        <where>
+            <if test="name != null">
+                TXT_AGRUPACION like #{name}
+            </if>
+            <if test="indTipoRef != null">
+                AND IND_TIPO_REF = #{indTipoRef}
+            </if>
+        </where>
+        ORDER BY TXT_AGRUPACION
+    </select>
+    
+    <select id="obtenerOfertas" parameterType="AgrupacionesMKDTO" resultMap="ofertaMapper">
+        SELECT agr.COD_AGRUPACION,
+               agr.IND_TIPO_REF,
+               agr.TXT_AGRUPACION,
+               des.COD_CUADRANTE,
+               des.COD_SEC,
+               des.FEC_DESDE as DES_FEC_DESDE,
+               des.FEC_HASTA as DES_FEC_HASTA,
+               des.NUM_CICLOS_APLICAR,
+               des.NUM_CICLOS_DESC,
+               cuad.COD_SERVICIO,
+               cuad.IND_TIPO_UMBRAL,
+               cuad.FEC_DESDE,
+               cuad.FEC_HASTA,
+               cuad.TXT_CUADRANTE,
+               cuad.IND_TIPO_REF,
+               cuad.IND_NATURAL,
+               reg.COD_LINEA,
+               reg.IND_TIPO_DESCUENTO,
+               reg.NUM_DESDE,
+               reg.NUM_HASTA,
+               reg.IMP_DESCUENTO,
+               serv.TXT_SERVICIO
+               
+        FROM  MK_AGRUPACIONES agr 
+              INNER JOIN MK_AGRUPACIONES_DESCUENTOS des ON (agr.COD_AGRUPACION = des.COD_AGRUPACION)
+              INNER JOIN MK_CUADRANTES_DESCUENTO cuad ON (des.COD_CUADRANTE = cuad.COD_CUADRANTE)
+              INNER JOIN MK_REG_CUADRANTE_DESCUENTO reg ON (reg.COD_CUADRANTE = cuad.COD_CUADRANTE)
+              INNER JOIN MK_SERVICIOS serv ON (serv.COD_SERVICIO = cuad.COD_SERVICIO)
+        <where>
+              des.COD_SEC = ( SELECT MAX (sub.COD_SEC) 
+                              FROM MK_AGRUPACIONES_DESCUENTOS sub
+                              WHERE sub.COD_AGRUPACION = des.COD_AGRUPACION 
+                                AND sub.COD_CUADRANTE = des.COD_CUADRANTE
+                            )
+                AND des.FEC_HASTA IS NULL
+           <if test="id != null">
+            AND agr.COD_AGRUPACION = #{id}
+           </if>
+           <if test="codPaquete != null">
+               AND agr.COD_AGRUPACION = ANY (              
+                            SELECT subagrp.COD_AGRUPACION
+                            FROM MK_AGRUPACIONES_DESCUENTOS subagrp 
+                                  INNER JOIN MK_CUADRANTES_DESCUENTO subdes 
+                                  ON (subagrp.COD_CUADRANTE = subdes.COD_CUADRANTE)
+                            WHERE
+                                  subdes.COD_SERVICIO = ANY (SELECT DISTINCT COD_SERVICIO
+                                            FROM MK_PAQUETE_SERVICIO
+                                            WHERE COD_PAQUETE = #{codPaquete}
+                                                    AND  FEC_HASTA IS NULL )
+                                   AND subagrp.FEC_HASTA IS NULL
+                            )
+                AND agr.COD_AGRUPACION NOT IN ( 
+                    SELECT COD_AGRUPACION 
+                    FROM MK_PAQUETE_AGRUPACIONES 
+                    WHERE COD_PAQUETE = #{codPaquete} 
+                )
+           </if>
+           
+           <if test="notCodPaquete != null">
+                AND agr.COD_AGRUPACION NOT IN ( 
+                    SELECT COD_AGRUPACION 
+                    FROM MK_PAQUETE_AGRUPACIONES 
+                    WHERE COD_PAQUETE = #{notCodPaquete} 
+                )
+           </if>
+           
+           
+           <if test="inCodPaquete != null">
+                AND agr.COD_AGRUPACION  IN ( 
+                    SELECT COD_AGRUPACION 
+                    FROM MK_PAQUETE_AGRUPACIONES 
+                    WHERE COD_PAQUETE = #{inCodPaquete} 
+                )
+           </if>
+           
+            <if test="name != null">
+                AND agr.TXT_AGRUPACION like #{name}
+            </if>
+        </where>
+        ORDER BY TXT_AGRUPACION,des.COD_CUADRANTE, reg.COD_LINEA
+    </select>
+    
+    <select id="obtenerAgrupacionesPaquete" parameterType="PaqueteAgrupacionesMKDTO" resultType="AgrupacionesMKDTO">
+        SELECT 
+            a.COD_AGRUPACION as "id",
+            a.TXT_AGRUPACION as "name",
+            a.IND_TIPO_REF as "indTipoRef"
+        FROM MK_AGRUPACIONES a
+              INNER JOIN MK_PAQUETE_AGRUPACIONES pa ON (a.cod_agrupacion = pa.cod_agrupacion)
+        WHERE pa.cod_paquete = #{paquete.id}
+        ORDER BY a.TXT_AGRUPACION
+    </select>
+    
+    <resultMap type="AgrupacionesMKDTO" id="ofertaMapper">
+        <result column="COD_AGRUPACION"         property="id"           javaType="Long"/>
+        <result column="IND_TIPO_REF"           property="indTipoRef"   javaType="String"/>
+        <result column="TXT_AGRUPACION"         property="name"         javaType="String"/>
+        
+        <collection property="descuentos" ofType="AgrupacionesDescuentosMKDTO" resultMap="descuentoAgrpMapper">
+        </collection>
+    </resultMap>
+    
+    <resultMap type="AgrupacionesDescuentosMKDTO" id="descuentoAgrpMapper">
+        <id column="COD_SEC" />
+        <id column="COD_AGRUPACION" />
+        <id column="COD_CUADRANTE" />
+        
+        <result column="COD_SEC"                property="codSec"               javaType="Long"/>
+        <result column="DES_FEC_DESDE"          property="fecDesde"             javaType="Date"/>
+        <result column="DES_FEC_HASTA"          property="fecHasta"             javaType="Date"/>
+        <result column="NUM_CICLOS_APLICAR"     property="numCiclosAplicar"     javaType="Long"/>
+        <result column="NUM_CICLOS_DESC"        property="numCiclosDesc"        javaType="Long"/>
+        
+        <association property="agrupacion"      javaType="AgrupacionesMKDTO">
+            <result column="COD_AGRUPACION"     property="id"                   javaType="Long"/>
+        </association>
+        
+        <association property="cuadrante"       javaType="CuadrantesDescuentoMKDTO">
+            <result column="COD_CUADRANTE"      property="id"               javaType="Long"/>
+            <result column="FEC_DESDE"          property="fecDesde"         javaType="Date"/>
+            <result column="FEC_HASTA"          property="fecHasta"         javaType="Date"/>
+            <result column="TXT_CUADRANTE"      property="name"             javaType="String"/>
+            <result column="IND_TIPO_REF"       property="indTipoRef"       javaType="String"/>
+            <result column="IND_TIPO_UMBRAL"    property="indTipoUmbral"    javaType="String"/>
+            <result column="IND_NATURAL"        property="indNatural"       javaType="Integer"/>
+            
+            <association property="servicio" javaType="ServiciosMKDTO">
+                <result column="COD_SERVICIO"       property="id"         javaType="Long"/>
+                <result column="TXT_SERVICIO"       property="name"       javaType="String"/>
+            </association>
+            
+            <collection property="regCuadrantes" ofType="RegCuadranteDescuentoMKDTO" resultMap="regCuadranteMapper">
+            </collection>
+        </association>
+        
+    </resultMap>
+    
+    <resultMap type="RegCuadranteDescuentoMKDTO" id="regCuadranteMapper">
+            <result column="COD_LINEA"              property="codLinea"             javaType="Long"/>
+            <result column="IND_TIPO_DESCUENTO"     property="indTipoDescuento"     javaType="String"/>
+            <result column="NUM_DESDE"              property="numDesde"             javaType="Double"/>
+            <result column="NUM_HASTA"              property="numHasta"             javaType="Double"/>
+            <result column="IMP_DESCUENTO"          property="impDescuento"         javaType="Double"/>
+    </resultMap>
+
+</mapper>
