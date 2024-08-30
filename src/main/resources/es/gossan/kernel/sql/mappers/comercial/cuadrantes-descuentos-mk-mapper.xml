@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.CuadrantesDescuentoMKMapper">
+
+   <insert id="save" parameterType="CuadrantesDescuentoMKDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select MK_SEQ_CUADRANTE.nextval as id from dual
+        </selectKey>
+        INSERT INTO MK_CUADRANTES_DESCUENTO (
+            COD_CUADRANTE,
+            COD_SERVICIO,
+            FEC_DESDE,
+            FEC_HASTA,
+            IND_NATURAL,
+            IND_TIPO_REF,
+            IND_TIPO_UMBRAL,
+            TXT_CUADRANTE
+        ) VALUES (
+            #{id},
+            #{servicio.id},
+            #{fecDesde},
+            #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            #{indNatural},
+            #{indTipoRef},
+            #{indTipoUmbral},
+            #{name}
+        )
+    </insert>
+    
+    <update id="update" parameterType="CuadrantesDescuentoMKDTO">
+        UPDATE MK_CUADRANTES_DESCUENTO
+        <set>
+            FEC_DESDE       = #{fecDesde},
+            FEC_HASTA       = #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            IND_NATURAL     = #{indNatural},
+            IND_TIPO_REF    = #{indTipoRef},
+            IND_TIPO_UMBRAL = #{indTipoUmbral},
+            TXT_CUADRANTE   = #{name}
+        </set>
+        WHERE COD_CUADRANTE = #{id}
+    </update>
+    
+    <delete id="eliminarPorServicio" parameterType="CuadrantesDescuentoMKDTO">
+        DELETE MK_CUADRANTES_DESCUENTO
+        WHERE COD_SERVICIO is not null and COD_SERVICIO = #{servicio.id}
+    </delete>
+    
+    <select id="find" parameterType="CuadrantesDescuentoMKDTO" resultMap="mapCuadranteDescuentoMK">
+       SELECT 
+            c.COD_CUADRANTE,
+            c.COD_SERVICIO,
+            c.FEC_DESDE,
+            c.FEC_HASTA,
+            c.IND_NATURAL,
+            c.IND_TIPO_REF,
+            c.IND_TIPO_UMBRAL,
+            c.TXT_CUADRANTE,
+            reg.COD_LINEA,
+            reg.IND_TIPO_DESCUENTO,
+            reg.NUM_DESDE,
+            reg.NUM_HASTA,
+            reg.IMP_DESCUENTO,
+            serv.TXT_SERVICIO
+        FROM MK_CUADRANTES_DESCUENTO c 
+             INNER JOIN MK_SERVICIOS serv ON (c.COD_SERVICIO = serv.COD_SERVICIO)
+             INNER JOIN MK_REG_CUADRANTE_DESCUENTO reg ON (reg.COD_CUADRANTE = c.COD_CUADRANTE)
+        <where>
+            <if test="servicio != null and servicio.id != null">
+                c.COD_SERVICIO = #{servicio.id}
+            </if>
+            <if test="name != null">
+                AND  c.TXT_CUADRANTE like #{name}
+            </if>
+            <if test="filtroServicios != null and filtroServicios.size()>0">
+                AND c.COD_SERVICIO  IN 
+                <foreach item="item" index="index" collection="filtroServicios" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="filtroCuad != null and filtroCuad.size()>0">
+                AND c.COD_CUADRANTE  NOT IN 
+                <foreach item="item" index="index" collection="filtroCuad" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="fecVigencia != null">
+                AND ( c.FEC_HASTA is null OR c.FEC_HASTA > #{fecVigencia} )
+            </if>
+        </where>
+        ORDER BY c.COD_SERVICIO, c.TXT_CUADRANTE, reg.COD_LINEA
+    </select>
+    
+    <select id="obtenerPaqueteCuadrante" parameterType="CuadrantesDescuentoMKDTO" resultType="String">
+            select p.TXT_PAQUETE
+            from mk_paquetes p
+            where p.ind_mostrar = 1
+                  and exists ( SELECT distinct (pa.cod_paquete)
+                               FROM MK_PAQUETE_AGRUPACIONES pa inner join mk_agrupaciones_descuentos ad on (pa.cod_agrupacion = ad.cod_agrupacion)
+                               WHERE p.cod_paquete = pa.cod_paquete
+                                <![CDATA[
+                                     AND (to_date(to_char(fec_desde, 'DD/MM/YYYY'),'DD/MM/YYYY') <= to_date(to_char(sysdate, 'DD/MM/YYYY'),'DD/MM/YYYY')
+                                            AND (fec_hasta is null OR to_date(to_char(fec_hasta, 'DD/MM/YYYY'),'DD/MM/YYYY')>= to_date(to_char(sysdate, 'DD/MM/YYYY'),'DD/MM/YYYY'))
+                                          )
+                                ]]>
+                                    AND ad.COD_CUADRANTE = #{id}
+                               )
+    </select>
+    
+    <select id="obtenerAgrupacionCuadrante" parameterType="CuadrantesDescuentoMKDTO" resultType="String">
+            SELECT distinct (a.TXT_AGRUPACION)
+            FROM MK_AGRUPACIONES a inner join MK_PAQUETE_AGRUPACIONES pa on (a.cod_agrupacion = pa.cod_agrupacion) 
+                        inner join mk_agrupaciones_descuentos ad on (pa.cod_agrupacion = ad.cod_agrupacion)
+            WHERE 
+                       <![CDATA[
+                             (to_date(to_char(fec_desde, 'DD/MM/YYYY'),'DD/MM/YYYY') <= to_date(to_char(sysdate, 'DD/MM/YYYY'),'DD/MM/YYYY')
+                                    AND (fec_hasta is null OR to_date(to_char(fec_hasta, 'DD/MM/YYYY'),'DD/MM/YYYY')>= to_date(to_char(sysdate, 'DD/MM/YYYY'),'DD/MM/YYYY'))
+                                  )
+                       ]]>
+                       
+                        AND ad.COD_CUADRANTE = #{id}
+                       
+                        <if test="codAgrupacion != null">
+                            AND pa.cod_agrupacion != #{codAgrupacion}
+                        </if>
+    </select>
+    
+    <resultMap id="mapCuadranteDescuentoMK" type="CuadrantesDescuentoMKDTO">
+        
+        <result column="COD_CUADRANTE"      property="id"               javaType="Long"/>
+        <result column="FEC_DESDE"          property="fecDesde"         javaType="Date"/>
+        <result column="FEC_HASTA"          property="fecHasta"         javaType="Date"/>
+        <result column="IND_NATURAL"        property="indNatural"       javaType="Integer"/>
+        <result column="IND_TIPO_REF"       property="indTipoRef"       javaType="String"/>
+        <result column="IND_TIPO_UMBRAL"    property="indTipoUmbral"    javaType="String"/>
+        <result column="TXT_CUADRANTE"      property="name"             javaType="String"/>
+                
+        <association property="servicio" javaType="ServiciosMKDTO">
+            <result column="COD_SERVICIO"         property="id"     javaType="long" />
+            <result column="TXT_SERVICIO"         property="name"   javaType="String" />
+        </association>
+        
+        <collection property="regCuadrantes" ofType="RegCuadranteDescuentoMKDTO" resultMap="regCuadranteMapper">
+            </collection>
+    </resultMap>
+    
+    <resultMap type="RegCuadranteDescuentoMKDTO" id="regCuadranteMapper">
+            <result column="COD_LINEA"              property="codLinea"             javaType="Long"/>
+            <result column="IND_TIPO_DESCUENTO"     property="indTipoDescuento"     javaType="String"/>
+            <result column="NUM_DESDE"              property="numDesde"             javaType="Double"/>
+            <result column="NUM_HASTA"              property="numHasta"             javaType="Double"/>
+            <result column="IMP_DESCUENTO"          property="impDescuento"         javaType="Double"/>
+    </resultMap>
+    
+</mapper>
