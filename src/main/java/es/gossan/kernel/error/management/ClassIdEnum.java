@@ -5,6 +5,7 @@ import es.gossan.kernel.app.cc.abonados.business.AbonadosDescTarifCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVAlmacenCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVProveedorCCBusiness;
 import es.gossan.kernel.app.cc.clientes.business.ClienteAtributoCCBusiness;
+import es.gossan.kernel.app.co.cobros.business.CanceladoCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IntroCarteraCOBusiness;
 import es.gossan.kernel.app.ge.direccion.business.DireccionCCBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesSPBusiness;
@@ -81,10 +82,10 @@ public enum ClassIdEnum implements IClassIdEnum {
     // * Class: {@link CarteraCOBusiness}
     // */
     // CLASS_0016("0016", CarteraCOBusiness.class.getName()),
-    // /**
-    // * Class: {@link CanceladoCOBusiness}
-    // */
-    // CLASS_0017("0017", CanceladoCOBusiness.class.getName()),
+    /**
+     * Class: {@link CanceladoCOBusiness}
+     */
+    CLASS_0017("0017", CanceladoCOBusiness.class.getName()),
     /**
      * Class: {@link ClienteAtributoCCBusiness}
      */

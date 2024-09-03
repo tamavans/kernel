@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.CanceladoCOMapper">
+
+    
+    
+    <insert id="save" parameterType="CanceladoCODTO">
+        INSERT INTO CO_CANCELADO (
+                    COD_INTRO_CARTERA, 
+                    NUM_EJECUCION, 
+                    COD_CLIENTE, 
+                    COD_ABONADO, 
+                    NUM_FACTINTERNO, 
+                    TIP_DOCUM, 
+                    COD_CONCEPTO, 
+                    IMP_DEBE, 
+                    IMP_HABER,
+                    IMP_SALDO, 
+                    FEC_EFECTIVIDAD, 
+                    FEC_ANTIGUEDAD, 
+                    FEC_VENCIMIENTO, 
+                    NUM_FACTURA, 
+                    FEC_PAGO,
+                    IND_REFINANCIACION
+        ) VALUES (
+            #{codIntroCartera},
+            #{id},
+            #{codCliente},
+            #{codAbonado},
+            #{numFacInterno,            javaType=long,          jdbcType=NUMERIC},
+            #{tipDocum,                 javaType=long,          jdbcType=NUMERIC},
+            #{codConcepto},
+            #{impDebe},
+            #{impHaber},
+            #{impSaldo},
+            #{fecEfectividad,           javaType=Date,          jdbcType=TIMESTAMP},
+            #{fecAntiguedad,            javaType=Date,          jdbcType=TIMESTAMP},
+            #{fecVencimiento,           javaType=Date,          jdbcType=TIMESTAMP},
+            #{numFactura,               javaType=String,        jdbcType=VARCHAR},
+            #{fecPago,                  javaType=Date,          jdbcType=TIMESTAMP},
+            #{indRefinanciacion, javaType=long, jdbcType=NUMERIC}
+            )
+    </insert>
+    
+    
+    <delete id="delete" parameterType="CanceladoCODTO">
+        DELETE CO_CANCELADO
+        <where>
+            <if test="numFacInterno != null">
+                NUM_FACTINTERNO = #{numFacInterno}
+            </if>
+            <if test="id != null">
+                AND num_ejecucion = #{id}
+            </if>
+        </where>
+    </delete>
+
+    <select id="find" parameterType="CanceladoCODTO" resultMap="canceladoMapper">
+        SELECT num_ejecucion,
+        COD_INTRO_CARTERA,
+        COD_CLIENTE,
+        COD_ABONADO,
+        NUM_FACTINTERNO,
+        TIP_DOCUM,
+        COD_CENTREMI,
+        COD_CONCEPTO,
+        IMP_DEBE,
+            IMP_HABER,
+        IMP_SALDO,
+        FEC_EFECTIVIDAD,
+        FEC_ANTIGUEDAD,
+        FEC_VENCIMIENTO,
+        NUM_FACTURA,
+        IND_REFINANCIACION
+        FROM CO_CANCELADO
+        <where>
+            <if test="id != null">
+                num_ejecucion = #{id}
+            </if>
+
+            <if test="codIntroCartera != null and !indBuscadorIntroCartera">
+                AND cod_intro_cartera = #{codIntroCartera}
+            </if>
+
+            <if test="codIntroCartera !=  null and indBuscadorIntroCartera">
+                AND cod_intro_cartera != #{codIntroCartera}
+            </if>
+            
+            
+            <if test="numFacInterno !=  null">
+                AND NUM_FACTINTERNO = #{numFacInterno}
+            </if>
+        </where>
+    </select>
+    
+    <select id="totalDeudaCancelada" parameterType="CanceladoCODTO" resultType="Double">
+        SELECT 
+        NVL((SELECT SUM (IMP_DEBE)  FROM CO_CANCELADO
+            WHERE COD_CONCEPTO = 1 AND COD_CLIENTE = #{codCliente} 
+            AND <![CDATA[TIP_DOCUM <> 6]]>),0) - 
+        NVL((SELECT SUM (IMP_DEBE)  FROM CO_CANCELADO
+                WHERE COD_CONCEPTO = 1 AND COD_CLIENTE = #{codCliente} AND TIP_DOCUM = 6),0) AS TOTAL
+        FROM DUAL
+    </select>
+
+    <select id="obtenerDeudaCancelada" parameterType="CanceladoCODTO" resultMap="canceladoMapper">
+        SELECT num_ejecucion,
+            COD_INTRO_CARTERA,
+            COD_CLIENTE,
+            COD_ABONADO,
+            NUM_FACTINTERNO,
+            TIP_DOCUM,
+            COD_CENTREMI,
+            COD_CONCEPTO,
+            IMP_DEBE,
+            IMP_HABER,
+            IMP_SALDO,
+            FEC_EFECTIVIDAD,
+            FEC_ANTIGUEDAD,
+            FEC_VENCIMIENTO,
+            NUM_FACTURA,
+            IND_REFINANCIACION
+        FROM CO_CANCELADO
+        WHERE NUM_EJECUCION IN (SELECT DISTINCT NUM_EJECUCION 
+                                    FROM CO_CANCELADO WHERE COD_INTRO_CARTERA = #{codIntroCartera} )
+    </select>
+    
+    
+     <update id="updateCambioFactura" parameterType="CanceladoCODTO">
+        UPDATE CO_CANCELADO
+        <set>
+             NUM_FACTURA = #{numFactura, javaType=String,jdbcType=VARCHAR} 
+        </set>
+        WHERE  NUM_FACTINTERNO= #{numFacInterno}
+    </update>
+    
+    <select id="obtenerNumEjecucion" resultType="Long">
+        SELECT CO_SEQ_NUM_EJECUCION.NEXTVAL FROM DUAL
+    </select>
+
+    <resultMap id="canceladoMapper" type="CanceladoCODTO">
+        <result column="num_ejecucion" property="id" javaType="long" />
+
+        <result column="COD_INTRO_CARTERA" property="codIntroCartera" javaType="long" />
+        <result column="COD_CLIENTE" property="codCliente" javaType="long" />
+        <result column="COD_ABONADO" property="codAbonado" javaType="long" />
+        <result column="NUM_FACTINTERNO" property="numFacInterno" javaType="long" />
+        <result column="NUM_FACTURA" property="numFactura" javaType="String" />
+        <result column="TIP_DOCUM" property="tipDocum" javaType="long" />
+        <result column="COD_CENTREMI" property="codCentremi" javaType="long" />
+        <result column="COD_CONCEPTO" property="codConcepto" javaType="long" />
+        <result column="IMP_DEBE" property="impDebe" javaType="Double" />
+        <result column="IMP_HABER" property="impHaber" javaType="Double" />
+        <result column="IMP_SALDO" property="impSaldo" javaType="Double" />
+        <result column="FEC_EFECTIVIDAD" property="fecEfectividad" javaType="Date" />
+        <result column="FEC_ANTIGUEDAD" property="fecAntiguedad" javaType="Date" />
+        <result column="FEC_VENCIMIENTO" property="fecVencimiento" javaType="Date" />
+        <result column="IND_REFINANCIACION" property="indRefinanciacion" javaType="Long" />
+    </resultMap>
+
+</mapper>
