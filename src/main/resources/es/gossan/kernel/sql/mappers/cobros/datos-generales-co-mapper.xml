@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.DatosGeneralesCOMapper">
+
+    <select id="getAll"  resultMap="datosGeneralMapper">
+        SELECT 
+            COD_BANCO_N19,
+            COD_CONCEPTO_NOTA_CREDITO,
+            COD_CONCEPTO_PAGO,
+            COD_CONCEPTO_TRAFICO,
+            COD_CONCEPTO_TRAFICO_IMP,
+            COD_OFICINA_N19,
+            FEC_RECURSIVIDAD,
+            IMP_UMBRAL_MINIMO_CANCELACION,
+            IND_ACOBRADOR_DEVOLUCION,
+            IND_ANULAR_PAGOS_SUP,
+            IND_CREACION_N19_VARIOS,
+            IND_FISCAL,
+            IND_PAGOMANUAL_COBRADO,
+            IND_REMESAR_DEVN19,
+            IND_SUFIJO_ENVIO,
+            NUM_DIAS_GENERACION_BANCO,
+            TXT_PRESENTADOR
+        FROM CO_DATOSGENERALES
+        WHERE rownum = 1
+    </select>
+    
+    <resultMap id="datosGeneralMapper" type="DatosGeneralesCODTO">
+         <result  column="COD_OFICINA_N19"                      property="codOficinaN19"                javaType="Long"/>
+         <result  column="FEC_RECURSIVIDAD"                     property="fecRecursividad"              javaType="Date"/>
+         <result  column="IMP_UMBRAL_MINIMO_CANCELACION"        property="impUmbralMinimoCancelado"     javaType="Long"/>
+         <result  column="IND_ACOBRADOR_DEVOLUCION"             property="indACobradorDevolucion"       javaType="Long"/>
+         <result  column="IND_ANULAR_PAGOS_SUP"                 property="indAnularPagosSup"            javaType="Long"/>
+         <result  column="IND_CREACION_N19_VARIOS"              property="indCreacionN19Varios"         javaType="Long"/>
+         <result  column="IND_FISCAL"                           property="indFiscal"                    javaType="String"/>
+         <result  column="IND_PAGOMANUAL_COBRADO"               property="indPagoManualCobrado"         javaType="Long"/>
+         <result  column="IND_REMESAR_DEVN19"                   property="indRemesarDevN19"             javaType="Long"/>
+         <result  column="IND_SUFIJO_ENVIO"                     property="indSufijoEnvio"               javaType="String"/>
+         <result  column="NUM_DIAS_GENERACION_BANCO"            property="numDiasGeneracionBanco"       javaType="Long"/>
+         <result  column="TXT_PRESENTADOR"                      property="txtPresentador"              javaType="String"/>
+    </resultMap>
+
+</mapper>
