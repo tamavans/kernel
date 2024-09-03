@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.IntroCarteraCOMapper">
+
+
+    <insert id="save" parameterType="IntroCarteraCODTO">
+        <selectKey keyProperty="codIntroCartera" resultType="Long" order="BEFORE">
+            select CO_SEQ_INTRO_CARTERA.nextval as codIntroCartera from dual
+        </selectKey>
+        INSERT INTO CO_INTRO_CARTERA (
+            COD_INTRO_CARTERA,
+            COD_CLIENTE,
+            COD_ABONADO,
+            NUM_FACTINTERNO,
+            COD_ORIGEN_INTRO,
+            TIP_DOCUM,
+            IMP_DEBE,
+            IMP_HABER,
+            IND_FORMAPAGO,
+            TXT_NUMFORMATOPAGO,
+            USUARIO,
+            FEC_INTRO,
+            IND_DESAPLICADO,
+            NUM_FACTURA,
+            IND_REFINANCIACION,
+            FEC_DESAPLICACION,
+            TXT_OBSERVACIONES,
+            TXT_OBS_DESAPLICADO,
+            COD_REMESA,
+            COD_INCIDENCIA,
+            IND_CONTABLE,
+            TXT_FICHERO_CONTA,
+            COD_CAB_CAJA,
+            COD_CTA_PAGO,
+            NUM_FACTURA_ABONADA,
+            COD_REF_CARTERA,
+            TXT_TITULAR,
+            COD_ORIGEN_INTRO_SUBTIPO
+            ) 
+        VALUES (
+            #{codIntroCartera},
+            #{codCliente},
+            #{codAbonado},
+            #{factura.id, javaType=long,jdbcType=NUMERIC},
+            #{codOrigenIntro},
+            #{tipDocum},
+            #{impDebe},
+            #{impHaber},
+            #{indFormapago},
+            #{txtNumformatopago,  javaType=String,jdbcType=VARCHAR},
+            #{usuario},
+            #{fecIntro},
+            #{indDesaplicado},
+            #{factura.numFactura,  javaType=String,jdbcType=VARCHAR},
+            #{indRefinanciacion},
+            #{fecDesaplicacion,          javaType=Date, jdbcType=TIMESTAMP},
+            #{txtObservaciones,  javaType=String,jdbcType=VARCHAR},
+            #{txtObsDesaplicado, javaType=String, jdbcType=VARCHAR},
+            #{codRemesa, javaType=long,jdbcType=NUMERIC},
+            #{codIncidencia, javaType=long,jdbcType=NUMERIC},
+            #{indContable,  javaType=Date, jdbcType=TIMESTAMP},
+            #{txtFicheroConta,  javaType=String,jdbcType=VARCHAR},
+            #{codCabeceraCaja, javaType=long,jdbcType=NUMERIC},
+            #{codCtaCaja, javaType=long,jdbcType=NUMERIC},
+            #{numFacturaAbonada,  javaType=String,jdbcType=VARCHAR},
+            #{codRefCartera, javaType=long,jdbcType=NUMERIC},
+            #{txtTitular,  javaType=String,jdbcType=VARCHAR},
+            #{codOrigenIntroSubtipo, javaType=long,jdbcType=NUMERIC}
+            )
+    </insert>
+    
+    <!-- update creado para gestion de cobros.realizarAjuste si se modifica (anadiendo campos hay que revisar este codigo) -->
+    <update id="update" parameterType="IntroCarteraCODTO">
+        UPDATE CO_INTRO_CARTERA
+        <set>
+            TXT_OBSERVACIONES=#{txtObservaciones, javaType=String,jdbcType=VARCHAR}
+                ,TXT_OBS_DESAPLICADO=#{txtObsDesaplicado, javaType=String, jdbcType=VARCHAR}
+                ,COD_CAB_CAJA=#{codCabeceraCaja, javaType=long,jdbcType=NUMERIC}
+                ,COD_CTA_PAGO=#{codCtaCaja, javaType=long,jdbcType=NUMERIC}
+            <if test="fecIntro != null">
+                , FEC_INTRO = #{fecIntro}
+            </if>
+            <if test="usuario != null">
+                , USUARIO = #{usuario}
+            </if>
+        </set>
+        
+        WHERE COD_INTRO_CARTERA=#{codIntroCartera}
+    </update>
+    
+    
+    <update id="actualizarCaja" parameterType="IntroCarteraCODTO">
+        UPDATE CO_INTRO_CARTERA
+        <set>
+            COD_CAB_CAJA=#{codCabeceraCaja, javaType=long,jdbcType=NUMERIC}
+            <if test="usuario != null">
+                , USUARIO = #{usuario}
+            </if>
+            <if test="txtObservaciones != null">
+                , txt_observaciones = #{txtObservaciones}
+            </if>
+        </set>
+        
+        WHERE COD_INTRO_CARTERA=#{codIntroCartera}
+    </update>
+    
+    <update id="updateIntroCarteraDesplicar" parameterType="IntroCarteraCODTO">
+        UPDATE CO_INTRO_CARTERA
+        <set> 
+            FEC_DESAPLICACION   = #{fecDesaplicacion, javaType=Date, jdbcType=TIMESTAMP} ,
+            IND_DESAPLICADO = #{indDesaplicado, javaType=long, jdbcType=NUMERIC} ,
+            TXT_OBS_DESAPLICADO = #{txtObsDesaplicado, javaType=String, jdbcType=VARCHAR} 
+        </set>
+         WHERE cod_intro_cartera = #{codIntroCartera}
+    </update>
+    
+    <update id="updateIncidencia" parameterType="IntroCarteraCODTO">
+        UPDATE CO_INTRO_CARTERA
+        <set> 
+            COD_INCIDENCIA=#{codIncidencia, javaType=long, jdbcType=NUMERIC}
+        </set>
+         WHERE cod_intro_cartera = #{codIntroCartera}
+    </update>
+    
+    <update id="fixTxtObsDesaplicado" parameterType="IntroCarteraCODTO">
+        UPDATE CO_INTRO_CARTERA
+        <set> 
+         TXT_OBS_DESAPLICADO = #{txtObsDesaplicado, javaType=String, jdbcType=VARCHAR} 
+        </set>
+         WHERE cod_intro_cartera = #{codIntroCartera} AND IND_DESAPLICADO > 1
+    </update>
+    
+    
+    <update id="updateCambioFactura" parameterType="IntroCarteraCODTO">
+        UPDATE CO_INTRO_CARTERA
+        <set> 
+            NUM_FACTURA = #{factura.numFactura, javaType=String, jdbcType=VARCHAR} 
+        </set>
+         WHERE NUM_FACTINTERNO= #{factura.id}
+    </update>
+    
+    <update id="updateRefinanciacion" parameterType="IntroCarteraCODTO">
+        UPDATE CO_INTRO_CARTERA 
+        <set> 
+            ind_refinanciacion = #{indRefinanciacion, javaType=long, jdbcType=NUMERIC} 
+        </set>
+         WHERE cod_intro_cartera = #{codIntroCartera}
+    </update>
+    
+    <update id="addCargo" parameterType="IntroCarteraCODTO">
+        UPDATE CO_INTRO_CARTERA
+        SET IMP_DEBE = IMP_DEBE + #{impImporte}
+        WHERE cod_intro_cartera=#{codIntroCartera}
+    </update>
+    
+    <delete id="delete" parameterType="IntroCarteraCODTO">
+            DELETE CO_INTRO_CARTERA  
+            <where>
+                <choose>
+                    <when test="factura != null and factura.id != null">
+                         NUM_FACTINTERNO= #{factura.id}
+                    </when>
+                    <otherwise>
+                         COD_INTRO_CARTERA = #{codIntroCartera}
+                    </otherwise>
+                </choose>
+            </where>
+    </delete>
+    
+    <select id="getById" parameterType="IntroCarteraCODTO" resultMap="introCarteraMapper">
+    SELECT 
+            COD_ABONADO
+            ,COD_CLIENTE
+            ,COD_INCIDENCIA
+            ,COD_INTRO_CARTERA
+            ,COD_ORIGEN_INTRO
+            ,COD_REMESA
+            ,FEC_DESAPLICACION
+            ,FEC_INTRO
+            ,IMP_DEBE
+            ,IMP_HABER
+            ,IND_CONTABLE
+            ,IND_DESAPLICADO
+            ,IND_FORMAPAGO
+            ,IND_REFINANCIACION
+            ,TIP_DOCUM
+            ,TXT_FICHERO_CONTA
+            ,TXT_NUMFORMATOPAGO
+            ,TXT_OBSERVACIONES
+            ,TXT_OBS_DESAPLICADO
+            ,USUARIO
+            ,NUM_FACTINTERNO
+            ,NUM_FACTURA
+            ,NUM_FACTURA_ABONADA
+            ,COD_CAB_CAJA
+            ,COD_REF_CARTERA
+            ,TXT_TITULAR
+            ,COD_ORIGEN_INTRO_SUBTIPO
+        FROM CO_INTRO_CARTERA co
+        where
+            COD_INTRO_CARTERA = #{codIntroCartera}
+            
+    </select>
+    
+    
+    <select id="getAll" parameterType="IntroCarteraCODTO" resultMap="introCarteraMapper">
+        SELECT 
+            COD_ABONADO
+            ,COD_CLIENTE
+            ,COD_INCIDENCIA
+            ,COD_INTRO_CARTERA
+            ,COD_ORIGEN_INTRO
+            ,COD_REMESA
+            ,FEC_DESAPLICACION
+            ,FEC_INTRO
+            ,IMP_DEBE
+            ,IMP_HABER
+            ,IND_CONTABLE
+            ,IND_DESAPLICADO
+            ,IND_FORMAPAGO
+            ,IND_REFINANCIACION
+            ,TIP_DOCUM
+            ,TXT_FICHERO_CONTA
+            ,TXT_NUMFORMATOPAGO
+            ,TXT_OBSERVACIONES
+            ,TXT_OBS_DESAPLICADO
+            ,USUARIO
+            ,NUM_FACTINTERNO
+            ,NUM_FACTURA
+            ,NUM_FACTURA_ABONADA
+            ,COD_REF_CARTERA
+            ,TXT_TITULAR
+            ,COD_ORIGEN_INTRO_SUBTIPO
+        FROM CO_INTRO_CARTERA
+        ORDER BY COD_CLIENTE, COD_ABONADO, FEC_INTRO
+    </select>
+    
+    <select id="find" parameterType="IntroCarteraCODTO" resultMap="introCarteraMapper">
+        SELECT 
+            COD_ABONADO
+            ,COD_CLIENTE
+            ,COD_INCIDENCIA
+            ,COD_INTRO_CARTERA
+            ,COD_ORIGEN_INTRO
+            ,COD_REMESA
+            ,FEC_DESAPLICACION
+            ,FEC_INTRO
+            ,IMP_DEBE
+            ,IMP_HABER
+            ,IND_CONTABLE
+            ,IND_DESAPLICADO
+            ,IND_FORMAPAGO
+            ,IND_REFINANCIACION
+            ,TIP_DOCUM
+            ,TXT_FICHERO_CONTA
+            ,TXT_NUMFORMATOPAGO
+            ,TXT_OBSERVACIONES
+            ,TXT_OBS_DESAPLICADO
+            ,USUARIO
+            ,NUM_FACTINTERNO
+            ,NUM_FACTURA
+            ,NUM_FACTURA_ABONADA
+            ,COD_CAB_CAJA
+            ,COD_REF_CARTERA
+            ,TXT_TITULAR
+            ,COD_ORIGEN_INTRO_SUBTIPO
+        FROM CO_INTRO_CARTERA co
+        <where>
+            <if test="codCliente != null">
+                COD_CLIENTE = #{codCliente}
+            </if>
+            
+            <if test="codAbonado != null">
+                AND COD_ABONADO = #{codAbonado}
+            </if>
+            
+            <if test="factura != null and factura.id != null">
+                AND NUM_FACTINTERNO = #{factura.id}
+            </if>
+            <if test="tipDocum != null">
+                AND TIP_DOCUM = #{tipDocum}
+            </if>
+            <if test="codIntroCartera != null">
+                AND COD_INTRO_CARTERA = #{codIntroCartera}
+            </if>
+            
+            <if test="codOrigenIntro != null">
+                AND cod_origen_intro = #{codOrigenIntro}
+            </if>
+            
+            <if test="factura != null and factura.numFactura != null">
+                AND num_factura = #{factura.numFactura}
+            </if>
+            
+            <if test="maxFecIntro != null and maxFecIntro ">
+                AND fec_intro = (select max(sub.fec_intro) from co_intro_cartera sub  where sub.num_factura=co.num_factura and sub.cod_origen_intro=4 )
+            </if>
+            
+            <if test="codCabeceraCaja != null">
+                AND COD_CAB_CAJA =  #{codCabeceraCaja}
+                AND IND_DESAPLICADO = 0
+            </if>
+            
+            <if test="movimientosPago != null and movimientosPago">
+	            <![CDATA[
+	            	and ind_desaplicado =0 and cod_origen_intro <>1
+	            ]]>
+            </if>
+            
+            <if test="indRefinanciacion != null">
+            	AND IND_REFINANCIACION =  #{indRefinanciacion}
+            </if>
+            
+            <if test="codIncidencia != null">
+            	AND COD_INCIDENCIA =  #{codIncidencia}
+            </if>
+        </where>
+         ORDER BY COD_CLIENTE, TO_DATE(TO_CHAR(FEC_INTRO, 'DD/MM/YYYY'), 'DD/MM/YYYY') DESC,COD_INTRO_CARTERA DESC
+    </select>
+    
+    <select id="findPagoRemesa" parameterType="IntroCarteraCODTO" resultMap="introCarteraMapper">
+        SELECT 
+                COD_ABONADO
+                ,co.COD_CLIENTE
+                ,COD_INCIDENCIA
+                ,COD_INTRO_CARTERA
+                ,COD_ORIGEN_INTRO
+                ,co.COD_REMESA
+                ,FEC_DESAPLICACION
+                ,FEC_INTRO
+                ,IMP_DEBE
+                ,IMP_HABER
+                ,IND_CONTABLE
+                ,IND_DESAPLICADO
+                ,IND_FORMAPAGO
+                ,IND_REFINANCIACION
+                ,TIP_DOCUM
+                ,TXT_FICHERO_CONTA
+                ,TXT_NUMFORMATOPAGO
+                ,TXT_OBSERVACIONES
+                ,TXT_OBS_DESAPLICADO
+                ,USUARIO
+                ,NUM_FACTINTERNO
+                ,NUM_FACTURA
+                ,NUM_FACTURA_ABONADA
+                ,COD_CAB_CAJA
+                ,COD_REF_CARTERA
+                ,TXT_TITULAR
+                ,COD_ORIGEN_INTRO_SUBTIPO
+                ,r.REF_REMESA
+            FROM CO_INTRO_CARTERA co inner join co_referencias_remesa r on (r.cod_cliente = co.cod_cliente)
+            <where>
+                 <if test="codIntroCartera != null">
+                    AND COD_INTRO_CARTERA = #{codIntroCartera}
+                </if>
+                
+                <if test="codOrigenIntro != null">
+                    AND cod_origen_intro = #{codOrigenIntro}
+                </if>
+                
+                <if test="factura != null and factura.numFactura != null">
+                    AND num_factura = #{factura.numFactura}
+                </if>
+                
+                <if test="maxFecIntro != null and maxFecIntro ">
+                    AND fec_intro = (select max(sub.fec_intro) from co_intro_cartera sub  where sub.num_factura=co.num_factura and sub.cod_origen_intro=4 )
+                </if>
+            </where>
+    </select>
+    
+    <select id="obtenerCodIncidencias" parameterType="IntroCarteraCODTO" resultType="IntroCarteraCODTO">
+    	<!-- Busco las incidencias por NUM_FACTURA ya que en las refinanciaciones no hay NUM_FACTINTERNO -->
+    	<!--
+        SELECT cod_incidencia AS "codIncidencia"
+		  FROM CO_INTRO_CARTERA
+		 WHERE     ind_desaplicado > 0
+		       AND cod_incidencia IS NOT NULL
+		       AND num_factura IN (SELECT num_factura
+		                             FROM CO_INTRO_CARTERA
+		                            WHERE cod_intro_cartera = #{codIntroCartera})
+		-->
+		<!--
+		Se restablece la forma original de buscar la incidencia a cerrar, la consulta anterior no es viable ya que relentiza
+		mucho el pago. Se es cosciente que la consulta que se deja activa no contempla las refinanciaciones, será algo que se
+		tendrá que estudiar más en profundida una forma de buscarla más eficiente
+		 -->
+		SELECT cod_incidencia as "codIncidencia"
+        FROM CO_INTRO_CARTERA
+        WHERE num_factinterno=#{factura.id} and cod_incidencia is not null
+    </select>
+    
+    <select id="obtenerIndDesaplicado" parameterType="IntroCarteraCODTO" resultType="Long">
+        SELECT Ind_desaplicado
+        FROM CO_INTRO_CARTERA
+        WHERE cod_intro_cartera = #{codIntroCartera}
+    </select>
+    
+    <select id="obtenerDatosPago" parameterType="IntroCarteraCODTO" resultMap="mapeoDatosPago">
+          SELECT SUM(imp_debe)-SUM(imp_haber) as IMPORTE,
+            COD_CLIENTE,
+            NUM_FACTURA
+          FROM co_intro_cartera cin
+          WHERE num_factinterno =  #{factura.id}
+                AND ind_desaplicado =0
+                AND EXISTS (SELECT car.num_factinterno FROM co_cartera car WHERE car.num_factinterno=cin.num_factinterno)
+                <if test="listadoDominio != null and listadoDominio.size()>0">
+                    AND cin.cod_cliente IN (
+                        select scli.cod_cliente
+                        from cc_clientes scli
+                        where scli.cod_cliente  = cin.cod_cliente
+                            and scli.cod_empresa in 
+                                    <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
+                                                 #{item.id}
+                                    </foreach>
+                    )
+                </if>
+          GROUP BY cod_cliente, num_factura
+    </select>
+      
+    <select id="obtenerDatosDesaplicarPago" parameterType="IntroCarteraCODTO" resultMap="introCarteraMapper">
+          SELECT cod_intro_cartera, COD_CLIENTE
+          FROM co_intro_cartera 
+          WHERE 
+            num_factinterno= #{factura.id}
+            AND ind_desaplicado=0 
+            AND cod_origen_intro=3
+    </select>
+    
+    <select id="obtenerImporteIncidencia" parameterType="IntroCarteraCODTO" resultType="Double">
+        SELECT imp_haber 
+        FROM CO_INTRO_CARTERA 
+        WHERE COD_INCIDENCIA= #{codIncidencia}
+    </select>
+    
+    <select id="totalMovimientos"  resultType="Long">
+        select count(1) from co_intro_cartera  where trunc(fec_intro) = trunc(sysdate) and cod_origen_intro = 1
+    </select>
+    
+    <resultMap id="mapeoDatosPago"  type="IntroCarteraCODTO">
+        <result column="IMPORTE" property="impImporte" javaType="Double" />
+        <result column="COD_CLIENTE" property="codCliente" javaType="Long" />
+
+        <association property="factura" javaType="FacturaBIDTO">
+            <result column="NUM_FACTURA" property="numFactura" javaType="String" />
+        </association>
+    </resultMap>
+    
+    <resultMap id="introCarteraMapper"  type="IntroCarteraCODTO">
+        <id column="COD_INTRO_CARTERA"              property="id" javaType="long"/>
+        <result column="COD_INTRO_CARTERA"          property="codIntroCartera" javaType="Long" />
+        
+        <result column="COD_REF_CARTERA"            property="codRefCartera" javaType="Long" />
+        
+        <result column="COD_ABONADO"                property="codAbonado" javaType="Long" />
+        <result column="COD_CLIENTE"                property="codCliente" javaType="Long" />
+        <result column="COD_INCIDENCIA"             property="codIncidencia" javaType="Long" />
+        <result column="COD_ORIGEN_INTRO"           property="codOrigenIntro" javaType="Long" />
+        <result column="COD_ORIGEN_INTRO_SUBTIPO"   property="codOrigenIntroSubtipo" javaType="Long" />
+        <result column="COD_REMESA"                 property="codRemesa" javaType="Long" />
+        <result column="FEC_DESAPLICACION"          property="fecDesaplicacion" javaType="Date" />
+        <result column="FEC_INTRO"                  property="fecIntro" javaType="Date" />
+        <result column="IMP_DEBE"                   property="impDebe" javaType="Double" />
+        <result column="IMP_HABER"                  property="impHaber" javaType="Double" />
+        <result column="IND_CONTABLE"               property="indContable" javaType="Date" />
+        <result column="IND_DESAPLICADO"            property="indDesaplicado" javaType="Long" />
+        <result column="IND_FORMAPAGO"              property="indFormapago" javaType="Long" />
+        <result column="IND_REFINANCIACION"         property="indRefinanciacion" javaType="Long" />
+        <result column="TIP_DOCUM"                  property="tipDocum" javaType="Long" />
+        <result column="TXT_FICHERO_CONTA"          property="txtFicheroConta" javaType="String" />
+        <result column="TXT_NUMFORMATOPAGO"         property="txtNumformatopago" javaType="String" />
+        <result column="TXT_OBSERVACIONES"          property="txtObservaciones" javaType="String" />
+        <result column="TXT_OBS_DESAPLICADO"        property="txtObsDesaplicado" javaType="String" />
+        <result column="USUARIO"                    property="usuario" javaType="String" />
+        <result column="COD_CAB_CAJA"               property="codCabeceraCaja" javaType="Long" />
+        <result column="NUM_FACTURA_ABONADA"        property="numFacturaAbonada" javaType="String" />
+        <result column="TXT_TITULAR"                property="txtTitular" javaType="String" />
+        <result column="REF_REMESA"                 property="mandato" javaType="String" />
+        
+        <association property="factura" javaType="FacturaBIDTO">
+            <result column="NUM_FACTINTERNO" property="id" javaType="Long" />
+            <result column="NUM_FACTURA" property="numFactura" javaType="String" />
+        </association>
+        
+    </resultMap>
+</mapper>
