@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.FacturaConceptoBIMapper">
+
+    <insert id="save" parameterType="FacturaConceptoBIDTO">
+        INSERT INTO BI_FACTURA_CONCEPTO (
+            COD_ABONADO,
+            COD_CONCEPTO,
+            COD_CONCEPTOREL,
+            COD_GRPSERVICIO,
+            COD_PRODUCTO,
+            COD_PROVINCIA,
+            COD_TIPLLAMADA,
+            COD_ZONAIMPOSITIVA,
+            DES_CONCEPTO,
+            FEC_DESDE,
+            FEC_EFECTIVIDAD,
+            FEC_HASTA,
+            FEC_VALOR,
+            FLAG_DTO,
+            FLAG_IMPTO,
+            IMP_CONCEPTO,
+            IMP_FACTURABLE,
+            IND_COBROS,
+            IND_CONTABLE,
+            IND_DEBE,
+            IND_FACTURA,
+            IND_FACTURABLE,
+            IND_ORDEN,
+            IND_ORDENREL,
+            NUM_FACTINTERNO,
+            NUM_UNIDADES,
+            OPT_ABONOS,
+            OPT_CARGOS,
+            OPT_SERVICIOS,
+            OPT_TRAFICO,
+            PRC_IMPUESTO,
+            TIP_CONCEPTO,
+            TIP_DTO,
+            TIP_IMPUESTO,
+            TXT_RELACION,
+            VAL_DTO,
+            TXT_RELACION_2)
+        VALUES (
+                #{codAbonado},
+                #{codConcepto},
+                #{codConceptorel,      javaType=long,jdbcType=NUMERIC},
+                #{codGrpservicio},
+                #{codProducto},
+                #{codProvincia},
+                #{codTipllamada},
+                #{codZonaimpositiva},
+                #{desConcepto},
+                #{fecDesde,           javaType=Date, jdbcType=TIMESTAMP},
+                #{fecEfectividad},
+                #{fecHasta,           javaType=Date, jdbcType=TIMESTAMP},
+                #{fecValor,           javaType=Date, jdbcType=TIMESTAMP},
+                #{flagDto,            javaType=int,jdbcType=NUMERIC},
+                #{flagImpto,          javaType=int,jdbcType=NUMERIC},
+                #{impConcepto},
+                #{impFacturable},
+                #{indCobros,          javaType=int,jdbcType=NUMERIC},
+                #{indContable,        javaType=int,jdbcType=NUMERIC},
+                #{indDebe,            javaType=int,jdbcType=NUMERIC},
+                #{indFactura,         javaType=int,jdbcType=NUMERIC},
+                #{indFacturable,      javaType=int,jdbcType=NUMERIC},
+                #{indOrden},
+                #{indOrdenrel},
+                #{factura.id},
+                #{numUnidades},
+                #{optAbonos,          javaType=int,jdbcType=NUMERIC},
+                #{optCargos,          javaType=int,jdbcType=NUMERIC},
+                #{optServicios,       javaType=int,jdbcType=NUMERIC},
+                #{optTrafico,         javaType=int,jdbcType=NUMERIC},
+                #{prcImpuesto,        javaType=double,jdbcType=NUMERIC},
+                #{tipConcepto},
+                #{tipDto,             javaType=int,jdbcType=NUMERIC},
+                #{tipImpuesto,        javaType=long,jdbcType=NUMERIC},
+                #{txtRelacion,        javaType=String,jdbcType=VARCHAR},
+                #{valDto,             javaType=double,jdbcType=NUMERIC},
+                #{txtRelacion2,        javaType=String,jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <update id="update" parameterType="FacturaConceptoBIDTO">
+        UPDATE BI_FACTURA_CONCEPTO
+        <set>
+            COD_CONCEPTO    =   #{codConcepto},
+            COD_CONCEPTOREL =   #{codConceptorel,      javaType=long,jdbcType=NUMERIC},
+            COD_GRPSERVICIO =   #{codGrpservicio},
+            COD_PRODUCTO    =   #{codProducto},
+            COD_PROVINCIA   =   #{codProvincia},
+            COD_TIPLLAMADA  =   #{codTipllamada},
+            COD_ZONAIMPOSITIVA  =   #{codZonaimpositiva},
+            DES_CONCEPTO    =   #{desConcepto},
+            FEC_DESDE   =   #{fecDesde,           javaType=Date, jdbcType=TIMESTAMP},
+            FEC_EFECTIVIDAD =   #{fecEfectividad},
+            FEC_HASTA   =   #{fecHasta,           javaType=Date, jdbcType=TIMESTAMP},
+            FEC_SISTEMA =   #{fecSistema,         javaType=Date, jdbcType=TIMESTAMP},
+            FEC_VALOR   =   #{fecValor,           javaType=Date, jdbcType=TIMESTAMP},
+            FLAG_DTO    =   #{flagDto,            javaType=int,jdbcType=NUMERIC},
+            FLAG_IMPTO  =   #{flagImpto,          javaType=int,jdbcType=NUMERIC},
+            IMP_CONCEPTO    =   #{impConcepto},
+            IMP_FACTURABLE  =   #{impFacturable},
+            IND_COBROS  =   #{indCobros,          javaType=int,jdbcType=NUMERIC},
+            IND_CONTABLE    =   #{indContable,        javaType=int,jdbcType=NUMERIC},
+            IND_DEBE    =   #{indDebe,            javaType=int,jdbcType=NUMERIC},
+            IND_FACTURA =   #{indFactura,         javaType=int,jdbcType=NUMERIC},
+            IND_FACTURABLE  =   #{indFacturable,      javaType=int,jdbcType=NUMERIC},
+            IND_ORDENREL    =   #{indOrdenrel},
+            NUM_UNIDADES    =   #{numUnidades},
+            OPT_ABONOS  =   #{optAbonos,          javaType=int,jdbcType=NUMERIC},
+            OPT_CARGOS  =   #{optCargos,          javaType=int,jdbcType=NUMERIC},
+            OPT_SERVICIOS   =   #{optServicios,       javaType=int,jdbcType=NUMERIC},
+            OPT_TRAFICO =   #{optTrafico,         javaType=int,jdbcType=NUMERIC},
+            PRC_IMPUESTO    =   #{prcImpuesto,        javaType=double,jdbcType=NUMERIC},
+            TIP_CONCEPTO    =   #{tipConcepto},
+            TIP_DTO =   #{tipDto,             javaType=int,jdbcType=NUMERIC},
+            TIP_IMPUESTO    =   #{tipImpuesto,        javaType=long,jdbcType=NUMERIC},
+            TXT_RELACION    =   #{txtRelacion,        javaType=String,jdbcType=VARCHAR},
+            TXT_RELACION_2  =   #{txtRelacion2,        javaType=String,jdbcType=VARCHAR},
+            VAL_DTO =   #{valDto,             javaType=double,jdbcType=NUMERIC}
+        </set>
+        WHERE NUM_FACTINTERNO = #{factura.id}
+               AND IND_ORDEN = #{indOrden}
+    </update>
+    
+    <update id="modificarConcepto" parameterType="FacturaConceptoBIDTO">
+        UPDATE BI_FACTURA_CONCEPTO
+        <set>
+            IND_ORDEN       =   #{indOrdenNuevo},
+            DES_CONCEPTO    =   #{desConcepto},
+            IMP_CONCEPTO    =   #{impConcepto},
+            IMP_FACTURABLE  =   #{impFacturable},
+            NUM_UNIDADES    =   #{numUnidades},
+            PRC_IMPUESTO    =   #{prcImpuesto,        javaType=double,jdbcType=NUMERIC},
+            TXT_RELACION    =   #{txtRelacion,        javaType=String,jdbcType=VARCHAR},
+            TXT_RELACION_2    =   #{txtRelacion2,        javaType=String,jdbcType=VARCHAR},
+            VAL_DTO =   #{valDto,             javaType=double,jdbcType=NUMERIC}
+        </set>
+        WHERE NUM_FACTINTERNO = #{factura.id}
+               AND IND_ORDEN = #{indOrden}
+    </update>
+    
+<!--     <update id="actualizarConceptosTraficos" parameterType="FacturaConceptoBIDTO"> -->
+<!--         UPDATE  BI_FACTURA_CONCEPTO -->
+<!--         <set> -->
+<!--              OPT_TRAFICO = 1 -->
+<!--         </set> -->
+<!--         WHERE  -->
+<!--             NUM_FACTINTERNO = #{factura.id} -->
+<!--             AND COD_CONCEPTO IN  -->
+<!--             <foreach item="item" index="index" collection="listConceptos" open="(" separator="," close=")"> -->
+<!--                     #{item} -->
+<!--             </foreach> -->
+<!--     </update> -->
+    
+    <delete id="delete" parameterType="FacturaConceptoBIDTO">
+        DELETE BI_FACTURA_CONCEPTO
+        <where>
+             <choose>
+                <when test="indOrden != null">
+                    NUM_FACTINTERNO= #{factura.id}
+                AND IND_ORDEN =  #{indOrden}
+                </when>
+                <otherwise>
+                    NUM_FACTINTERNO= #{factura.id}
+                </otherwise>
+             </choose>
+        </where> 
+    </delete>
+    
+    <select id="find"  parameterType="FacturaConceptoBIDTO" resultMap="mapFacturaConceptoBI">
+        SELECT
+            FEC_EFECTIVIDAD
+            ,FEC_VALOR
+            ,FEC_DESDE
+            ,FEC_HASTA
+            ,IND_DEBE
+            ,OPT_TRAFICO
+            ,OPT_ABONOS
+            ,OPT_SERVICIOS
+            ,OPT_CARGOS
+            ,IND_CONTABLE
+            ,IND_COBROS
+            ,IND_FACTURA
+            ,FLAG_IMPTO
+            ,TIP_DTO
+            ,FLAG_DTO
+            ,IND_FACTURABLE
+            ,COD_PRODUCTO
+            ,COD_PROVINCIA
+            ,NUM_FACTINTERNO
+            ,COD_GRPSERVICIO
+            ,COD_ZONAIMPOSITIVA
+            ,VAL_DTO
+            ,IMP_FACTURABLE
+            ,IMP_CONCEPTO
+            ,COD_TIPLLAMADA
+            ,TIP_IMPUESTO
+            ,TIP_CONCEPTO
+            ,COD_CONCEPTOREL
+            ,COD_CONCEPTO
+            ,NUM_UNIDADES
+            ,PRC_IMPUESTO
+            ,IND_ORDENREL
+            ,IND_ORDEN
+            ,COD_ABONADO
+            ,DES_CONCEPTO
+            ,TXT_RELACION
+            ,TXT_RELACION_2
+        FROM BI_FACTURA_CONCEPTO 
+        <where>
+            <if test="factura != null and factura.id != null">
+                NUM_FACTINTERNO = #{factura.id}
+            </if>
+            <if test="listConceptos != null and listConceptos.size()>0">
+                AND COD_CONCEPTO IN 
+                <foreach item="item" index="index" collection="listConceptos" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="indDebe !=null">
+                AND IND_DEBE= #{indDebe}
+            </if>
+            <if test="tipConcepto !=null">
+                AND TIP_CONCEPTO= #{tipConcepto}
+            </if>
+        </where>
+        ORDER BY IND_ORDEN
+    </select>
+    
+    
+<!--     <select id="obtenerConceptosTrafico"  parameterType="FacturaConceptoBIDTO" resultType="Long"> -->
+<!--         SELECT -->
+<!--             COD_CONCEPTO -->
+<!--         FROM BI_FACTURA_CONCEPTO  -->
+<!--         WHERE  -->
+<!--             OPT_TRAFICO = 1 -->
+<!--             AND NUM_FACTINTERNO = #{factura.id} -->
+<!--         ORDER BY IND_ORDEN -->
+<!--     </select> -->
+    
+    
+    <resultMap id="mapFacturaConceptoBI" type="FacturaConceptoBIDTO">
+        <id column="NUM_FACTINTERNO"/>
+        <id column="IND_ORDEN"/>
+        
+        <result column="FEC_EFECTIVIDAD" property="fecEfectividad" javaType="Date" />
+        <result column="FEC_SISTEMA" property="fecSistema" javaType="Date" />
+        <result column="FEC_VALOR" property="fecValor" javaType="Date" />
+        <result column="FEC_DESDE" property="fecDesde" javaType="Date" />
+        <result column="FEC_HASTA" property="fecHasta" javaType="Date" />
+        <result column="IND_DEBE" property="indDebe" javaType="Integer" />
+        <result column="OPT_TRAFICO" property="optTrafico" javaType="Integer" />
+        <result column="OPT_ABONOS" property="optAbonos" javaType="Integer" />
+        <result column="OPT_SERVICIOS" property="optServicios" javaType="Integer" />
+        <result column="OPT_CARGOS" property="optCargos" javaType="Integer" />
+        <result column="IND_CONTABLE" property="indContable" javaType="Integer" />
+        <result column="IND_COBROS" property="indCobros" javaType="Integer" />
+        <result column="IND_FACTURA" property="indFactura" javaType="Integer" />
+        <result column="FLAG_IMPTO" property="flagImpto" javaType="Integer" />
+        <result column="TIP_DTO" property="tipDto" javaType="Integer" />
+        <result column="FLAG_DTO" property="flagDto" javaType="Integer" />
+        <result column="IND_FACTURABLE" property="indFacturable" javaType="Integer" />
+        <result column="COD_PRODUCTO" property="codProducto" javaType="Integer" />
+        <result column="COD_PROVINCIA" property="codProvincia" javaType="Long" />
+        <result column="COD_GRPSERVICIO" property="codGrpservicio" javaType="Long" />
+        <result column="COD_ZONAIMPOSITIVA" property="codZonaimpositiva" javaType="Long" />
+        <result column="VAL_DTO" property="valDto" javaType="Double" />
+        <result column="IMP_FACTURABLE" property="impFacturable" javaType="Double" />
+        <result column="IMP_CONCEPTO" property="impConcepto" javaType="Double" />
+        <result column="COD_TIPLLAMADA" property="codTipllamada" javaType="Long" />
+        <result column="TIP_IMPUESTO" property="tipImpuesto" javaType="Long" />
+        <result column="TIP_CONCEPTO" property="tipConcepto" javaType="Long" />
+        <result column="COD_CONCEPTOREL" property="codConceptorel" javaType="Long" />
+        <result column="COD_CONCEPTO" property="codConcepto" javaType="Long" />
+        <result column="NUM_UNIDADES" property="numUnidades" javaType="Double" />
+        <result column="PRC_IMPUESTO" property="prcImpuesto" javaType="Double" />
+        <result column="IND_ORDENREL" property="indOrdenrel" javaType="Long" />
+        <result column="IND_ORDEN" property="indOrden" javaType="Long" />
+        <result column="COD_ABONADO" property="codAbonado" javaType="Long" />
+        <result column="DES_CONCEPTO" property="desConcepto" javaType="String" />
+        <result column="NOM_USUARORA" property="nomUsuarora" javaType="String" />
+        <result column="TXT_RELACION" property="txtRelacion" javaType="String" />
+        <result column="TXT_RELACION_2" property="txtRelacion2" javaType="String" />
+
+        <association property="factura" javaType="FacturaBIDTO">
+            <result column="NUM_FACTINTERNO"  property="id" javaType="Long" />
+        </association>
+    </resultMap>
+</mapper>
