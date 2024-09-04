@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.simulacion.mapper.FacturaSimulacionConceptoBIMapper">
+
+    <delete id="delete" parameterType="FacturaSimulacionConceptoBIDTO">
+        DELETE BI_FACTURA_SIMULACION_CONCEPTO WHERE NUM_FACTINTERNO= #{factura.id}
+    </delete>
+    
+    <delete id="deleteAll" >
+        DELETE BI_FACTURA_SIMULACION_CONCEPTO
+    </delete>
+    
+    <select id="find"  parameterType="FacturaSimulacionConceptoBIDTO" resultMap="mapFSimConcepto">
+        SELECT
+             FEC_DESDE
+            ,FEC_HASTA
+            ,FEC_EFECTIVIDAD
+            ,FEC_VALOR
+            ,OPT_TRAFICO
+            ,OPT_ABONOS
+            ,COD_PRODUCTO
+            ,OPT_SERVICIOS
+            ,OPT_CARGOS
+            ,IND_FACTURABLE
+            ,IND_CONTABLE
+            ,IND_COBROS
+            ,FLAG_DTO
+            ,IND_FACTURA
+            ,IND_DEBE
+            ,FLAG_IMPTO
+            ,TIP_DTO
+            ,COD_GRPSERVICIO
+            ,COD_ZONAIMPOSITIVA
+            ,COD_PROVINCIA
+            ,NUM_FACTINTERNO
+            ,COD_CONCEPTO2
+            ,VAL_DTO
+            ,IMP_FACTURABLE
+            ,IMP_CONCEPTO
+            ,COD_TIPLLAMADA
+            ,TIP_CONCEPTO
+            ,TIP_IMPUESTO
+            ,COD_CONCEPTO
+            ,NUM_UNIDADES
+            ,COD_CONCEPTOREL
+            ,PRC_IMPUESTO
+            ,IND_ORDEN
+            ,IND_ORDENREL
+            ,COD_ABONADO
+            ,DES_CONCEPTO
+            ,(TXT_RELACION || TXT_RELACION_2 ) AS TXT_RELACION
+        FROM BI_FACTURA_SIMULACION_CONCEPTO 
+        <where>
+            <if test="factura != null and factura.id != null">
+                NUM_FACTINTERNO = #{factura.id}
+            </if>
+            <if test="listConceptos != null and listConceptos.size()>0">
+                AND COD_CONCEPTO IN 
+                <foreach item="item" index="index" collection="listConceptos" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY IND_ORDEN
+    </select>
+    
+    <resultMap id="mapFSimConcepto" type="FacturaSimulacionConceptoBIDTO">
+        <result column="FEC_DESDE" property="fecDesde" javaType="Date" />
+        <result column="FEC_HASTA" property="fecHasta" javaType="Date" />
+        <result column="FEC_EFECTIVIDAD" property="fecEfectividad" javaType="Date" />
+        <result column="FEC_VALOR" property="fecValor" javaType="Date" />
+        <result column="OPT_TRAFICO" property="optTrafico" javaType="Integer" />
+        <result column="OPT_ABONOS" property="optAbonos" javaType="Integer" />
+        <result column="COD_PRODUCTO" property="codProducto" javaType="Integer" />
+        <result column="OPT_SERVICIOS" property="optServicios" javaType="Integer" />
+        <result column="OPT_CARGOS" property="optCargos" javaType="Integer" />
+        <result column="IND_FACTURABLE" property="indFacturable" javaType="Integer" />
+        <result column="IND_CONTABLE" property="indContable" javaType="Integer" />
+        <result column="IND_COBROS" property="indCobros" javaType="Integer" />
+        <result column="FLAG_DTO" property="flagDto" javaType="Integer" />
+        <result column="IND_FACTURA" property="indFactura" javaType="Integer" />
+        <result column="IND_DEBE" property="indDebe" javaType="Integer" />
+        <result column="FLAG_IMPTO" property="flagImpto" javaType="Integer" />
+        <result column="TIP_DTO" property="tipDto" javaType="Integer" />
+        <result column="COD_GRPSERVICIO" property="codGrpservicio" javaType="Long" />
+        <result column="COD_ZONAIMPOSITIVA" property="codZonaimpositiva" javaType="Long" />
+        <result column="COD_PROVINCIA" property="codProvincia" javaType="Long" />
+        <result column="COD_CONCEPTO2" property="codConcepto2" javaType="Long" />
+        <result column="VAL_DTO" property="valDto" javaType="Double" />
+        <result column="IMP_FACTURABLE" property="impFacturable" javaType="Double" />
+        <result column="IMP_CONCEPTO" property="impConcepto" javaType="Double" />
+        <result column="COD_TIPLLAMADA" property="codTipllamada" javaType="Long" />
+        <result column="TIP_CONCEPTO" property="tipConcepto" javaType="Long" />
+        <result column="TIP_IMPUESTO" property="tipImpuesto" javaType="Long" />
+        <result column="COD_CONCEPTO" property="codConcepto" javaType="Long" />
+        <result column="NUM_UNIDADES" property="numUnidades" javaType="Double" />
+        <result column="COD_CONCEPTOREL" property="codConceptorel" javaType="Long" />
+        <result column="PRC_IMPUESTO" property="prcImpuesto" javaType="Double" />
+        <result column="IND_ORDEN"  property="indOrden" javaType="Long" />
+        <result column="IND_ORDENREL"  property="indOrdenrel" javaType="Long" />
+        <result column="COD_ABONADO" property="codAbonado" javaType="Long"  />
+        <result column="DES_CONCEPTO"  property="desConcepto" javaType="String" />
+        <result column="TXT_RELACION"  property="txtRelacion" javaType="String" />
+        <result column="TXT_RELACION_2"  property="txtRelacion2" javaType="String" />
+        
+        <association property="factura" javaType="FacturaSimulacionBIDTO">
+            <result column="NUM_FACTINTERNO"  property="id" javaType="Long" />
+        </association>
+    </resultMap>
+    
+    
+</mapper>
