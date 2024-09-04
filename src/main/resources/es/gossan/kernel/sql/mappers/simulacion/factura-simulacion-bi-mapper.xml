@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.simulacion.mapper.FacturaSimulacionBIMapper">
+
+    <delete id="delete" parameterType="FacturaSimulacionBIDTO">
+        DELETE BI_FACTURA_SIMULACION WHERE NUM_FACTINTERNO= #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        DELETE BI_FACTURA_SIMULACION
+    </delete>
+    
+    <delete id="deleteCiclo" parameterType="FacturaSimulacionBIDTO">
+        DELETE BI_FACTURA_SIMULACION s
+        <where>
+            <if test="codPeriodo != null">
+                s.cod_periodo = #{codPeriodo}
+            </if>
+            
+            <if test="codCliente != null">
+                AND s.COD_CLIENTE = #{codCliente}
+            </if>
+            
+            <if test="codCliente == null and codClienteDesde != null and codClienteHasta != null">
+                AND  s.COD_CLIENTE between #{codClienteDesde} and #{codClienteHasta}
+            </if>
+            
+            <if test="codCliente == null and codClienteDesde != null and codClienteHasta == null">
+                AND  s.COD_CLIENTE >= #{codClienteDesde} 
+            </if>
+            
+            <if test="codCliente == null and codClienteDesde == null and codClienteHasta != null">
+               <![CDATA[ AND  s.COD_CLIENTE <= #{codClienteHasta} ]]>
+            </if>
+            
+            <if test="indFormapago != null">
+                AND s.IND_FORMAPAGO = #{indFormapago}
+            </if>
+            
+			<if test="numSerieBIDTO != null and numSerieBIDTO.id != null">
+                AND s.COD_NUM_SERIE = #{numSerieBIDTO.id}
+          	</if>
+            
+        </where>
+    </delete>
+    
+    <select id="getById" parameterType="FacturaBIDTO" resultMap="mapperFactura">
+        SELECT
+            f.NUM_FACTINTERNO,
+            f.NUM_FACTURA,
+            f.TIP_DOCUM,
+            f.COD_CLIENTE,
+            f.FEC_EMISION,
+            f.FEC_VENCIMIENTO,
+            f.TXT_NOMBRE,
+            f.TXT_APELLIDO,
+            f.TXT_LAST_APELLIDO,
+            f.TOT_PAGAR,
+            f.TOT_FACTURA,
+            f.TXT_CALLE,
+            f.TXT_LOCALIDAD,
+            f.TXT_PROVINCIA,
+            f.TXT_PAIS,
+            f.COD_POSTAL,
+            f.TXT_INDFISCAL,
+            f.IND_FORMAPAGO,
+            f.TXT_NUMFORMATOPAGO
+        from BI_FACTURA_SIMULACION f
+        WHERE f.NUM_FACTINTERNO = #{id}
+    </select>
+    
+    <select id="facturasProcesadas" parameterType="FacturaBIDTO" resultType="long" useCache="true">
+        select count(*) 
+        from BI_FACTURA_SIMULACION
+        <where>
+            <if test="codPeriodo != null">
+                cod_periodo = #{codPeriodo}
+            </if>
+            
+            <if test="codCliente != null">
+                AND COD_CLIENTE = #{codCliente}
+            </if>
+            
+            <if test="codCliente == null and codClienteDesde != null and codClienteHasta != null">
+                AND  COD_CLIENTE between #{codClienteDesde} and #{codClienteHasta}
+            </if>
+            
+            <if test="codCliente == null and codClienteDesde != null and codClienteHasta == null">
+                AND  COD_CLIENTE >= #{codClienteDesde} 
+            </if>
+            
+            <if test="codCliente == null and codClienteDesde == null and codClienteHasta != null">
+               <![CDATA[ AND  COD_CLIENTE <= #{codClienteHasta} ]]>
+            </if>
+            
+            <if test="indFormapago != null">
+                AND IND_FORMAPAGO = #{indFormapago}
+            </if>
+            
+			<if test="numSerieBIDTO != null and numSerieBIDTO.id != null">
+                AND COD_NUM_SERIE = #{numSerieBIDTO.id}
+          	</if>
+            
+        </where>
+    </select>
+    
+    
+    <select id="find" parameterType="FacturaSimulacionBIDTO" resultMap="mapperFactura" useCache="true">
+        SELECT
+            f.NUM_FACTINTERNO,
+            f.NUM_FACTURA,
+            f.TIP_DOCUM,
+            f.COD_CLIENTE,
+            f.FEC_EMISION,
+            f.FEC_VENCIMIENTO,
+            f.TXT_NOMBRE,
+            f.TXT_APELLIDO,
+            f.TXT_LAST_APELLIDO,
+            f.TOT_PAGAR,
+            f.TOT_FACTURA,
+            TO_NUMBER('-1') IND_DEUDA, 
+            TO_NUMBER('-1') IND_CANCELADA
+        FROM BI_FACTURA_SIMULACION f
+        <where>
+            <if test="numFactura != null">
+                f.NUM_FACTURA like #{numFactura} 
+            </if>
+            <if test="codPeriodo != null">
+                AND f.COD_PERIODO = #{codPeriodo}
+            </if>
+            <if test="indFormapago != null">
+                AND f.IND_FORMAPAGO = #{indFormapago}
+            </if>
+            <if test="estado != null and estado == 2">
+            <!-- pagadas -->
+                AND EXISTS (SELECT B.NUM_FACTINTERNO  FROM CO_INTRO_CARTERA B WHERE B.NUM_FACTINTERNO = f.NUM_FACTINTERNO AND COD_ORIGEN_INTRO > 1 AND IND_DESAPLICADO=0)
+            </if>
+            <if test="estado != null and estado == 3">
+            <!-- no pagadas -->
+                AND EXISTS (SELECT B.NUM_FACTINTERNO FROM CO_CARTERA B WHERE  B.NUM_FACTINTERNO = F.NUM_FACTINTERNO )
+            </if>
+            <if test="importeMin != null">
+                AND f.TOT_FACTURA >= #{importeMin}
+            </if>
+            <if test="importeMax != null">
+                AND #{importeMax} >= f.TOT_FACTURA
+            </if>
+            <if test="fecEmisionDesde != null">
+                AND f.FEC_EMISION >= #{fecEmisionDesde}
+            </if>
+            <if test="fecEmisionHasta != null">
+                AND #{fecEmisionHasta} >= f.FEC_EMISION
+            </if>
+            <if test="fecVencimientoDesde != null">
+                AND f.FEC_VENCIMIENTO >= #{fecVencimientoDesde}
+            </if>
+            <if test="fecVencimientoHasta != null">
+                AND #{fecVencimientoHasta} >= f.FEC_VENCIMIENTO
+            </if>
+            <if test="txtNombre != null">
+                AND TXT_NOMBRE like #{txtNombre}
+            </if>
+            <if test="txtApellido != null">
+                AND TXT_APELLIDO like #{txtApellido}
+            </if>
+            <if test="txtLastApellido != null">
+                AND TXT_LAST_APELLIDO like #{txtLastApellido}
+            </if>
+        </where>
+    </select>
+    
+    
+    <select id="findLikeFactura" parameterType="FacturaBIDTO" resultMap="mapperLikeFacturaDTO" useCache="true">
+        SELECT
+            f.NUM_FACTINTERNO,
+            f.NUM_FACTURA,
+            f.TIP_DOCUM,
+            f.COD_CLIENTE,
+            f.FEC_EMISION,
+            f.FEC_VENCIMIENTO,
+            f.TXT_NOMBRE,
+            f.TXT_APELLIDO,
+            f.TXT_LAST_APELLIDO,
+            f.TOT_PAGAR,
+            f.TOT_FACTURA,
+            TO_NUMBER('-1') IND_DEUDA, 
+            TO_NUMBER('-1') IND_CANCELADA
+        FROM BI_FACTURA_SIMULACION f
+        <where>
+            <![CDATA[
+                rownum < 300
+            ]]>
+            <if test="numFactura != null">
+                AND  f.NUM_FACTURA like #{numFactura} 
+            </if>
+            <if test="codPeriodo != null">
+                AND f.COD_PERIODO = #{codPeriodo}
+            </if>
+            <if test="indFormapago != null">
+                AND f.IND_FORMAPAGO = #{indFormapago}
+            </if>
+            <if test="estado != null and estado == 2">
+            <!-- pagadas -->
+                AND EXISTS (SELECT B.NUM_FACTINTERNO  FROM CO_INTRO_CARTERA B WHERE B.NUM_FACTINTERNO = f.NUM_FACTINTERNO AND COD_ORIGEN_INTRO > 1 AND IND_DESAPLICADO=0)
+            </if>
+            <if test="estado != null and estado == 3">
+            <!-- no pagadas -->
+                AND EXISTS (SELECT B.NUM_FACTINTERNO FROM CO_CARTERA B WHERE  B.NUM_FACTINTERNO = F.NUM_FACTINTERNO )
+            </if>
+            <if test="importeMin != null">
+                AND f.TOT_FACTURA >= #{importeMin}
+            </if>
+            <if test="importeMax != null">
+                AND #{importeMax} >= f.TOT_FACTURA
+            </if>
+            <if test="fecEmisionDesde != null">
+                AND f.FEC_EMISION >= #{fecEmisionDesde}
+            </if>
+            <if test="fecEmisionHasta != null">
+                AND #{fecEmisionHasta} >= f.FEC_EMISION
+            </if>
+            <if test="fecVencimientoDesde != null">
+                AND f.FEC_VENCIMIENTO >= #{fecVencimientoDesde}
+            </if>
+            <if test="fecVencimientoHasta != null">
+                AND #{fecVencimientoHasta} >= f.FEC_VENCIMIENTO
+            </if>
+            <if test="txtNombre != null">
+                AND TXT_NOMBRE like #{txtNombre}
+            </if>
+            <if test="txtApellido != null">
+                AND TXT_APELLIDO like #{txtApellido}
+            </if>
+            <if test="txtLastApellido != null">
+                AND TXT_LAST_APELLIDO like #{txtLastApellido}
+            </if>
+            <if test="listadoDominio != null and listadoDominio.size()>0">
+                    AND flip.cod_cliente IN (
+                        select scli.cod_cliente
+                        from cc_clientes scli
+                        where scli.cod_cliente  = flip.cod_cliente
+                            and scli.cod_empresa in 
+                                    <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
+                                                 #{item.id}
+                                    </foreach>
+                    )
+            </if>
+        </where>
+    </select>
+    
+    <select id="totalesFacturas" parameterType="FacturaSimulacionBIDTO" resultMap="mapperTotales" useCache="true">
+        SELECT SUM(s.tot_factura) as TOTAL , MAX(s.tot_factura) as FMAX, MIN(s.tot_factura) as FMIN ,  AVG(s.tot_factura) as FMEDIA
+        FROM bi_factura_simulacion  s 
+        <where>
+            <if test="codPeriodo != null">
+                s.cod_periodo = #{codPeriodo}
+            </if>
+            
+            <if test="codCliente != null">
+                AND s.COD_CLIENTE = #{codCliente}
+            </if>
+            
+            <if test="codCliente == null and codClienteDesde != null and codClienteHasta != null">
+                AND  s.COD_CLIENTE between #{codClienteDesde} and #{codClienteHasta}
+            </if>
+            
+            <if test="codCliente == null and codClienteDesde != null and codClienteHasta == null">
+                AND  s.COD_CLIENTE >= #{codClienteDesde} 
+            </if>
+            
+            <if test="codCliente == null and codClienteDesde == null and codClienteHasta != null">
+               <![CDATA[ AND  s.COD_CLIENTE <= #{codClienteHasta} ]]>
+            </if>
+            
+            <if test="indFormapago != null">
+                AND s.IND_FORMAPAGO = #{indFormapago}
+            </if>
+            
+			<if test="numSerieBIDTO != null and numSerieBIDTO.id != null">
+                AND s.COD_NUM_SERIE = #{numSerieBIDTO.id}
+          	</if>
+            
+        </where>
+    </select>
+    
+    <resultMap type="FacturaBIDTO" id="mapperLikeFacturaDTO">
+        <id      column="NUM_FACTINTERNO"       property="id" javaType="long" />
+        
+        <result  column="NUM_FACTINTERNO"       property="id"                   javaType="Long"/>
+        <result  column="NUM_FACTURA"           property="numFactura"           javaType="String"/>
+        <result  column="TIP_DOCUM"             property="tipDocum"             javaType="Long"/>
+        <result  column="COD_CLIENTE"           property="codCliente"           javaType="Long"/>
+        <result  column="FEC_EMISION"           property="fecEmision"           javaType="Date"/>
+        <result  column="FEC_VENCIMIENTO"       property="fecVencimiento"       javaType="Date"/>
+        <result  column="TOT_PAGAR"             property="totPagar"             javaType="Double"/>
+        <result  column="TOT_FACTURA"           property="totFactura"           javaType="Double"/>
+        <result  column="IND_DEUDA"             property="indDeuda"             javaType="Long"/>
+        <result  column="IND_CANCELADA"         property="indCancelada"         javaType="Long"/>
+        
+        <result  column="IND_IMPRESION"         property="indImpresion"         javaType="Integer"/>
+        <result  column="TXT_INDFISCAL"         property="txtIndfiscal"         javaType="String"/>
+        <result  column="TXT_NOMBRE"            property="txtNombre"            javaType="String"/>
+        <result  column="TXT_APELLIDO"          property="txtApellido"          javaType="String"/>
+        <result  column="TXT_LAST_APELLIDO"     property="txtLastApellido"      javaType="String"/>
+        <result  column="IND_FORMAPAGO"         property="indFormapago"         javaType="Long"/>
+        <result  column="TXT_NUMFORMATOPAGO"    property="txtNumformatopago"    javaType="String"/>
+        
+        <result  column="TXT_LOCALIDAD"         property="txtLocalidad"         javaType="String"/>
+        <result  column="TXT_PROVINCIA"         property="txtProvincia"         javaType="String"/>
+        <result  column="TXT_PAIS"              property="txtPais"              javaType="String"/>
+        <result  column="TXT_CALLE"             property="txtCalle"             javaType="String"/>
+        <result  column="COD_POSTAL"            property="codPostal"            javaType="String"/>
+         
+        <association property="localidad" javaType="LocalidadGEDTO">
+            <result  column="COD_LOCALIDAD"        property="id"         javaType="Long"/>
+            
+            <association property="paisGEDTO" javaType="PaisGEDTO">
+                <result  column="COD_PAIS"         property="id"         javaType="Long"/>
+            </association>
+            <association property="provinciaGEDTO" javaType="ProvinciaGEDTO">
+                <result  column="COD_PROVINCIA"    property="id"         javaType="Long"/>
+            </association>
+        </association>
+    </resultMap>
+    
+    <resultMap type="FacturaSimulacionBIDTO" id="mapperFactura">
+        <id      column="NUM_FACTINTERNO"       property="id" javaType="long" />
+        
+        <result  column="NUM_FACTINTERNO"       property="id"                   javaType="Long"/>
+        <result  column="NUM_FACTURA"           property="numFactura"           javaType="String"/>
+        <result  column="TIP_DOCUM"             property="tipDocum"             javaType="Long"/>
+        <result  column="COD_CLIENTE"           property="codCliente"           javaType="Long"/>
+        <result  column="FEC_EMISION"           property="fecEmision"           javaType="Date"/>
+        <result  column="FEC_VENCIMIENTO"       property="fecVencimiento"       javaType="Date"/>
+        <result  column="TOT_PAGAR"             property="totPagar"             javaType="Double"/>
+        <result  column="TOT_FACTURA"           property="totFactura"           javaType="Double"/>
+        <result  column="IND_DEUDA"             property="indDeuda"             javaType="Long"/>
+        <result  column="IND_CANCELADA"         property="indCancelada"         javaType="Long"/>
+        
+        <result  column="IND_IMPRESION"         property="indImpresion"         javaType="Integer"/>
+        <result  column="TXT_INDFISCAL"         property="txtIndfiscal"         javaType="String"/>
+        <result  column="TXT_NOMBRE"            property="txtNombre"            javaType="String"/>
+        <result  column="TXT_APELLIDO"          property="txtApellido"          javaType="String"/>
+        <result  column="TXT_LAST_APELLIDO"     property="txtLastApellido"      javaType="String"/>
+        <result  column="IND_FORMAPAGO"         property="indFormapago"         javaType="Long"/>
+        <result  column="TXT_NUMFORMATOPAGO"    property="txtNumformatopago"    javaType="String"/>
+        
+        <result  column="TXT_LOCALIDAD"         property="txtLocalidad"         javaType="String"/>
+        <result  column="TXT_PROVINCIA"         property="txtProvincia"         javaType="String"/>
+        <result  column="TXT_PAIS"              property="txtPais"              javaType="String"/>
+        <result  column="TXT_CALLE"             property="txtCalle"             javaType="String"/>
+        <result  column="COD_POSTAL"            property="codPostal"            javaType="String"/>
+         
+        <association property="localidad" javaType="LocalidadGEDTO">
+            <result  column="COD_LOCALIDAD"        property="id"         javaType="Long"/>
+            
+            <association property="paisGEDTO" javaType="PaisGEDTO">
+                <result  column="COD_PAIS"         property="id"         javaType="Long"/>
+            </association>
+            <association property="provinciaGEDTO" javaType="ProvinciaGEDTO">
+                <result  column="COD_PROVINCIA"    property="id"         javaType="Long"/>
+            </association>
+        </association>
+    </resultMap>
+    
+    <resultMap type="FacturaSimulacionBIDTO" id="mapperTotales">
+        <result  column="TOTAL"             property="totFactura"           javaType="Double"/>
+        <result  column="FMAX"              property="importeMax"           javaType="Double"/>
+        <result  column="FMIN"              property="importeMin"           javaType="Double"/>
+        <result  column="FMEDIA"            property="totPagar"             javaType="Double"/>
+    </resultMap>
+    
+</mapper>
