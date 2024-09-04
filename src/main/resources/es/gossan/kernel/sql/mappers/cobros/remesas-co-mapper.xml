@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.RemesaCOMapper">
+
+    <insert id="save" parameterType="RemesaCODTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CO_SEQ_REMESA.NEXTVAL as id from dual
+        </selectKey>
+        INSERT INTO CO_REMESAS (  
+            COD_REMESA,
+            FEC_EN_REMESA,
+            TXT_FICHERO_REMESA,
+            FEC_REMESA,
+            NOM_USUARORA) 
+        VALUES (#{id},#{fecEnRemesa},#{ficheroRemesa},#{fecRemesa},#{usuario})
+    </insert>
+
+
+    <select id="getAll"  resultMap="mapper">
+        SELECT 
+            COD_REMESA,
+            FEC_EN_REMESA,
+            FEC_REMESA,
+            IND_PACONTABLE,
+            TXT_FICHERO_REMESA
+        FROM CO_REMESAS
+    </select>
+    
+    
+    <select id="getById" parameterType="RemesaCODTO" resultMap="mapper">
+     SELECT 
+            COD_REMESA,
+            FEC_EN_REMESA,
+            FEC_REMESA,
+            IND_PACONTABLE,
+            TXT_FICHERO_REMESA
+        FROM CO_REMESAS
+        WHERE COD_REMESA = #{id}
+    </select>
+    
+    <select id="find"  parameterType="RemesaCODTO" resultMap="mapper">
+        SELECT 
+            COD_REMESA,
+            FEC_EN_REMESA,
+            FEC_REMESA,
+            IND_PACONTABLE,
+            TXT_FICHERO_REMESA
+        FROM CO_REMESAS
+        <where>
+            <if test="indPaContable != null">
+                (
+                IND_PACONTABLE = #{indPaContable}
+                <if test="indPaContable == 0">
+                    OR IND_PACONTABLE is null
+                </if>
+                )
+            </if>
+        </where>
+        ORDER BY FEC_REMESA DESC
+    </select>
+    
+    
+    <resultMap id="mapper" type="RemesaCODTO">
+        <id column="COD_REMESA"/>
+         <result  column="COD_REMESA"            property="id"              javaType="Long"/>
+         <result  column="FEC_EN_REMESA"         property="fecEnRemesa"     javaType="String"/>
+         <result  column="FEC_REMESA"            property="fecRemesa"       javaType="Date"/>
+         <result  column="IND_PACONTABLE"        property="indPaContable"   javaType="int"/>
+         <result  column="TXT_FICHERO_REMESA"    property="ficheroRemesa"   javaType="String"/>
+    </resultMap>
+
+</mapper>
