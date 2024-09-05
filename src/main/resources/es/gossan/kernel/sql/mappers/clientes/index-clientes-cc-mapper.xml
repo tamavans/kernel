@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.system.lucene.mapper.IndexClienteCCMapper">
+<!-- 
+ver la indexación del cliente individual... se separa buscando un mayor rendimiento de la aplicación (el index no puede acceder a sesssion)
+ -->
+    <select id="getForIndex" parameterType="ClienteCCDTO" resultMap="basicCliente">
+        SELECT
+            c.COD_CLIENTE as "codCliente",
+            c.COD_SEC as "codSec",
+            c.FEC_ALTA as "fecAlta",
+            c.FEC_BAJA as "fecBaja",
+            c.FEC_DESDE as "fecDesde",
+            c.FEC_HASTA as "fecHasta",
+            c.TXT_NOMBRE as "txtNombre",
+            c.TXT_APELLIDO as "txtApellido",
+            c.TXT_LAST_APELLIDO as "txtLastApellido",
+            c.COD_TIPINDFISCAL as "codTipindfiscal",
+            c.TXT_INDFISCAL as "txtIndfiscal",
+            c.TXT_NUMTELF1 as "txtNumtelf1",
+            c.TXT_NUMTELF2 as "txtNumtelf2",
+            c.TXT_NUMFAX as "txtNumfax",
+            c.TXT_EMAIL as "txtEmail",
+            c.TXT_OBSERVACIONES as "txtObservaciones",
+            c.COD_EMPRESA,
+            c.COD_CLIENTE_P as "codClienteP"
+        FROM CC_CLIENTES c 
+        <where>
+            c.COD_SEC = ( SELECT MAX (subC.COD_SEC)
+                                    FROM CC_CLIENTES subC
+                                    WHERE subC.COD_CLIENTE = c.COD_CLIENTE
+                                )
+             <if test="id != null">
+                AND c.COD_CLIENTE = #{id}
+             </if>
+        </where>
+        ORDER BY c.TXT_NOMBRE, c.TXT_APELLIDO, c.TXT_LAST_APELLIDO
+    </select>
+    
+    <select id="getAbonadoForIndex" parameterType="ClienteCCDTO" resultType="AbonadosCCDTO">
+        SELECT
+            TXT_TERMINAL as "txtTerminal"
+        FROM CC_ABONADOS ab
+        WHERE cod_cliente = #{id}
+                AND cod_sec = (select max (sub.cod_sec) from cc_abonados sub where sub.cod_abonado = ab.cod_abonado)
+    </select>
+
+    <select id="getRefSerieForIndex" parameterType="ClienteCCDTO" resultType="AbonadoArticuloCCDTO">
+        SELECT aba.NUM_SERIE as "numSerie", 
+            aba.REF_ARTICULO as "refArticulo"
+        FROM CC_ABONADO_ARTICULO aba INNER JOIN CC_ABONADOS b ON (b.cod_abonado = aba.cod_abonado)
+        WHERE b.cod_cliente= #{id}
+            AND b.cod_sec = (select max (sub.cod_sec) from cc_abonados sub where sub.cod_abonado = b.cod_abonado)
+    </select>
+    
+    
+    <select id="findToIndex"  parameterType="DireccionClienteCCDTO" resultMap="direccionClienteMap">
+        SELECT 
+          dir.TXT_SOLO_CALLE,
+          dir.TXT_CALLE,
+          dir.COD_TIPO_DIRECCION,
+          dir.COD_POSTAL
+        FROM 
+          CC_DIRECCION_CLIENTE cliDir 
+          INNER JOIN CC_DIRECCION dir ON (cliDir.COD_DIRECCION = dir.COD_DIRECCION)
+        WHERE cliDir.COD_CLIENTE = #{cliente.id}
+    </select>
+    
+    
+    <select id="findArtiCliAttIndex" parameterType="IVStocksAtributosCCDTO" resultMap="basicStockAtribCC">
+        SELECT sat.TXT_ATRIBUTO,
+        sat.COD_ABONADO
+        FROM CC_IV_STOCKS_ATRIBUTOS sat
+        WHERE sat.cod_atributo=1
+            AND sat.TXT_ATRIBUTO IS NOT NULL
+            AND sat.COD_ABONADO = ANY ( SELECT DISTINCT ab.COD_ABONADO
+                                        FROM CC_ABONADOS ab
+                                        WHERE ab.COD_CLIENTE = #{cliente})
+    </select>
+    
+
+
+    <resultMap type="ClienteCCDTO" id="basicCliente">
+        <id column="codCliente" property="id" javaType="long"/>
+        
+        <result column="codCliente" property="id" javaType="long" />
+        <result column="codSec" property="codSec" javaType="long" />
+        <result column="codClienteP" property="codClienteP" javaType="long" />
+        
+        <result column="fecAlta" property="fecAlta" javaType="Date" />
+        <result column="fecBaja" property="fecBaja" javaType="Date" />
+        <result column="fecDesde" property="fecDesde" javaType="Date" />
+        <result column="fecHasta" property="fecHasta" javaType="Date" />
+        
+        <result column="indAlta" property="indAlta" javaType="int" />
+        <result column="indActuacion" property="indActuacion" javaType="int" />
+        <result column="indFacturable" property="indFacturable" javaType="int" />
+        
+        <result column="txtNumformatopago" property="txtNumformatopago" javaType="String" />
+        <result column="txtIndfiscal" property="txtIndfiscal" javaType="String" />
+        
+        <result column="numDiasvenc" property="numDiasvenc" javaType="String" />
+        <result column="txtNombre" property="txtNombre" javaType="String" />
+        <result column="txtApellido" property="txtApellido" javaType="String" />
+        <result column="txtLastApellido" property="txtLastApellido" javaType="String" />
+        
+        <result column="codTipcliente" property="codTipcliente" javaType="long" />
+        <result column="txtNumtelf1" property="txtNumtelf1" javaType="String" />
+        <result column="txtNumtelf2" property="txtNumtelf2" javaType="String" />
+        <result column="txtNumfax" property="txtNumfax" javaType="String" />
+        <result column="txtEmail" property="txtEmail" javaType="String" />
+        <result column="txtObservaciones" property="txtObservaciones" javaType="String" />
+        
+        <result column="txtTitular" property="txtTitular" javaType="String" />
+        <result column="txtObsFactura" property="txtObsFactura" javaType="String" />
+        <result column="txtUsuarioWeb" property="txtUsuarioWeb" javaType="String" />
+        <result column="txtPasswordWeb" property="txtPasswordWeb" javaType="String" />
+        
+        <result column="COD_EMPRESA" property="domain" javaType="Long" />
+        
+        <association property="catImpositiva" javaType="CatImpositivaBIDTO">
+            <result column="codCatimpositiva" property="id" javaType="long" />
+            <result column="TXT_CATIMPOSITIVA" property="name" javaType="String" />
+        </association>
+        <association property="formapago" javaType="FormaPagoCODTO">
+            <result column="indFormapago" property="id" javaType="long" />
+            <result column="TXT_FORMAPAGO" property="name" javaType="String" />
+        </association>
+        <association property="tipoIdentificador" javaType="TipoIdentificadorCCDTO">
+            <result column="codTipindfiscal" property="id" javaType="long" />
+            <result column="TXT_TIPO_IDENT" property="name" javaType="String" />
+        </association>
+        <association property="agrupacion" javaType="AgrupacionesMKDTO">
+            <result column="COD_CDESCUENTO" property="id" javaType="long" />
+            <result column="TXT_AGRUPACION" property="name" javaType="String" />
+        </association>
+        <association property="catCliente" javaType="CATClienteDTO">
+            <result column="codCatcliente" property="id" javaType="long" />
+            <result column="TXT_CAT_CLIENTE" property="name" javaType="String" />
+        </association>
+        <association property="grpImpresion" javaType="GRPImpresionDTO">
+            <result column="codGrpimpresion" property="id" javaType="long" />
+            <result column="TXT_GRP_IMPRESION" property="name" javaType="String" />
+        </association>
+        <association property="tipoImpresion" javaType="TipoImpresionGEDTO">
+            <result column="indImpresion" property="id" javaType="long" />
+            <result column="DES_TIPO_IMPRESION" property="name" javaType="String" />
+        </association>
+        <association property="ciclo" javaType="CiclosBIDTO">
+            <result column="codCiclo" property="id" javaType="long" />
+            <result column="DES_CICLO" property="name" javaType="String" />
+        </association>
+    </resultMap>
+    
+    
+    <resultMap type="IVStocksAtributosCCDTO" id="basicStockAtribCC">
+        <result column="COD_ABONADO"  property="codAbonado" javaType="long" />
+        <result column="TXT_ATRIBUTO" property="txtAtributo" javaType="String" />
+    </resultMap>
+    
+    
+    <resultMap type="DireccionClienteCCDTO" id="direccionClienteMap">
+        <association property="cliente" javaType="ClienteCCDTO">
+            <result column="COD_CLIENTE" property="id" javaType="long" />
+        </association>
+        
+        <association property="direccion" javaType="DireccionCCDTO" resultMap="direccionMap">
+        </association>
+    </resultMap>
+    
+    
+    <!-- copiado de direcciones mapper -->
+    <resultMap type="DireccionCCDTO" id="direccionMap">
+        <result  column="TXT_SOLO_CALLE" property="txtCalle" javaType="String"/>
+        <result  column="COD_POSTAL" property="codPostal" javaType="String"/>
+        <result  column="TXT_CALLE" property="txtFormatoCalle" javaType="String"/>
+        
+        <association property="tipoDireccion" javaType="TipoDireccionCCDTO">
+            <id property="id" column="COD_TIPO_DIRECCION" />
+            <result column="COD_TIPO_DIRECCION" property="id" javaType="long" />
+            <result  column="TXT_TIPO_DIRECCION" property="name" javaType="String"/>
+        </association>
+        
+    </resultMap>
+    
+    
+</mapper>
