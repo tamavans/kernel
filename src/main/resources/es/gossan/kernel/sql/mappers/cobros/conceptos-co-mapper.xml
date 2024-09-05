@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.ConceptosCOMapper">
+
+
+    <select id="getById" parameterType="ConceptosCODTO" resultMap="conceptoCobroMap">
+        SELECT
+            COD_CONCEPTO,
+            COD_TIPCONCEP,
+            ORD_CANCELACION,
+            TXT_CONCEPTO
+        FROM CO_CONCEPTO
+        WHERE COD_CONCEPTO = #{id}
+    </select>
+
+    <select id="getAll"  resultMap="conceptoCobroMap">
+         SELECT
+            COD_CONCEPTO,
+            COD_TIPCONCEP,
+            ORD_CANCELACION,
+            TXT_CONCEPTO
+        FROM CO_CONCEPTO
+    </select>
+
+    <select id="find"  parameterType="ConceptosCODTO" resultMap="conceptoCobroMap">
+        SELECT
+            COD_CONCEPTO,
+            COD_TIPCONCEP,
+            ORD_CANCELACION,
+            TXT_CONCEPTO
+        FROM CO_CONCEPTO
+        <where>
+            <if test="name != null">
+               TXT_CONCEPTO like #{name}
+            </if>
+        </where>
+    </select>
+    
+    <!-- Result Maps -->
+    <resultMap id="conceptoCobroMap" type="ConceptosCODTO">
+        <id property="id" column="COD_CONCEPTO" />
+        <result column="COD_CONCEPTO"      property="id" javaType="long" />
+        
+        <result column="COD_TIPCONCEP"      property="codTipoConcep" javaType="long" />
+        <result column="ORD_CANCELACION"    property="ordCancelacion" javaType="long" />
+        <result column="TXT_CONCEPTO"       property="name" javaType="String" />
+    </resultMap>
+    
+</mapper>
