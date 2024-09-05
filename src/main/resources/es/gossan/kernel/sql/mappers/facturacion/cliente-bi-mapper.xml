@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.ClientesBIMapper">
+
+    <insert  id="save" parameterType="ClientesBIDTO">
+        INSERT INTO BI_CLIENTES (
+                  COD_CLIENTE,
+                  COD_CLIENTE_P,
+                  COD_PERIODO,
+                  FEC_DESDE,
+                  FEC_HASTA,
+                  IND_ALTA,
+                  IND_ACTUACION,
+                  IND_IMPRESION,
+                  IND_FACTURABLE,
+                  COD_CATIMPOSITIVA,
+                  COD_CDESCUENTO,
+                  NUM_DIASVENC,
+                  TXT_NOMBRE,
+                  TXT_APELLIDO,
+                  TXT_LAST_APELLIDO,
+                  TXT_CALLE,
+                  COD_LOCALIDAD,
+                  COD_PROVINCIA,
+                  COD_PAIS,
+                  IND_FORMAPAGO,
+                  TXT_NUMFORMATOPAGO,
+                  TXT_INDFISCAL,
+                  COD_CATCLIENTE,
+                  COD_GRPIMPRESION,
+                  COD_CICLO,
+                  COD_POSTAL,
+                  COD_TIPCLIENTE,
+                  IND_FACTURADO,
+                  COD_NUM_SERIE)
+        VALUES (
+          #{id},
+          #{codClienteP,                    javaType=long,   jdbcType=NUMERIC},
+          #{codPeriodo,                     javaType=long,   jdbcType=NUMERIC},
+          #{fecDesde,                       javaType=Date,   jdbcType=TIMESTAMP},
+          #{fecHasta,                       javaType=Date,   jdbcType=TIMESTAMP},
+          #{indAlta,                        javaType=int,    jdbcType=NUMERIC},
+          #{indActuacion,                   javaType=int,    jdbcType=NUMERIC},
+          #{tipoImpresion.id,               javaType=long,   jdbcType=NUMERIC},
+          #{indFacturable,                  javaType=int,    jdbcType=NUMERIC},
+          #{catImpositiva.id,               javaType=long,   jdbcType=NUMERIC},
+          #{agrupacion.id,                  javaType=long,   jdbcType=NUMERIC},
+          #{numDiasvenc,                    javaType=long,   jdbcType=NUMERIC},
+          #{txtNombre,                      javaType=String, jdbcType=VARCHAR},
+          #{txtApellido,                    javaType=String, jdbcType=VARCHAR},
+          #{txtLastApellido,                javaType=String, jdbcType=VARCHAR},
+          #{txtCalle,                       javaType=String, jdbcType=VARCHAR},
+          #{localidad.id,                   javaType=long,   jdbcType=NUMERIC},
+          #{localidad.provinciaGEDTO.id,    javaType=long,   jdbcType=NUMERIC},
+          #{localidad.paisGEDTO.id,         javaType=long,   jdbcType=NUMERIC},
+          #{formapago.id,                   javaType=long,   jdbcType=NUMERIC},
+          #{txtNumformatopago,              javaType=String, jdbcType=VARCHAR},
+          #{txtIndfiscal,                   javaType=String, jdbcType=VARCHAR},
+          #{catCliente.id,                  javaType=long,   jdbcType=NUMERIC},
+          #{grpImpresion.id,                javaType=long,   jdbcType=NUMERIC},
+          #{ciclo.id,                       javaType=long,   jdbcType=NUMERIC},
+          #{codPostal,                      javaType=String, jdbcType=VARCHAR},
+          #{codTipcliente,                  javaType=long,   jdbcType=NUMERIC},
+          0,
+          #{numSerie.id,                    javaType=long,   jdbcType=NUMERIC})
+    </insert>
+
+    <insert  id="duplicarCliente" parameterType="ClientesBIDTO">
+        INSERT  
+        INTO BI_CLIENTES (
+                  COD_PERIODO         ,
+                  FEC_DESDE           ,
+                  FEC_HASTA           ,
+                  IND_FACTURADO       ,
+                  COD_CLIENTE         ,
+                  COD_CLIENTE_P       ,
+                  COD_CICLO           ,
+                  IND_ALTA            ,
+                  IND_ACTUACION       ,
+                  IND_IMPRESION       ,
+                  IND_FACTURABLE      ,
+                  COD_CATIMPOSITIVA   ,
+                  COD_CDESCUENTO      ,
+                  NUM_DIASVENC        ,
+                  TXT_NOMBRE          ,
+                  TXT_APELLIDO        ,
+                  TXT_LAST_APELLIDO   ,
+                  TXT_CALLE           ,
+                  COD_LOCALIDAD       ,
+                  COD_PROVINCIA       ,
+                  COD_PAIS            ,
+                  IND_FORMAPAGO       ,
+                  TXT_NUMFORMATOPAGO  ,
+                  TXT_INDFISCAL       ,
+                  COD_CATCLIENTE      ,
+                  COD_GRPIMPRESION    ,
+                  COD_POSTAL          ,
+                  COD_TIPCLIENTE      ,
+                  COD_NUM_SERIE           )
+               SELECT 
+                      #{codPeriodo},
+                      #{fecDesde},
+                      #{fecHasta},
+                      0,
+                      c.COD_CLIENTE         ,
+                      c.COD_CLIENTE_P       ,
+                      #{ciclo.id}           ,
+                      c.IND_ALTA            ,
+                      c.IND_ACTUACION       ,
+                      c.IND_IMPRESION       ,
+                      c.IND_FACTURABLE      ,
+                      c.COD_CATIMPOSITIVA   ,
+                      c.COD_CDESCUENTO      ,
+                      c.NUM_DIASVENC        ,
+                      c.TXT_NOMBRE          ,
+                      c.TXT_APELLIDO        ,
+                      c.TXT_LAST_APELLIDO   ,
+                      c.TXT_CALLE           ,
+                      c.COD_LOCALIDAD       ,
+                      c.COD_PROVINCIA       ,
+                      c.COD_PAIS            ,
+                      c.IND_FORMAPAGO       ,
+                      c.TXT_NUMFORMATOPAGO  ,
+                      c.TXT_INDFISCAL       ,
+                      c.COD_CATCLIENTE      ,
+                      c.COD_GRPIMPRESION    ,
+                      c.COD_POSTAL          ,
+                      c.COD_TIPCLIENTE      ,
+                      c.COD_NUM_SERIE           
+            FROM BI_CLIENTES c
+              WHERE c.cod_cliente = #{id}
+              AND c.cod_periodo = (SELECT MAX (s.cod_periodo) 
+                                      FROM BI_CLIENTES s 
+                                      WHERE s.cod_cliente = #{id}
+                                        and s.FEC_DESDE = (SELECT MAX (sss.FEC_DESDE) FROM BI_CLIENTES sss WHERE sss.cod_cliente = #{id}) 
+        )
+    </insert>
+    
+    <update id="update"  parameterType="ClientesBIDTO">
+        UPDATE BI_CLIENTES SET
+          IND_IMPRESION     =       #{tipoImpresion.id,               javaType=long,   jdbcType=NUMERIC},
+          IND_FACTURABLE    =       #{indFacturable,                  javaType=int,    jdbcType=NUMERIC},
+          COD_CATIMPOSITIVA =       #{catImpositiva.id,               javaType=long,   jdbcType=NUMERIC},
+          COD_CDESCUENTO    =       #{agrupacion.id,                  javaType=long,   jdbcType=NUMERIC},
+          NUM_DIASVENC      =       #{numDiasvenc,                    javaType=long,   jdbcType=NUMERIC},
+          TXT_NOMBRE        =       #{txtNombre,                      javaType=String, jdbcType=VARCHAR},
+          TXT_APELLIDO      =       #{txtApellido,                    javaType=String, jdbcType=VARCHAR},
+          TXT_LAST_APELLIDO =       #{txtLastApellido,                javaType=String, jdbcType=VARCHAR},
+          TXT_CALLE         =       #{txtCalle,                       javaType=String, jdbcType=VARCHAR},
+          COD_LOCALIDAD     =       #{localidad.id,                   javaType=long,   jdbcType=NUMERIC},
+          COD_PROVINCIA     =       #{localidad.provinciaGEDTO.id,    javaType=long,   jdbcType=NUMERIC},
+          COD_PAIS          =       #{localidad.paisGEDTO.id,         javaType=long,   jdbcType=NUMERIC},
+          IND_FORMAPAGO     =       #{formapago.id,                   javaType=long,   jdbcType=NUMERIC},
+          TXT_NUMFORMATOPAGO=       #{txtNumformatopago,              javaType=String, jdbcType=VARCHAR},
+          TXT_INDFISCAL     =       #{txtIndfiscal,                   javaType=String, jdbcType=VARCHAR},
+          COD_CATCLIENTE    =       #{catCliente.id,                  javaType=long,   jdbcType=NUMERIC},
+          COD_GRPIMPRESION  =       #{grpImpresion.id,                javaType=long,   jdbcType=NUMERIC},
+          COD_POSTAL        =       #{codPostal,                      javaType=String, jdbcType=VARCHAR},
+          COD_TIPCLIENTE    =       #{codTipcliente,                  javaType=long,   jdbcType=NUMERIC},
+          IND_ACTUACION     =       #{indActuacion,                   javaType=int,    jdbcType=NUMERIC},
+          IND_ALTA          =       #{indAlta,                        javaType=int,    jdbcType=NUMERIC},
+          COD_NUM_SERIE     =       #{numSerie.id,                    javaType=long,    jdbcType=NUMERIC}
+        WHERE COD_CLIENTE= #{id} AND IND_FACTURADO=0
+    </update>
+    
+    <update id="updateDir" parameterType="ClientesBIDTO">
+        UPDATE BI_CLIENTES SET
+          TXT_CALLE         =       #{txtCalle,                       javaType=String, jdbcType=VARCHAR},
+          COD_LOCALIDAD     =       #{localidad.id,                   javaType=long,   jdbcType=NUMERIC},
+          COD_PROVINCIA     =       #{localidad.provinciaGEDTO.id,    javaType=long,   jdbcType=NUMERIC},
+          COD_PAIS          =       #{localidad.paisGEDTO.id,         javaType=long,   jdbcType=NUMERIC},
+          COD_POSTAL        =       #{codPostal,                      javaType=String, jdbcType=VARCHAR} 
+        WHERE COD_CLIENTE= #{id} AND IND_FACTURADO=0
+    </update>
+    
+    <update id="actualizarPeriodoANoFacturado" parameterType="ClientesBIDTO">
+        UPDATE BI_CLIENTES 
+            SET IND_FACTURADO=0
+        WHERE COD_CLIENTE= #{id}
+                AND COD_PERIODO=(SELECT COD_PERIODO 
+                                    FROM BI_PERIODOS
+                                    WHERE COD_CICLO= #{ciclo.id}
+                                    <![CDATA[
+                                        AND FEC_DESDE<= #{fecDesde} AND FEC_HASTA> #{fecDesde} 
+                                    ]]>
+                                 )
+    </update>
+    
+    <update id="actualizarActuacionEnBaja" parameterType="ClientesBIDTO">
+        UPDATE BI_CLIENTES
+        SET IND_ACTUACION = 2
+        WHERE COD_CLIENTE= #{id}
+                AND COD_PERIODO=#{codPeriodo}
+                AND FEC_HASTA >= #{fecBaja}
+    </update>
+    
+    <update id ="bajaCliente" parameterType="ClientesBIDTO">
+      UPDATE BI_CLIENTES SET
+        FEC_HASTA=#{fecBaja}
+      WHERE COD_CLIENTE= #{id} AND COD_PERIODO=#{codPeriodo}
+    </update>
+    
+    <select id="getById" parameterType="ClientesBIDTO" resultMap="basicCliente">
+        SELECT * 
+        FROM(
+            SELECT
+                cli.FEC_DESDE
+                ,cli.FEC_HASTA
+                ,cli.COD_CATIMPOSITIVA
+                ,cli.COD_CDESCUENTO
+                ,cli.NUM_DIASVENC
+                ,cli.COD_PERIODO
+                ,cli.COD_CLIENTE_P
+                ,cli.COD_CLIENTE
+                ,cli.NUM_CONTADOR_DESC
+                ,cli.NUM_CONTADOR_ORIG
+                ,cli.NUM_CICLOS_APLICAR_SERVICIO
+                ,cli.IND_FACTURADO
+                ,cli.COD_TIPCLIENTE
+                ,cli.COD_CICLO
+                ,cli.COD_GRPIMPRESION
+                ,cli.COD_LOCALIDAD
+                ,cli.COD_PROVINCIA
+                ,cli.COD_PAIS
+                ,cli.COD_CATCLIENTE
+                ,cli.IND_FACTURABLE
+                ,cli.IND_FORMAPAGO
+                ,cli.IND_IMPRESION
+                ,cli.IND_ALTA
+                ,cli.IND_ACTUACION
+                ,cli.TXT_INDFISCAL
+                ,cli.TXT_APELLIDO
+                ,cli.TXT_NOMBRE
+                ,cli.TXT_LAST_APELLIDO
+                ,cli.COD_POSTAL
+                ,cli.TXT_CALLE
+                ,cli.TXT_NUMFORMATOPAGO
+                ,cli.COD_NUM_SERIE
+                ,loc.txt_localidad
+                ,prov.txt_provincia
+                ,pais.txt_pais
+            FROM BI_CLIENTES cli
+                  INNER JOIN GE_LOCALIDAD loc ON (cli.COD_LOCALIDAD = loc.COD_LOCALIDAD and cli.COD_PAIS = loc.COD_PAIS and cli.COD_PROVINCIA = loc.COD_PROVINCIA)
+                  INNER JOIN GE_PROVINCIA prov ON (cli.COD_PAIS = prov.COD_PAIS and cli.COD_PROVINCIA = prov.COD_PROVINCIA)
+                  INNER JOIN GE_PAIS pais ON (cli.COD_PAIS = pais.COD_PAIS)
+            WHERE
+                  COD_CLIENTE = #{id}
+            ORDER BY FEC_DESDE DESC
+              )
+         WHERE 
+         <![CDATA[
+            rownum <2
+         ]]>
+    </select>
+
+
+    <select id="getAll" resultMap="basicCliente">
+         SELECT
+            cli.FEC_DESDE
+            ,cli.FEC_HASTA
+            ,cli.COD_CATIMPOSITIVA
+            ,cli.COD_CDESCUENTO
+            ,cli.NUM_DIASVENC
+            ,cli.COD_PERIODO
+            ,cli.COD_CLIENTE_P
+            ,cli.COD_CLIENTE
+            ,cli.NUM_CONTADOR_DESC
+            ,cli.NUM_CONTADOR_ORIG
+            ,cli.NUM_CICLOS_APLICAR_SERVICIO
+            ,cli.IND_FACTURADO
+            ,cli.COD_TIPCLIENTE
+            ,cli.COD_CICLO
+            ,cli.COD_GRPIMPRESION
+            ,cli.COD_LOCALIDAD
+            ,cli.COD_PROVINCIA
+            ,cli.COD_PAIS
+            ,cli.COD_CATCLIENTE
+            ,cli.IND_FACTURABLE
+            ,cli.IND_FORMAPAGO
+            ,cli.IND_IMPRESION
+            ,cli.IND_ALTA
+            ,cli.IND_ACTUACION
+            ,cli.TXT_INDFISCAL
+            ,cli.TXT_APELLIDO
+            ,cli.TXT_NOMBRE
+            ,cli.TXT_LAST_APELLIDO
+            ,cli.COD_POSTAL
+            ,cli.TXT_CALLE
+            ,cli.TXT_NUMFORMATOPAGO
+            ,cli.COD_NUM_SERIE
+            ,loc.txt_localidad
+            ,prov.txt_provincia
+            ,pais.txt_pais
+        FROM BI_CLIENTES cli
+              INNER JOIN GE_LOCALIDAD loc ON (cli.COD_LOCALIDAD = loc.COD_LOCALIDAD and cli.COD_PAIS = loc.COD_PAIS and cli.COD_PROVINCIA = loc.COD_PROVINCIA)
+              INNER JOIN GE_PROVINCIA prov ON (cli.COD_PAIS = prov.COD_PAIS and cli.COD_PROVINCIA = prov.COD_PROVINCIA)
+              INNER JOIN GE_PAIS pais ON (cli.COD_PAIS = pais.COD_PAIS)
+        ORDER BY TXT_NOMBRE, TXT_APELLIDO, TXT_LAST_APELLIDO
+    </select>
+
+    <select id="find" parameterType="ClientesBIDTO" resultMap="basicCliente" useCache="true">
+         SELECT
+            cli.FEC_DESDE
+            ,cli.FEC_HASTA
+            ,cli.COD_CATIMPOSITIVA
+            ,cli.COD_CDESCUENTO
+            ,cli.NUM_DIASVENC
+            ,cli.COD_PERIODO
+            ,cli.COD_CLIENTE_P
+            ,cli.COD_CLIENTE
+            ,cli.NUM_CONTADOR_DESC
+            ,cli.NUM_CONTADOR_ORIG
+            ,cli.NUM_CICLOS_APLICAR_SERVICIO
+            ,cli.IND_FACTURADO
+            ,cli.COD_TIPCLIENTE
+            ,cli.COD_CICLO
+            ,cli.COD_GRPIMPRESION
+            ,cli.COD_LOCALIDAD
+            ,cli.COD_PROVINCIA
+            ,cli.COD_PAIS
+            ,cli.COD_CATCLIENTE
+            ,cli.IND_FACTURABLE
+            ,cli.IND_FORMAPAGO
+            ,cli.IND_IMPRESION
+            ,cli.IND_ALTA
+            ,cli.IND_ACTUACION
+            ,cli.TXT_INDFISCAL
+            ,cli.TXT_APELLIDO
+            ,cli.TXT_NOMBRE
+            ,cli.TXT_LAST_APELLIDO
+            ,cli.COD_POSTAL
+            ,cli.TXT_CALLE
+            ,cli.TXT_NUMFORMATOPAGO
+            ,cli.COD_NUM_SERIE
+            ,loc.txt_localidad
+            ,prov.txt_provincia
+            ,pais.txt_pais
+        FROM BI_CLIENTES cli
+              INNER JOIN GE_LOCALIDAD loc ON (cli.COD_LOCALIDAD = loc.COD_LOCALIDAD and cli.COD_PAIS = loc.COD_PAIS and cli.COD_PROVINCIA = loc.COD_PROVINCIA)
+              INNER JOIN GE_PROVINCIA prov ON (cli.COD_PAIS = prov.COD_PAIS and cli.COD_PROVINCIA = prov.COD_PROVINCIA)
+              INNER JOIN GE_PAIS pais ON (cli.COD_PAIS = pais.COD_PAIS)
+        <where>
+            <if test="id != null">
+                cli.COD_CLIENTE = #{id}
+            </if>
+            <if test="codPeriodo != null">
+                AND cli.COD_PERIODO = #{codPeriodo}
+            </if>
+        </where>
+        ORDER BY TXT_NOMBRE, TXT_APELLIDO, TXT_LAST_APELLIDO
+    </select>
+    
+    
+    <select id="findBasic" parameterType="ClientesBIDTO" resultMap="basicCliente">
+         SELECT
+            cli.FEC_DESDE
+            ,cli.FEC_HASTA
+            ,cli.COD_CATIMPOSITIVA
+            ,cli.COD_CDESCUENTO
+            ,cli.NUM_DIASVENC
+            ,cli.COD_PERIODO
+            ,cli.COD_CLIENTE_P
+            ,cli.COD_CLIENTE
+            ,cli.NUM_CONTADOR_DESC
+            ,cli.NUM_CONTADOR_ORIG
+            ,cli.NUM_CICLOS_APLICAR_SERVICIO
+            ,cli.IND_FACTURADO
+            ,cli.COD_TIPCLIENTE
+            ,cli.COD_CICLO
+            ,cli.COD_GRPIMPRESION
+            ,cli.COD_LOCALIDAD
+            ,cli.COD_PROVINCIA
+            ,cli.COD_PAIS
+            ,cli.COD_CATCLIENTE
+            ,cli.IND_FACTURABLE
+            ,cli.IND_FORMAPAGO
+            ,cli.IND_IMPRESION
+            ,cli.IND_ALTA
+            ,cli.IND_ACTUACION
+            ,cli.TXT_INDFISCAL
+            ,cli.TXT_APELLIDO
+            ,cli.TXT_NOMBRE
+            ,cli.TXT_LAST_APELLIDO
+            ,cli.COD_POSTAL
+            ,cli.TXT_CALLE
+            ,cli.TXT_NUMFORMATOPAGO
+            ,cli.COD_NUM_SERIE
+        FROM BI_CLIENTES cli
+        <where>
+            <if test="id != null">
+                cli.COD_CLIENTE = #{id}
+            </if>
+            <if test="codPeriodo != null">
+                AND cli.COD_PERIODO = #{codPeriodo}
+            </if>
+        </where>
+        ORDER BY TXT_NOMBRE, TXT_APELLIDO, TXT_LAST_APELLIDO
+    </select>
+    
+    <select id="contarPeriodosNofacturados" parameterType="ClientesBIDTO" resultType="Long" useCache="true">
+        select count(*) as total
+        from bi_clientes
+        where cod_cliente = #{id}
+            and to_date(to_char(fec_hasta,'DD/MM/YYYY'),'DD/MM/YYYY') >= to_date(to_char(sysdate,'DD/MM/YYYY'),'DD/MM/YYYY')
+            and ind_facturado = 0
+    </select>
+    
+    <select id="comprobarClientePeriodoFacturado" parameterType="ClientesBIDTO" resultType="Long" useCache="true">
+		select count(1) 
+		from bi_clientes 
+		where cod_cliente =#{id} and COD_PERIODO =#{codPeriodo} AND IND_FACTURADO=1
+    </select>
+    
+    <select id="obtenerPeriodoCliente" parameterType="ClientesBIDTO" resultType="Long" useCache="true">
+        SELECT COD_PERIODO
+        FROM BI_PERIODOS
+        WHERE COD_CICLO= #{ciclo.id}
+        <![CDATA[
+                AND FEC_DESDE<= #{fecDesde} 
+                AND FEC_HASTA> #{fecDesde} 
+        ]]>
+    </select>
+
+    <resultMap type="ClientesBIDTO" id="basicCliente">
+        <id column="COD_CLIENTE" property="id" javaType="long"/>
+        <id column="COD_PERIODO" property="codPeriodo" javaType="Long" />
+     	
+        <result column="FEC_DESDE" property="fecDesde" javaType="Date" />
+        <result column="FEC_HASTA" property="fecHasta" javaType="Date" />
+        <result column="NUM_DIASVENC" property="numDiasvenc" javaType="Long" />        
+        <result column="COD_CLIENTE_P" property="codClienteP" javaType="Long" />
+        <result column="NUM_CONTADOR_DESC" property="numContadorDesc" javaType="Long" />
+        <result column="NUM_CONTADOR_ORIG" property="numContadorOrig" javaType="Long" />
+        <result column="NUM_CICLOS_APLICAR_SERVICIO" property="numCiclosAplicarServicio" javaType="Long" />
+        <result column="IND_FACTURADO" property="indFacturado" javaType="Long" />
+        <result column="COD_TIPCLIENTE" property="codTipcliente" javaType="Long" />
+        <result column="IND_FACTURABLE" property="indFacturable" javaType="Integer" />
+        <result column="IND_ALTA" property="indAlta" javaType="Integer" />
+        <result column="IND_ACTUACION" property="indActuacion" javaType="Integer" />
+        <result column="TXT_INDFISCAL" property="txtIndfiscal" javaType="String" />
+        <result column="TXT_APELLIDO" property="txtApellido" javaType="String" />
+        <result column="TXT_NOMBRE" property="txtNombre" javaType="String" />
+        <result column="TXT_LAST_APELLIDO" property="txtLastApellido" javaType="String" />
+        <result column="COD_POSTAL" property="codPostal" javaType="String" />
+        <result column="TXT_CALLE" property="txtCalle" javaType="String" />
+        <result column="TXT_NUMFORMATOPAGO" property="txtNumformatopago" javaType="String" />
+        
+        <association property="catImpositiva" javaType="CatImpositivaBIDTO">
+            <result column="COD_CATIMPOSITIVA" property="id" javaType="long" />
+            <result column="TXT_CATIMPOSITIVA" property="name" javaType="String" />
+        </association>
+        
+        <association property="formapago" javaType="FormaPagoCODTO">
+            <result column="IND_FORMAPAGO" property="id" javaType="long" />
+            <result column="TXT_FORMAPAGO" property="name" javaType="String" />
+        </association>
+        
+        <association property="agrupacion" javaType="AgrupacionesMKDTO">
+            <result column="COD_CDESCUENTO" property="id" javaType="long" />
+            <result column="TXT_AGRUPACION" property="name" javaType="String" />
+        </association>
+        
+        <association property="catCliente" javaType="CATClienteDTO">
+            <result column="COD_CATCLIENTE" property="id" javaType="long" />
+            <result column="TXT_CAT_CLIENTE" property="name" javaType="String" />
+        </association>
+        
+        <association property="grpImpresion" javaType="GRPImpresionDTO">
+            <result column="COD_GRPIMPRESION" property="id" javaType="long" />
+            <result column="TXT_GRP_IMPRESION" property="name" javaType="String" />
+        </association>
+        
+        <association property="tipoImpresion" javaType="TipoImpresionGEDTO">
+            <result column="IND_IMPRESION" property="id" javaType="long" />
+            <result column="DES_TIPO_IMPRESION" property="name" javaType="String" />
+        </association>
+        
+        <association property="ciclo" javaType="CiclosBIDTO">
+            <result column="COD_CICLO" property="id" javaType="long" />
+            <result column="DES_CICLO" property="name" javaType="String" />
+        </association>
+        
+        <association property="localidad" javaType="LocalidadGEDTO">
+            <result column="COD_LOCALIDAD" property="id" javaType="long" />
+            <result column="txt_localidad" property="name" javaType="String" />
+            
+            <association property="paisGEDTO" javaType="PaisGEDTO">
+                <result column="COD_PAIS" property="id" javaType="long" />
+                <result column="txt_pais" property="name" javaType="String" />
+            </association>
+            
+            <association property="provinciaGEDTO" javaType="ProvinciaGEDTO">
+                <result column="COD_PROVINCIA" property="id" javaType="long" />
+                <result column="txt_provincia" property="name" javaType="String" />
+            </association>
+        </association>
+        
+        <association property="numSerie" javaType="NumSerieBIDTO">
+            <result column="COD_NUM_SERIE" property="id" javaType="long" />
+        </association>
+        
+        
+        
+    </resultMap>
+    
+</mapper>
