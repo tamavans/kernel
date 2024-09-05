@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.incidencias.mapper.IncidenciasAtributosMastSPMapper">
+
+    <insert id="save" parameterType="IncidenciasAtributosMastSPDTO">
+       <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select NVL(MAX(COD_ATRIBUTO_INCIDENCIA),0)+1  as id from SP_INCIDENCIAS_ATRIBUTOS_MAST
+        </selectKey>
+        INSERT INTO SP_INCIDENCIAS_ATRIBUTOS_MAST (
+            COD_ATRIBUTO_INCIDENCIA,
+            TXT_DESCRIPCION,
+            IND_TIPO,
+            COD_TIPO_INCIDENCIA,
+            TXT_VALORES,
+            IND_VISIBLE,
+            IND_OBLIGATORIO,
+            COD_ITEXT_ACROFORMS
+        )
+        VALUES (
+            #{id},
+            #{name},
+            #{indTipo, javaType=int, jdbcType=NUMERIC},
+            #{codTipoIncidencia, javaType=long, jdbcType=NUMERIC},
+            #{txtValores, javaType=String, jdbcType=VARCHAR},
+            #{indVisible, javaType=int, jdbcType=NUMERIC},
+            #{indObligatorio, javaType=int, jdbcType=NUMERIC},
+            #{codItextAcroforms, javaType=String, jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <update id="update" parameterType="IncidenciasAtributosMastSPDTO">
+        UPDATE SP_INCIDENCIAS_ATRIBUTOS_MAST 
+        <set>
+            TXT_DESCRIPCION = #{name},
+            IND_TIPO = #{indTipo, javaType=int, jdbcType=NUMERIC},
+            COD_TIPO_INCIDENCIA = #{codTipoIncidencia , javaType=long, jdbcType=NUMERIC},
+            TXT_VALORES = #{txtValores, javaType=String, jdbcType=VARCHAR},
+            IND_VISIBLE = #{indVisible, javaType=int, jdbcType=NUMERIC},
+            IND_OBLIGATORIO = #{indObligatorio, javaType=int, jdbcType=NUMERIC},
+            COD_ITEXT_ACROFORMS = #{codItextAcroforms, javaType=String, jdbcType=VARCHAR}
+        </set>
+        WHERE 
+                COD_ATRIBUTO_INCIDENCIA = #{id}
+    </update>
+
+    <delete id="delete" parameterType="IncidenciasAtributosMastSPDTO">
+        DELETE FROM SP_INCIDENCIAS_ATRIBUTOS_MAST
+        WHERE COD_ATRIBUTO_INCIDENCIA = #{id}
+    </delete>
+
+    <select id="getById" parameterType="IncidenciasAtributosMastSPDTO" resultMap="atributomastMapper">
+       SELECT 
+            COD_ATRIBUTO_INCIDENCIA,
+            TXT_DESCRIPCION,
+            IND_TIPO,
+            TXT_VALORES,
+            IND_VISIBLE,
+            IND_OBLIGATORIO,
+            COD_ITEXT_ACROFORMS,
+            COD_TIPO_INCIDENCIA
+        FROM SP_INCIDENCIAS_ATRIBUTOS_MAST
+        WHERE 
+            COD_ATRIBUTO_INCIDENCIA = #{id}
+    </select>
+
+    <select id="getAll"  resultMap="atributomastMapper">
+       SELECT 
+            COD_ATRIBUTO_INCIDENCIA,
+            TXT_DESCRIPCION,
+            IND_TIPO,
+            TXT_VALORES,
+            IND_VISIBLE,
+            IND_OBLIGATORIO,
+            COD_ITEXT_ACROFORMS,
+            COD_TIPO_INCIDENCIA
+        FROM SP_INCIDENCIAS_ATRIBUTOS_MAST
+        order by TXT_DESCRIPCION
+    </select>
+
+    <select id="find"  parameterType="IncidenciasAtributosMastSPDTO" resultMap="atributomastMapper">
+       SELECT 
+            COD_ATRIBUTO_INCIDENCIA,
+            TXT_DESCRIPCION,
+            IND_TIPO,
+            TXT_VALORES,
+            IND_VISIBLE,
+            IND_OBLIGATORIO,
+            COD_ITEXT_ACROFORMS,
+            COD_TIPO_INCIDENCIA
+        FROM SP_INCIDENCIAS_ATRIBUTOS_MAST
+        <where>
+            <if test="name != null">
+                TXT_DESCRIPCION like #{name}
+            </if>
+            <choose>
+                <when test="codTipoIncidencia != null">
+                	AND (COD_TIPO_INCIDENCIA = #{codTipoIncidencia} OR COD_TIPO_INCIDENCIA is null )
+                </when>
+                <otherwise>
+                    AND COD_TIPO_INCIDENCIA is null
+            	</otherwise>
+            </choose>
+            <if test="indVisible != null">
+                AND IND_VISIBLE = #{indVisible}
+            </if>
+            <if test="indObligatorio != null">
+                AND IND_OBLIGATORIO = #{indObligatorio}
+            </if>
+        </where>
+        order by TXT_DESCRIPCION
+    </select>
+    
+    
+        <!-- Result Maps -->
+    <resultMap id="atributomastMapper" type="IncidenciasAtributosMastSPDTO">
+         <id column="COD_ATRIBUTO_INCIDENCIA" />
+         
+         <result column="COD_ATRIBUTO_INCIDENCIA"       property="id"                   javaType="Long" />
+         <result column="TXT_DESCRIPCION"               property="name"                 javaType="String" />
+         <result column="IND_TIPO"                      property="indTipo"              javaType="Integer" />
+         <result column="IND_VISIBLE"                   property="indVisible"           javaType="Integer" />
+         <result column="IND_OBLIGATORIO"               property="indObligatorio"       javaType="Integer" />
+         <result column="TXT_VALORES"                   property="txtValores"           javaType="String" />
+         <result column="COD_TIPO_INCIDENCIA"           property="codTipoIncidencia"    javaType="Long" />
+         <result column="COD_ITEXT_ACROFORMS"           property="codItextAcroforms"    javaType="String" />
+    </resultMap>
+    
+</mapper>
