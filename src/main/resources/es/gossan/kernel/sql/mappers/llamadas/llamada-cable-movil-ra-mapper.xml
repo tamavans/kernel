@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.llamadas.mapper.LlamadaCableMovilRAMapper">
+
+   
+    <select id="find"  parameterType="LlamadaCableMovilRADTO" resultMap="llamdaCableMovilMapper">
+       SELECT
+             ll.COD_ABONADO
+            ,ll.COD_CARRIER
+            ,ll.COD_CLIENTE
+            ,ll.COD_DISTRITODES
+            ,ll.COD_DISTRITORI
+            ,ll.COD_FRANJAHORARIA
+            ,ll.COD_NRN
+            ,ll.COD_PERIODO
+            ,ll.COD_PROVINCIADES
+            ,ll.COD_PROVINCIAORI
+            ,ll.COD_TARIFA
+            ,ll.COD_TIPLLAMADA
+            ,ll.DES_DESTINO
+            ,ll.DUR_LLAMADA
+            ,ll.FEC_HASTALLAM
+            ,ll.FEC_INILLAMADA
+            ,ll.FEC_SISTEMA
+            ,ll.FEC_TASACION
+            ,ll.IMP_COSTE
+            ,ll.IMP_NETO
+            ,ll.IMP_TARIFA
+            ,ll.IMP_VENTA
+            ,ll.NOM_USUARORA
+            ,ll.NUM_BLOQUE
+            ,ll.NUM_LLAMADO
+            ,ll.NUM_LLAMANTE
+            ,ll.TIE_INILLAMADA
+            ,ll.TXT_ERROR
+        FROM RA_LLAMADA_CABLEMOVIL ll
+        <where>
+            <if test="codCliente != null">
+                ll.COD_CLIENTE = #{codCliente}
+            </if>
+            <if test="codAbonado != null">
+                AND ll.COD_ABONADO = #{codAbonado}
+            </if>
+            <if test="numLlamante != null">
+                AND ll.NUM_LLAMANTE like #{numLlamante}
+            </if>
+        </where>
+    </select>
+    
+    
+    <select id="findIniLlamada"  parameterType="LlamadaCableMovilRADTO" resultType="Date">
+       SELECT MIN(ll.FEC_INILLAMADA)
+        FROM RA_LLAMADA_CABLEMOVIL ll
+        WHERE 
+            ll.NUM_LLAMANTE like #{numLlamante}
+    </select>
+    
+    <resultMap id="llamdaCableMovilMapper" type="LlamadaCableMovilRADTO">
+        <result column="COD_ABONADO"            property="codAbonado"           javaType="Long"/>
+        <result column="COD_CARRIER"            property="codCarrier"           javaType="Long"/>
+        <result column="COD_CLIENTE"            property="codCliente"           javaType="Long"/>
+        <result column="COD_DISTRITODES"        property="codDistritodes"       javaType="String"/>
+        <result column="COD_DISTRITORI"         property="codDistritori"        javaType="String"/>
+        <result column="COD_FRANJAHORARIA"      property="codFranjahoraria"     javaType="Long"/>
+        <result column="COD_NRN"                property="codNrn"               javaType="String"/>
+        <result column="COD_PERIODO"            property="codPeriodo"           javaType="Long"/>
+        <result column="COD_PROVINCIADES"       property="codProvinciades"      javaType="String"/>
+        <result column="COD_PROVINCIAORI"       property="codProvinciaori"      javaType="String"/>
+        <result column="COD_TARIFA"             property="codTarifa"            javaType="String"/>
+        <result column="COD_TIPLLAMADA"         property="codTipllamada"        javaType="Long"/>
+        <result column="DES_DESTINO"            property="desDestino"           javaType="String"/>
+        <result column="DUR_LLAMADA"            property="durLlamada"           javaType="String"/>
+        <result column="FEC_HASTALLAM"          property="fecHastallam"         javaType="Date"/>
+        <result column="FEC_INILLAMADA"         property="fecInillamada"        javaType="Date"/>
+        <result column="FEC_SISTEMA"            property="fecSistema"           javaType="Date"/>
+        <result column="FEC_TASACION"           property="fecTasacion"          javaType="Date"/>
+        <result column="IMP_COSTE"              property="impCoste"             javaType="Long"/>
+        <result column="IMP_NETO"               property="impNeto"              javaType="Long"/>
+        <result column="IMP_TARIFA"             property="impTarifa"            javaType="Long"/>
+        <result column="IMP_VENTA"              property="impVenta"             javaType="Long"/>
+        <result column="NOM_USUARORA"           property="nomUsuarora"          javaType="String"/>
+        <result column="NUM_BLOQUE"             property="numBloque"            javaType="Long"/>
+        <result column="NUM_LLAMADO"            property="numLlamado"           javaType="String"/>
+        <result column="NUM_LLAMANTE"           property="numLlamante"          javaType="String"/>
+        <result column="TIE_INILLAMADA"         property="tieInillamada"        javaType="String"/>
+        <result column="TXT_ERROR"              property="txtError"             javaType="String"/>
+    </resultMap>
+</mapper>
