@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.llamadas.mapper.AnomaliaRAMapper">
+
+    <insert id="crearAnomaliaCliente" parameterType="AnomaliaRADTO">
+        INSERT INTO RA_ANOMALIA (
+            COD_CARRIER,  
+            NUM_BLOQUE ,  
+            FEC_INITASA,  
+            COD_ANOMALIA,  
+            NUM_INTENTOSTAR ,  
+            IND_MODOANOMALIA,  
+            HOR_INICIO      ,  
+            TIE_DURACION    ,  
+            IND_NUMEROS     ,  
+            NUM_MOVIL1      ,  
+            NUM_MOVIL2      ,  
+            NUM_CALLTYPE    ,  
+            TXT_NRN,imp_venta,dur_llamada,num_movil3)  
+            SELECT 
+                COD_CARRIER,
+                NUM_BLOQUE,
+                FEC_INILLAMADA,
+                50,
+                0,
+                0,
+                TIE_INILLAMADA,
+                DUR_LLAMADA,
+                2,
+                NUM_LLAMANTE,
+                NUM_LLAMADO,
+                COD_TIPLLAMADA,
+                COD_NRN,imp_neto,dur_llamada2,num_origen
+            FROM RA_LLAMADA ll
+            WHERE   
+            <![CDATA[
+                    (ll.cod_tipllamada<10 or ll.cod_tipllamada>=20)
+                    ]]> 
+                    AND ll.cod_carrier = #{codCarrier}
+                    and ll.cod_cliente = #{codCliente} 
+                    and ll.cod_periodo in (
+                            select bc.cod_periodo 
+                            from bi_clientes bc where bc.COD_CLIENTE=ll.cod_cliente and bc.ind_facturado=0 )
+    </insert>
+    
+    <update id="prepararRetasaPorBloques" parameterType="AnomaliaRADTO">
+       UPDATE ra_anomalia
+              SET cod_anomalia =  #{codAnomaliaDestino}
+       WHERE ROWID IN ( SELECT idanomalia
+                        FROM ( SELECT ROWID AS idanomalia  FROM ra_anomalia WHERE COD_CARRIER  = #{codCarrier} AND COD_ANOMALIA = #{codAnomalia} ORDER BY fec_initasa ASC )
+                        WHERE
+	                        <![CDATA[
+	                            ROWNUM <= #{limit}
+	                        ]]> 
+                      )
+            
+    </update>
+    
+    <select id="find"  parameterType="AnomaliaRADTO" resultMap="anomaliaMapper">
+       SELECT
+        an.COD_ANOMALIA
+        ,an.COD_CARRIER
+        ,an.COD_TARIFA
+        ,an.FEC_INITASA
+        ,an.HOR_INICIO
+        ,an.IND_MODOANOMALIA
+        ,an.IND_NUMEROS
+        ,an.NUM_BLOQUE
+        ,an.NUM_CALLTYPE
+        ,an.NUM_INTENTOSTAR
+        ,an.NUM_MOVIL1
+        ,an.NUM_MOVIL2
+        ,an.TIE_DURACION
+        ,an.TXT_NRN
+        ,an.TXT_ORIGEN
+        FROM RA_ANOMALIA an
+        <where>
+            <if test="numMovil1 != null">
+                an.NUM_MOVIL1 = #{numMovil1}
+            </if>
+        </where>
+    </select>
+    
+    
+    <select id="findIniLlamada"  parameterType="AnomaliaRADTO" resultType="Date">
+       SELECT MIN (an.FEC_INITASA)
+       FROM RA_ANOMALIA an
+       WHERE 
+            an.NUM_MOVIL1 like #{numMovil1}
+            and (select count(1) from cc_abonados where txt_terminal=an.num_movil2 and fec_hasta is null)=0
+    </select>
+    
+    
+    <select id="consultaTotalAnomalias" parameterType="AnomaliaRADTO" resultType="Long">
+       SELECT count(1)
+       FROM ra_anomalia 
+       WHERE COD_ANOMALIA = #{codAnomalia}
+            <if test="codCarrier != null">
+                AND COD_CARRIER  = #{codCarrier}
+            </if>
+    </select>
+    
+    <select id="obtenerCarriers"  parameterType="AnomaliaRADTO" resultMap="anomaliaMapper">
+       SELECT select DISTINCT(COD_CARRIER) AS COD_CARRIER 
+       FROM ra_anomalia 
+       WHERE  COD_CARRIER  = #{codCarrier}
+            AND COD_ANOMALIA = #{codAnomalia}
+    </select>
+    
+    <select id="consultaAgrupadaAnomalias" parameterType="AnomaliaRADTO" resultMap="anomaliaTotalesMapper">
+        SELECT count(1) as TOTAL, cod_anomalia 
+        FROM ra_anomalia GROUP BY cod_anomalia
+    </select>
+    
+    
+    <!--
+     and not exists ( select ab.cod_abonado 
+                              from cc_abonados ab 
+                              where ab.txt_terminal like an.num_movil2
+                                and ab.cod_sec = (select max (sub.cod_sec) from cc_abonados sub where sub.cod_abonado = ab.cod_abonado)
+                                and ab.cod_plantarifario is not null
+                            ) 
+     -->
+    
+    <resultMap id="anomaliaFechasMapper" type="AnomaliaRADTO">
+        <result column="FEC_DESDE"            property="fecDesde"       javaType="Date"/>
+        <result column="FEC_HASTA"            property="fecHasta"       javaType="Date"/>
+    </resultMap>
+     
+    <resultMap id="anomaliaMapper" type="AnomaliaRADTO">
+        
+        <result column="COD_ANOMALIA"           property="codAnomalia"      javaType="Long"/>
+        <result column="COD_CARRIER"            property="codCarrier"       javaType="Long"/>
+        <result column="COD_TARIFA"             property="codTarifa"        javaType="String"/>
+        <result column="FEC_INITASA"            property="fecInitasa"       javaType="Date"/>
+        <result column="HOR_INICIO"             property="horInicio"        javaType="String"/>
+        <result column="IND_MODOANOMALIA"       property="indModoanomalia"  javaType="Integer"/>
+        <result column="IND_NUMEROS"            property="indNumeros"       javaType="Integer"/>
+        <result column="NUM_BLOQUE"             property="numBloque"        javaType="String"/>
+        <result column="NUM_CALLTYPE"           property="numCalltype"      javaType="Long"/>
+        <result column="NUM_INTENTOSTAR"        property="numIntentostar"   javaType="Long"/>
+        <result column="NUM_MOVIL1"             property="numMovil1"        javaType="String"/>
+        <result column="NUM_MOVIL2"             property="numMovil2"        javaType="String"/>
+        <result column="TIE_DURACION"           property="tieDuracion"      javaType="String"/>
+        <result column="TXT_NRN"                property="txtNrn"           javaType="String"/>
+        <result column="TXT_ORIGEN"             property="txtOrigen"        javaType="String"/>
+    </resultMap>
+    
+    
+    <resultMap type="AnomaliaRADTO" id="anomaliaTotalesMapper">
+        <result column="COD_ANOMALIA"           property="codAnomalia"      javaType="Long"/>
+        <result column="TOTAL"            property="codCarrier"       javaType="Long"/>
+    </resultMap>
+     
+</mapper>
