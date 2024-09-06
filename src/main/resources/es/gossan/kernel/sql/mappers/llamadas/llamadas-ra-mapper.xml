@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.llamadas.mapper.LlamadaRAMapper">
+
+    <update id="cambiarAbonadoCliente" parameterType="LlamadaRADTO">
+        UPDATE RA_LLAMADA 
+            SET COD_CLIENTE=#{codCliente} 
+        WHERE   COD_ABONADO=#{codAbonado}
+                AND COD_PERIODO IN (
+                            select cod_periodo from RA_ACUMULADO 
+                            WHERE COD_ABONADO=#{codAbonado} 
+                                    AND NUM_FACTINTERNO=0
+                            )
+    </update>
+    
+    <delete id="delete" parameterType="LlamadaRADTO">
+        DELETE RA_LLAMADA  ll
+        WHERE 
+        <![CDATA[
+                (ll.cod_tipllamada<10 or ll.cod_tipllamada>=20)
+                ]]> 
+                AND ll.cod_carrier = #{codCarrier}
+                and  ll.cod_cliente = #{codCliente}
+                and ll.cod_periodo in (
+                        select cod_periodo 
+                        from bi_clientes 
+                        where COD_CLIENTE=ll.cod_cliente and ind_facturado=0 ) 
+    </delete>
+    
+    <select id="find"  parameterType="LlamadaRADTO" resultMap="mapLlamadasRA">
+        SELECT
+            l.NUM_LLAMANTE,
+            l.NUM_LLAMADO,
+            l.FEC_INILLAMADA,
+            l.TIE_INILLAMADA,
+            l.DUR_LLAMADA,
+            l.DUR_LLAMADA2,
+            l.COD_PERIODO,
+            l.COD_PROVINCIAORI,
+            l.COD_DISTRITORI,
+            l.FEC_HASTALLAM,
+            l.COD_ABONADO,
+            l.COD_CLIENTE,
+            l.COD_TARIFA,
+            l.COD_PROVINCIADES,
+            l.COD_DISTRITODES,
+            l.DES_DESTINO,
+            l.IMP_VENTA,
+            l.IMP_COSTE,
+            l.IMP_NETO,
+            l.COD_CARRIER,
+            l.FEC_TASACION,
+            l.COD_TIPLLAMADA,
+            l.NUM_BLOQUE,
+            l.COD_FRANJAHORARIA,
+            l.IMP_TARIFA,
+            l.COD_NRN,
+            t.DES_TIPLLAMADA,
+            f.DES_FRANHORASOC
+        FROM RA_LLAMADA l LEFT JOIN RA_TIPLLAMADA t ON (l.COD_TIPLLAMADA = t.COD_TIPLLAMADA)
+                LEFT JOIN RA_DESFRANHORASOC f ON (l.COD_FRANJAHORARIA = f.COD_FRANHORASOC)
+        <where>
+            <if test="codCliente != null">
+                l.COD_CLIENTE = #{codCliente}
+            </if>
+            <if test="codAbonado != null ">
+                AND l.COD_ABONADO = #{codAbonado}
+            </if>
+            <if test="codPeriodo != null">
+                AND  l.COD_PERIODO = #{codPeriodo}
+            </if>
+            <if test="fecInillamada != null">
+                <![CDATA[
+                AND l.FEC_INILLAMADA >= #{fecInillamada}
+                ]]>
+            </if>
+            <if test="fecHastallam != null">
+                <![CDATA[
+                    AND l.FEC_INILLAMADA <= #{fecHastallam}
+                ]]>
+            </if>
+            <if test="periodosFiltrar != null and periodosFiltrar.size()>0">
+                    AND l.COD_PERIODO in 
+                    <foreach item="item" collection="periodosFiltrar" open="(" separator="," close=")">
+                         #{item}
+                    </foreach>
+            </if>
+        </where>
+        ORDER BY l.FEC_INILLAMADA
+    </select>
+    
+    
+    <select id="findOMV"  parameterType="LlamadaRADTO" resultMap="mapLlamadasRAOMV">
+        SELECT
+            l.NUM_LLAMANTE,
+            l.NUM_LLAMADO,
+            l.FEC_INILLAMADA,
+            l.DUR_LLAMADA,
+            l.DUR_LLAMADA2,
+            l.COD_PERIODO,
+            l.COD_PROVINCIAORI,
+            l.COD_DISTRITORI,
+            l.FEC_HASTALLAM,
+            l.COD_ABONADO,
+            l.COD_CLIENTE,
+            l.COD_TARIFA,
+            l.COD_PROVINCIADES,
+            l.COD_DISTRITODES,
+            l.DES_DESTINO,
+            l.IMP_VENTA,
+            l.IMP_COSTE,
+            l.IMP_NETO,
+            l.COD_CARRIER,
+            l.COD_TIPLLAMADA,
+            l.NUM_BLOQUE,
+            l.COD_FRANJAHORARIA,
+            l.IMP_TARIFA,
+            l.COD_NRN,
+            l.B_UNIQUERECORDIDENTIFIER,
+            l.TXT_PAISORIGEN,
+            l.TXT_TIPOLLAMADA,
+            l.FEC_EXPORT,
+            l.FEC_EXPORT_RETASA,
+            l.TXT_DESCUENTOOMV,
+            l.FEC_FINLLAMADA
+        FROM RA_LLAMADA l 
+        <where>
+            <if test="codCliente != null">
+                l.COD_CLIENTE = #{codCliente}
+            </if>
+            <if test="codAbonado != null ">
+                AND l.COD_ABONADO = #{codAbonado}
+            </if>
+            <if test="codPeriodo != null">
+                AND  l.COD_PERIODO = #{codPeriodo}
+            </if>
+            <if test="fecInillamada != null">
+                <![CDATA[
+                AND FEC_INILLAMADA >= #{fecInillamada}
+                ]]>
+            </if>
+            <if test="fecHastallam != null">
+                <![CDATA[
+                    AND FEC_INILLAMADA <= #{fecHastallam}
+                ]]>
+            </if>
+            <if test="periodosFiltrar != null and periodosFiltrar.size()>0">
+                    AND COD_PERIODO in 
+                    <foreach item="item" collection="periodosFiltrar" open="(" separator="," close=")">
+                         #{item}
+                    </foreach>
+            </if>
+        </where>
+        ORDER BY l.FEC_INILLAMADA
+    </select>
+    
+    <select id="llamadasDeAyerPorOperador"  parameterType="LlamadaRADTO" resultMap="totalesMap">
+        select count (1) as total, cod_carrier, -1 as COD_TIPLLAMADA
+            from ra_llamada
+            where to_char(FEC_INILLAMADA,'DD/MM/YYYY') = to_char(SYSDATE-1, 'DD/MM/YYYY')
+            group by cod_carrier
+            HAVING
+            <![CDATA[
+                COD_CARRIER <>99
+            ]]> 
+        UNION 
+        select count (1) as total, cod_carrier, COD_TIPLLAMADA
+            from ra_llamada
+            where to_char(FEC_INILLAMADA,'DD/MM/YYYY') = to_char(SYSDATE-1, 'DD/MM/YYYY')
+            group by cod_carrier,COD_TIPLLAMADA
+            HAVING COD_CARRIER =99
+    </select>
+    
+    <select id="llamadasTotalesMesPorOperador"  parameterType="LlamadaRADTO" resultMap="totalesMap">
+        select count (1)/30 as total, cod_carrier, -1 as COD_TIPLLAMADA
+            from ra_llamada
+            where FEC_INILLAMADA >= to_date(to_char(SYSDATE-30,'DD/MM/YYYY'),'DD/MM/YYYY')
+              <![CDATA[
+                 AND FEC_INILLAMADA < to_date(to_char(SYSDATE,'DD/MM/YYYY'),'DD/MM/YYYY')
+              ]]>
+            group by cod_carrier
+            HAVING
+            <![CDATA[
+                COD_CARRIER <>99
+            ]]>
+        UNION 
+            select count (1)/30 as total, cod_carrier, COD_TIPLLAMADA
+            from ra_llamada
+            where FEC_INILLAMADA>= to_date(to_char(SYSDATE-30,'DD/MM/YYYY'),'DD/MM/YYYY')
+              <![CDATA[
+                AND FEC_INILLAMADA < to_date(to_char(SYSDATE,'DD/MM/YYYY'),'DD/MM/YYYY')
+              ]]>
+            group by cod_carrier,COD_TIPLLAMADA
+            HAVING COD_CARRIER =99
+    </select>
+    
+    <select id="minNumLlamadasPorCarrier" parameterType="LlamadaRADTO" resultMap="totalesMap">
+            select COD_CARRIER, TRUNC(FEC_INILLAMADA) as FEC_INILLAMADA, count(1) as total
+            from ra_llamada
+            <where>
+                <if test="fecInillamada != null and fecHastallam">
+                    FEC_INILLAMADA >= #{fecInillamada}
+                    <![CDATA[and FEC_INILLAMADA < #{fecHastallam}]]>
+                </if>
+                <if test="periodosFiltrar != null and periodosFiltrar.size()>0">
+                    AND COD_PERIODO in 
+                    <foreach item="item" collection="periodosFiltrar" open="(" separator="," close=")">
+                         #{item}
+                    </foreach>
+                </if>
+            </where>
+            group by COD_CARRIER, TRUNC(FEC_INILLAMADA)
+            order by COD_CARRIER, FEC_INILLAMADA
+    </select>
+    
+    
+    <select id="numLlamadasPorCarrierMesCurso" parameterType="LlamadaRADTO" resultMap="totalesMap">
+        select COD_CARRIER, TRUNC(FEC_INILLAMADA) as FEC_INILLAMADA, count(1) as total
+        from ra_llamada
+        where FEC_INILLAMADA > #{fecInillamada}
+        <![CDATA[ and FEC_INILLAMADA < #{fecHastallam} ]]>
+        group by COD_CARRIER, TRUNC(FEC_INILLAMADA)
+    </select>
+    
+    
+    <resultMap type="LlamadaRADTO" id="mapLlamadasRAOMV">
+        
+        <result column="NUM_LLAMANTE" property="numLlamante" javaType="String" />
+        <result column="NUM_LLAMADO" property="numLlamado" javaType="String" />
+        <result column="FEC_INILLAMADA" property="fecInillamada" javaType="Date" />
+        <result column="TIE_INILLAMADA" property="tieInillamada" javaType="String" />
+        <result column="DUR_LLAMADA" property="durLlamada" javaType="String" />
+        <result column="DUR_LLAMADA2" property="durLlamada2" javaType="Double" />
+        <result column="COD_PERIODO" property="codPeriodo" javaType="Long" />
+        <result column="COD_PROVINCIAORI" property="codProvinciaori" javaType="String" />
+        <result column="COD_DISTRITORI" property="codDistritori" javaType="String" />
+        <result column="FEC_HASTALLAM" property="fecHastallam" javaType="Date" />
+        <result column="COD_ABONADO" property="codAbonado" javaType="Long" />
+        <result column="COD_CLIENTE" property="codCliente" javaType="Long" />
+        <result column="COD_TARIFA" property="codTarifa" javaType="String" />
+        <result column="COD_PROVINCIADES" property="codProvinciades" javaType="String" />
+        <result column="COD_DISTRITODES" property="codDistritodes" javaType="String" />
+        <result column="DES_DESTINO" property="desDestino" javaType="String" />
+        <result column="IMP_VENTA" property="impVenta" javaType="Double" />
+        <result column="IMP_COSTE" property="impCoste" javaType="Double" />
+        <result column="IMP_NETO" property="impNeto" javaType="Double" />
+        <result column="COD_CARRIER" property="codCarrier" javaType="Long" />
+        <result column="FEC_TASACION" property="fecTasacion" javaType="Date" />
+        <result column="NUM_BLOQUE" property="numBloque" javaType="Long" />
+        <result column="IMP_TARIFA" property="impTarifa" javaType="Double" />
+        <result column="COD_NRN" property="codNrn" javaType="String" />
+
+        <result column="B_UNIQUERECORDIDENTIFIER" property="uniquereCordIdentifier" javaType="String" />
+        <result column="TXT_PAISORIGEN" property="paisOrigen" javaType="String" />
+        <result column="TXT_TIPOLLAMADA" property="txtTipoLlamada" javaType="String" />
+        <result column="FEC_EXPORT" property="fecExport" javaType="Date" />
+        <result column="FEC_EXPORT_RETASA" property="fecExportRetasa" javaType="Date" />
+        <result column="TXT_DESCUENTOOMV" property="txtDescuentoOMV" javaType="String" />
+        <result column="FEC_FINLLAMADA" property="fecFinLlamada" javaType="Date" />
+
+
+        <association property="tipoLlamada" javaType="TipLlamadaRADTO">
+            <result column="COD_TIPLLAMADA" property="id" javaType="Long" />
+        </association>
+        
+    </resultMap>
+    
+    
+    <resultMap type="LlamadaRADTO" id="mapLlamadasRA">
+        
+        <result column="NUM_LLAMANTE" property="numLlamante" javaType="String" />
+        <result column="NUM_LLAMADO" property="numLlamado" javaType="String" />
+        <result column="FEC_INILLAMADA" property="fecInillamada" javaType="Date" />
+        <result column="TIE_INILLAMADA" property="tieInillamada" javaType="String" />
+        <result column="DUR_LLAMADA" property="durLlamada" javaType="String" />
+        <result column="DUR_LLAMADA2" property="durLlamada2" javaType="Double" />
+        <result column="COD_PERIODO" property="codPeriodo" javaType="Long" />
+        <result column="COD_PROVINCIAORI" property="codProvinciaori" javaType="String" />
+        <result column="COD_DISTRITORI" property="codDistritori" javaType="String" />
+        <result column="FEC_HASTALLAM" property="fecHastallam" javaType="Date" />
+        <result column="COD_ABONADO" property="codAbonado" javaType="Long" />
+        <result column="COD_CLIENTE" property="codCliente" javaType="Long" />
+        <result column="COD_TARIFA" property="codTarifa" javaType="String" />
+        <result column="COD_PROVINCIADES" property="codProvinciades" javaType="String" />
+        <result column="COD_DISTRITODES" property="codDistritodes" javaType="String" />
+        <result column="DES_DESTINO" property="desDestino" javaType="String" />
+        <result column="IMP_VENTA" property="impVenta" javaType="Double" />
+        <result column="IMP_COSTE" property="impCoste" javaType="Double" />
+        <result column="IMP_NETO" property="impNeto" javaType="Double" />
+        <result column="COD_CARRIER" property="codCarrier" javaType="Long" />
+        <result column="FEC_TASACION" property="fecTasacion" javaType="Date" />
+        <result column="NUM_BLOQUE" property="numBloque" javaType="Long" />
+        <result column="IMP_TARIFA" property="impTarifa" javaType="Double" />
+        <result column="COD_NRN" property="codNrn" javaType="String" />
+        <!-- SE elimina, no es un atributo de llamadas en algunas bbdd
+        <result column="IMP_PRUE" property="impPrue" javaType="Double" />
+         -->
+        
+        <association property="tipoLlamada" javaType="TipLlamadaRADTO">
+            <result column="COD_TIPLLAMADA" property="id" javaType="Long" />
+            <result column="DES_TIPLLAMADA"  property="name" javaType="String" />
+        </association>
+        
+        <association property="franjaHoraria" javaType="DesFranHorAsocRADTO">
+            <result column="COD_FRANJAHORARIA" property="id" javaType="Long" />
+            <result column="DES_FRANHORASOC"  property="name" javaType="String" />
+        </association>
+    </resultMap>
+    
+    
+    <resultMap type="LlamadaRADTO" id="totalesMap">
+        <result column="total"                  property="id"           javaType="Long" />
+        <result column="cod_carrier"            property="codCarrier"   javaType="Long" />
+        <result column="FEC_INILLAMADA" property="fecInillamada" javaType="Date" />
+        
+        
+        <association property="tipoLlamada"     javaType="TipLlamadaRADTO">
+            <result column="COD_TIPLLAMADA"     property="id"       javaType="Long" />
+        </association>
+    </resultMap>
+</mapper>
