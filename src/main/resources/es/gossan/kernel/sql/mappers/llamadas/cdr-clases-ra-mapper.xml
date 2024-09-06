@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.llamadas.mapper.CDRClaseRAMapper">
+
+
+   <select id="getAll" parameterType="CDRClaseRADTO" resultMap="mapObject">
+       SELECT
+         ID 
+        , NAME 
+        , CLASS 
+        , IND_PERIODO
+        FROM RA_CDR_CLASES
+        ORDER BY NAME
+    </select>
+    
+    <select id="find"  parameterType="CDRClaseRADTO" resultMap="mapObject">
+       SELECT
+         ID 
+        , NAME 
+        , CLASS
+        , IND_PERIODO 
+        FROM RA_CDR_CLASES 
+    </select>
+    
+    
+    <resultMap id="mapObject" type="CDRClaseRADTO">
+        <id column="ID"           property="id"               javaType="Long" />
+        
+        <result column="ID"           property="id"           javaType="Long" />
+        <result column="NAME"         property="name"         javaType="String" />
+        <result column="CLASS"        property="clase"        javaType="String" />
+        <result column="IND_PERIODO"  property="indPeriodo"   javaType="Integer" />
+    </resultMap>
+</mapper>
