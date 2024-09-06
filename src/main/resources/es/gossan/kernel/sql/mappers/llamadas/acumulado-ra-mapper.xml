@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.llamadas.mapper.AcumuladoRAMapper">
+    
+    <update id="cambiarAbonadoCliente" parameterType="AcumuladoRADTO">
+        UPDATE RA_ACUMULADO 
+            SET COD_CLIENTE=#{codCliente}
+        WHERE COD_ABONADO=#{codAbonado} 
+              AND NUM_FACTINTERNO=0
+    </update>
+    
+    <delete id="delete" parameterType="AcumuladoRADTO">
+        DELETE RA_ACUMULADO a 
+        WHERE 
+            <![CDATA[
+                (a.cod_tipllamada<10 or a.cod_tipllamada>=20)
+            ]]> 
+            and  a.cod_cliente = #{codCliente}
+            AND  a.COD_OPERADOR = #{codOperador} 
+            and  a.cod_periodo in ( 
+                select cod_periodo from bi_clientes where COD_CLIENTE=a.cod_cliente and ind_facturado=0 ) 
+    </delete>
+    
+    <select id="find"  parameterType="AcumuladoRADTO" resultMap="mapAcumuladoRA">
+        SELECT
+            a.COD_ABONADO,
+            a.COD_PERIODO,
+            a.COD_OPERADOR,
+            a.COD_TIPLLAMADA,
+            a.COD_FRANCONS,
+            a.COD_FRANHORASOC,
+            a.TIP_MINUTO,
+            a.NUM_FACTINTERNO,
+            a.COD_CLIENTE,
+            a.NUM_LLAMADAS,
+            a.NUM_SEGUNDOS,
+            a.IMP_LLAMADA,
+            t.DES_TIPLLAMADA,
+            f.DES_FRANHORASOC,
+            a.NUM_CONEXIONES,
+            a.DUR_LLAMADA2
+        FROM RA_ACUMULADO a LEFT JOIN RA_TIPLLAMADA t ON (a.COD_TIPLLAMADA = t.COD_TIPLLAMADA)
+                LEFT JOIN RA_DESFRANHORASOC f ON (a.COD_FRANHORASOC = f.COD_FRANHORASOC)
+        <where>
+            <if test="codCliente != null">
+                a.COD_CLIENTE = #{codCliente}
+            </if>
+            <if test="codAbonado != null ">
+                AND a.COD_ABONADO = #{codAbonado}
+            </if>
+            <if test="codPeriodo != null">
+                AND a.COD_PERIODO = #{codPeriodo}
+            </if>
+        </where>
+        ORDER BY f.DES_FRANHORASOC
+    </select>
+    
+    <resultMap type="AcumuladoRADTO" id="mapAcumuladoRA">
+        <result column="COD_ABONADO"        property="codAbonado" javaType="Long" />
+        <result column="COD_PERIODO"        property="codPeriodo" javaType="Long" />
+        <result column="COD_OPERADOR"       property="codOperador" javaType="Long" />
+        <result column="COD_FRANCONS"       property="codFrancons" javaType="String" />
+        <result column="TIP_MINUTO"         property="tipMinuto" javaType="String" />
+        <result column="NUM_FACTINTERNO"    property="numFactinterno" javaType="Long" />
+        <result column="COD_CLIENTE"        property="codCliente" javaType="Long" />
+        <result column="NUM_LLAMADAS"       property="numLlamadas" javaType="Long" />
+        <result column="DUR_LLAMADA2"       property="durLlamadas2" javaType="Long" />
+        <result column="NUM_SEGUNDOS"       property="numSegundos" javaType="Long" />
+        <result column="NUM_CONEXIONES"     property="numConexiones" javaType="Long" />
+        <result column="IMP_LLAMADA"        property="impLlamada" javaType="Double" />
+
+        <association property="tipoLlamada" javaType="TipLlamadaRADTO">
+            <result column="COD_TIPLLAMADA" property="id" javaType="Long" />
+            <result column="DES_TIPLLAMADA"  property="name" javaType="String" />
+        </association>
+        
+        <association property="frajaHoraria" javaType="DesFranHorAsocRADTO">
+            <result column="COD_FRANHORASOC" property="id" javaType="Long" />
+            <result column="DES_FRANHORASOC"  property="name" javaType="String" />
+        </association>
+    </resultMap>
+</mapper>
