@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.llamadas.mapper.TipLlamadaRAMapper">
+
+    <select id="getAll" resultMap="tipLlamadaMapper">
+        SELECT 
+            COD_TIPLLAMADA,
+            DES_TIPLLAMADA
+        FROM RA_TIPLLAMADA
+    </select>
+    
+    
+    <!-- Result Maps  -->
+    <resultMap type="TipLlamadaRADTO" id="tipLlamadaMapper">
+        <id property="id" column="COD_TIPLLAMADA" />
+        <result property="id"  column="COD_TIPLLAMADA" javaType="long"/>
+        <result property="name"  column="DES_TIPLLAMADA" javaType="String"/>
+    </resultMap>
+    
+</mapper>
