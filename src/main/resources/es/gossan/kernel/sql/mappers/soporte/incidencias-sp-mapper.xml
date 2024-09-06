@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.incidencias.mapper.IncidenciasSPMapper">
+
+    <insert id="save" parameterType="IncidenciasSPDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select SP_SEQ_INCIDENCIAS.nextval as id from dual
+        </selectKey>
+        INSERT INTO SP_INCIDENCIAS (
+            COD_INCIDENCIA,
+            NUM_FACTINTERNO,
+            COD_ABONADO,
+            COD_CLIENTE,
+            IND_VISIBLE_CLIENTE,
+            IND_BLOQUEO,
+            COD_PLANTILLA
+        )
+        VALUES (
+            #{id},
+            #{factura.id, javaType=long, jdbcType=NUMERIC},
+            #{abonado.id, javaType=long, jdbcType=NUMERIC},
+            #{cliente.id, javaType=long, jdbcType=NUMERIC},
+            #{indVisibleCliente, javaType=Integer, jdbcType=NUMERIC},
+            #{indBloqueo, javaType=Integer, jdbcType=NUMERIC},
+            #{codPlantilla, javaType=long, jdbcType=NUMERIC}
+        )
+    </insert>
+
+
+    <update id="update" parameterType="IncidenciasSPDTO">
+        UPDATE SP_INCIDENCIAS
+        <set>
+               NUM_FACTINTERNO = #{factura.id, javaType=long, jdbcType=NUMERIC},
+               COD_ABONADO = #{abonado.id, javaType=long, jdbcType=NUMERIC},
+               COD_CLIENTE = #{cliente.id, javaType=long, jdbcType=NUMERIC},
+               IND_VISIBLE_CLIENTE = #{indVisibleCliente, javaType=Integer, jdbcType=NUMERIC},
+               IND_BLOQUEO = #{indBloqueo, javaType=Integer, jdbcType=NUMERIC},
+               COD_PLANTILLA = #{codPlantilla, javaType=long, jdbcType=NUMERIC}
+        </set>
+        WHERE COD_INCIDENCIA = #{id}
+    </update>
+    
+    
+    <update id="updateAbono" parameterType="IncidenciasSPDTO">
+        UPDATE SP_INCIDENCIAS
+        <set>
+               COD_ABONADO = #{abonado.id, javaType=long, jdbcType=NUMERIC}
+        </set>
+        WHERE COD_INCIDENCIA = #{id}
+    </update>
+    
+    <update id="cambiarAbonadoCliente" parameterType="IncidenciasSPDTO">
+        UPDATE SP_INCIDENCIAS 
+               SET COD_CLIENTE=#{cliente.id} 
+        WHERE COD_ABONADO=#{abonado.id}
+    </update>
+
+    <delete id="delete" parameterType="IncidenciasSPDTO">
+        DELETE FROM SP_INCIDENCIAS
+        WHERE COD_INCIDENCIA = #{id}
+    </delete>
+
+
+    <select id="getById" parameterType="IncidenciasSPDTO" resultMap="incidenciasMap">
+        SELECT
+            COD_ABONADO,
+            COD_CLIENTE,
+            COD_INCIDENCIA,
+            IND_BLOQUEO,
+            IND_VISIBLE_CLIENTE,
+            NUM_FACTINTERNO,
+            COD_PLANTILLA
+        FROM SP_INCIDENCIAS
+        WHERE COD_INCIDENCIA = #{id}
+    </select>
+
+    <select id="getAll"  resultMap="incidenciasMap">
+         SELECT
+            COD_ABONADO,
+            COD_CLIENTE,
+            COD_INCIDENCIA,
+            IND_BLOQUEO,
+            IND_VISIBLE_CLIENTE,
+            NUM_FACTINTERNO,
+            COD_PLANTILLA
+        FROM SP_INCIDENCIAS
+    </select>
+
+    <select id="find"  parameterType="IncidenciasSPDTO" resultMap="incidenciasMap">
+        SELECT
+            COD_ABONADO,
+            COD_CLIENTE,
+            COD_INCIDENCIA,
+            IND_BLOQUEO,
+            IND_VISIBLE_CLIENTE,
+            NUM_FACTINTERNO,
+            COD_PLANTILLA
+        FROM SP_INCIDENCIAS
+        <where>
+            <if test="factura != null and factura.id != null">
+               NUM_FACTINTERNO = #{factura.id}
+            </if>
+            <if test="abonado != null and abonado.id != null">
+               COD_ABONADO = #{abonado.id}
+            </if>
+            <if test="cliente != null and cliente.id != null">
+               COD_CLIENTE = #{cliente.id}
+            </if>
+            <if test="id != null">
+               COD_INCIDENCIA = #{id}
+            </if>
+            <if test="indVisibleCliente != null">
+               IND_VISIBLE_CLIENTE = #{indVisibleCliente}
+            </if>
+            <if test="indBloqueo != null">
+               IND_BLOQUEO = #{indBloqueo}
+            </if>
+        </where>
+    </select>
+    
+    <select id="incidenciasPendientes"  parameterType="IncidenciasSPDTO" resultMap="incidenciasMap">
+        SELECT
+            COD_ABONADO,
+            COD_CLIENTE,
+            COD_INCIDENCIA,
+            IND_BLOQUEO,
+            IND_VISIBLE_CLIENTE,
+            NUM_FACTINTERNO
+        FROM SP_INCIDENCIAS spi
+        <where>
+            EXISTS
+              (
+              SELECT p.COD_INCIDENCIA
+              FROM SP_INCIDENCIAS_PASOS p
+              WHERE p.COD_INCIDENCIA = spi.COD_INCIDENCIA
+              AND p.IND_ESTADO       =1
+              ) 
+              
+            <if test="abonado != null and abonado.id  != null">
+               AND spi.COD_ABONADO = #{abonado.id}
+            </if>
+            <if test="cliente != null and cliente.id != null">
+               AND spi.COD_CLIENTE = #{cliente.id}
+            </if>
+        </where>
+    </select>
+    
+    <select id="tieneIncidencias"  parameterType="IncidenciasSPDTO" resultType="long">
+        SELECT
+            count (*)
+        FROM SP_INCIDENCIAS spi
+        <where>
+                spi.COD_CLIENTE = #{cliente.id}
+        </where>
+    </select>
+    
+    <select id="tieneIncidenciasPendientes"  parameterType="IncidenciasSPDTO" resultType="long">
+        SELECT count(*)
+        FROM SP_INCIDENCIAS spi
+        <where>
+            EXISTS
+              (
+              SELECT p.COD_INCIDENCIA
+              FROM SP_INCIDENCIAS_PASOS p
+              WHERE p.COD_INCIDENCIA = spi.COD_INCIDENCIA
+              <![CDATA[
+              AND p.IND_ESTADO       <>2
+              ]]>
+              and p.cod_seq = (Select max (sub.cod_seq) from SP_INCIDENCIAS_PASOS sub where sub.cod_incidencia = p.cod_incidencia)
+              ) 
+              AND spi.COD_CLIENTE = #{cliente.id}
+        </where>
+    </select>
+    
+    <!-- Result Maps -->
+    <resultMap id="incidenciasMap" type="IncidenciasSPDTO">
+        <id property="id" column="COD_INCIDENCIA" />
+        <!-- result column="COD_ABONADO"      property="codAbonado" javaType="Long" />
+        <result column="COD_CLIENTE"      property="codCliente" javaType="Long" / -->
+        <result column="COD_INCIDENCIA"             property="id" javaType="Long" />
+        <result column="IND_BLOQUEO"                property="indBloqueo" javaType="Integer" />
+        <result column="IND_VISIBLE_CLIENTE"        property="indVisibleCliente" javaType="Integer" />
+        <result column="COD_PLANTILLA"              property="codPlantilla" javaType="Long" />
+        
+        <association property="factura" javaType="FacturaBIDTO">
+	        <result column="NUM_FACTINTERNO"      property="id" javaType="Long" />
+        </association>
+        
+        <association property="cliente" javaType="ClienteCCDTO">
+             <result column="COD_CLIENTE"      property="id" javaType="Long" />
+             <result column="TXT_NOMBRE"      property="txtNombre" javaType="String" />
+             <result column="TXT_APELLIDO"      property="txtApellido" javaType="String" />
+             <result column="TXT_LAST_APELLIDO"      property="txtLastApellido" javaType="String" />
+        </association>
+        
+        <association property="abonado" javaType="AbonadosCCDTO" >
+            <result column="COD_ABONADO"      property="id" javaType="Long" />
+            <result column="txt_terminal"      property="txtTerminal" javaType="String" />
+        </association>
+    </resultMap>
+    
+    
+</mapper>
