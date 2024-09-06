@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.llamadas.mapper.DesFranHorAsocRAMapper">
+
+    <select id="getAll" resultMap="desFranHorAsocMapper">
+        SELECT 
+            COD_FRANHORASOC,
+            COD_PRODUCTO,
+            DES_FRANHORASOC
+        FROM RA_DESFRANHORASOC
+    </select>
+    
+    
+    <!-- Result Maps  -->
+    <resultMap type="DesFranHorAsocRADTO" id="desFranHorAsocMapper">
+        <id property="id" column="COD_FRANHORASOC" />
+        <result property="id"  column="COD_FRANHORASOC" javaType="long"/>
+        <result property="name"  column="DES_FRANHORASOC" javaType="String"/>
+    </resultMap>
+    
+</mapper>
