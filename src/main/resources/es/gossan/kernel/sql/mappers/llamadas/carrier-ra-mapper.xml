@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.llamadas.mapper.CarrierRAMapper">
+
+
+    <select id="getById" parameterType="CarrierRADTO" resultMap="mapCarrier">
+        SELECT
+            c.COD_PRODUCTO,
+            c.COD_CARRIER,
+            c.DES_CARRIER,
+            c.DIR_EMAIL,
+            c.TIP_TARIFICACION,
+            c.IND_GIBRALTAR,
+            p.DES_PRODUCTO
+        FROM RA_CARRIER c left join GE_PRODUCTO p on (p.cod_producto = c.cod_producto)
+        WHERE COD_CARRIER= #{id}
+    </select>
+
+    <select id="getAll" resultMap="mapCarrier">
+        SELECT
+            COD_PRODUCTO,
+            COD_CARRIER,
+            DES_CARRIER,
+            DIR_EMAIL,
+            TIP_TARIFICACION,
+            IND_GIBRALTAR
+        FROM RA_CARRIER
+        WHERE COD_CARRIER!=999
+    </select>
+    
+    
+    
+    <resultMap type="CarrierRADTO" id="mapCarrier">
+        <id column="COD_CARRIER" property="id" javaType="Long" />
+        <result column="COD_CARRIER" property="id" javaType="Long" />
+        <result column="DES_CARRIER" property="name" javaType="String" />
+        <result column="DIR_EMAIL" property="mail" javaType="String" />
+        <result column="TIP_TARIFICACION" property="tipTarificacion" javaType="String" />
+        <result column="IND_GIBRALTAR" property="indGibraltar" javaType="Integer" />
+        
+        
+        <association property="producto" javaType="ProductoGEDTO">
+            <id property="id" column="COD_PRODUCTO" />
+            <result  column="COD_PRODUCTO"  property="id"       javaType="long" />
+            <result  column="DES_PRODUCTO"  property="name"     javaType="String"/>
+        </association>
+        
+    </resultMap>
+</mapper> 
