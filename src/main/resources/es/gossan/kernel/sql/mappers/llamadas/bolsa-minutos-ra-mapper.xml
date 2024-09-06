@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.llamadas.mapper.BolsasMinutosRAMapper">
+
+    <delete id="delete" parameterType="BolsasMinutosRADTO">
+        DELETE RA_BOLSAS_MINUTOS b  
+        WHERE  b.cod_cliente = #{codCliente}
+                and b.cod_periodo in (
+                    select cod_periodo from bi_clientes where COD_CLIENTE=b.cod_cliente and ind_facturado=0)
+    </delete>
+
+    <select id="find"  parameterType="BolsasMinutosRADTO" resultMap="mapBolsasMinutosRA">
+        SELECT
+            COD_CLIENTE,
+            COD_ABONADO,
+            COD_PERIODO,
+            NUM_MINUTOSLIBRES_INICIAL,
+            NUM_MINUTOSLIBERS_ACTUAL,
+            COD_BOLSA,
+            IMP_CONSUMOMINIMO_ACTUAL,
+            IMP_CONSUMOMINIMO_INICIAL
+        FROM RA_BOLSAS_MINUTOS
+        <where>
+            <if test="codCliente != null">
+                COD_CLIENTE = #{codCliente}
+            </if>
+            <if test="codAbonado != null ">
+                AND COD_ABONADO = #{codAbonado}
+            </if>
+            <if test="bolsaDeCliente != null and bolsaDeCliente">
+                AND (COD_ABONADO is null or cod_abonado = '-1')
+            </if>
+            <if test="codPeriodo != null">
+                AND COD_PERIODO = #{codPeriodo}
+            </if>
+        </where>
+    </select>
+    
+    <update id="cambiarAbonadoCliente" parameterType="BolsasMinutosRADTO">
+        UPDATE RA_BOLSAS_MINUTOS 
+            SET COD_CLIENTE=#{codCliente} 
+        WHERE COD_ABONADO=#{codAbonado}
+          AND COD_PERIODO IN (
+            select cod_periodo from RA_ACUMULADO 
+            WHERE COD_ABONADO=#{codAbonado} 
+                    AND NUM_FACTINTERNO=0
+            )
+    </update>
+    
+    <resultMap type="BolsasMinutosRADTO" id="mapBolsasMinutosRA">
+        <id column="COD_BOLSA" property="id" javaType="Long" />
+        
+        <result column="COD_BOLSA" property="id" javaType="Long" />
+        <result column="COD_CLIENTE" property="codCliente" javaType="Long" />
+        <result column="COD_ABONADO" property="codAbonado" javaType="Long" />
+        <result column="COD_PERIODO" property="codPeriodo" javaType="Long" />
+        <result column="NUM_MINUTOSLIBRES_INICIAL" property="numMinutoslibresInicial" javaType="Long" />
+        <result column="NUM_MINUTOSLIBERS_ACTUAL" property="numMinutoslibersActual" javaType="Long" />
+        <result column="IMP_CONSUMOMINIMO_ACTUAL" property="impConsumominimoActual" javaType="Double" />
+        <result column="IMP_CONSUMOMINIMO_INICIAL" property="impConsumominimoInicial" javaType="Double" />
+    </resultMap>
+</mapper>
