@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cajas.mapper.MonedasCOMapper">
+
+	<select id="getAll"
+	        parameterType="MonedasCODTO"
+	        resultMap="MonedasMap">
+		SELECT COD_MONEDA,
+		       IMP_MONEDA,
+		       TXT_DESCRIPCION
+		  FROM CO_MONEDAS
+	</select> 
+
+	<resultMap id="MonedasMap"
+	           type="MonedasCODTO">
+		<id column="COD_MONEDA"
+		    property="id"
+		    javaType="long" />
+		<result column="TXT_DESCRIPCION"
+		        property="name"
+		        javaType="String" />
+		<result column="IMP_MONEDA"
+		        property="impMoneda"
+		        javaType="Double" />
+	</resultMap>
+
+</mapper>

@@ -4,7 +4,6 @@
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="es.gossan.kernel.app.co.cajas.mapper.ArqueosCOMapper">
-    
     <insert id="save" parameterType="ArqueosCODTO">
         INSERT INTO CO_ARQUEOS (
                 COD_CABECERA_CAJA,
@@ -17,23 +16,4 @@
                 #{moneda.id}
         )
     </insert>
-    
-    
-    <select id="obtenerMonedasArqueo" resultMap="monedasArqueoMap">
-        SELECT 
-                COD_MONEDA,
-                IMP_MONEDA,
-                TXT_DESCRIPCION
-        FROM CO_MONEDAS
-    </select>
-    
-    <resultMap id="monedasArqueoMap" type="ArqueosCODTO">
-        <association property="moneda" javaType="MonedasCODTO">
-            <id column="COD_MONEDA"               property="id" javaType="long" />
-            <result column="COD_MONEDA"               property="id" javaType="long" />
-            <result column="TXT_DESCRIPCION"               property="name" javaType="String" />
-            <result column="IMP_MONEDA"               property="impMoneda" javaType="Double" />
-        </association>
-    </resultMap>
-    
 </mapper>
