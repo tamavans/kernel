@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cajas.mapper.CabecerasCajaCOMapper">
+    
+    <insert id="save" parameterType="CabecerasCajaCODTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CO_SEQ_CABECERAS_CAJA.nextval as id from dual
+        </selectKey>
+        INSERT INTO CO_CABECERAS_CAJA (
+                COD_CABECERA_CAJA,
+                COD_CAJA,
+                FEC_APERTURA,
+                FEC_CIERRE,
+                IMP_INICIAL,
+                IMP_TOTAL,
+                IMP_SOBRANTE,
+                IMP_FALTANTE,
+                TXT_DESCRIPCION,
+                TXT_USUARIO
+        ) 
+        VALUES (
+                #{id},
+                #{caja.id},
+                #{fecApertura},
+                #{fecCierre,    javaType=Date,   jdbcType=TIMESTAMP},
+                #{impInicial},
+                #{impTotal,     javaType=double, jdbcType=NUMERIC},
+                #{impSobrante,  javaType=double, jdbcType=NUMERIC},
+                #{impFaltante,  javaType=double, jdbcType=NUMERIC},
+                #{description,  javaType=String, jdbcType=VARCHAR},
+                #{txtUsuario,  javaType=String, jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <update id="update" parameterType="CabecerasCAjaCODTO">
+        UPDATE CO_CABECERAS_CAJA
+        <set>
+           FEC_CIERRE       = #{fecCierre},
+           IMP_TOTAL        = #{impTotal},
+           IMP_SOBRANTE     = #{impSobrante,  javaType=double, jdbcType=NUMERIC},
+           IMP_FALTANTE     = #{impFaltante,  javaType=double, jdbcType=NUMERIC},
+           TXT_DESCRIPCION  = #{description,  javaType=String, jdbcType=VARCHAR},
+           TXT_USUARIO      = #{txtUsuario}
+        </set>
+        WHERE COD_CABECERA_CAJA = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="CabecerasCajaCODTO">
+        DELETE FROM CO_CABECERAS_CAJA WHERE COD_CABECERA_CAJA = #{id}
+    </delete>
+    
+    <select id="obtenerCabecerasVacias" parameterType="CabecerasCajaCODTO" resultMap="cabecerasCajaCOMapper">
+            SELECT cab.COD_CABECERA_CAJA
+            FROM CO_CABECERAS_CAJA cab
+            WHERE cab.COD_CAJA = #{caja.id}
+                AND cab.fec_cierre IS NULL
+                AND 0 = ( SELECT COUNT (*)
+                            FROM CO_OPERACIONES_CAJA op
+                            WHERE op.COD_CABECERA_CAJA = cab.COD_CABECERA_CAJA )
+                AND NOT EXISTS (SELECT * FROM CO_CABECERAS_CAJA WHERE fec_cierre IS NOT NULL AND COD_CAJA =   #{caja.id})
+        UNION 
+            SELECT -1
+            FROM dual
+            WHERE  EXISTS (SELECT * FROM CO_CABECERAS_CAJA WHERE fec_cierre IS NOT NULL AND COD_CAJA =  #{caja.id})
+    </select>
+    
+    <select id="getById" parameterType="CabecerasCajaCODTO" resultMap="cabecerasCajaCOMapper">
+        SELECT 
+            COD_CABECERA_CAJA,
+            COD_CAJA,
+            FEC_APERTURA,
+            IMP_INICIAL,
+            TXT_USUARIO,
+            IMP_TOTAL,
+            IMP_SOBRANTE,
+            IMP_FALTANTE,
+            TXT_DESCRIPCION,
+            FEC_CIERRE
+        FROM CO_CABECERAS_CAJA 
+        WHERE COD_CABECERA_CAJA = #{id}
+    </select>
+    
+    
+    <select id="find" parameterType="CabecerasCajaCODTO" resultMap="cabecerasCajaCOMapper">
+        SELECT 
+            cab.COD_CABECERA_CAJA,
+            cab.COD_CAJA,
+            cab.FEC_APERTURA,
+            cab.IMP_INICIAL,
+            cab.TXT_USUARIO,
+            cab.IMP_TOTAL,
+            cab.IMP_SOBRANTE,
+            cab.IMP_FALTANTE,
+            cab.TXT_DESCRIPCION,
+            cab.FEC_CIERRE
+        FROM CO_CABECERAS_CAJA cab
+        <where>
+            <if test="caja != null and caja.id != null">
+                cab.COD_CAJA = #{caja.id}
+            </if>
+        
+        	<if test="activa">
+                AND cab.fec_cierre IS NULL
+            </if>
+        </where>
+    </select>
+    
+    
+    <select id="estaCabCajaCerrada" parameterType="CabecerasCajaCODTO" resultType="Long">
+        SELECT 
+            count (1)
+        FROM CO_CABECERAS_CAJA cab
+        <where>
+                cab.COD_CABECERA_CAJA  = #{id}
+                AND cab.fec_cierre IS NOT NULL
+        </where>
+    </select>
+    
+    <resultMap id="cabecerasCajaCOMapper" type="CabecerasCajaCODTO">
+        <id column="COD_CABECERA_CAJA"           property="id"              javaType="long" />
+        <result column="COD_CABECERA_CAJA"       property="id"              javaType="long" />
+        
+        <result column="FEC_APERTURA"            property="fecApertura"     javaType="Date" />
+        <result column="IMP_INICIAL"             property="impInicial"      javaType="Double" />
+        <result column="TXT_USUARIO"             property="txtUsuario"      javaType="String" />
+        <result column="IMP_TOTAL"               property="impTotal"        javaType="Double" />
+        <result column="IMP_SOBRANTE"            property="impSobrante"     javaType="Double" />
+        <result column="IMP_FALTANTE"            property="impFaltante"     javaType="Double" />
+        <result column="TXT_DESCRIPCION"         property="description"     javaType="String" />
+        <result column="FEC_CIERRE"              property="fecCierre"       javaType="Date" />
+        
+        <association property="caja" javaType="CajasCODTO">
+            <result column="COD_CAJA"            property="id"     javaType="long" />
+        </association>
+    </resultMap>
+    
+</mapper>
