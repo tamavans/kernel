@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cajas.mapper.CajasCOMapper">
+
+    <insert id="save" parameterType="CajasCODTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CO_SEQ_CAJAS.nextval as id from dual
+        </selectKey>
+        INSERT INTO CO_CAJAS (
+                COD_CAJA,
+                TXT_NOMBRE,
+                TXT_DESCRIPCION,
+                FEC_CREACION,
+                IND_DEFECTO,
+                TXT_USUARIO_ALTA
+        ) 
+        VALUES (
+                #{id},
+                #{name},
+                #{description, javaType=String, jdbcType=VARCHAR},
+                #{fecCreacion},
+                #{indDefecto, javaType=int, jdbcType=NUMERIC},
+                #{txtUsuarioAlta}
+        )
+    </insert>
+    
+    <update id="update" parameterType="CajasCODTO">
+        UPDATE CO_CAJAS
+        <set>
+             TXT_NOMBRE = #{name},
+             TXT_DESCRIPCION = #{description, javaType=String,jdbcType=VARCHAR},
+             IND_DEFECTO = #{indDefecto, javaType=int,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_CAJA = #{id}
+    </update>
+    
+    <update id="bajaLogica" parameterType="CajasCODTO">
+        UPDATE CO_CAJAS
+        <set>
+             FEC_BAJA = #{fecBaja}
+        </set>
+        WHERE COD_CAJA = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="CajasCODTO">
+        DELETE FROM CO_CAJAS WHERE COD_CAJA = #{id}
+    </delete>
+    
+    <select id="find" parameterType="CajasCODTO" resultMap="cajasCOMapper">
+        SELECT 
+          COD_CAJA,
+          TXT_NOMBRE,
+          TXT_DESCRIPCION,
+          FEC_CREACION,
+          FEC_BAJA,
+          IND_DEFECTO,
+          TXT_USUARIO_ALTA,
+          TXT_USUARIO_BAJA,
+          TXT_USUARIO_MODIF
+        FROM CO_CAJAS 
+        <where>
+            <if test="name != null">
+                TXT_NOMBRE like #{name}
+            </if>
+            
+            <if test="txtUsuario != null">
+                AND COD_CAJA = ANY (SELECT COD_CAJA FROM CO_CAJAS_USUARIOS WHERE TXT_USUARIO = #{txtUsuario})
+            </if>
+            
+        </where>
+        ORDER BY IND_DEFECTO, TXT_NOMBRE 
+    </select> 
+    
+    <select id="getAll" parameterType="CajasCODTO" resultMap="cajasUsuarioCOMapper">
+        SELECT 
+          CA.COD_CAJA,
+          CA.TXT_NOMBRE,
+          CA.TXT_DESCRIPCION,
+          CA.FEC_CREACION,
+          CA.FEC_BAJA,
+          CA.IND_DEFECTO,
+          CA.TXT_USUARIO_ALTA,
+          CA.TXT_USUARIO_BAJA,
+          CA.TXT_USUARIO_MODIF,
+          CU.TXT_USUARIO
+        FROM CO_CAJAS CA LEFT JOIN CO_CAJAS_USUARIOS CU ON (CA.COD_CAJA = CU.COD_CAJA)
+        ORDER BY CA.IND_DEFECTO, CA.TXT_NOMBRE
+    </select> 
+    
+    
+    <select id="operacionesEnCurso" parameterType="CajasCODTO" resultType="Long">
+        SELECT SUM(total)
+        FROM (
+                 (
+                  SELECT COUNT (*) as total
+                        FROM CO_OPERACIONES_CAJA
+                        WHERE COD_CABECERA_CAJA = (
+                                                    SELECT COD_CABECERA_CAJA
+                                                    FROM CO_CABECERAS_CAJA
+                                                    WHERE cod_caja = #{id} AND fec_cierre IS NULL)
+                  )
+                  UNION (
+                    select count(*) as total from co_intro_cartera where cod_cab_caja = ( SELECT COD_CABECERA_CAJA
+                                                                            FROM CO_CABECERAS_CAJA
+                                                                            WHERE cod_caja = #{id} AND fec_cierre IS NULL)
+                  )
+              )
+    </select> 
+    
+    
+    <resultMap id="cajasCOMapper" type="CajasCODTO">
+        <result column="COD_CAJA"               property="id"               javaType="long" />
+        <result column="TXT_NOMBRE"             property="name"             javaType="String" />
+        <result column="TXT_DESCRIPCION"        property="description"      javaType="String" />
+        <result column="FEC_CREACION"           property="fecCreacion"      javaType="Date" />
+        <result column="FEC_BAJA"               property="fecBaja"          javaType="Date" />
+        <result column="IND_DEFECTO"            property="indDefecto"       javaType="Integer" />
+        <result column="TXT_USUARIO_ALTA"       property="txtUsuarioAlta"   javaType="String" />
+        <result column="TXT_USUARIO_MODIF"      property="txtUsuarioModif"  javaType="String" />
+        <result column="TXT_USUARIO_BAJA"       property="txtUsuarioBaja"   javaType="String" />
+    </resultMap>
+    
+    <resultMap id="cajasUsuarioCOMapper" type="CajasCODTO">
+        <result column="COD_CAJA"               property="id"               javaType="long" />
+        <result column="TXT_NOMBRE"             property="name"             javaType="String" />
+        <result column="TXT_DESCRIPCION"        property="description"      javaType="String" />
+        <result column="FEC_CREACION"           property="fecCreacion"      javaType="Date" />
+        <result column="FEC_BAJA"               property="fecBaja"          javaType="Date" />
+        <result column="IND_DEFECTO"            property="indDefecto"       javaType="Integer" />
+        <result column="TXT_USUARIO_ALTA"       property="txtUsuarioAlta"   javaType="String" />
+        <result column="TXT_USUARIO_MODIF"      property="txtUsuarioModif"  javaType="String" />
+        <result column="TXT_USUARIO_BAJA"       property="txtUsuarioBaja"   javaType="String" />
+        
+        <collection property="cajasUsuarios" ofType="CajasUsuariosCODTO" resultMap="cajasUsuariosMapper">
+        </collection>
+    </resultMap>
+    
+    <resultMap id="cajasUsuariosMapper" type="CajasUsuariosCODTO">
+        <result column="COD_CAJA"           property="codCaja"     javaType="long" />
+        <result column="TXT_USUARIO"        property="txtUsuario"   javaType="String" />
+    </resultMap>
+    
+</mapper>
