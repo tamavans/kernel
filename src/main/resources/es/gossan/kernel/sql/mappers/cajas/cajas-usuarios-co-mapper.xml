@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cajas.mapper.CajasUsuariosCOMapper">
+
+    <insert id="save" parameterType="CajasUsuariosCODTO">
+        INSERT INTO CO_CAJAS_USUARIOS (
+                COD_CAJA,
+                TXT_USUARIO
+        ) 
+        VALUES (
+                #{codCaja},
+                #{txtUsuario}
+        )
+    </insert>
+    
+    
+    <delete id="delete" parameterType="CajasUsuariosCODTO">
+        DELETE FROM CO_CAJAS_USUARIOS 
+        WHERE COD_CAJA = #{codCaja}
+              AND TXT_USUARIO = #{txtUsuario}
+    </delete>
+    
+    
+    <select id="find" parameterType="CajasUsuariosCODTO" resultMap="cajasUsuariosMapper">
+        SELECT 
+                CU.COD_CAJA,
+                CU.TXT_USUARIO,
+                CA.TXT_NOMBRE
+        FROM CO_CAJAS_USUARIOS CU 
+                INNER JOIN CO_CAJAS CA ON (CU.COD_CAJA = CA.COD_CAJA)
+        <where>
+            <if test="codCaja != null">
+                CU.COD_CAJA = #{codCaja}
+            </if>
+            <if test="txtUsuario != null">
+                AND CU.TXT_USUARIO = #{txtUsuario}
+            </if>
+        </where>
+    </select> 
+    
+    <resultMap id="cajasUsuariosMapper" type="CajasUsuariosCODTO">
+        <result column="COD_CAJA"           property="codCaja"     javaType="long" />
+        <result column="TXT_USUARIO"        property="txtUsuario"   javaType="String" />
+        <result column="TXT_NOMBRE"         property="name"    javaType="String" />
+    </resultMap>
+    
+</mapper>
