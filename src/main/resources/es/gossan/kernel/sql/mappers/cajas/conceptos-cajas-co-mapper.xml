@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cajas.mapper.ConceptosCajaCOMapper">
+    
+    <insert id="save" parameterType="ConceptosCajaCODTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CO_SEQ_CONCEPTOS_CAJA.nextval as id from dual
+        </selectKey>
+        INSERT INTO CO_CONCEPTOS_CAJA (
+                COD_CONCEPTO,
+                TXT_NOMBRE,
+                TXT_DESCRIPCION,
+                IND_DEFECTO
+        ) 
+        VALUES (
+                #{id},
+                #{name},
+                #{description,  javaType=String, jdbcType=VARCHAR},
+                #{indDefecto,     javaType=long, jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    
+    <update id="update" parameterType="ConceptosCajaCODTO">
+        UPDATE CO_CONCEPTOS_CAJA
+        <set>
+             TXT_NOMBRE = #{name},
+             TXT_DESCRIPCION = #{description, javaType=String,jdbcType=VARCHAR},
+             IND_DEFECTO = #{indDefecto, javaType=long,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_CONCEPTO = #{id}
+    </update>
+    
+    
+    <delete id="delete" parameterType="ConceptosCajaCODTO">
+        DELETE FROM CO_CONCEPTOS_CAJA WHERE COD_CONCEPTO = #{id}
+    </delete>
+    
+    
+    <select id="find" parameterType="ConceptosCajaCODTO" resultMap="conceptosCajaMapper">
+        SELECT 
+                COD_CONCEPTO,
+                TXT_NOMBRE,
+                TXT_DESCRIPCION,
+                IND_DEFECTO
+        FROM CO_CONCEPTOS_CAJA
+        <where>
+            <if test="name != null">
+                TXT_NOMBRE like #{name}
+            </if>
+            <if test="id != null">
+                COD_CONCEPTO = #{id}
+            </if>
+        </where>
+        ORDER BY IND_DEFECTO, TXT_NOMBRE
+    </select> 
+
+    
+    <select id="conceptoEnUso" parameterType="ConceptosCajaCODTO" resultType="long">
+        SELECT COUNT (*)
+        FROM CO_CONCEPTOS_CAJA CO INNER JOIN CO_OPERACIONES_CAJA OP ON (CO.COD_CONCEPTO = OP.COD_CONCEPTO)
+        WHERE CO.COD_CONCEPTO = #{id}
+    </select>
+
+    
+    <resultMap id="conceptosCajaMapper" type="ConceptosCajaCODTO">
+        <result column="COD_CONCEPTO"          property="id"            javaType="long" />
+        <result column="TXT_NOMBRE"            property="name"          javaType="String" />
+        <result column="TXT_DESCRIPCION"       property="description"   javaType="String" />
+        <result column="IND_DEFECTO"           property="indDefecto"    javaType="long" />
+    </resultMap>
+    
+</mapper>
