@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cajas.mapper.OperacionesCajaCOMapper">
+    
+    <insert id="save" parameterType="OperacionesCajaCODTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CO_SEQ_OPERACIONES_CAJA.nextval as id from dual
+        </selectKey>
+        INSERT INTO CO_OPERACIONES_CAJA (
+                COD_OPERACION_CAJA,
+                COD_CABECERA_CAJA,
+                COD_CONCEPTO,
+                TXT_USUARIO,
+                IND_OPERACION,
+                IMP_OPERACION,
+                FEC_OPERACION,
+                TXT_DESCRIPCION,
+                COD_INTRO_CARTERA,
+                NUM_FACTURA
+        ) 
+        VALUES (
+                #{id},
+                #{cabecera.id},
+                #{concepto.id},
+                #{txtUsuario},
+                #{indOperacion},
+                #{impOperacion},
+                #{fecOperacion},
+                #{description,  javaType=String, jdbcType=VARCHAR},
+                #{codIntroCartera,  javaType=Long, jdbcType=NUMERIC},
+                #{numFactura,  javaType=String, jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <delete id="delete" parameterType="OperacionesCajaCODTO">
+        DELETE FROM CO_OPERACIONES_CAJA WHERE COD_OPERACION_CAJA = #{id}
+    </delete>
+    
+    <select id="find" parameterType="OperacionesCajaCODTO" resultMap="operacionesCajasMap">
+        SELECT 
+                op.COD_OPERACION_CAJA,
+                op.COD_CABECERA_CAJA,
+                op.COD_CONCEPTO,
+                op.TXT_USUARIO,
+                op.IND_OPERACION,
+                op.IMP_OPERACION,
+                op.FEC_OPERACION,
+                op.TXT_DESCRIPCION,
+                op.COD_INTRO_CARTERA,
+                co.TXT_NOMBRE ,
+                NUM_FACTURA
+        FROM CO_OPERACIONES_CAJA op INNER JOIN CO_CONCEPTOS_CAJA co ON (co.COD_CONCEPTO = op.COD_CONCEPTO)
+        <where>
+            <if test="cabecera != null and cabecera.caja != null and cabecera.caja.id != null">
+                op.COD_CABECERA_CAJA = ANY (SELECT COD_CABECERA_CAJA FROM CO_CABECERAS_CAJA WHERE COD_CAJA = #{cabecera.caja.id} AND FEC_CIERRE IS NULL)
+            </if>
+            <if test="txtUsuario != null">
+                AND op.TXT_USUARIO = #{txtUsuario}
+            </if>
+        </where>
+    </select>
+    
+    <resultMap id="operacionesCajasMap" type="OperacionesCajaCODTO">
+        <id column="COD_OPERACION_CAJA"             property="id"           javaType="long" />
+        <result column="COD_OPERACION_CAJA"         property="id"           javaType="long" />
+        
+        <result column="TXT_USUARIO"                property="txtUsuario"       javaType="String" />
+        <result column="IND_OPERACION"              property="indOperacion"     javaType="Integer" />
+        <result column="IMP_OPERACION"              property="impOperacion"     javaType="Double" />
+        <result column="FEC_OPERACION"              property="fecOperacion"     javaType="Date" />
+        <result column="TXT_DESCRIPCION"            property="description"      javaType="String" />
+        <result column="COD_INTRO_CARTERA"          property="codIntroCartera"  javaType="long" />
+        <result column="NUM_FACTURA"                property="numFactura"       javaType="String" />
+            
+        <association property="concepto" javaType="ConceptosCajaCODTO">
+            <result column="COD_CONCEPTO"               property="id" javaType="long" />
+            <result column="TXT_NOMBRE"               property="name" javaType="String" />
+        </association>
+        
+        <association property="cabecera" javaType="CabecerasCajaCODTO">
+            <result column="COD_CABECERA_CAJA"               property="id" javaType="long" /> 
+        </association>
+    </resultMap>
+    
+</mapper>
