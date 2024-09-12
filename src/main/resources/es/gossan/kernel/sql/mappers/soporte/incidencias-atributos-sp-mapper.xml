@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.incidencias.mapper.IncidenciasAtributosSPMapper">
+
+    <insert id="save" parameterType="IncidenciasAtributosSPDTO">
+        INSERT INTO SP_INCIDENCIAS_ATRIBUTOS (
+            COD_INCIDENCIA,
+            COD_ATRIBUTO_INCIDENCIA,
+            TXT_VALOR
+        )
+        VALUES (
+            #{incidencia.id},
+            #{atributo.id},
+            #{txtValor, javaType=String, jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <update id="update" parameterType="IncidenciasAtributosSPDTO">
+        UPDATE SP_INCIDENCIAS_ATRIBUTOS IA 
+        <set>
+            TXT_VALOR = #{txtValor, javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE IA.COD_INCIDENCIA = #{incidencia.id}
+            AND IA.COD_ATRIBUTO_INCIDENCIA = #{atributo.id}
+    </update>
+    
+    <delete id="delete" parameterType="IncidenciasAtributosMastSPDTO">
+        DELETE FROM SP_INCIDENCIAS_ATRIBUTOS IA
+        WHERE IA.COD_INCIDENCIA = #{incidencia.id}
+            AND IA.COD_ATRIBUTO_INCIDENCIA = #{atributo.id}
+    </delete>
+
+    <select id="getById" parameterType="IncidenciasAtributosSPDTO" resultMap="incidenciaAtributoSPMapper">
+       SELECT 
+          IA.COD_INCIDENCIA,
+          IA.COD_ATRIBUTO_INCIDENCIA,
+          IA.TXT_VALOR,
+          M.TXT_DESCRIPCION,
+          M.IND_TIPO,
+          M.TXT_VALORES,
+          M.IND_VISIBLE,
+          M.IND_OBLIGATORIO,
+          M.COD_ITEXT_ACROFORMS,
+          M.COD_TIPO_INCIDENCIA
+        FROM SP_INCIDENCIAS_ATRIBUTOS IA 
+              INNER JOIN SP_INCIDENCIAS_ATRIBUTOS_MAST M ON (M.COD_ATRIBUTO_INCIDENCIA = IA.COD_ATRIBUTO_INCIDENCIA)
+        WHERE
+            IA.COD_INCIDENCIA = #{incidencia.id}
+            AND IA.COD_ATRIBUTO_INCIDENCIA = #{atributo.id}
+    </select>
+
+    <select id="getAll"  resultMap="incidenciaAtributoSPMapper">
+       SELECT 
+          IA.COD_INCIDENCIA,
+          IA.COD_ATRIBUTO_INCIDENCIA,
+          IA.TXT_VALOR,
+          M.TXT_DESCRIPCION,
+          M.IND_TIPO,
+          M.TXT_VALORES,
+          M.IND_VISIBLE,
+          M.IND_OBLIGATORIO,
+          M.COD_ITEXT_ACROFORMS,
+          M.COD_TIPO_INCIDENCIA
+        FROM SP_INCIDENCIAS_ATRIBUTOS IA 
+              INNER JOIN SP_INCIDENCIAS_ATRIBUTOS_MAST M ON (M.COD_ATRIBUTO_INCIDENCIA = IA.COD_ATRIBUTO_INCIDENCIA)
+        order by TXT_DESCRIPCION
+    </select>
+
+    <select id="find"  parameterType="IncidenciasAtributosSPDTO" resultMap="incidenciaAtributoSPMapper">
+       SELECT 
+          IA.COD_INCIDENCIA,
+          IA.COD_ATRIBUTO_INCIDENCIA,
+          IA.TXT_VALOR,
+          M.TXT_DESCRIPCION,
+          M.IND_TIPO,
+          M.TXT_VALORES,
+          M.IND_VISIBLE,
+          M.IND_OBLIGATORIO,
+          M.COD_ITEXT_ACROFORMS,
+          M.COD_TIPO_INCIDENCIA
+        FROM SP_INCIDENCIAS_ATRIBUTOS IA 
+              INNER JOIN SP_INCIDENCIAS_ATRIBUTOS_MAST M ON (M.COD_ATRIBUTO_INCIDENCIA = IA.COD_ATRIBUTO_INCIDENCIA)
+        <where>
+            <if test="incidencia != null and incidencia.id != null">
+                IA.COD_INCIDENCIA like #{incidencia.id}
+            </if>
+            <if test="atributo != null and atributo.id != null">
+                AND IA.COD_ATRIBUTO_INCIDENCIA = #{atributo.id}
+            </if>
+            <if test="atributo != null and atributo.codTipoIncidencia != null">
+                AND M.COD_TIPO_INCIDENCIA = #{atributo.codTipoIncidencia}
+            </if>
+        </where>
+        order by TXT_DESCRIPCION
+    </select>
+    
+
+    <select id="obtenerAtributosIncidenciasParteTrabajo"  parameterType="IncidenciasAtributosSPDTO" resultMap="incidenciaAtributoSPMapper">
+        SELECT b.cod_itext_acroforms, 
+               a.TXT_VALOR 
+        FROM SP_INCIDENCIAS_ATRIBUTOS a, 
+             SP_INCIDENCIAS_ATRIBUTOS_MAST b 
+        WHERE
+               a.COD_INCIDENCIA = #{codIncidencia}
+               AND a.COD_ATRIBUTO_INCIDENCIA=b.COD_ATRIBUTO_INCIDENCIA
+    </select>
+    
+    <!-- Result Maps -->
+    <resultMap id="incidenciaAtributoSPMapper" type="IncidenciasAtributosSPDTO">
+        <id column="COD_INCIDENCIA"/>
+        <id column="COD_ATRIBUTO_INCIDENCIA"/>
+        
+        <result column="TXT_VALOR"             property="txtValor"          javaType="String" />
+        
+        <association property="incidencia"      javaType="IncidenciasSPDTO">
+                <result column="COD_INCIDENCIA"     property="id"   javaType="Long"/>
+        </association>
+        
+        <association property="atributo" javaType="IncidenciasAtributosMastSPDTO">
+            <result column="COD_ATRIBUTO_INCIDENCIA"    property="id"                   javaType="Long"/>
+            <result column="TXT_DESCRIPCION"            property="name"                 javaType="String"/>
+            <result column="IND_TIPO"                   property="indTipo"              javaType="Integer"/>
+            <result column="TXT_VALORES"        		property="txtValores"    		javaType="String"/>
+            <result column="IND_VISIBLE"                   property="indVisible"           javaType="Integer" />
+         	<result column="IND_OBLIGATORIO"               property="indObligatorio"       javaType="Integer" />
+         	
+            <result column="cod_itext_acroforms"        property="codItextAcroforms"    javaType="String" />
+        </association>
+    </resultMap>
+    
+</mapper>
