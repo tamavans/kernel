@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.incidencias.mapper.IncidenciasFirmasSPMapper">
+
+    <select id="find"  parameterType="IncidenciasFirmasSPDTO" resultMap="incidenciasFirmasMapper">
+        SELECT 
+                COD_INCIDENCIA,
+                COD_PASO,
+                TXT_FIRMA
+        FROM SP_INCIDENCIAS_FIRMAS
+        <where>
+            <if test="codIncidencia != null">
+               COD_INCIDENCIA = #{codIncidencia}
+            </if>
+            <if test="codPaso != null">
+               AND COD_PASO = #{codPaso}
+            </if>
+        </where>
+    </select>
+    
+    <delete id="delete" parameterType="IncidenciasFirmasSPDTO">
+        DELETE FROM SP_INCIDENCIAS_FIRMAS
+              WHERE COD_INCIDENCIA = #{codIncidencia}
+                AND COD_PASO = #{codPaso}
+    </delete>
+    
+    <!-- Result Maps -->
+    <resultMap id="incidenciasFirmasMapper" type="IncidenciasFirmasSPDTO">
+        <id property="codIncidencia" column="COD_INCIDENCIA" />
+        <result column="COD_INCIDENCIA"         property="codIncidencia"    javaType="Long" />
+        <result column="COD_PASO"               property="codPaso"          javaType="Long" />
+        <result column="TXT_FIRMA"              property="txtFirma"         javaType="String" />
+    </resultMap>
+    
+    
+</mapper>
