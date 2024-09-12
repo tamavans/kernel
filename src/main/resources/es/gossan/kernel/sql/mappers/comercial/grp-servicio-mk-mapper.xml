@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.GRPServicioBIMapper">
+
+    <select id="getAll"  resultMap="grpServicioMapper">
+        SELECT 
+            COD_GRPSERVICIO,
+            TXT_GRPSERVICIO
+        FROM BI_GRPSERVICIO
+        ORDER BY TXT_GRPSERVICIO
+    </select>
+    
+     <resultMap type="GRPServicioBIDTO" id="grpServicioMapper">
+        <id property="id" column="COD_GRPSERVICIO" />
+        <result property="id" column="COD_GRPSERVICIO" javaType="Long" />
+        <result property="name" column="TXT_GRPSERVICIO" javaType="String" />
+    </resultMap>
+    
+</mapper>
