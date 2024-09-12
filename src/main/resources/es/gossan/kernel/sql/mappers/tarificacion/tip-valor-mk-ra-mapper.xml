@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.tarificacion.mapper.TipValorMKRAMapper">
+
+
+    <select id="getAll" resultMap="tipValorMKRAMapper">
+        SELECT 
+            COD_TIP_VALOR,
+            IND_BOLSA,
+            TXT_VALUE
+        FROM RA_MK_TIP_VALOR
+        ORDER BY COD_TIP_VALOR
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="TipValorMKRADTO" id="tipValorMKRAMapper">
+        <id property="id" column="COD_TIP_VALOR" />
+        <result property="id"  column="COD_TIP_VALOR" javaType="long"/>
+        <result property="name"  column="TXT_VALUE" javaType="String"/>
+        <result property="indBolsa"  column="IND_BOLSA" javaType="Integer"/>
+    </resultMap>
+    
+</mapper>
