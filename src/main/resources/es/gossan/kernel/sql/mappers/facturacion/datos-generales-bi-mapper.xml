@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.DatosGeneralesBIMapper">
+
+    <select id="getAll"  resultMap="datosGeneralMapper">
+        SELECT 
+            BOOL_DESCUENTOS_ACUM_ABONADO,
+            BOOL_SEC_COD_CLIENTE,
+            CONCEPTO_IND_ADELANTADO,
+            IND_COBROMANUAL_AUTO,
+            IND_PASOACOBROS_AUTO,
+            IND_REHABILITACION_ALTA,
+            NUM_DIAS_CARENCIA_REG_ABONADO,
+            NUM_DIAS_VENCIMIENTO_STARTUP,
+            NUM_MONEDA_PRECISION,
+            NUM_SEG_CAREN_FECHA_EMISION,
+            NUM_SEGUNDOS_MINIMOS
+        FROM BI_DATOSGENERALES
+        WHERE rownum = 1
+    </select>
+    
+    <resultMap id="datosGeneralMapper" type="DatosGeneralesBIDTO">
+        <result  column="BOOL_DESCUENTOS_ACUM_ABONADO"      property="boolDescuentosAcumAbonado"    javaType="Long"/>
+        <result  column="BOOL_SEC_COD_CLIENTE"              property="boolSecCodCliente"            javaType="Long"/>
+        <result  column="CONCEPTO_IND_ADELANTADO"           property="conceptoIndAdelantado"        javaType="Long"/>
+        <result  column="IND_COBROMANUAL_AUTO"              property="indCobromanualAuto"           javaType="Long"/>
+        <result  column="IND_PASOACOBROS_AUTO"              property="indPasoacobrosAuto"           javaType="Long"/>
+        <result  column="IND_REHABILITACION_ALTA"           property="indRehabilitacionAlta"        javaType="Long"/>
+        <result  column="NUM_DIAS_CARENCIA_REG_ABONADO"     property="numDiasCarenciaRegAbonado"    javaType="Long"/>
+        <result  column="NUM_DIAS_VENCIMIENTO_STARTUP"      property="numDiasVencimientoStartup"    javaType="Long"/>
+        <result  column="NUM_MONEDA_PRECISION"              property="numMonedaPrecision"           javaType="Long"/>
+        <result  column="NUM_SEG_CAREN_FECHA_EMISION"       property="numSegCarenFechaEmision"      javaType="Long"/>
+        <result  column="NUM_SEGUNDOS_MINIMOS"              property="numSegundosMinimos"           javaType="Long"/>
+    </resultMap>
+
+</mapper>
