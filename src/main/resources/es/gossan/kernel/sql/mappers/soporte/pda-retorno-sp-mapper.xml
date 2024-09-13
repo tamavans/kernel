@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.incidencias.mapper.PDARertornoSPMapper">
+
+    <select id="obtenerPDARetornoParteTrabajo"  parameterType="PDARertornoSPDTO" resultMap="pdaRetornoMapper">
+        SELECT 
+            COD_TECNICO,
+            COD_INCIDENCIA,
+            TXT_DESCRIPCION,
+            NUM_UNIDADES,
+            IMP_PRECIO,
+            FECHA,
+            FEC_CONTROL,
+            COD_COSTE,
+            COD_ARTICULO,
+            COD_SEQ
+        FROM SP_PDA_RETORNO 
+        WHERE
+               COD_INCIDENCIA = #{codIncidencia}
+               AND COD_SEQ = #{codSeq}
+               AND COD_COSTE=0 
+               AND num_unidades>0 
+               AND imp_precio>0
+    </select>
+    
+    <select id="find" parameterType="PDARertornoSPDTO" resultMap="pdaRetornoMapper">
+        SELECT 
+            COD_TECNICO,
+            COD_INCIDENCIA,
+            TXT_DESCRIPCION,
+            NUM_UNIDADES,
+            IMP_PRECIO,
+            FECHA,
+            FEC_CONTROL,
+            COD_COSTE,
+            COD_ARTICULO,
+            COD_SEQ
+        FROM SP_PDA_RETORNO 
+        <where>
+            <if test="codIncidencia != null">
+               COD_INCIDENCIA = #{codIncidencia}
+            </if>
+        </where>
+    </select>
+    
+    <delete id="delete" parameterType="PDARertornoSPDTO">
+        DELETE FROM SP_PDA_RETORNO
+              WHERE COD_INCIDENCIA = #{codIncidencia}
+                AND COD_TECNICO = #{codTecnico}
+    </delete>
+    
+    <!-- Result Maps -->
+    <resultMap id="pdaRetornoMapper" type="PDARertornoSPDTO">
+        <id property="codIncidencia"    column="COD_INCIDENCIA" />
+        <id property="codTecnico"       column="COD_TECNICO" />
+        
+        <result column="COD_TECNICO"         property="codTecnico"          javaType="Long" />
+        <result column="COD_INCIDENCIA"      property="codIncidencia"       javaType="Long" />
+        <result column="TXT_DESCRIPCION"     property="txtDescripcion"      javaType="String" />
+        <result column="NUM_UNIDADES"        property="numUnidades"         javaType="Long" />
+        <result column="IMP_PRECIO"          property="impPrecio"           javaType="Double" />
+        <result column="FECHA"               property="fecha"               javaType="Date" />
+        <result column="FEC_CONTROL"         property="fecControl"          javaType="Date" />
+        <result column="COD_COSTE"           property="codCoste"            javaType="Long" />
+        <result column="COD_ARTICULO"        property="codArticulo"         javaType="Long" />
+        <result column="COD_SEQ"             property="codSeq"              javaType="Long" />
+        
+    </resultMap>
+    
+    
+</mapper>
