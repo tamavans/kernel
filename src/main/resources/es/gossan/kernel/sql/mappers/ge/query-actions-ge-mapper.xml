@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.query.mapper.QueryActionsGEMapper">
+	<select id="find" parameterType="QueryActionsGEDTO" resultMap="basicMap">
+		SELECT
+			QA.COD_QUERY,
+			QA.COD_ACTION,
+			A.TXT_NAME,
+			A.TXT_URL,
+			A.IND_TYPE
+		FROM           GE_ACTION A
+			INNER JOIN GE_QUERY_ACTIONS QA
+			        ON QA.COD_ACTION = A.COD_ACTION
+		<where>
+			<if test="query != null and query.id != null">
+				QA.COD_QUERY = #{query.id}
+			</if>
+		</where>
+		ORDER BY A.TXT_NAME
+	</select>
+
+	<!-- Result Maps  -->
+	<resultMap type="QueryActionsGEDTO" id="basicMap">
+		<id column="COD_QUERY" />
+		<id column="COD_ACTION" />
+	
+		<association property="query" javaType="QueryGEDTO">
+			<result property="id"		column="COD_QUERY"		javaType="Long"/>
+		</association>
+		
+		<association property="action" javaType="ActionGEDTO">
+			<result property="id"			column="COD_ACTION"		javaType="Long"/>
+			<result property="name"			column="TXT_NAME"		javaType="String"/>
+			<result property="url"			column="TXT_URL"		javaType="String"/>
+			<result property="type"			column="IND_TYPE"		javaType="Integer"/>
+		</association>
+	</resultMap>
+</mapper>
