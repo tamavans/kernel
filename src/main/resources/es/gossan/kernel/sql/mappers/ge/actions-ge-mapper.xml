@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.query.mapper.ActionsGEMapper">
+	<select id="getById" parameterType="ActionGEDTO" resultMap="basicMap" useCache="false">
+		SELECT
+			A.COD_ACTION,
+			A.TXT_NAME,
+			A.TXT_URL,
+			A.IND_TYPE,
+			A.TIMEOUT
+		FROM GE_ACTION A
+		<where>
+			A.COD_ACTION = #{id}
+		</where>
+	</select>
+
+	<!-- Result Maps  -->
+	<resultMap type="ActionGEDTO" id="basicMap">
+		<id column="COD_ACTION" />
+	
+		<result property="id"			column="COD_ACTION"		javaType="Long"/>
+		<result property="name"			column="TXT_NAME"		javaType="String"/>
+		<result property="url"			column="TXT_URL"		javaType="String"/>
+		<result property="type"			column="IND_TYPE"		javaType="Integer"/>
+		<result property="timeout"		column="TIMEOUT"		javaType="Integer"/>
+	</resultMap>
+</mapper>
