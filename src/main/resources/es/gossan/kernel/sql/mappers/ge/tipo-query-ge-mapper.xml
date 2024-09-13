@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.query.mapper.TipoQueryGEMapper">
+
+    <insert id="save" parameterType="TipoQueryGEDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select GE_TIPO_SEQ_QUERY.nextval as id from dual
+        </selectKey>
+        INSERT INTO GE_TIPO_QUERY (
+            COD_TIPO, 
+            TXT_TIPO
+        ) 
+        VALUES (
+                #{id},
+                #{name}
+        )
+    </insert>
+    
+    
+    <update id="update" parameterType="TipoQueryGEDTO">
+        UPDATE GE_TIPO_QUERY
+        <set>
+            TXT_TIPO      = #{name}
+        </set>
+        WHERE COD_TIPO = #{id}
+    </update>
+    
+    
+    <delete id="delete" parameterType="TipoQueryGEDTO">
+        DELETE FROM GE_TIPO_QUERY WHERE COD_TIPO = #{id}
+    </delete>
+
+    <select id="getById" parameterType="TipoQueryGEDTO" resultMap="mapQuery">
+        SELECT 
+            COD_TIPO, 
+            TXT_TIPO
+        FROM GE_TIPO_QUERY
+        WHERE COD_TIPO = #{id}
+    </select>
+
+
+    <select id="getAll" resultMap="mapQuery" >
+        SELECT  
+            COD_TIPO, 
+            TXT_TIPO
+        FROM GE_TIPO_QUERY
+        WHERE 
+        <![CDATA[
+         COD_TIPO <> 1
+        ]]>
+        ORDER BY TXT_TIPO
+    </select>
+
+    <select id="find" parameterType="TipoQueryGEDTO" resultMap="mapQuery">
+         SELECT  
+            COD_TIPO, 
+            TXT_TIPO
+        FROM GE_TIPO_QUERY
+        <where>
+            <if test="name != null">
+                TXT_TIPO like #{name}
+            </if>
+            <if test="mostrarPV == null or not mostrarPV">
+                <![CDATA[
+                 COD_TIPO <> 1
+                ]]>
+            </if>
+        </where>
+        ORDER BY TXT_TIPO
+    </select>
+
+ <!-- Result Maps  -->
+    <resultMap type="TipoQueryGEDTO" id="mapQuery">
+        <id property="id"               column="COD_TIPO"  />
+        <result property="id"           column="COD_TIPO"              javaType="long"/>
+        <result property="name"         column="TXT_TIPO"              javaType="String"/>
+    </resultMap>
+</mapper>
