@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.abonados.mapper.AbonadoConsumoMinimoCCMapper">
+
+
+    <insert id="save" parameterType="AbonadoConsumoMinimoCCDTO">
+            
+        <selectKey keyProperty="codSec" resultType="Long" order="BEFORE">
+            SELECT NVL(MAX (sub.COD_SEC), 0) +1 
+            FROM CC_ABONADO_CONSUMO_MINIMO sub
+                                 WHERE sub.COD_ABONADO = #{codAbonado}
+                                       AND  sub.COD_CLIENTE = #{codCliente}
+        </selectKey>
+        INSERT INTO CC_ABONADO_CONSUMO_MINIMO (
+              COD_CLIENTE
+            , COD_ABONADO
+            , COD_SEC 
+            , FEC_DESDE 
+            , FEC_HASTA 
+            , IMP_MINIMO
+        ) 
+        VALUES (
+            #{codCliente},
+            #{codAbonado},
+            #{codSec},
+            #{fecDesde},
+            #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            #{impMinimo}
+        )
+    </insert>
+    
+    <update id="update" parameterType="AbonadoConsumoMinimoCCDTO">
+        UPDATE CC_ABONADO_CONSUMO_MINIMO as cm
+        <set>
+            cm.FEC_DESDE = #{fecDesde},
+            cm.FEC_HASTA = #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            cm.IMP_MINIMO = #{impMinimo}
+        </set>
+        WHERE  cm.COD_ABONADO = #{codAbonado} 
+                AND cm.COD_CLIENTE = #{codCliente}
+                AND cm.COD_SEC = #{codSec}
+    </update>
+    
+    <update id="cambiarAbonadoCliente" parameterType="AbonadoConsumoMinimoCCDTO">
+        UPDATE CC_ABONADO_CONSUMO_MINIMO 
+        SET COD_CLIENTE=#{codCliente} 
+        WHERE COD_ABONADO=#{codAbonado}
+    </update>
+    
+    
+    <delete id="delete" parameterType="AbonadoConsumoMinimoCCDTO">
+        DELETE FROM CC_ABONADO_CONSUMO_MINIMO 
+        WHERE COD_ABONADO = #{codAbonado} 
+                AND COD_CLIENTE =  #{codCliente}
+                AND COD_SEC =  #{codSec}
+    </delete>
+    
+    <select id="getById" parameterType="AbonadoConsumoMinimoCCDTO" resultMap="mapConsumoMinimo">
+        SELECT 
+            COD_CLIENTE
+            , COD_ABONADO
+            , COD_SEC 
+            , FEC_DESDE 
+            , FEC_HASTA 
+            , IMP_MINIMO
+        FROM CC_ABONADO_CONSUMO_MINIMO 
+        WHERE COD_CLIENTE = #{codCliente}
+              AND COD_ABONADO = #{codAbonado}
+              AND COD_SEC =  #{codSec}
+    </select>
+    
+    
+    <select id="getAll" resultMap="mapConsumoMinimo">
+        SELECT 
+            COD_CLIENTE
+            , COD_ABONADO
+            , COD_SEC 
+            , FEC_DESDE 
+            , FEC_HASTA 
+            , IMP_MINIMO
+        FROM CC_ABONADO_CONSUMO_MINIMO 
+    </select>
+    
+    <select id="find"  parameterType="AbonadoConsumoMinimoCCDTO" resultMap="mapConsumoMinimo">
+       SELECT 
+            COD_CLIENTE
+            , COD_ABONADO
+            , COD_SEC 
+            , FEC_DESDE 
+            , FEC_HASTA 
+            , IMP_MINIMO
+        FROM CC_ABONADO_CONSUMO_MINIMO 
+        <where>
+            <if test="codAbonado != null">
+                COD_ABONADO = #{codAbonado}
+            </if>
+            <if test="codCliente != null">
+                AND  COD_CLIENTE = #{codCliente}
+            </if>
+            <if test="codSec != null">
+                AND  COD_SEC = #{codSec}
+            </if>
+            
+        </where>
+        ORDER BY FEC_DESDE
+    </select>
+    
+    
+    <select id="obtenerVigente"  parameterType="AbonadoConsumoMinimoCCDTO" resultMap="mapConsumoMinimo">
+       SELECT 
+            COD_CLIENTE
+            , COD_ABONADO
+            , COD_SEC 
+            , FEC_DESDE 
+            , FEC_HASTA 
+            , IMP_MINIMO
+        FROM CC_ABONADO_CONSUMO_MINIMO 
+        WHERE
+            COD_CLIENTE = #{codCliente}
+            AND COD_ABONADO = #{codAbonado} 
+        <![CDATA[
+            AND TO_DATE(TO_CHAR(FEC_DESDE, 'YYYY/MM/DD'), 'YYYY/MM/DD') <= TO_DATE(TO_CHAR(sysdate, 'YYYY/MM/DD'), 'YYYY/MM/DD')
+            AND (
+                  FEC_HASTA IS NULL OR
+                  TO_DATE(TO_CHAR(SYSDATE, 'YYYY/MM/DD'), 'YYYY/MM/DD') <= TO_DATE(TO_CHAR(FEC_HASTA, 'YYYY/MM/DD'), 'YYYY/MM/DD')
+                )
+        ]]>
+    </select>
+    
+    
+    <!-- Result Maps -->
+    <resultMap id="mapConsumoMinimo" type="AbonadoConsumoMinimoCCDTO">
+        <id column="COD_SEC" />
+        <id column="COD_CLIENTE" />
+        <id column="COD_ABONADO" />
+        
+        <result column="COD_SEC"              property="codSec"         javaType="long" />
+        <result column="COD_CLIENTE"          property="codCliente"     javaType="long" />
+        <result column="COD_ABONADO"          property="codAbonado"     javaType="long" />
+        
+        <result column="FEC_DESDE"            property="fecDesde"       javaType="Date" />
+        <result column="FEC_HASTA"            property="fecHasta"       javaType="Date" />
+        
+        <result column="IMP_MINIMO"           property="impMinimo"      javaType="double" />
+    </resultMap>
+           
+</mapper>
