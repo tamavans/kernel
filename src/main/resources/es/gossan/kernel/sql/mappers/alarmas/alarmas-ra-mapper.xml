@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.alarmas.mapper.AlarmasRAMapper">
+
+
+    <insert id="save" parameterType="AlarmasRADTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select RA_SEQ_ALARMA.nextval as id from dual
+        </selectKey>
+        INSERT INTO RA_ALARMAS (
+            COD_ALARMA,
+            COD_CLIENTE,
+            COD_ABONADO,
+            COD_PERIODO,
+            BOOL_EJECUTADO,
+            FEC_EJECUCION,
+            NUM_CADUCIDAD,
+            IMP_ALARMA,
+            TXT_DIRMAIL,
+            TXT_SUBJECT,
+            FEC_INTRO,
+            BOOL_CORTE_SOFTSITCH,
+            NUM_INTENTOS_SNMP,
+            COD_TIP_ALARMA,
+            COD_PREAVISO24,
+            COD_PREAVISO48,
+            COD_PREAVISO72,
+            FEC_AVISO,
+            TXT_TEXTO,
+            COD_PROVISION,
+            TXT_USUARIO
+        ) VALUES (
+            #{id},
+            #{cliente.id},
+            #{codAbonado, javaType=long, jdbcType=NUMERIC},
+            #{periodo.id, javaType=long, jdbcType=NUMERIC},
+            #{boolEjecutado, javaType=int, jdbcType=NUMERIC},
+            #{fecEjecucion, javaType=Date, jdbcType=TIMESTAMP},
+            #{numCaducidad, javaType=long, jdbcType=NUMERIC},
+            #{impAlarma, javaType=double, jdbcType=NUMERIC},
+            #{txtDirmail},
+            #{txtSubject},
+            #{fecIntro},
+            #{boolCorteSoftsitch, javaType=int, jdbcType=NUMERIC},
+            #{numIntentosSnmp},
+            #{codTipAlarma},
+            #{codPreaviso24, javaType=int, jdbcType=NUMERIC},
+            #{codPreaviso48, javaType=int, jdbcType=NUMERIC},
+            #{codPreaviso72, javaType=int, jdbcType=NUMERIC},
+            #{fecAviso,  javaType=Date, jdbcType=TIMESTAMP},
+            #{txtTexto, javaType=String,jdbcType=VARCHAR},
+            #{codProvision, javaType=long, jdbcType=NUMERIC},
+            #{txtUsuario, javaType=String,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="update" parameterType="AlarmasRADTO">
+        UPDATE RA_ALARMAS
+        <set>
+              IMP_ALARMA= #{impAlarma, javaType=double, jdbcType=NUMERIC},
+              COD_ABONADO = #{codAbonado, javaType=long, jdbcType=NUMERIC},
+              NUM_CADUCIDAD=    #{numCaducidad, javaType=long, jdbcType=NUMERIC},
+              TXT_DIRMAIL=  #{txtDirmail},
+              TXT_SUBJECT=  #{txtSubject},
+              BOOL_CORTE_SOFTSITCH= #{boolCorteSoftsitch, javaType=int, jdbcType=NUMERIC},
+              FEC_AVISO=    #{fecAviso,  javaType=Date, jdbcType=TIMESTAMP},
+              TXT_TEXTO=    #{txtTexto, javaType=String,jdbcType=VARCHAR},
+              COD_PREAVISO24=   #{codPreaviso24, javaType=int, jdbcType=NUMERIC},
+              COD_PREAVISO48=   #{codPreaviso48, javaType=int, jdbcType=NUMERIC},
+              COD_PREAVISO72=   #{codPreaviso72, javaType=int, jdbcType=NUMERIC},
+              COD_PROVISION =   #{codProvision, javaType=long, jdbcType=NUMERIC},
+              TXT_USUARIO =  #{txtUsuario, javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_ALARMA = #{id}
+    </update>
+    
+    <update id="updateProcesoEnvioAlarmaCliente" parameterType="AlarmasRADTO">
+        UPDATE RA_ALARMAS
+        <set>
+              FEC_EJECUCION=SYSDATE , 
+              BOOL_EJECUTADO=1 
+        </set>
+        WHERE COD_ALARMA = #{id}
+              AND COD_CLIENTE = #{cliente.id}
+    </update>
+    
+    <update id="updateProcesoEnvioAlarma" parameterType="AlarmasRADTO">
+        UPDATE RA_ALARMAS
+        <set> 
+            NUM_CADUCIDAD = 9999999999 
+        </set>
+        WHERE COD_ALARMA = #{id}
+    </update>
+
+    <delete id="delete" parameterType="AlarmasRADTO">
+        DELETE FROM RA_ALARMAS
+        WHERE COD_ALARMA = #{id}
+    </delete>
+    
+    
+    <delete id="deleteBaja" parameterType="AlarmasRADTO">
+        DELETE FROM RA_ALARMAS
+        WHERE Cod_Cliente = #{cliente.id}
+            And Cod_Abonado = #{codAbonado}
+            And Bool_Corte_Softsitch = #{boolCorteSoftsitch}
+            And Cod_Provision = #{codProvision}
+            and BOOL_EJECUTADO = 5
+            and to_date(to_char(FEC_INTRO,'DD/MM/YYYY'),'DD/MM/YYYY') >= to_date(to_char(sysdate,'DD/MM/YYYY'),'DD/MM/YYYY')
+    </delete>
+
+    <select id="getById" parameterType="AlarmasRADTO" resultMap="basicAlarmasMapper">
+        SELECT
+            a.COD_ALARMA,
+            a.COD_CLIENTE,
+            a.COD_ABONADO,
+            a.COD_PERIODO,
+            a.BOOL_EJECUTADO,
+            a.FEC_EJECUCION,
+            a.NUM_CADUCIDAD,
+            a.IMP_ALARMA,
+            a.TXT_DIRMAIL,
+            a.TXT_SUBJECT,
+            a.FEC_INTRO,
+            a.BOOL_CORTE_SOFTSITCH,
+            a.NUM_INTENTOS_SNMP,
+            a.COD_TIP_ALARMA,
+            a.COD_PREAVISO24,
+            a.COD_PREAVISO48,
+            a.COD_PREAVISO72,
+            a.FEC_AVISO,
+            a.TXT_TEXTO,
+            a.COD_PROVISION
+        FROM RA_ALARMAS a
+        WHERE COD_ALARMA = #{id}
+    </select>
+
+
+    <select id="getAll" resultMap="basicAlarmasMapper">
+        SELECT
+            a.COD_ALARMA,
+            a.COD_CLIENTE,
+            a.COD_ABONADO,
+            a.COD_PERIODO,
+            a.BOOL_EJECUTADO,
+            a.FEC_EJECUCION,
+            a.NUM_CADUCIDAD,
+            a.IMP_ALARMA,
+            a.TXT_DIRMAIL,
+            a.TXT_SUBJECT,
+            a.FEC_INTRO,
+            a.BOOL_CORTE_SOFTSITCH,
+            a.NUM_INTENTOS_SNMP,
+            a.COD_TIP_ALARMA,
+            a.COD_PREAVISO24,
+            a.COD_PREAVISO48,
+            a.COD_PREAVISO72,
+            a.FEC_AVISO,
+            a.TXT_TEXTO,
+            a.COD_PROVISION
+        FROM RA_ALARMAS a
+        ORDER BY a.FEC_AVISO DESC NULLS LAST, a.COD_ALARMA DESC
+    </select>
+    
+
+    <select id="find" parameterType="AlarmasRADTO" resultMap="basicAlarmasMapper">
+        SELECT
+            a.COD_ALARMA,
+            a.COD_CLIENTE,
+            a.COD_ABONADO,
+            a.COD_PERIODO,
+            a.BOOL_EJECUTADO,
+            a.FEC_EJECUCION,
+            a.NUM_CADUCIDAD,
+            a.IMP_ALARMA,
+            a.TXT_DIRMAIL,
+            a.TXT_SUBJECT,
+            a.FEC_INTRO,
+            a.BOOL_CORTE_SOFTSITCH,
+            a.NUM_INTENTOS_SNMP,
+            a.COD_TIP_ALARMA,
+            a.COD_PREAVISO24,
+            a.COD_PREAVISO48,
+            a.COD_PREAVISO72,
+            a.FEC_AVISO,
+            a.TXT_TEXTO,
+            a.COD_PROVISION
+        FROM RA_ALARMAS a
+        <where>
+            <if test="cliente != null and cliente.id != null">
+                a.COD_CLIENTE = #{cliente.id}
+            </if>
+            <if test="periodo != null and periodo.id != null">
+                AND a.COD_PERIODO = #{periodo.id}
+            </if>
+            <if test="fecEjecucion != null ">
+                <![CDATA[
+                    AND trunc (a.FEC_EJECUCION) <= trunc (#{fecEjecucion} )
+                ]]>
+            </if>
+            <if test=" codTipAlarma != null">
+                AND a.COD_TIP_ALARMA = #{codTipAlarma} 
+            </if>
+            
+            <if test="boolEjecutado != null">
+               <choose>
+                    <when test="boolEjecutado == 0">
+                        AND ( a.BOOL_EJECUTADO is null OR a.BOOL_EJECUTADO = 0 ) 
+                    </when>
+                    <otherwise>
+                        AND a.BOOL_EJECUTADO = #{boolEjecutado}
+                    </otherwise>
+                </choose>
+            </if>
+            
+        </where>
+        ORDER BY a.FEC_AVISO DESC NULLS LAST, a.COD_ALARMA DESC
+    </select>
+    
+    <select id="obtenerAlamarmas4ProcesoEnvio"  parameterType="AlarmasRADTO" resultMap="avisosMap">
+        SELECT 
+                TXT_DIRMAIL, 
+                TXT_SUBJECT, 
+                COD_CLIENTE, 
+                COD_ALARMA, 
+                BOOL_EJECUTADO,
+                TXT_TEXTO
+        FROM RA_ALARMAS 
+        WHERE NUM_INTENTOS_SNMP=0
+        <![CDATA[
+            AND (BOOL_EJECUTADO=0 OR BOOL_EJECUTADO=3 OR (BOOL_EJECUTADO=1 AND FEC_EJECUCION+(NUM_CADUCIDAD/86400)<SYSDATE))
+        ]]> 
+        <if test="#{alarmasSeleccionadas != null}">
+            AND COD_ALARMA IN 
+                <foreach item="item" index="index" collection="alarmasSeleccionadas" open="(" separator="," close=")">
+                    #{item.id}
+                </foreach>
+        </if>
+    </select>
+    
+    <select id="obtenerAvisosPendientes" resultMap="avisosMap">
+        SELECT
+            a.COD_ALARMA,
+            a.COD_CLIENTE,
+            a.TXT_SUBJECT,
+            a.TXT_DIRMAIL,
+            c.TXT_NOMBRE,
+            c.TXT_APELLIDO,
+            c.TXT_LAST_APELLIDO
+        FROM RA_ALARMAS a INNER JOIN CC_CLIENTES c on (a.cod_cliente = c.cod_cliente)
+        WHERE a.BOOL_EJECUTADO=3
+              AND c.cod_sec = ( SELECT MAX (sub.cod_sec) 
+                            FROM CC_CLIENTES sub
+                            WHERE sub.cod_cliente = c.cod_cliente)
+        ORDER BY a.FEC_AVISO DESC
+    </select>
+    
+    <select id="obtenerAlarmasSMS" parameterType="AlarmasRADTO" resultMap="basicAlarmasMapper" useCache="true">
+         SELECT COD_ALARMA,TXT_DIRMAIL,FEC_INTRO,TXT_SUBJECT  
+         FROM RA_ALARMAS
+         WHERE COD_CLIENTE= #{cliente.id}
+               AND ( 
+                        (COD_TIP_ALARMA=1 AND BOOL_EJECUTADO=9) 
+                        OR (FEC_EJECUCION IS NOT NULL AND BOOL_EJECUTADO=1 and cod_tip_alarma=0)
+                   )
+          ORDER BY FEC_INTRO DESC
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap type="AlarmasRADTO" id="basicAlarmasMapper">
+
+        <id property="id" column="COD_ALARMA" />
+
+        <result column="COD_ALARMA" property="id" javaType="Long" />
+        
+        <result column="COD_ABONADO"            property="codAbonado"           javaType="Long" />
+        <result column="BOOL_EJECUTADO"         property="boolEjecutado"        javaType="Integer" />
+        <result column="FEC_EJECUCION"          property="fecEjecucion"         javaType="Date" />
+        <result column="NUM_CADUCIDAD"          property="numCaducidad"         javaType="Long" />
+        <result column="IMP_ALARMA"             property="impAlarma"            javaType="Double" />
+        <result column="TXT_DIRMAIL"            property="txtDirmail"           javaType="String" />
+        <result column="TXT_SUBJECT"            property="txtSubject"           javaType="String" />
+        <result column="FEC_INTRO"              property="fecIntro"             javaType="Date" />
+        <result column="BOOL_CORTE_SOFTSITCH"   property="boolCorteSoftsitch"   javaType="Integer" />
+        <result column="NUM_INTENTOS_SNMP"      property="numIntentosSnmp"      javaType="Long" />
+        <result column="COD_TIP_ALARMA"         property="codTipAlarma"         javaType="Long" />
+        <result column="COD_PREAVISO24"         property="codPreaviso24"        javaType="Integer" />
+        <result column="COD_PREAVISO48"         property="codPreaviso48"        javaType="Integer" />
+        <result column="COD_PREAVISO72"         property="codPreaviso72"        javaType="Integer" />
+        <result column="FEC_AVISO"              property="fecAviso"             javaType="Date" />
+        <result column="TXT_TEXTO"              property="txtTexto"             javaType="String" />
+        <result column="COD_PROVISION"          property="codProvision"         javaType="Long" />
+
+        <association property="cliente" javaType="ClienteCCDTO">
+            <result column="COD_CLIENTE" property="id" javaType="long" />
+        </association>
+
+        <association property="periodo" javaType="PeriodosBIDTO">
+            <result column="COD_PERIODO" property="id" javaType="long" />
+        </association>
+
+    </resultMap>
+    
+    <resultMap type="AlarmasRADTO" id="avisosMap">
+        <id property="id" column="COD_ALARMA" />
+
+        <result column="COD_ALARMA"             property="id"                   javaType="Long" />
+        <result column="TXT_SUBJECT"            property="txtSubject"           javaType="String" />
+        <result column="TXT_DIRMAIL"            property="txtDirmail"           javaType="String" />
+        <result column="TXT_TEXTO"              property="txtTexto"             javaType="String" />
+        <result column="BOOL_EJECUTADO"         property="boolEjecutado"        javaType="Integer" />
+
+        <association property="cliente" javaType="ClienteCCDTO">
+            <result column="COD_CLIENTE"         property="id"                   javaType="long" />
+            <result column="TXT_NOMBRE"          property="txtNombre"            javaType="String" />
+            <result column="TXT_APELLIDO"        property="txtApellido"          javaType="String" />
+            <result column="TXT_LAST_APELLIDO"   property="txtLastApellido"      javaType="String" />
+        </association>
+    </resultMap>
+</mapper>
