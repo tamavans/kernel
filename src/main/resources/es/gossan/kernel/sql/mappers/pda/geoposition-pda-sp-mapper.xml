@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.pda.mapper.GeoPositionPDASPMapper">
+
+
+    <insert id="save" parameterType="GeoPositionPDASPDTO">
+        INSERT INTO SP_PDA_GEOPOSITION (
+            FEC_FECHA,
+			COD_TECNICO,
+			NUM_LATITUD,
+			NUM_LONGITUD)
+        VALUES (
+	        #{fecFecha, javaType=Date, jdbcType=TIMESTAMP},
+	        #{codTecnico, javaType=long,jdbcType=NUMERIC},
+	        #{numLatitud, javaType=double,jdbcType=NUMERIC},
+	        #{numLongitud, javaType=double,jdbcType=NUMERIC}
+        )
+    </insert>
+
+    <select id="find"  parameterType="GeoPositionPDASPDTO" resultMap="mapGeoPosition">
+        SELECT  FEC_FECHA,
+             COD_TECNICO,
+             NUM_LATITUD,
+             NUM_LONGITUD,
+             rowid
+        FROM SP_PDA_GEOPOSITION 
+        <where>
+            <if test="fecFecha != null">
+                TO_DATE(TO_CHAR(FEC_FECHA,'DD/MM/YYYY'),'DD/MM/YYYY') = TO_DATE(TO_CHAR(#{fecFecha},'DD/MM/YYYY'),'DD/MM/YYYY')
+            </if>
+            <if test="codTecnico != null">
+                AND COD_TECNICO = #{codTecnico}
+            </if>
+        </where>
+        ORDER BY FEC_FECHA asc
+    </select>
+    
+    
+    <select id="obtenerPosicionTecnicos"  resultMap="mapGeoPosition">
+    SELECT distinct fec_fecha, cod_tecnico, SPDA.NUM_LATITUD,SPDA.NUM_LONGITUD, T.TXT_NOMBRE,T.TXT_EMAIL_AVISO
+        FROM SP_PDA_GEOPOSITION SPDA INNER JOIN SP_ASIGNACIONES T on (SPDA.cod_tecnico =T.COD_ASIGNACION)
+        WHERE SPDA.FEC_FECHA = (SELECT MAX (S.FEC_FECHA) FROM SP_PDA_GEOPOSITION S WHERE S.COD_TECNICO = SPDA.COD_TECNICO)
+        and to_char (fec_fecha, 'DD/MM/YYYY') = to_char (sysdate, 'DD/MM/YYYY')
+    </select>
+    
+    <select id="comboFecha"  parameterType="GeoPositionPDASPDTO" resultType="Date">
+       SELECT DISTINCT fecha
+       FROM (
+           SELECT TO_DATE(TO_CHAR(FEC_FECHA,'DD/MM/YYYY'),'DD/MM/YYYY') as fecha
+            FROM SP_PDA_GEOPOSITION 
+            WHERE COD_TECNICO = #{codTecnico}
+            )
+        ORDER BY fecha DESC
+    </select>
+    
+    
+    <!-- Result Maps  -->
+    <resultMap type="GeoPositionPDASPDTO" id="mapGeoPosition">
+        <id column="rowid" />
+        <result column="FEC_FECHA" property="fecFecha" javaType="java.util.Date" jdbcType="TIMESTAMP"/>
+        <result column="COD_TECNICO" property="codTecnico" javaType="Long"/>
+        <result column="NUM_LATITUD" property="numLatitud" javaType="Double"/>
+        <result column="NUM_LONGITUD" property="numLongitud" javaType="Double"/>
+        
+        <association property="tecnico" javaType="AsignacionesSPDTO">
+<!--             <id column="COD_TECNICO" property="id" javaType="Long"/> -->
+            <result column="TXT_NOMBRE" property="name" javaType="String"/>
+            <result column="TXT_EMAIL_AVISO" property="email" javaType="String"/>
+            
+        </association>
+    </resultMap>
+</mapper>
