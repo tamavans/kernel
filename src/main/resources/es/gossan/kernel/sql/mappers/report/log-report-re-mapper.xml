@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.re.informes.mapper.LogReportingMapper">
+
+
+    <insert id="trace" parameterType="LogReportDTO">
+        INSERT INTO RE_INFORMES_LOG (TXT_NOMBRE, FEC_EJECUCION, NUM_INI, NUM_FIN, NUM_ERROR, TXT_USER, TIPO) 
+        VALUES (
+            #{txtNombre,    javaType=String,    jdbcType=VARCHAR},
+            #{fecEjecucion, javaType=Date,      jdbcType=TIMESTAMP},
+            #{numIni,       javaType=String,    jdbcType=VARCHAR},
+            #{numFin,       javaType=String,    jdbcType=VARCHAR},
+            #{error,        javaType=int,       jdbcType=NUMERIC},
+            #{txtUser,      javaType=String,    jdbcType=VARCHAR},
+            #{tipo,         javaType=int,       jdbcType=NUMERIC}
+        )
+    </insert>
+    
+</mapper>
