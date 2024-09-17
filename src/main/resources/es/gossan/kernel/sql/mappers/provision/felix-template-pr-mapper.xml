@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.FelixTemplatePRMapper">
+
+        
+    <insert id="save" parameterType="FelixTemplatePRDTO">
+        
+        INSERT INTO PR_FELIX_TEMPLATES (
+                    COD_TEMPLATE 
+		            , FELIX_NAME  
+		            , GOSSAN_NAME 
+            ) 
+        VALUES (#{id},
+                #{felixName},
+                #{gossanName, javaType=String,  jdbcType=VARCHAR}
+               )
+    </insert>
+    
+    <delete id="delete" parameterType="FelixTemplatePRDTO">
+        DELETE FROM PR_FELIX_TEMPLATES 
+        WHERE COD_TEMPLATE = #{id}
+    </delete>
+    
+    
+    <delete id="deleteAll" parameterType="FelixTemplatePRDTO">
+        DELETE FROM PR_FELIX_TEMPLATES 
+    </delete>
+    
+     <select id="getAll" resultType="FelixTemplatePRDTO"  resultMap="basicMap">
+        SELECT 
+            COD_TEMPLATE 
+            , FELIX_NAME  
+            , GOSSAN_NAME 
+        FROM PR_FELIX_TEMPLATES
+    </select>
+    
+    <select id="find"  parameterType="FelixTemplatePRDTO" resultMap="basicMap">
+        SELECT 
+            COD_TEMPLATE 
+            , FELIX_NAME  
+            , GOSSAN_NAME 
+        FROM PR_FELIX_TEMPLATES
+        <where>
+            <if test="felixName != null">
+                FELIX_NAME like #{felixName}
+            </if>
+            <if test="gossanName != null">
+                AND GOSSAN_NAME like #{gossanName}
+            </if>
+        </where>
+    </select>
+    
+    
+    <!-- Result Maps  -->
+    <resultMap type="FelixTemplatePRDTO" id="basicMap">
+        <id     column="COD_TEMPLATE"           property="id" />
+                                                                                
+        <result column="COD_TEMPLATE"           property="id"               javaType="Long" />
+        <result column="FELIX_NAME"             property="felixName"        javaType="String" />
+        <result column="GOSSAN_NAME"            property="gossanName"       javaType="String" />
+                                                                                        
+    </resultMap>
+</mapper>
