@@ -31,7 +31,7 @@ public interface IContextApp {
     Authentication getUserAuthenticated();
 
     /**
-     * @return Devuelve {@code true} si el perfil de conexión es válido, en caso contrario {@code false}.
+     * @return Devuelve {@code true} si el perfil de conexión esta activo y existe los bean para la conexión, en caso contrario {@code false}.
      */
     boolean isValidConnectionProfile();
 
@@ -41,4 +41,9 @@ public interface IContextApp {
     <T> T getBean(String name, Class<T> requiredType) throws BusinessException;
 
     void clearSecurityContext();
+
+    /**
+     * @return Devuelve {@code true} si el perfil de conexión esta activo, en caso contrario {@code false}.
+     */
+    boolean isActiveConnectionProfile(ConnectionProfileEnum connectionProfile);
 }
