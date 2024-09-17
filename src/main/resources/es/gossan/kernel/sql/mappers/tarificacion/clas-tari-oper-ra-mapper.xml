@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.tarificacion.mapper.ClasTariOperRAMapper">
+
+    
+    <select id="getById" parameterType="ClasTariOperRADTO" resultMap="clastarioperMapping">
+        SELECT
+            COD_TARIFA,
+            DES_TARIFA
+        FROM RA_CLASTARIOPER 
+        WHERE
+                COD_TARIFA = #{codTarifa}
+    </select>
+    
+    <select id="find"  parameterType="ClasTariOperRADTO" resultMap="clastarioperMapping">
+       SELECT
+        COD_TARIFA,
+        DES_TARIFA
+        FROM RA_CLASTARIOPER 
+        <where>
+            <if test="codTarifa != null">
+                COD_TARIFA = #{codTarifa}
+            </if>
+            <if test="producto != null and producto.id != null">
+                and COD_PRODUCTO = #{producto.id}
+            </if>
+            <if test="name != null">
+                and DES_TARIFA like #{name}
+            </if>
+        </where>
+    </select>
+    
+    <resultMap id="clastarioperMapping" type="ClasTariOperRADTO">
+        <id column="COD_TARIFA"           property="codTarifa"        javaType="String"/>
+        
+        <result column="COD_TARIFA"             property="codTarifa"        javaType="String"/>
+        <result column="DES_TARIFA"             property="name"             javaType="String"/>
+    </resultMap>
+</mapper>
