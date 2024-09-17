@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.ProvisionPRMapper">
+
+
+    <insert id="save" parameterType="ProvisionPRDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select PR_SEQ_PROVISION.nextval as id from dual
+        </selectKey>
+        INSERT INTO PR_PROVISION (
+            COD_PROVISION,
+            BOOL_PROVISION,
+            IND_ACCION,
+            COD_ABONADO,
+            FEC_PROVISION,
+            TXT_ESTADO_PROVISION,
+            COD_SERVICIO,
+            TXT_PARAMETROS
+        ) 
+        VALUES (
+            #{id},
+            #{boolProvision,        javaType=int,       jdbcType=NUMERIC},
+            #{indAccion,            javaType=int,       jdbcType=NUMERIC},
+            #{codAbonado,           javaType=long,      jdbcType=NUMERIC},
+            #{fecProvision,         javaType=Date,      jdbcType=TIMESTAMP},
+            #{txtEstadoProvision,   javaType=String,    jdbcType=VARCHAR},
+            #{codServicio,          javaType=long,      jdbcType=NUMERIC},
+            #{txtParametros,        javaType=String,    jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <delete id="delete" parameterType="ProvisionPRDTO">
+        DELETE FROM PR_PROVISION 
+        WHERE COD_PROVISION = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="ProvisionPRDTO"  resultMap="mapProvision">
+        SELECT
+             COD_PROVISION,
+            BOOL_PROVISION,
+            IND_ACCION,
+            COD_ABONADO,
+            FEC_PROVISION,
+            TXT_ESTADO_PROVISION,
+            COD_SERVICIO,
+            TXT_PARAMETROS
+        FROM PR_PROVISION 
+        WHERE COD_PROVISION = #{id}
+    </select>
+    
+    <select id="getAll" resultType="ProvisionPRDTO"  resultMap="mapProvision">
+        SELECT
+             COD_PROVISION,
+            BOOL_PROVISION,
+            IND_ACCION,
+            COD_ABONADO,
+            FEC_PROVISION,
+            TXT_ESTADO_PROVISION,
+            COD_SERVICIO,
+            TXT_PARAMETROS
+        FROM PR_PROVISION 
+        ORDER BY FEC_PROVISION
+    </select>
+    
+    <select id="find"  parameterType="ProvisionPRDTO" resultMap="mapProvision">
+        SELECT
+            COD_PROVISION,
+            BOOL_PROVISION,
+            IND_ACCION,
+            COD_ABONADO,
+            FEC_PROVISION,
+            TXT_ESTADO_PROVISION,
+            COD_SERVICIO,
+            TXT_PARAMETROS,
+            (SELECT Count (1) as IND_EJECUCION
+                FROM PR_EJECUCIONES e
+                WHERE e.COD_EJECUCION = p.COD_PROVISION) as IND_EJECUCION
+        FROM PR_PROVISION p
+        <where>
+            <if test="codAbonado != null">
+                COD_ABONADO = #{codAbonado}
+            </if>
+        </where>
+        ORDER BY FEC_PROVISION
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="ProvisionPRDTO" id="mapProvision">
+        <id     column="COD_PROVISION"          property="id" />
+                                                                                
+        <result column="COD_PROVISION"          property="id"                   javaType="Long" />
+        <result column="BOOL_PROVISION"         property="boolProvision"        javaType="Integer" />
+        <result column="IND_ACCION"             property="indAccion"            javaType="Integer" />
+        <result column="COD_ABONADO"            property="codAbonado"           javaType="Long" />
+        <result column="FEC_PROVISION"          property="fecProvision"         javaType="Date" />
+        <result column="TXT_ESTADO_PROVISION"   property="txtEstadoProvision"   javaType="String" />
+        <result column="COD_SERVICIO"           property="codServicio"          javaType="Long" />
+        <result column="TXT_PARAMETROS"         property="txtParametros"        javaType="String" />
+        <result column="IND_EJECUCION"          property="indEjecucion"         javaType="Long" />
+    </resultMap>
+</mapper>
