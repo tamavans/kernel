@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.tarificacion.mapper.FracSegundoRAMapper">
+
+    
+    <select id="getById" parameterType="FracSegundoRADTO" resultMap="fracSegundoMapper">
+        SELECT
+            COD_SEGUNDO,
+            DES_FRACCION
+        FROM RA_FRACSEGUNDO 
+        WHERE
+                COD_SEGUNDO = #{id}
+    </select>
+    
+    <select id="find"  parameterType="FracSegundoRADTO" resultMap="fracSegundoMapper">
+        SELECT
+            COD_SEGUNDO,
+            DES_FRACCION
+        FROM RA_FRACSEGUNDO 
+        <where>
+            <if test="id != null">
+                COD_SEGUNDO = #{id}
+            </if>
+            <if test="producto != null and producto.id != null">
+                and COD_PRODUCTO = #{producto.id}
+            </if>
+            <if test="name != null">
+                and DES_FRACCION like #{name}
+            </if>
+        </where>
+    </select>
+    
+    <resultMap id="fracSegundoMapper" type="FracSegundoRADTO">
+        <id column="COD_SEGUNDO"           property="id"        javaType="Long"/>
+        
+        <result column="COD_SEGUNDO"       property="id"        javaType="Long"/>
+        <result column="DES_FRACCION"      property="name"      javaType="String"/>
+    </resultMap>
+</mapper>
