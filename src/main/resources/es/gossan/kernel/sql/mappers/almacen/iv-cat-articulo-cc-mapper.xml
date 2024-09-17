@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.almacen.mapper.IVCATArticulosCCMapper">
+
+    <insert id="save" parameterType="IVCATArticulosCCDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_CAT_ARTICULO_SEQ.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_IV_CAT_ARTICULO (
+            COD_CATEGORIA 
+            , TXT_NOMBRE  
+            , IND_ORDEN
+        ) 
+        VALUES (
+                #{id},
+                #{name},
+                #{indOrden, javaType=int,jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <update id="update" parameterType="IVCATArticulosCCDTO">
+        UPDATE CC_IV_CAT_ARTICULO
+        <set>
+            TXT_NOMBRE  = #{name}
+            , IND_ORDEN = #{indOrden, javaType=int,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_CATEGORIA = #{id}
+    </update>
+    
+    
+    <delete id="delete" parameterType="IVCATArticulosCCDTO">
+        DELETE FROM CC_IV_CAT_ARTICULO WHERE COD_CATEGORIA = #{id}
+    </delete>
+
+    <select id="getById" parameterType="IVCATArticulosCCDTO" resultMap="mapCatArticulo">
+        SELECT  
+            COD_CATEGORIA 
+            , TXT_NOMBRE  
+            , IND_ORDEN
+        FROM CC_IV_CAT_ARTICULO
+        WHERE COD_CATEGORIA = #{id}
+    </select>
+
+    <select id="getAll" resultMap="mapCatArticulo" >
+        SELECT  
+            COD_CATEGORIA 
+            , TXT_NOMBRE  
+            , IND_ORDEN
+        FROM CC_IV_CAT_ARTICULO
+        ORDER BY TXT_NOMBRE
+    </select>
+
+    <select id="find" parameterType="IVCATArticulosCCDTO" resultMap="mapCatArticulo">
+         SELECT  
+            COD_CATEGORIA 
+            , TXT_NOMBRE  
+            , IND_ORDEN
+        FROM CC_IV_CAT_ARTICULO
+        <where>
+            <if test="name != null">
+                TXT_NOMBRE like #{name}
+            </if>
+        </where>
+        ORDER BY TXT_NOMBRE
+    </select>
+
+    
+    <select id="exists" parameterType="IVCATArticulosCCDTO" resultType="long">
+        SELECT  count(1)
+        FROM CC_IV_CAT_ARTICULO
+        <where>
+            <if test="name != null">
+                UPPER(TXT_NOMBRE) like UPPER(#{name})
+            </if>
+            <if  test="id != null">
+                <![CDATA[
+                    ANd COD_CATEGORIA <> #{id}
+                ]]>
+            </if>
+            
+        </where>
+    </select>
+    
+    <select id="isUsed" parameterType="IVCATArticulosCCDTO" resultType="long">
+        select count(1)
+            from CC_IV_ARTICULOS
+            where COD_CATEGORIA  = #{id}
+    </select>
+    
+ <!-- Result Maps  -->
+    <resultMap type="IVCATArticulosCCDTO" id="mapCatArticulo">
+        <id property="id"               column="COD_CATEGORIA"  />
+        <result property="id"               column="COD_CATEGORIA"          javaType="long"/>
+        <result property="name"             column="TXT_NOMBRE"               javaType="String"/>
+        <result property="indOrden"         column="IND_ORDEN"              javaType="int"/>
+    </resultMap>
+</mapper>
