@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.data.mapper.OperacionesLogGEMapper">
+    
+    <insert id="createOp" parameterType="OperacionesLogGEDTO">
+        INSERT INTO GE_OPERACIONES_LOG (TXT_NOMBRE, FEC_EJECUCION, NUM_OP) 
+        VALUES (#{name},#{fecEjecucion},1)
+    </insert>
+    
+    <update  id="updateOneMore" parameterType="OperacionesLogGEDTO">
+        UPDATE GE_OPERACIONES_LOG
+         SET
+          NUM_OP = (    SELECT NUM_OP+1 
+                            FROM  GE_OPERACIONES_LOG 
+                            WHERE TXT_NOMBRE = #{name} AND FEC_EJECUCION = #{fecEjecucion}
+                            <![CDATA[ AND ROWNUM<2 ]]> 
+                   )
+        WHERE TXT_NOMBRE = #{name}
+              AND FEC_EJECUCION = #{fecEjecucion}
+    </update>
+    
+</mapper>
