@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.EjecucionesPRMapper">
+
+
+    <select id="getById" parameterType="EjecucionesPRDTO"  resultMap="mapEjecucion">
+        SELECT
+             COD_ABONADO,
+                COD_EJECUCION,
+                COD_SERVICIO,
+                FEC_EJECUCION,
+                LOB_RESULTADO,
+                TXT_COMANDO
+        FROM PR_EJECUCIONES 
+        WHERE COD_EJECUCION = #{id}
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="EjecucionesPRDTO" id="mapEjecucion">
+        <id     column="COD_EJECUCION"          property="id" />
+                                                                                
+        <result column="COD_EJECUCION"          property="id"               javaType="Long" />
+        <result column="COD_ABONADO"            property="codAbonado"       javaType="Long" />
+        <result column="COD_SERVICIO"           property="codServicio"      javaType="Long" />
+        <result column="FEC_EJECUCION"          property="fecEjecucion"     javaType="Date" />
+        <result column="LOB_RESULTADO"          property="resultado"        javaType="String" />
+        <result column="TXT_COMANDO"            property="txtComando"       javaType="String" />
+    </resultMap>
+</mapper>
