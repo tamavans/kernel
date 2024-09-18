@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cl.mapper.AccionCLMapper">
+
+    <insert id="save" parameterType="AccionCLDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            SELECT CL_SEQ_ACCIONES.NEXTVAL AS ID FROM DUAL
+        </selectKey>
+        INSERT INTO CL_ACCIONES (COD_ACCION,
+                                 COD_PANTALLA,
+                                 IND_TEXTO,
+                                 TXT_NOMBRE,
+                                 COD_SIGUIENTE_PANTALLA) 
+             VALUES (#{id                                                       },
+                     #{pantallaCLDTO.id                                         },
+                     #{indTexto                                                 },
+                     #{txtNombre                                                },
+                     #{siguientePantalla.id, javaType=long,   jdbcType=NUMERIC})
+                     
+    </insert>
+    
+    <update id="update" parameterType="AccionCLDTO">
+        UPDATE CL_ACCIONES
+        <set>
+            COD_PANTALLA  = #{pantallaCLDTO.id                                         },
+            IND_TEXTO     = #{indTexto                                                 },
+            TXT_NOMBRE    = #{txtNombre                                                },
+            COD_SIGUIENTE_PANTALLA = #{siguientePantalla.id, javaType=long,   jdbcType=NUMERIC}
+        </set>
+        WHERE COD_ACCION = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="AccionCLDTO">
+        DELETE FROM CL_ACCIONES
+              WHERE COD_ACCION = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="AccionCLDTO" resultMap="sampleAccion">
+        SELECT A.COD_ACCION,
+               A.COD_PANTALLA,
+               A.IND_TEXTO,
+               A.TXT_NOMBRE,
+               A.COD_SIGUIENTE_PANTALLA AS SIG_COD_PANTALLA,
+               P.TXT_NOMBRE AS SIG_TXT_NOMBRE,
+               AA.COD_ACCION AS ASIGNACION_COD_ACCION,
+               AA.COD_ASIGNACION AS ASIGNACION_COD_ASIGNACION
+          FROM CL_ACCIONES A
+               LEFT JOIN CL_PANTALLAS P ON (A.COD_SIGUIENTE_PANTALLA = P.COD_PANTALLA)
+               LEFT JOIN CL_ACCION_ASIGNACIONES AA ON (AA.COD_ACCION = A.COD_ACCION)
+       WHERE A.COD_ACCION = #{id}
+    </select>
+    
+    <select id="find" parameterType="AccionCLDTO" resultMap="sampleAccion">
+        SELECT A.COD_ACCION,
+               A.COD_PANTALLA,
+               A.IND_TEXTO,
+               A.TXT_NOMBRE,
+               A.COD_SIGUIENTE_PANTALLA as SIG_COD_PANTALLA,
+               P.TXT_NOMBRE AS SIG_TXT_NOMBRE
+        FROM CL_ACCIONES A
+                LEFT JOIN CL_PANTALLAS P ON (A.COD_SIGUIENTE_PANTALLA = P.COD_PANTALLA)
+        <where>
+            <if test="pantallaCLDTO != null and pantallaCLDTO.id != null">
+                AND A.COD_PANTALLA = #{pantallaCLDTO.id}
+            </if>
+            <if test="indTexto != null">
+                AND A.IND_TEXTO = #{indTexto}
+            </if>
+            <if test="txtNombre != null">
+                AND A.TXT_NOMBRE like #{txtNombre}
+            </if>
+        </where>
+    ORDER BY A.TXT_NOMBRE
+    </select>
+    
+    <resultMap type="AccionCLDTO" id="sampleAccion">
+        <id column="cod_accion" />
+        <result column="cod_accion" property="id" javaType="Long"/>
+        <result column="ind_texto" property="indTexto" javaType="int"/>
+        <result column="txt_nombre" property="txtNombre" javaType="String"/>
+        
+        <association property="pantallaCLDTO" javaType="PantallaCLDTO">
+            <result column="cod_pantalla" property="id" javaType="Long"/>
+        </association>
+        
+        <association property="siguientePantalla" javaType="PantallaCLDTO" columnPrefix="SIG_">
+            <result column="COD_PANTALLA" property="id" javaType="Long"/>
+            <result column="txt_nombre" property="txtNombre" javaType="String"/>
+        </association>
+        
+        <collection property="asignaciones" ofType="AccionAsignacionesCLDTO" resultMap="sampleAccionAsignaciones" columnPrefix="ASIGNACION_">
+        </collection>
+    </resultMap>
+    
+    <!-- ver mapper accion-asignacion-cl -->
+    <resultMap type="AccionAsignacionesCLDTO" id="sampleAccionAsignaciones">
+        <id column="cod_accion" />
+        <id column="cod_asignacion" />
+        <result column="cod_accion" property="codAccion" javaType="Long"/>
+        <result column="cod_asignacion" property="codAsignacion" javaType="Long"/>
+    </resultMap>
+</mapper>
