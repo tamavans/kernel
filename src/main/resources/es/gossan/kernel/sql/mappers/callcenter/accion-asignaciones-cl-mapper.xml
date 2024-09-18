@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cl.mapper.AccionAsignacionesCLMapper">
+
+    <insert id="save" parameterType="AccionAsignacionesCLDTO">
+        INSERT INTO CL_ACCION_ASIGNACIONES (COD_ACCION,
+                                            COD_ASIGNACION) 
+             VALUES (#{codAccion},
+                     #{codAsignacion})
+    </insert>
+    
+    
+    <delete id="delete" parameterType="AccionAsignacionesCLDTO">
+        DELETE FROM CL_ACCION_ASIGNACIONES
+              WHERE COD_ACCION     = #{codAccion}
+                AND COD_ASIGNACION = #{codAsignacion}
+    </delete>
+    
+    <select id="getById" parameterType="AccionAsignacionesCLDTO" resultMap="sampleAccionAsignaciones">
+        SELECT AA.COD_ACCION,
+               AA.COD_ASIGNACION
+        FROM CL_ACCION_ASIGNACIONES AA
+       WHERE AA.COD_ACCION     = #{codAccion}
+         AND AA.COD_ASIGNACION = #{codAsignacion}
+    </select>
+    
+    <select id="find" parameterType="AccionAsignacionesCLDTO" resultMap="sampleAccionAsignaciones">
+        SELECT AA.COD_ACCION,
+               AA.COD_ASIGNACION
+        FROM CL_ACCION_ASIGNACIONES AA
+        <where>
+            <if test="codAccion != null">
+                AND AA.COD_ACCION = #{codAccion}
+            </if>
+            <if test="codAsignacion != null">
+                AND AA.COD_ASIGNACION = #{codAsignacion}
+            </if>
+        </where>
+    </select>
+
+    <resultMap type="AccionAsignacionesCLDTO" id="sampleAccionAsignaciones">
+        <id column="cod_accion" />
+        <id column="cod_asignacion" />
+        <result column="cod_accion" property="codAccion" javaType="Long"/>
+        <result column="cod_asignacion" property="codAsignacion" javaType="Long"/>
+    </resultMap>
+</mapper>
