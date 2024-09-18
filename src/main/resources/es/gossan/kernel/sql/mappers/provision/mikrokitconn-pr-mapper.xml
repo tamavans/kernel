@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.MikrokitConnPRMapper">
+
+    <select id="getAll" resultType="MikrokitConnPRDTO"  resultMap="mapper">
+        SELECT
+            COD_MIKROKITCONN
+            ,IP
+            ,PORT
+            ,USR 
+            ,PASS
+            ,IND_AUTO_CONN
+            ,IND_TLS
+        FROM PR_MIKROKITCONN
+        ORDER BY IP
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="MikrokitConnPRDTO" id="mapper">
+        <id     column="COD_MIKROKITCONN"   property="id" />
+        
+        <result column="COD_MIKROKITCONN"   property="id"           javaType="Long" />
+        <result column="IP"                 property="host"         javaType="String" />
+        <result column="PORT"               property="port"         javaType="Integer" />
+        <result column="USR"                property="user"         javaType="String" />
+        <result column="PASS"               property="pass"         javaType="String" />
+        <result column="IND_AUTO_CONN"      property="indAutoConn"  javaType="Integer" />
+        <result column="IND_TLS"      		property="connTLS"   	javaType="Integer" />
+    </resultMap>
+</mapper>
