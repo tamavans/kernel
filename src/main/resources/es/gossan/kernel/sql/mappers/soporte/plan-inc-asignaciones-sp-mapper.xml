@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.incidencias.mapper.PlanIncAsignacionesSPMapper">
+
+    <insert id="save" parameterType="PlanIncAsignacionesSPDTO">
+        INSERT INTO SP_PLAN_INC_ASIGNACIONES(COD_ASIGNACION,
+                                             COD_PLANTILLA_INCIDENCIA)
+             VALUES (#{asignacion.id},
+                     #{codPlantillaIncidencia})
+    </insert>
+
+    <delete id="delete" parameterType="PlanIncAsignacionesSPDTO">
+        DELETE FROM SP_PLAN_INC_ASIGNACIONES
+              WHERE COD_ASIGNACION = #{asignacion.id}
+                AND COD_PLANTILLA_INCIDENCIA = #{codPlantillaIncidencia}
+    </delete>
+
+    <select id="find" parameterType="PlanIncAsignacionesSPDTO" resultMap="samplePlanIncAsignaciones">
+        SELECT PIA.COD_ASIGNACION,
+               PIA.COD_PLANTILLA_INCIDENCIA
+          FROM SP_PLAN_INC_ASIGNACIONES PIA
+        <where>
+            <if test="codPlantillaIncidencia != null">
+                AND PIA.COD_PLANTILLA_INCIDENCIA = #{codPlantillaIncidencia}
+            </if>
+        </where>
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap id="samplePlanIncAsignaciones" type="PlanIncAsignacionesSPDTO">
+        <id column="cod_asignacion" />
+        <id column="cod_plantilla_incidencia" />
+        <result column="cod_plantilla_incidencia" property="codPlantillaIncidencia" javaType="Long" />
+
+        <association property="asignacion" javaType="AsignacionesSPDTO">
+            <result column="cod_asignacion" property="id" javaType="Long" />
+        </association>
+        
+    </resultMap>
+</mapper>
