@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cl.mapper.PantallaCLMapper">
+
+    <insert id="save" parameterType="PantallaCLDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            SELECT CL_SEQ_PANTALLAS.NEXTVAL AS ID FROM DUAL
+        </selectKey>
+        INSERT INTO CL_PANTALLAS (COD_PANTALLA,
+                                  TXT_NOMBRE,
+                                  TXT_COMUNICACION,
+                                  URL,
+                                  COD_SIGUIENTE_PANTALLA,
+                                  COD_ASISTENTE,
+                                  IND_URL_ALEA) 
+             VALUES (#{id                                                          },
+                     #{txtNombre                                                   },
+                     #{txtComunicacion,           javaType=String, jdbcType=VARCHAR},
+                     #{url,                       javaType=String, jdbcType=VARCHAR},
+                     #{siguientePantallaCLDTO.id, javaType=long,   jdbcType=NUMERIC},
+                     #{codAsistente,              javaType=long,   jdbcType=NUMERIC},
+                     #{indURLAlea,                javaType=int,   jdbcType=NUMERIC})
+    </insert>
+    
+    <update id="update" parameterType="PantallaCLDTO">
+        UPDATE CL_PANTALLAS
+        <set>
+            TXT_NOMBRE             = #{txtNombre                                                   },
+            TXT_COMUNICACION       = #{txtComunicacion,           javaType=String, jdbcType=VARCHAR},
+            URL                    = #{url,                       javaType=String, jdbcType=VARCHAR},
+            COD_SIGUIENTE_PANTALLA = #{siguientePantallaCLDTO.id, javaType=long,   jdbcType=NUMERIC},
+            IND_URL_ALEA           = #{indURLAlea,                javaType=int,   jdbcType=NUMERIC}
+        </set>
+        WHERE COD_PANTALLA = #{id}
+    </update>
+    
+    <update id="updateToDelPantallas" parameterType="PantallaCLDTO">
+        UPDATE CL_PANTALLAS
+        SET COD_SIGUIENTE_PANTALLA = NULL
+        WHERE COD_SIGUIENTE_PANTALLA = #{id}
+    </update>
+    <update id="updateToDelAcciones" parameterType="PantallaCLDTO">
+        UPDATE CL_ACCIONES
+        SET COD_SIGUIENTE_PANTALLA = NULL
+        WHERE COD_SIGUIENTE_PANTALLA = #{id}
+    </update>
+    <update id="updateToDelAsistente" parameterType="PantallaCLDTO">
+        UPDATE CL_ASISTENTES
+        SET COD_PANTALLA_INICIO = NULL
+        WHERE COD_PANTALLA_INICIO = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="PantallaCLDTO">
+        DELETE FROM CL_PANTALLAS
+              WHERE COD_PANTALLA = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="PantallaCLDTO" resultMap="samplePantalla">
+        SELECT P.COD_PANTALLA,
+               P.TXT_NOMBRE,
+               P.TXT_COMUNICACION,
+               P.URL,
+               P.COD_SIGUIENTE_PANTALLA,
+               P.COD_ASISTENTE,
+               P.IND_URL_ALEA,
+               A.COD_ACCION             AS ACTION_COD_ACCION,
+               A.COD_PANTALLA           AS ACTION_COD_PANTALLA,
+               A.IND_TEXTO              AS ACTION_IND_TEXTO,
+               A.TXT_NOMBRE             AS ACTION_TXT_NOMBRE,
+               A.COD_SIGUIENTE_PANTALLA AS ACTION_SIG_COD_PANTALLA,
+               SP.TXT_NOMBRE            AS ACTION_SIG_TXT_NOMBRE,
+               AA.COD_ACCION            AS ACTION_ASIG_COD_ACCION,
+               AA.COD_ASIGNACION        AS ACTION_ASIG_COD_ASIGNACION
+          FROM           CL_PANTALLAS P
+               LEFT JOIN CL_ACCIONES A ON (P.COD_PANTALLA= A.COD_PANTALLA)
+               LEFT JOIN CL_PANTALLAS SP ON (A.COD_SIGUIENTE_PANTALLA = SP.COD_PANTALLA)
+               LEFT JOIN CL_ACCION_ASIGNACIONES AA ON (AA.COD_ACCION = A.COD_ACCION)
+       WHERE P.COD_PANTALLA = #{id}
+    </select>
+    
+    <select id="find" parameterType="PantallaCLDTO" resultMap="samplePantalla">
+        SELECT P.COD_PANTALLA,
+               P.TXT_NOMBRE,
+               P.TXT_COMUNICACION,
+               P.URL,
+               P.COD_SIGUIENTE_PANTALLA,
+               P.COD_ASISTENTE,
+               P.IND_URL_ALEA,
+               A.COD_ACCION AS ACTION_COD_ACCION,
+               A.COD_PANTALLA AS ACTION_COD_PANTALLA,
+               A.COD_SIGUIENTE_PANTALLA AS ACTION_SIG_COD_PANTALLA ,
+               A.IND_TEXTO AS ACTION_IND_TEXTO,
+               A.TXT_NOMBRE AS ACTION_TXT_NOMBRE
+          FROM           CL_PANTALLAS P
+               LEFT JOIN CL_ACCIONES A ON (P.COD_PANTALLA = A.COD_PANTALLA)
+        <where>
+            <if test="txtNombre != null">
+                AND P.TXT_NOMBRE like #{txtNombre}
+            </if>
+            <if test="url != null">
+                AND P.URL like #{url}
+            </if>
+            <if test="siguientePantallaCLDTO != null and siguientePantallaCLDTO.id != null">
+                AND P.COD_SIGUIENTE_PANTALLA = #{siguientePantallaCLDTO.id}
+            </if>
+            <if test="codAsistente != null">
+                AND P.COD_ASISTENTE = #{codAsistente}
+            </if>
+            <if test="id != null">
+                <![CDATA[
+                    AND P.COD_PANTALLA <> #{id}
+                ]]>
+            </if>
+        </where>
+    ORDER BY P.TXT_NOMBRE
+    </select>
+    
+    <resultMap type="PantallaCLDTO" id="samplePantalla">
+        <id column="cod_pantalla" />
+        <result column="cod_pantalla" property="id" javaType="Long"/>
+        <result column="txt_nombre" property="txtNombre" javaType="String"/>
+        <result column="TXT_COMUNICACION" property="txtComunicacion" javaType="String"/>
+        <result column="url" property="url" javaType="String"/>
+        <result column="COD_ASISTENTE"  property="codAsistente"     javaType="long"/>
+        <result column="IND_URL_ALEA"   property="indURLAlea"       javaType="int"/>
+        
+        <association property="siguientePantallaCLDTO" javaType="PantallaCLDTO">
+            <result column="cod_siguiente_pantalla" property="id" javaType="Long"/>
+        </association>
+        
+        <collection property="acciones" ofType="AccionCLDTO" resultMap="sampleAccion" columnPrefix="ACTION_">
+        </collection>
+    </resultMap>
+    
+    <resultMap type="AccionCLDTO" id="sampleAccion" >
+        <id column="cod_accion" />
+        <result column="cod_accion"     property="id"               javaType="Long"/>
+        <result column="ind_texto"      property="indTexto"         javaType="int"/>
+        <result column="txt_nombre"     property="txtNombre"        javaType="String"/>
+        
+        <association property="pantallaCLDTO" javaType="PantallaCLDTO">
+            <result column="cod_pantalla" property="id" javaType="Long"/>
+        </association>
+        
+        <association property="siguientePantalla" javaType="PantallaCLDTO" columnPrefix="SIG_">
+            <result column="COD_PANTALLA" property="id" javaType="Long"/>
+            <result column="txt_nombre" property="txtNombre" javaType="String"/>
+        </association>
+        
+        <collection property="asignaciones" ofType="AccionAsignacionesCLDTO" resultMap="sampleAccionAsignaciones" columnPrefix="ASIG_">
+        </collection>
+    </resultMap>
+    
+    <!-- ver mapper accion-asignacion-cl -->
+    <resultMap type="AccionAsignacionesCLDTO" id="sampleAccionAsignaciones">
+        <id column="cod_accion" />
+        <id column="cod_asignacion" />
+        <result column="cod_accion" property="codAccion" javaType="Long"/>
+        <result column="cod_asignacion" property="codAsignacion" javaType="Long"/>
+    </resultMap>
+</mapper>
