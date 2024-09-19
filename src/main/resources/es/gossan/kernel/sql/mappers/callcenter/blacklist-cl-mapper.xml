@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cl.mapper.BlackListCLMapper">
+
+    <insert id="save" parameterType="BlackListCLDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            SELECT CL_SEQ_BLACKLIST.NEXTVAL AS ID FROM DUAL
+        </selectKey>
+        INSERT INTO CL_BLACKLIST (COD_BLACKLIST,
+                                  TXT_NOMBRE,
+                                  TXT_APELLIDOS,
+                                  TXT_IDENTIFICADOR_FISCAL,
+                                  TXT_TELEFONO,
+                                  TXT_MAIL,
+                                  FEC_ENTRADA,
+                                  FEC_SALIDA,
+                                  COD_CLIENTE_GOSSAN) 
+             VALUES (#{id                                                        },
+                     #{txtNombre                                                 },
+                     #{txtApellidos,          javaType=String, jdbcType=VARCHAR  },
+                     #{txtIdentificadorFiscal                                    },
+                     #{txtTelefono,           javaType=String, jdbcType=VARCHAR  },
+                     #{txtMail,               javaType=String, jdbcType=VARCHAR  },
+                     #{fecEntrada,            javaType=Date,   jdbcType=TIMESTAMP},
+                     #{fecSalida,              javaType=Date,   jdbcType=TIMESTAMP},
+                     #{codClienteGossan,      javaType=long,   jdbcType=NUMERIC  })
+    </insert>
+    
+    <update id="update" parameterType="BlackListCLDTO">
+        UPDATE CL_BLACKLIST
+        <set>
+            TXT_NOMBRE               = #{txtNombre                                                 },
+            TXT_APELLIDOS            = #{txtApellidos,          javaType=String, jdbcType=VARCHAR  },
+            TXT_IDENTIFICADOR_FISCAL = #{txtIdentificadorFiscal                                    },
+            TXT_TELEFONO             = #{txtTelefono,           javaType=String, jdbcType=VARCHAR  },
+            TXT_MAIL                 = #{txtMail,               javaType=String, jdbcType=VARCHAR  },
+            FEC_ENTRADA              = #{fecEntrada,            javaType=Date,   jdbcType=TIMESTAMP},
+            FEC_SALIDA               = #{fecSalida,              javaType=Date,   jdbcType=TIMESTAMP},
+            COD_CLIENTE_GOSSAN       = #{codClienteGossan,      javaType=long,   jdbcType=NUMERIC  }
+        </set>
+        WHERE COD_BLACKLIST = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="BlackListCLDTO">
+        DELETE FROM CL_BLACKLIST
+              WHERE COD_BLACKLIST = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="BlackListCLDTO" resultMap="sampleBlackList">
+        SELECT BL.COD_BLACKLIST,
+               BL.TXT_NOMBRE,
+               BL.TXT_APELLIDOS,
+               BL.TXT_IDENTIFICADOR_FISCAL,
+               BL.TXT_TELEFONO,
+               BL.TXT_MAIL,
+               BL.FEC_ENTRADA,
+               BL.FEC_SALIDA,
+               BL.COD_CLIENTE_GOSSAN
+        FROM CL_BLACKLIST BL
+       WHERE BL.COD_BLACKLIST = #{id}
+    ORDER BY BL.TXT_NOMBRE,
+             BL.TXT_APELLIDOS
+    </select>
+    
+    <select id="getAll" resultMap="sampleBlackList">
+        SELECT BL.COD_BLACKLIST,
+               BL.TXT_NOMBRE,
+               BL.TXT_APELLIDOS,
+               BL.TXT_IDENTIFICADOR_FISCAL,
+               BL.TXT_TELEFONO,
+               BL.TXT_MAIL,
+               BL.FEC_ENTRADA,
+               BL.FEC_SALIDA,
+               BL.COD_CLIENTE_GOSSAN
+        FROM CL_BLACKLIST BL
+    ORDER BY BL.TXT_NOMBRE,
+             BL.TXT_APELLIDOS
+    </select>
+    
+    <select id="find" parameterType="BlackListCLDTO" resultMap="sampleBlackList">
+        SELECT BL.COD_BLACKLIST,
+               BL.TXT_NOMBRE,
+               BL.TXT_APELLIDOS,
+               BL.TXT_IDENTIFICADOR_FISCAL,
+               BL.TXT_TELEFONO,
+               BL.TXT_MAIL,
+               BL.FEC_ENTRADA,
+               BL.FEC_SALIDA,
+               BL.COD_CLIENTE_GOSSAN
+          FROM CL_BLACKLIST BL
+        <where>
+            <if test="txtNombre != null">
+                AND BL.TXT_NOMBRE like #{txtNombre}
+            </if>
+            <if test="txtApellidos != null">
+                AND BL.TXT_APELLIDOS like #{txtApellidos}
+            </if>
+            <if test="txtIdentificadorFiscal != null">
+                AND BL.TXT_IDENTIFICADOR_FISCAL like #{txtIdentificadorFiscal}
+            </if>
+            <if test="txtTelefono != null">
+                AND BL.TXT_TELEFONO like #{txtTelefono}
+            </if>
+            <if test="txtMail != null">
+                AND BL.TXT_MAIL like #{txtMail}
+            </if>
+            <if test="codClienteGossan != null">
+                AND BL.COD_CLIENTE_GOSSAN = #{codClienteGossan}
+            </if>
+            <if test="filtrarFechaHastaActual != null and filtrarFechaHastaActual">
+                <![CDATA[
+                    AND (BL.FEC_SALIDA is null or TO_DATE(TO_CHAR(SYSDATE,'DD/MM/YYYY'),'DD/MM/YYYY') < TO_DATE(TO_CHAR(BL.FEC_SALIDA,'DD/MM/YYYY'),'DD/MM/YYYY'))
+                ]]>
+            </if>
+        </where>
+      ORDER BY BL.TXT_NOMBRE,
+            BL.TXT_APELLIDOS
+    </select>
+    
+    
+    <select id="findOR" parameterType="BlackListCLDTO" resultMap="sampleBlackList">
+        SELECT BL.COD_BLACKLIST,
+               BL.TXT_NOMBRE,
+               BL.TXT_APELLIDOS,
+               BL.TXT_IDENTIFICADOR_FISCAL,
+               BL.TXT_TELEFONO,
+               BL.TXT_MAIL,
+               BL.FEC_ENTRADA,
+               BL.FEC_SALIDA,
+               BL.COD_CLIENTE_GOSSAN
+          FROM CL_BLACKLIST BL
+        <where>
+            <if test="txtNombre != null">
+                BL.TXT_NOMBRE like #{txtNombre}
+            </if>
+            <if test="txtApellidos != null">
+                OR BL.TXT_APELLIDOS like #{txtApellidos}
+            </if>
+            <if test="txtIdentificadorFiscal != null">
+                OR BL.TXT_IDENTIFICADOR_FISCAL like #{txtIdentificadorFiscal}
+            </if>
+            <if test="txtTelefono != null">
+                OR BL.TXT_TELEFONO like #{txtTelefono}
+            </if>
+            <if test="txtTelefono2 != null">
+                OR BL.TXT_TELEFONO like #{txtTelefono2}
+            </if>
+            <if test="txtMail != null">
+                OR BL.TXT_MAIL like #{txtMail}
+            </if>
+        </where>
+      ORDER BY BL.TXT_NOMBRE,
+            BL.TXT_APELLIDOS
+    </select>
+    
+    <select id="identificacionFiscalUnica" parameterType="BlackListCLDTO" resultMap="sampleBlackList">
+        SELECT BL.COD_BLACKLIST,
+               BL.TXT_NOMBRE,
+               BL.TXT_APELLIDOS,
+               BL.TXT_IDENTIFICADOR_FISCAL,
+               BL.TXT_TELEFONO,
+               BL.TXT_MAIL,
+               BL.FEC_ENTRADA,
+               BL.FEC_SALIDA,
+               BL.COD_CLIENTE_GOSSAN
+          FROM CL_BLACKLIST BL
+        <where>
+            <if test="id != null">
+                <![CDATA[
+                    AND BL.COD_BLACKLIST <> #{id}
+                ]]>
+            </if>
+            <if test="txtIdentificadorFiscal != null">
+                AND BL.TXT_IDENTIFICADOR_FISCAL like #{txtIdentificadorFiscal}
+            </if>
+        </where>
+      ORDER BY BL.TXT_NOMBRE,
+            BL.TXT_APELLIDOS
+    </select>
+    
+    <resultMap type="BlackListCLDTO" id="sampleBlackList">
+        <id column="cod_blacklist" />
+        <result column="cod_blacklist" property="id" javaType="Long"/>
+        <result column="txt_nombre" property="txtNombre" javaType="String"/>
+        <result column="txt_apellidos" property="txtApellidos" javaType="String"/>
+        <result column="txt_identificador_fiscal" property="txtIdentificadorFiscal" javaType="String"/>
+        <result column="txt_telefono" property="txtTelefono" javaType="String"/>
+        <result column="txt_mail" property="txtMail" javaType="String"/>
+        <result column="fec_entrada" property="fecEntrada" javaType="Date"/>
+        <result column="fec_salida" property="fecSalida" javaType="Date"/>
+        <result column="cod_cliente_gossan" property="codClienteGossan" javaType="Long"/>
+    </resultMap>
+</mapper>
