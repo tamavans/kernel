@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.incidencias.mapper.PlantillaIncidenciaSPMapper">
+
+    <insert id="save" parameterType="PlantillaIncidenciaSPDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            SELECT SP_SEQ_PLANTILLA_INCIDENCIA.NEXTVAL AS ID FROM DUAL
+        </selectKey>
+        INSERT INTO SP_PLANTILLA_INCIDENCIA(COD_PLANTILLA_INCIDENCIA,
+                                            COD_PLANTILLA,
+                                            COD_ESTADO,
+                                            COD_TRABAJO,
+                                            COD_PRIORIDAD,
+                                            COD_RESULTADO,
+                                            COD_TIPO)
+             VALUES (#{id},
+                     #{plantilla.id},
+                     #{estado.id},
+                     #{trabajo.id},
+                     #{prioridad.id, javaType=long, jdbcType=NUMERIC},
+                     #{resultado.id, javaType=long, jdbcType=NUMERIC},
+                     #{tipo.id, javaType=long, jdbcType=NUMERIC})
+    </insert>
+
+    <update id="update" parameterType="PlantillaIncidenciaSPDTO">
+        UPDATE SP_PLANTILLA_INCIDENCIA
+        <set>
+            COD_PLANTILLA = #{plantilla.id},
+            COD_ESTADO = #{estado.id},
+            COD_TRABAJO = #{trabajo.id},
+            COD_PRIORIDAD = #{prioridad.id, javaType=long, jdbcType=NUMERIC},
+            COD_RESULTADO = #{resultado.id, javaType=long, jdbcType=NUMERIC},
+            COD_TIPO = #{tipo.id, javaType=long, jdbcType=NUMERIC}
+        </set>
+        WHERE COD_PLANTILLA_INCIDENCIA = #{id}
+    </update>
+
+    <delete id="delete" parameterType="PlantillaIncidenciaSPDTO">
+        DELETE FROM SP_PLANTILLA_INCIDENCIA
+              WHERE COD_PLANTILLA_INCIDENCIA = #{id}
+    </delete>
+
+    <select id="getById" parameterType="PlantillaIncidenciaSPDTO" resultMap="samplePlantillaIncidencia">
+        SELECT PI.COD_PLANTILLA_INCIDENCIA,
+               PI.COD_PLANTILLA,
+               PI.COD_ESTADO,
+               PI.COD_TRABAJO,
+               PI.COD_PRIORIDAD,
+               PI.COD_RESULTADO,
+               PI.COD_TIPO,
+               E.TXT_DESCRIPCION ESTADO_TXT_NOMBRE,
+               R.TXT_DESCRIPCION RESULTADO_TXT_NOMBRE,
+               A.COD_ASIGNACION AS INC_ASIG_COD_ASIGNACION,
+               A.TXT_NOMBRE AS INC_ASIG_TXT_NOMBRE,
+               PIA.COD_PLANTILLA_INCIDENCIA AS INC_ASIG_COD_PLAN_INC,
+               T.TXT_DESCRIPCION TRABAJO_TXT_NOMBRE,
+               P.TXT_DESCRIPCION PRIORIDAD_TXT_NOMBRE,
+               TI.TXT_DESCRIPCION TIPO_TXT_NOMBRE
+          FROM            SP_PLANTILLA_INCIDENCIA PI
+               INNER JOIN SP_ESTADOS E ON PI.COD_ESTADO = E.COD_ESTADO
+                LEFT JOIN SP_RESULTADO_FINAL RF ON PI.COD_RESULTADO = RF.COD_RESULTADO
+                LEFT JOIN SP_PLAN_INC_ASIGNACIONES PIA ON PIA.COD_PLANTILLA_INCIDENCIA = PI.COD_PLANTILLA_INCIDENCIA
+                LEFT JOIN SP_ASIGNACIONES A ON A.COD_ASIGNACION = PIA. COD_ASIGNACION
+                LEFT JOIN SP_TRABAJOS T ON PI.COD_TRABAJO = T.COD_TRABAJOS
+                LEFT JOIN SP_PRIORIDADES P ON PI.COD_PRIORIDAD = P.COD_PRIORIDADES
+                LEFT JOIN SP_TIPOS TI ON PI.COD_TIPO = TI.COD_TIPO
+         WHERE PI.COD_PLANTILLA_INCIDENCIA = #{id}
+    </select>
+
+    <select id="getAll" resultMap="samplePlantillaIncidencia">
+        SELECT PI.COD_PLANTILLA_INCIDENCIA,
+               PI.COD_PLANTILLA,
+               PI.COD_ESTADO,
+               PI.COD_TRABAJO,
+               PI.COD_PRIORIDAD,
+               PI.COD_RESULTADO,
+               PI.COD_TIPO,
+               E.TXT_DESCRIPCION ESTADO_TXT_NOMBRE,
+               R.TXT_DESCRIPCION RESULTADO_TXT_NOMBRE,
+               A.COD_ASIGNACION AS INC_ASIG_COD_ASIGNACION,
+               A.TXT_NOMBRE AS INC_ASIG_TXT_NOMBRE,
+               PIA.COD_PLANTILLA_INCIDENCIA AS INC_ASIG_COD_PLAN_INC,
+               T.TXT_DESCRIPCION TRABAJO_TXT_NOMBRE,
+               P.TXT_DESCRIPCION PRIORIDAD_TXT_NOMBRE,
+               TI.TXT_DESCRIPCION TIPO_TXT_NOMBRE
+          FROM            SP_PLANTILLA_INCIDENCIA PI
+               INNER JOIN SP_ESTADOS E ON PI.COD_ESTADO = E.COD_ESTADO
+                LEFT JOIN SP_RESULTADO_FINAL RF ON PI.COD_RESULTADO = RF.COD_RESULTADO
+                LEFT JOIN SP_PLAN_INC_ASIGNACIONES PIA ON PIA.COD_PLANTILLA_INCIDENCIA = PI.COD_PLANTILLA_INCIDENCIA
+                LEFT JOIN SP_ASIGNACIONES A ON A.COD_ASIGNACION = PIA. COD_ASIGNACION
+                LEFT JOIN SP_TRABAJOS T ON PI.COD_TRABAJO = T.COD_TRABAJOS
+                LEFT JOIN SP_PRIORIDADES P ON PI.COD_PRIORIDAD = P.COD_PRIORIDADES
+                LEFT JOIN SP_TIPOS TI ON PI.COD_TIPO = TI.COD_TIPO
+    </select>
+
+    <select id="find" parameterType="PlantillaIncidenciaSPDTO" resultMap="samplePlantillaIncidencia">
+        SELECT PI.COD_PLANTILLA_INCIDENCIA,
+               PI.COD_PLANTILLA,
+               PI.COD_ESTADO,
+               PI.COD_TRABAJO,
+               PI.COD_PRIORIDAD,
+               PI.COD_RESULTADO,
+               PI.COD_TIPO,
+               E.TXT_DESCRIPCION ESTADO_TXT_NOMBRE,
+               RF.TXT_DESCRIPCION RESULTADO_TXT_NOMBRE,
+               A.COD_ASIGNACION AS INC_ASIG_COD_ASIGNACION,
+               A.TXT_NOMBRE AS INC_ASIG_TXT_NOMBRE,
+               PIA.COD_PLANTILLA_INCIDENCIA AS INC_ASIG_COD_PLAN_INC,
+               T.TXT_DESCRIPCION TRABAJO_TXT_NOMBRE,
+               P.TXT_DESCRIPCION PRIORIDAD_TXT_NOMBRE,
+               TI.TXT_DESCRIPCION TIPO_TXT_NOMBRE
+          FROM            SP_PLANTILLA_INCIDENCIA PI
+               INNER JOIN SP_ESTADOS E ON PI.COD_ESTADO = E.COD_ESTADO
+                LEFT JOIN SP_RESULTADO_FINAL RF ON PI.COD_RESULTADO = RF.COD_RESULTADO
+                LEFT JOIN SP_PLAN_INC_ASIGNACIONES PIA ON PIA.COD_PLANTILLA_INCIDENCIA = PI.COD_PLANTILLA_INCIDENCIA
+                LEFT JOIN SP_ASIGNACIONES A ON A.COD_ASIGNACION = PIA. COD_ASIGNACION
+                LEFT JOIN SP_TRABAJOS T ON PI.COD_TRABAJO = T.COD_TRABAJOS
+                LEFT JOIN SP_PRIORIDADES P ON PI.COD_PRIORIDAD = P.COD_PRIORIDADES
+                LEFT JOIN SP_TIPOS TI ON PI.COD_TIPO = TI.COD_TIPO
+        <where>
+            <if test="plantilla != null and plantilla.id != null">
+                AND PI.COD_PLANTILLA = #{plantilla.id}
+            </if>
+        </where>
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap id="samplePlantillaIncidencia" type="PlantillaIncidenciaSPDTO">
+        <id property="id" column="cod_plantilla_incidencia" />
+        <result column="cod_plantilla_incidencia" property="id" javaType="Long" />
+        <result column="estado_txt_nombre" property="estadoNombre" javaType="String" />
+        <result column="resultado_txt_nombre" property="resultadoNombre" javaType="String" />
+        <result column="trabajo_txt_nombre" property="trabajoNombre" javaType="String" />
+        <result column="prioridad_txt_nombre" property="prioridadNombre" javaType="String" />
+        <result column="tipo_txt_nombre" property="tipoNombre" javaType="String" />
+        
+        <association property="plantilla" javaType="PlantillaSPDTO">
+            <result column="cod_plantilla" property="id" javaType="Long"/>
+        </association>
+        
+        <association property="estado" javaType="EstadosSPDTO">
+            <result column="cod_estado" property="id" javaType="Long"/>
+        </association>
+        
+        <association property="trabajo" javaType="TrabajosSPDTO">
+            <result column="cod_trabajo" property="id" javaType="Long"/>
+        </association>
+        
+        <association property="prioridad" javaType="PrioridadesSPDTO">
+            <result column="cod_prioridad" property="id" javaType="Long"/>
+        </association>
+        
+        <association property="resultado" javaType="ResultadoFinalSPDTO">
+            <result column="cod_resultado" property="id" javaType="Long"/>
+        </association>
+        
+        <association property="tipo" javaType="TiposSPDTO">
+            <result column="cod_tipo" property="id" javaType="Long"/>
+        </association>
+        
+        <collection property="asignaciones" ofType="PlanIncAsignacionesSPDTO" resultMap="mapPAsig" columnPrefix="INC_ASIG_">
+        </collection>
+    </resultMap>
+    
+    <resultMap id="mapPAsig" type="PlanIncAsignacionesSPDTO">
+        <id column="cod_asignacion"/>
+        <id column="cod_plan_inc"/>
+        <result column="cod_plan_inc" property="codPlantillaIncidencia" javaType="Long" />
+        <result column="txt_nombre" property="name" javaType="String"/>
+        
+        <association property="asignacion" javaType="AsignacionesSPDTO">
+            <result column="cod_asignacion" property="id" javaType="Long" />
+        </association>
+    </resultMap>
+</mapper>
