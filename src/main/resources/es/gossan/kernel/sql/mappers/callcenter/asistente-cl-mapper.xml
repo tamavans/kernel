@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cl.mapper.AsistenteCLMapper">
+
+    <insert id="save" parameterType="AsistenteCLDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            SELECT CL_SEQ_ASISTENTES.NEXTVAL AS ID FROM DUAL
+        </selectKey>
+        INSERT INTO CL_ASISTENTES (COD_ASISTENTE,
+                                   TXT_NOMBRE,
+                                   COD_PANTALLA_INICIO,
+                                   INC_RESULTADO,
+                                   INC_TRABAJO,
+                                   INC_PRIORIDAD,
+                                   INC_TIPO) 
+             VALUES (#{id                                               },
+                     #{txtNombre                                        },
+                     #{pantallaInicioCLDTO.id, javaType=long,   jdbcType=NUMERIC},
+                     #{incResultado,           javaType=long,   jdbcType=NUMERIC},
+                     #{incTrabajo,             javaType=long,   jdbcType=NUMERIC},
+                     #{incPrioridad,           javaType=long,   jdbcType=NUMERIC},
+                     #{incTipo,                javaType=long,   jdbcType=NUMERIC})
+    </insert>
+    
+    <update id="update" parameterType="AsistenteCLDTO">
+        UPDATE CL_ASISTENTES
+        <set>
+            TXT_NOMBRE          = #{txtNombre                                        },
+            COD_PANTALLA_INICIO = #{pantallaInicioCLDTO.id, javaType=long,   jdbcType=NUMERIC},
+            INC_RESULTADO       = #{incResultado,           javaType=long,   jdbcType=NUMERIC},
+            INC_TRABAJO         = #{incTrabajo,             javaType=long,   jdbcType=NUMERIC},
+            INC_PRIORIDAD       = #{incPrioridad,           javaType=long,   jdbcType=NUMERIC},
+            INC_TIPO            = #{incTipo,                javaType=long,   jdbcType=NUMERIC}
+        </set>
+        WHERE COD_ASISTENTE = #{id}
+    </update>
+    
+    <update id="actualizarPantallaInicio" parameterType="AsistenteCLDTO">
+        UPDATE CL_ASISTENTES
+        <set>
+            COD_PANTALLA_INICIO = #{pantallaInicioCLDTO.id, javaType=long,   jdbcType=NUMERIC}
+        </set>
+        WHERE COD_ASISTENTE = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="AsistenteCLDTO">
+        DELETE FROM CL_ASISTENTES
+              WHERE COD_ASISTENTE = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="AsistenteCLDTO" resultMap="sampleAsistente">
+        SELECT A.COD_ASISTENTE,
+               A.TXT_NOMBRE,
+               A.COD_PANTALLA_INICIO,
+               A.INC_RESULTADO,
+               A.INC_TRABAJO,
+               A.INC_PRIORIDAD,
+               A.INC_TIPO,
+               T.COD_ASISTENTE AS ASIGNACION_COD_ASISTENTE,
+               T.COD_ASIGNACION AS ASIGNACION_COD_ASIGNACION
+        FROM CL_ASISTENTES A
+            LEFT JOIN CL_ASISTENTE_ASIGNACIONES T ON (T.COD_ASISTENTE = A.COD_ASISTENTE)
+       WHERE A.COD_ASISTENTE = #{id}
+    </select>
+     
+    <select id="getAll" parameterType="AsistenteCLDTO" resultMap="sampleAsistente">
+        SELECT A.COD_ASISTENTE,
+               A.TXT_NOMBRE,
+               A.COD_PANTALLA_INICIO,
+               A.INC_RESULTADO,
+               A.INC_TRABAJO,
+               A.INC_PRIORIDAD,
+               A.INC_TIPO,
+               P.TXT_NOMBRE AS PANTALLA_TXT_NOMBRE
+        FROM CL_ASISTENTES A
+               LEFT JOIN CL_PANTALLAS P
+                      ON A.COD_PANTALLA_INICIO = P.COD_PANTALLA
+      ORDER BY A.TXT_NOMBRE
+    </select>
+    
+    <select id="nombreUnico" parameterType="AsistenteCLDTO" resultMap="sampleAsistente">
+        SELECT A.COD_ASISTENTE,
+               A.TXT_NOMBRE,
+               A.COD_PANTALLA_INICIO,
+               A.INC_RESULTADO,
+               A.INC_TRABAJO,
+               A.INC_PRIORIDAD,
+               A.INC_TIPO
+        FROM CL_ASISTENTES A
+        <where>
+            <if test="id != null">
+                <![CDATA[
+                    AND A.COD_ASISTENTE <> #{id}
+                ]]>
+            </if>
+            <if test="txtNombre != ''">
+                AND A.TXT_NOMBRE like #{txtNombre}
+            </if>
+        </where>
+    ORDER BY A.TXT_NOMBRE
+    </select>
+    
+    <select id="find" parameterType="AsistenteCLDTO" resultMap="sampleAsistente">
+        SELECT A.COD_ASISTENTE,
+               A.TXT_NOMBRE,
+               A.COD_PANTALLA_INICIO,
+               A.INC_RESULTADO,
+               A.INC_TRABAJO,
+               A.INC_PRIORIDAD,
+               A.INC_TIPO
+        FROM CL_ASISTENTES A
+        <where>
+            <if test="txtNombre != ''">
+                AND A.TXT_NOMBRE like #{txtNombre}
+            </if>
+            <if test="pantallaInicioCLDTO != null and pantallaInicioCLDTO.id != null">
+                AND A.COD_PANTALLA_INICIO = #{pantallaInicioCLDTO.id}
+            </if>
+            <if test="incResultado != 0">
+                AND A.INC_RESULTADO = #{incResultado}
+            </if>
+            <if test="incTrabajo != 0">
+                AND A.INC_TRABAJO = #{incTrabajo}
+            </if>
+            <if test="incPrioridad != 0">
+                AND A.INC_PRIORIDAD = #{incPrioridad}
+            </if>
+            <if test="incTipo != 0">
+                AND A.INC_TIPO = #{incTipo}
+            </if>
+        </where>
+    ORDER BY A.TXT_NOMBRE
+    </select>
+    
+    <resultMap type="AsistenteCLDTO" id="sampleAsistente">
+        <id column="cod_asistente" />
+        <result column="cod_asistente" property="id" javaType="Long"/>
+        <result column="txt_nombre" property="txtNombre" javaType="String"/>
+        <result column="inc_resultado" property="incResultado" javaType="Long"/>
+        <result column="inc_trabajo" property="incTrabajo" javaType="Long"/>
+        <result column="inc_prioridad" property="incPrioridad" javaType="Long"/>
+        <result column="inc_tipo" property="incTipo" javaType="Long"/>
+        <result column="pantalla_txt_nombre" property="pantallaTxtNombre" javaType="String"/>
+        
+        <association property="pantallaInicioCLDTO" javaType="PantallaCLDTO">
+            <result column="cod_pantalla_inicio" property="id" javaType="Long"/>
+        </association>
+        
+        <collection property="asignaciones" ofType="AsistenteAsignacionesCLDTO" resultMap="sampleAsistenteAsignaciones" columnPrefix="ASIGNACION_">
+        </collection>
+    </resultMap>
+    
+    <!-- ver mapper asistente-asignacion-cl -->
+    <resultMap type="AsistenteAsignacionesCLDTO" id="sampleAsistenteAsignaciones">
+        <id column="cod_asistente" />
+        <id column="cod_asignacion" />
+        <result column="cod_asistente" property="codAsistente" javaType="Long"/>
+        <result column="cod_asignacion" property="codAsignacion" javaType="Long"/>
+    </resultMap>
+    
+</mapper>
+
