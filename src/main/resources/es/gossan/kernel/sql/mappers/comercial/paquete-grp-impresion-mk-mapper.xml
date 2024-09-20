@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.PaqueteGRPImpresionMKMapper">
+
+    <insert id="save" parameterType="PaqueteGRPImpresionMKDTO">
+        INSERT INTO MK_PAQUETE_GRP_IMPRESION (
+            COD_PAQUETE,
+            COD_GRP_IMPRESION
+        ) VALUES (
+            #{codPaquete},
+            #{codGRPImpresion}
+        )
+    </insert>
+    
+    <delete id="deleteByPackage" parameterType="PaqueteGRPImpresionMKDTO">
+        DELETE
+        FROM MK_PAQUETE_GRP_IMPRESION
+        WHERE COD_PAQUETE = #{codPaquete}
+    </delete>
+
+    <select id="find" parameterType="PaqueteGRPImpresionMKDTO" resultMap="mapPGRPI">
+        SELECT 
+            COD_PAQUETE,
+            COD_GRP_IMPRESION
+        FROM MK_PAQUETE_GRP_IMPRESION 
+        <where>
+            <if test="codPaquete != null">
+                COD_PAQUETE = #{codPaquete}
+            </if>
+            <if test="codGRPImpresion != null">
+                AND COD_GRP_IMPRESION = #{codGRPImpresion}
+            </if>
+        </where>
+        ORDER BY COD_PAQUETE, COD_GRP_IMPRESION
+    </select>
+    
+    <resultMap type="PaqueteGRPImpresionMKDTO" id="mapPGRPI">
+        <id column="COD_PAQUETE"/>
+        <id column="COD_GRP_IMPRESION"/>
+        <result column="COD_PAQUETE"        property="codPaquete"       javaType="long" />
+        <result column="COD_GRP_IMPRESION"  property="codGRPImpresion"  javaType="long" />
+    </resultMap>
+</mapper>
