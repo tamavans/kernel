@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.tarificacion.mapper.PTarifDTarifServiciosRAMapper">
+    
+    <insert id="save" parameterType="PTarifDTarifServiciosRADTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            SELECT RA_SEQ_PTARIF_DTARIF_SERVICIOS.NEXTVAL ID FROM DUAL
+        </selectKey>
+        INSERT INTO RA_PTARIF_DTARIF_SERVICIOS (
+            COD_PTARIF_DTARIF_SERVICIOS,
+            COD_PAQUETE,
+            COD_SERVICIO,
+            COD_PLANTARIF,
+            COD_PATRON_DESCUENTO
+        )
+        VALUES (
+            #{id,                              javaType=long,   jdbcType=NUMERIC},
+            #{paqueteMKDTO.id,                 javaType=long,   jdbcType=NUMERIC},
+            #{servicioMKDTO.id,                javaType=long,   jdbcType=NUMERIC},
+            #{planTarifarioRADTO.codPlantarif, javaType=String, jdbcType=VARCHAR},
+            #{patronDescuentoMKRADTO.id,       javaType=long,   jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <update id="update" parameterType="PTarifDTarifServiciosRADTO">
+        UPDATE RA_PTARIF_DTARIF_SERVICIOS
+        <set>
+             COD_PAQUETE =          #{paqueteMKDTO.id,                 javaType=long,   jdbcType=NUMERIC},
+             COD_SERVICIO =         #{servicioMKDTO.id,                javaType=long,   jdbcType=NUMERIC},
+             COD_PLANTARIF =        #{planTarifarioRADTO.codPlantarif, javaType=String, jdbcType=VARCHAR},
+             COD_PATRON_DESCUENTO = #{patronDescuentoMKRADTO.id,       javaType=long,   jdbcType=NUMERIC}
+        </set>
+        <where>
+             COD_PTARIF_DTARIF_SERVICIOS = #{id}
+        </where>
+    </update>
+    
+    <select id="getAll" resultMap="basicPTarifDTarifServiciosMapper">
+        SELECT
+          PTDTS.COD_PTARIF_DTARIF_SERVICIOS,
+          PTDTS.COD_PAQUETE,
+          PTDTS.COD_SERVICIO,
+          PTDTS.COD_PLANTARIF,
+          PTDTS.COD_PATRON_DESCUENTO,
+          P.TXT_PAQUETE,
+          S.TXT_SERVICIO,
+          PT.DES_PLANTARIF,
+          PD.TXT_PATRON_DESCUENTO
+        FROM            RA_PTARIF_DTARIF_SERVICIOS PTDTS
+             INNER JOIN MK_PAQUETES P ON PTDTS.COD_PAQUETE = P.COD_PAQUETE
+             INNER JOIN RA_PLANTARIF PT ON PTDTS.COD_PLANTARIF = PT.COD_PLANTARIF
+             LEFT JOIN MK_SERVICIOS S ON PTDTS.COD_SERVICIO = S.COD_SERVICIO
+             LEFT JOIN RA_MK_PATDESCULLAM PD ON (PTDTS.COD_PATRON_DESCUENTO = PD.COD_PATRON_DESCUENTO AND PD.COD_PLANTARIF = PTDTS.COD_PLANTARIF)
+    </select>
+    
+    <select id="find" parameterType="PTarifDTarifServiciosRADTO" resultMap="basicPTarifDTarifServiciosMapper">
+        SELECT
+          PTDTS.COD_PTARIF_DTARIF_SERVICIOS,
+          PTDTS.COD_PAQUETE,
+          PTDTS.COD_SERVICIO,
+          PTDTS.COD_PLANTARIF,
+          PTDTS.COD_PATRON_DESCUENTO,
+          P.TXT_PAQUETE,
+          S.TXT_SERVICIO,
+          PT.DES_PLANTARIF,
+          PD.TXT_PATRON_DESCUENTO
+        FROM            RA_PTARIF_DTARIF_SERVICIOS PTDTS
+             INNER JOIN MK_PAQUETES P ON PTDTS.COD_PAQUETE = P.COD_PAQUETE
+             INNER JOIN RA_PLANTARIF PT ON PTDTS.COD_PLANTARIF = PT.COD_PLANTARIF
+             LEFT JOIN MK_SERVICIOS S ON PTDTS.COD_SERVICIO = S.COD_SERVICIO
+             LEFT JOIN RA_MK_PATDESCULLAM PD ON (PTDTS.COD_PATRON_DESCUENTO = PD.COD_PATRON_DESCUENTO AND PD.COD_PLANTARIF = PTDTS.COD_PLANTARIF)
+        <where>
+           <if test="id != null">
+                AND PTDTS.COD_PTARIF_DTARIF_SERVICIOS = #{id}
+           </if>
+           <if test="paqueteMKDTO != null and paqueteMKDTO.id != null">
+                AND PTDTS.COD_PAQUETE = #{paqueteMKDTO.id}
+           </if>
+           <if test="servicioMKDTO != null and servicioMKDTO.id != null">
+                AND PTDTS.COD_SERVICIO = #{servicioMKDTO.id}
+           </if>
+           <if test="(servicioMKDTO == null or servicioMKDTO.id == null) and servicioMKDTOFilterNull == true">
+                AND PTDTS.COD_SERVICIO IS NULL
+           </if>
+           <if test="planTarifarioRADTO != null and planTarifarioRADTO.codPlantarif != null">
+                AND PTDTS.COD_PLANTARIF = #{planTarifarioRADTO.codPlantarif}
+           </if>
+           <if test="patronDescuentoMKRADTO != null and patronDescuentoMKRADTO.id != null">
+                AND PTDTS.COD_PATRON_DESCUENTO = #{patronDescuentoMKRADTO.id}
+           </if>
+        </where>
+    </select>
+    
+    <delete id="delete" parameterType="PTarifDTarifServiciosRADTO">
+        DELETE FROM RA_PTARIF_DTARIF_SERVICIOS
+        <where>
+           <if test="id != null">
+                AND COD_PTARIF_DTARIF_SERVICIOS = #{id}
+           </if>
+           <if test="paqueteMKDTO != null and paqueteMKDTO.id != null">
+                AND COD_PAQUETE = #{paqueteMKDTO.id}
+           </if>
+           <if test="servicioMKDTO != null and servicioMKDTO.id != null">
+                AND COD_SERVICIO = #{servicioMKDTO.id}
+           </if>
+           <if test="(servicioMKDTO == null or servicioMKDTO.id == null) and servicioMKDTOFilterNull == true">
+                AND COD_SERVICIO IS NULL
+           </if>
+           <if test="planTarifarioRADTO != null and planTarifarioRADTO.codPlantarif != null">
+                AND COD_PLANTARIF = #{planTarifarioRADTO.codPlantarif}
+           </if>
+           <if test="patronDescuentoMKRADTO != null and patronDescuentoMKRADTO.id != null">
+                AND COD_PATRON_DESCUENTO = #{patronDescuentoMKRADTO.id}
+           </if>
+        </where>
+    </delete>
+    
+    <!-- Result Maps  -->
+    <resultMap type="PTarifDTarifServiciosRADTO" id="basicPTarifDTarifServiciosMapper">
+        <id column="COD_PTARIF_DTARIF_SERVICIOS" />
+        
+        <result property="id" column="COD_PTARIF_DTARIF_SERVICIOS" javaType="long"/>
+        
+        <association property="paqueteMKDTO" javaType="PaquetesMKDTO">
+            <id property="id" column="COD_PAQUETE" />
+            <result column="COD_PAQUETE" property="id" javaType="long" />
+            <result column="TXT_PAQUETE" property="name" javaType="String" />
+        </association>
+        
+        <association property="servicioMKDTO" javaType="ServiciosMKDTO">
+            <id property="id" column="COD_SERVICIO" />
+            <result column="COD_SERVICIO" property="id" javaType="long" />
+            <result column="TXT_SERVICIO" property="name" javaType="String" />
+        </association>
+        
+        <association property="planTarifarioRADTO" javaType="PlanTarifRADTO">
+            <id property="codPlantarif" column="COD_PLANTARIF" />
+            <result column="COD_PLANTARIF" property="codPlantarif" javaType="String" />
+            <result column="DES_PLANTARIF" property="name" javaType="String" />
+        </association>
+        
+        <association property="patronDescuentoMKRADTO" javaType="PatDescuLlamMKRADTO">
+            <id property="id" column="COD_PATRON_DESCUENTO" />
+            <result column="COD_PATRON_DESCUENTO" property="id" javaType="Long" />
+            <result column="TXT_PATRON_DESCUENTO" property="name" javaType="String" />
+        </association>
+    </resultMap>
+</mapper>
