@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.incidencias.mapper.SubIncidenciaSPMapper">
+
+    <insert id="save" parameterType="SubIncidenciaSPDTO">
+        INSERT INTO SP_SUBINCIDENCIAS (
+           COD_INCIDENCIA,
+           COD_SUBINCIDENCIA
+        )
+        VALUES (
+            #{codIncidencia},
+            #{codSubIncidencia}
+        )
+    </insert>
+
+    <delete id="delete" parameterType="SubIncidenciaSPDTO">
+        DELETE FROM SP_SUBINCIDENCIAS
+        WHERE 
+        <choose>
+            <when test="codIncidencia != null ">
+                COD_INCIDENCIA = #{codIncidencia}
+            </when>
+            <when test="codSubIncidencia != null ">
+                COD_SUBINCIDENCIA = #{codSubIncidencia}
+            </when>
+            <otherwise>
+                    COD_INCIDENCIA = #{codIncidencia}
+                AND COD_SUBINCIDENCIA = #{codSubIncidencia}
+            </otherwise>
+        </choose>
+    </delete>
+
+    <select id="find"  parameterType="SubIncidenciaSPDTO" resultMap="mapSubIncidencias">
+        SELECT
+            COD_INCIDENCIA,
+            COD_SUBINCIDENCIA
+        FROM SP_SUBINCIDENCIAS
+        <where>
+            <if test="codIncidencia != null">
+               COD_INCIDENCIA like #{codIncidencia}
+            </if>
+        </where>
+    </select>
+    
+    
+    <!-- Result Maps -->
+    <resultMap id="mapSubIncidencias" type="SubIncidenciaSPDTO">
+        <id  column="COD_INCIDENCIA" />
+        <id column="COD_SUBINCIDENCIA" />
+        <result column="COD_INCIDENCIA"         property="codIncidencia" javaType="Long" />
+        <result column="COD_SUBINCIDENCIA"      property="codSubIncidencia" javaType="Long" />
+    </resultMap>
+    
+    
+</mapper>
