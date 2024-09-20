@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.AccionesProgramadasPRMapper">
+
+    <insert id="save" parameterType="AccionesProgramadasPRDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select PR_SEQ_ACCIONES_PROGRAMAS.nextval as id from dual
+        </selectKey>
+        INSERT INTO PR_ACCIONES_PROGRAMADAS (COD_ACCION, IND_ACCION, FEC_INTRO, FEC_EJECUCION, TXT_REQUEST, TXT_RESPONSE, IND_ERROR, IND_AJUSTE, COD_PROVISION ) 
+        VALUES (#{id},
+                #{indAccion},
+                #{fecIntro},
+                #{fecEjecucion, javaType=Date,      jdbcType=TIMESTAMP},
+                #{txtRequest,   javaType=String,    jdbcType=VARCHAR},
+                #{txtResponse,  javaType=String,    jdbcType=VARCHAR},
+                #{indError,     javaType=int,       jdbcType=NUMERIC},
+                #{indAjuste,    javaType=int,       jdbcType=NUMERIC},
+                #{codProvision, javaType=int,       jdbcType=NUMERIC})
+    </insert>
+    
+
+    <update id="update" parameterType="AccionesProgramadasPRDTO">
+        UPDATE PR_ACCIONES_PROGRAMADAS
+        <set>
+             FEC_EJECUCION = #{fecEjecucion, javaType=Date,      jdbcType=TIMESTAMP}, 
+             TXT_REQUEST =  #{txtRequest,   javaType=String,    jdbcType=VARCHAR},
+             IND_ERROR = #{indError,     javaType=int,       jdbcType=NUMERIC}, 
+             TXT_RESPONSE = #{txtResponse, javaType=String, jdbcType=VARCHAR}
+        </set>
+        WHERE COD_ACCION = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="AccionesProgramadasPRDTO">
+        DELETE FROM PR_ACCIONES_PROGRAMADAS
+        WHERE COD_ACCION = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="AccionesProgramadasPRDTO" resultMap="basicMap">
+        SELECT 
+            COD_ACCION, 
+            IND_ACCION, 
+            FEC_INTRO, 
+            FEC_EJECUCION, 
+            TXT_REQUEST, 
+            TXT_RESPONSE, 
+            IND_ERROR,
+            IND_AJUSTE,
+            COD_PROVISION
+        FROM PR_ACCIONES_PROGRAMADAS
+        WHERE COD_ACCION = #{id}        
+    </select>
+    
+    
+    <select id="find"  parameterType="AccionesProgramadasPRDTO" resultMap="basicMap">
+        SELECT 
+            COD_ACCION, 
+            IND_ACCION, 
+            FEC_INTRO, 
+            FEC_EJECUCION, 
+            TXT_REQUEST, 
+            TXT_RESPONSE, 
+            IND_ERROR,
+            IND_AJUSTE,
+            COD_PROVISION
+        FROM PR_ACCIONES_PROGRAMADAS
+        <where>
+            <if test="txtRequest != null">
+                TXT_REQUEST like #{txtRequest}
+            </if>
+            <if test="indAjuste != null">
+                <choose>
+                    <when test="indAjuste == 0">
+                        AND (IND_AJUSTE = 0 or IND_AJUSTE is null )
+                    </when>
+                    <otherwise>
+                        AND IND_AJUSTE = #{indAjuste}
+                    </otherwise>
+                </choose>
+             </if>
+             <if test="fecEjecucion != null">
+                AND FEC_EJECUCION = #{fecEjecucion}
+             </if>
+             <if test="codProvision != null">
+                AND COD_PROVISION = #{codProvision}
+             </if>
+             <if test="indAccion != null">
+                AND IND_ACCION = #{indAccion}
+             </if>
+             <if test="filtrarNoEjecutada != null and filtrarNoEjecutada">
+                AND IND_ERROR IS NULL
+             </if>
+            <if test="filtrarMayorfecEjecucion != null">
+                AND FEC_EJECUCION >= #{filtrarMayorfecEjecucion}
+             </if>
+        </where>
+    </select>
+
+    
+    <!-- Result Maps  -->
+    <resultMap type="AccionesProgramadasPRDTO" id="basicMap">
+        <id     column="COD_ACCION"          property="id" />
+                                                                                
+        <result column="COD_ACCION"     property="id"           javaType="Long" />
+        <result column="IND_ACCION"     property="indAccion"    javaType="Integer" />
+        <result column="FEC_INTRO"      property="fecIntro"     javaType="Date" />
+        <result column="FEC_EJECUCION"  property="fecEjecucion" javaType="Date" />
+        <result column="TXT_REQUEST"    property="txtRequest"   javaType="String" />
+        <result column="TXT_RESPONSE"   property="txtResponse"  javaType="String" />
+        <result column="IND_ERROR"      property="indError"     javaType="Integer" />
+        <result column="IND_AJUSTE"     property="indAjuste"    javaType="Integer" />
+        <result column="COD_PROVISION"  property="codProvision" javaType="Integer" />
+                                                                                        
+    </resultMap>
+</mapper>
