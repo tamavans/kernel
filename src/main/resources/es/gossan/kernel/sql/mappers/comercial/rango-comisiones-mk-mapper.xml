@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.RangoComisionesMKMapper">
+
+
+    <insert id="save" parameterType="RangoComisionesMKDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select MK_SEQ_RANGO_COMISIONES.nextval as id from dual
+        </selectKey>
+         INSERT INTO MK_RANGO_COMISIONES (
+                COD_RANGO,
+                COD_PLAN,
+                COD_PAQUETE,
+                COD_SERVICIO,
+                NUM_MIN,
+                NUM_MAX,
+                NUM_IMPORTE,
+                IND_TIPO
+            )
+        VALUES (#{id},
+                #{plan.id},
+                #{paquete.id},
+                #{servicio.id,  javaType=long,    jdbcType=NUMERIC},
+                #{numMin},
+                #{numMax},
+                #{numImporte},
+                #{indTipo,      javaType=int,     jdbcType=NUMERIC}
+                )
+    </insert>
+
+    <update id="update" parameterType="RangoComisionesMKDTO">
+        UPDATE MK_RANGO_COMISIONES
+        <set>
+                COD_PLAN =     #{plan.id},
+                COD_PAQUETE =  #{paquete.id},
+                COD_SERVICIO = #{servicio.id,  javaType=long,    jdbcType=NUMERIC},
+                NUM_MIN = #{numMin},
+                NUM_MAX = #{numMax},
+                NUM_IMPORTE = #{numImporte},
+                IND_TIPO = #{indTipo,      javaType=int,     jdbcType=NUMERIC}
+                
+        </set>
+        WHERE COD_RANGO = #{id}
+    </update>
+
+    <delete id="delete" parameterType="RangoComisionesMKDTO">
+        DELETE FROM MK_RANGO_COMISIONES
+        WHERE COD_RANGO = #{id}
+    </delete>
+
+    <select id="getById" parameterType="RangoComisionesMKDTO"  resultMap="basicMap">
+        SELECT
+            COD_RANGO,
+                COD_PLAN,
+                p.COD_PAQUETE,
+                p.TXT_PAQUETE,
+                s.COD_SERVICIO,
+                s.TXT_SERVICIO,
+                NUM_MIN,
+                NUM_MAX,
+                NUM_IMPORTE,
+                IND_TIPO
+        FROM MK_RANGO_COMISIONES c
+            INNER JOIN MK_PAQUETES p ON (p.COD_PAQUETE = c.COD_PAQUETE)
+            LEFT JOIN MK_SERVICIOS s ON (s.cod_servicio = c.cod_servicio)
+        WHERE COD_RANGO = #{id}
+    </select>
+
+
+    <select id="getAll" resultMap="basicMap">
+        SELECT
+                COD_RANGO,
+                COD_PLAN,
+                p.COD_PAQUETE,
+                p.TXT_PAQUETE,
+                s.COD_SERVICIO,
+                s.TXT_SERVICIO,
+                NUM_MIN,
+                NUM_MAX,
+                NUM_IMPORTE,
+                IND_TIPO
+        FROM MK_RANGO_COMISIONES  c
+            INNER JOIN MK_PAQUETES p ON (p.COD_PAQUETE = c.COD_PAQUETE)
+            LEFT JOIN MK_SERVICIOS s ON (s.cod_servicio = c.cod_servicio)
+        ORDER BY c.COD_PAQUETE,
+                c.COD_SERVICIO,
+                NUM_MIN
+    </select>
+
+    <select id="find" parameterType="RangoComisionesMKDTO" resultMap="basicMap">
+        SELECT
+                COD_RANGO,
+                COD_PLAN,
+                p.COD_PAQUETE,
+                p.TXT_PAQUETE,
+                s.COD_SERVICIO,
+                s.TXT_SERVICIO,
+                NUM_MIN,
+                NUM_MAX,
+                NUM_IMPORTE,
+                IND_TIPO
+        FROM MK_RANGO_COMISIONES c 
+            INNER JOIN MK_PAQUETES p ON (p.COD_PAQUETE = c.COD_PAQUETE)
+            LEFT JOIN MK_SERVICIOS s ON (s.cod_servicio = c.cod_servicio)
+        <where>
+            <if test="plan != null and plan.id != null ">
+               COD_PLAN like #{plan.id}
+            </if>
+            <if test="paquete != null and paquete.id != null">
+                AND c.COD_PAQUETE =  #{paquete.id}
+            </if>
+            <if test="servicio != null and servicio.id != null">
+                AND c.COD_SERVICIO = #{servicio.id}
+            </if>
+        </where>
+        ORDER BY c.COD_PAQUETE,
+                c.COD_SERVICIO,
+                NUM_MIN
+    </select>
+
+    <select id="exists" parameterType="RangoComisionesMKDTO" resultType="int">
+        SELECT count(*)
+        FROM MK_RANGO_COMISIONES 
+        WHERE COD_PLAN like #{plan.id}
+                AND COD_PAQUETE =  #{paquete.id}
+                AND NUM_MIN = #{numMin}
+                <if test="servicio != null and servicio.id != null">
+                    AND COD_SERVICIO = #{servicio.id}
+                </if>
+                <if test="numMax != null">
+                    AND NUM_MAX = #{numMax}
+                </if>
+                <if test="numMax == null">
+                    AND NUM_MAX is null
+                </if>
+                <if test="id != null">
+                    <![CDATA[
+                       AND COD_RANGO <> #{id}
+                    ]]>
+                </if>
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap type="RangoComisionesMKDTO" id="basicMap">
+        <id property="id" column="COD_RANGO" />
+        <result column="COD_RANGO"      property="id"               javaType="long" />
+        <result column="NUM_MIN"        property="numMin"           javaType="long" />
+        <result column="NUM_MAX"        property="numMax"           javaType="long" />
+        <result column="NUM_IMPORTE"    property="numImporte"       javaType="Double" />
+        <result column="IND_TIPO"       property="indTipo"          javaType="int" />
+        
+        
+        <association property="plan" javaType="PlanComisionesMKDTO" >
+            <id property="id" column="COD_PLAN" />
+            <result column="COD_PLAN" property="id" javaType="long" />
+        </association>
+        
+        <association property="paquete" javaType="PaquetesMKDTO" >
+            <id property="id" column="COD_PAQUETE" />
+            <result column="COD_PAQUETE" property="id" javaType="long" />
+            <result column="TXT_PAQUETE" property="name" javaType="String" />
+        </association>
+        
+        <association property="servicio" javaType="ServiciosMKDTO" >
+            <id property="id" column="COD_SERVICIO" />
+            <result column="COD_SERVICIO" property="id" javaType="long" />
+            <result column="TXT_SERVICIO" property="name" javaType="String" />
+        </association>
+    </resultMap>
+
+</mapper>
