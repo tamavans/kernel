@@ -2,7 +2,8 @@ package es.gossan.kernel.app.bi.facturacion.business;
 
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,7 +19,7 @@ import es.gossan.kernel.core.exceptions.BusinessInternalException;
 public class ImpuestoBIBusiness extends AdapterBasicBusiness<ImpuestoBIDTO, ImpuestoBIMapper> implements IImpuestoBIBusiness {
 
     private static final long serialVersionUID = 6369479330993314307L;
-    private static final Logger logger = Logger.getLogger(ImpuestoBIBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(ImpuestoBIBusiness.class);
 
     @Override
     public void init() {

@@ -3,11 +3,12 @@ package es.gossan.kernel.system.lucene.business;
 import java.text.SimpleDateFormat;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
 import org.apache.lucene.document.Document;
 import org.apache.lucene.document.Field;
 import org.apache.lucene.document.StringField;
 import org.apache.lucene.document.TextField;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import es.gossan.common.dto.app.cc.abonados.AbonadoArticuloCCDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
@@ -22,7 +23,7 @@ import es.gossan.common.utils.Constantes;
 public enum LuceneParserCustomer {
     get;
 
-    private static Logger logger = Logger.getLogger(LuceneParserCustomer.class);
+    private static Logger logger = LoggerFactory.getLogger(LuceneParserCustomer.class);
 
     private SimpleDateFormat dateFormat = new SimpleDateFormat(Constantes.DateFormat.SHORT);
 
@@ -124,7 +125,7 @@ public enum LuceneParserCustomer {
             value = documento.get(GosLuCliente.COD_CLIENTE.getValue());
             cliente.setCodCliente(StringUtils.isBlank(value) ? null : Long.parseLong(value));
         } catch (NumberFormatException nfe) {
-            logger.error(nfe);
+            logger.error(nfe.getMessage(), nfe);
         }
 
         value = documento.get(GosLuCliente.CIF.getValue());

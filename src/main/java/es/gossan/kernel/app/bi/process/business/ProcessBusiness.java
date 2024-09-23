@@ -6,7 +6,8 @@ import java.io.InputStream;
 import java.net.Socket;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,7 +33,7 @@ public class ProcessBusiness implements IProcessBusiness {
     private IParamGSBusiness paramGSBusiness;
     private IUtilsMessages utilsMessages;
 
-    private static final Logger logger = Logger.getLogger(ProcessBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(ProcessBusiness.class);
 
     private String server = "";
     private int puerto = -1;

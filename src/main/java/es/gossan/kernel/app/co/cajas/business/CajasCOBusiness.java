@@ -4,7 +4,8 @@ import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,7 +29,7 @@ public class CajasCOBusiness extends AdapterBasicBusiness<CajasCODTO, CajasCOMap
 
     private static final long serialVersionUID = 2056635177097886642L;
 
-    private static final Logger logger = Logger.getLogger(CajasCOBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(CajasCOBusiness.class);
 
     private transient IContextApp contextApp;
     private ICabecerasCajaCOBusiness cabecerasCajaCOBusiness;

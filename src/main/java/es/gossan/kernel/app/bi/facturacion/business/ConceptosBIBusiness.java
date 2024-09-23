@@ -5,7 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,7 +34,7 @@ public class ConceptosBIBusiness extends AdapterBasicBusiness<ConceptosBIDTO, Co
 
     private static final long serialVersionUID = 4251146475709947214L;
 
-    private static Logger logger = Logger.getLogger(ConceptosBIBusiness.class);
+    private static Logger logger = LoggerFactory.getLogger(ConceptosBIBusiness.class);
 
     private IGRPServicioConceptoBusiness grpServicioConceptoBusiness;
     private IParamGSBusiness paramGSBusiness;

@@ -8,7 +8,8 @@ import java.io.InputStreamReader;
 import java.io.Serializable;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,7 +34,7 @@ public class SSHBusiness implements ISSHBusiness, Serializable {
 
     private static final long serialVersionUID = 4017723941059976345L;
 
-    private static Logger logger = Logger.getLogger(SSHBusiness.class);
+    private static Logger logger = LoggerFactory.getLogger(SSHBusiness.class);
 
     private IParamGSBusiness paramGSBusiness;
     private ILogCCBusiness logCCBusiness;

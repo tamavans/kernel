@@ -2,7 +2,8 @@ package es.gossan.kernel.system.lucene.business;
 
 import java.nio.file.Path;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.apache.lucene.analysis.core.SimpleAnalyzer;
 import org.apache.lucene.index.IndexWriter;
 import org.apache.lucene.index.IndexWriterConfig;
@@ -13,7 +14,7 @@ import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 
 public class CreateCustomerLuceneRunnableImpl implements Runnable {
 
-    private static final Logger logger = Logger.getLogger(CreateCustomerLuceneRunnableImpl.class);
+    private static final Logger logger = LoggerFactory.getLogger(CreateCustomerLuceneRunnableImpl.class);
 
     private Path pathDirectory;
     private ClienteCCDTO customer;

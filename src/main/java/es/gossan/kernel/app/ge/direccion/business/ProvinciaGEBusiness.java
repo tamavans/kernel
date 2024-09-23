@@ -6,7 +6,8 @@ import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,7 +31,7 @@ import es.gossan.kernel.system.ssh.ISSHBusiness;
 public class ProvinciaGEBusiness extends AdapterBasicBusiness<ProvinciaGEDTO, ProvinciaGEMapper> implements IProvinciaGEBusiness {
 
     private static final long serialVersionUID = 851064055401237838L;
-    private static final Logger logger = Logger.getLogger(ProvinciaGEBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(ProvinciaGEBusiness.class);
 
     private IZonaImpositivaBIBusiness zonaImpositivaBIBusiness;
     private IZonaImpositivaProvinciaBIBusiness zonaImpositivaProvinciaBIBusiness;

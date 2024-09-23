@@ -4,7 +4,8 @@ import java.sql.SQLException;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,7 +26,7 @@ import es.gossan.kernel.system.ssh.ISSHBusiness;
 public class LocalidadGEBusiness extends AdapterBasicBusiness<LocalidadGEDTO, LocalidadGEMapper> implements ILocalidadGEBusiness {
 
     private static final long serialVersionUID = 612453533815113824L;
-    private static final Logger logger = Logger.getLogger(LocalidadGEBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(LocalidadGEBusiness.class);
 
     private ISSHBusiness sshBusiness;
     private ICodigoPostalGEBusiness codigoPostalGEBusiness;

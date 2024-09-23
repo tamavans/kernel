@@ -8,7 +8,8 @@ import java.util.Date;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.hc.core5.http.ClassicHttpResponse;
 import org.apache.hc.core5.http.Method;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.TipoDocumentoEnum;
@@ -25,7 +26,7 @@ import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 public class GosResourcesConn {
 
-    private static final Logger logger = Logger.getLogger(GosResourcesConn.class);
+    private static final Logger logger = LoggerFactory.getLogger(GosResourcesConn.class);
 
     private IParamGSBusiness paramGSBusiness;
     private GosSecurity gosSecurity;

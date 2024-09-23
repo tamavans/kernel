@@ -4,7 +4,8 @@ import java.sql.SQLException;
 import java.util.List;
 
 import org.apache.commons.beanutils.BeanUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,7 +34,7 @@ public class FacturaSimulacionBIBusiness extends AdapterBasicBusiness<FacturaSim
 
     private static final long serialVersionUID = 7650490256948514481L;
 
-    private static final Logger logger = Logger.getLogger(FacturaSimulacionBIBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(FacturaSimulacionBIBusiness.class);
 
     @Autowired
     private transient IContextApp contextApp;

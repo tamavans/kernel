@@ -6,7 +6,8 @@ import java.util.List;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,7 +31,7 @@ public class InformesREBusiness extends AdapterBasicBusiness<InformesREDTO, Info
 
     private static final long serialVersionUID = 5511271116533359955L;
 
-    private static final Logger logger = Logger.getLogger(InformesREBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(InformesREBusiness.class);
 
     @Autowired
     private IContextApp contextApp;

@@ -9,7 +9,8 @@ import java.util.Arrays;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.google.api.client.auth.oauth2.Credential;
 import com.google.api.client.extensions.java6.auth.oauth2.AuthorizationCodeInstalledApp;
@@ -27,13 +28,13 @@ import com.google.api.services.drive.DriveScopes;
 import com.google.api.services.drive.model.File;
 import com.google.api.services.drive.model.FileList;
 
+import es.gossan.common.dto.app.cc.clientes.GestionDocumentalCCDTO;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
-import es.gossan.common.dto.app.cc.clientes.GestionDocumentalCCDTO;
 
 public class GDGDrive implements IGestionDocumentalStrategy {
 
-    private static final Logger logger = Logger.getLogger(GDGDrive.class);
+    private static final Logger logger = LoggerFactory.getLogger(GDGDrive.class);
 
     /** Application name. */
     private static final String APPLICATION_NAME = "Drive4Gosbilling";

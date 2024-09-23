@@ -14,7 +14,8 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.apache.lucene.analysis.core.SimpleAnalyzer;
 import org.apache.lucene.analysis.standard.ClassicAnalyzer;
 import org.apache.lucene.document.Document;
@@ -58,7 +59,7 @@ public class GosLuceneBusiness implements IGosLuceneBusiness, Serializable {
 
     private static final long serialVersionUID = -548731251320337753L;
 
-    private static final Logger logger = Logger.getLogger(GosLuceneBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(GosLuceneBusiness.class);
 
     private static final int MAX_HITS = 200;
 

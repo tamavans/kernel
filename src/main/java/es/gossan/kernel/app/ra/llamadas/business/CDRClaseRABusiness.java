@@ -15,7 +15,8 @@ import javax.sql.DataSource;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,7 +35,7 @@ import es.gossan.kernel.system.param.business.IParamGSBusiness;
 public class CDRClaseRABusiness extends AdapterBasicBusiness<CDRClaseRADTO, CDRClaseRAMapper> implements ICDRClaseRABusiness {
 
     private static final long serialVersionUID = -8162809593587282726L;
-    private static final Logger logger = Logger.getLogger(CDRClaseRABusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(CDRClaseRABusiness.class);
     private static final String MASK = "YYYYMMDDHHmmssms_";
 
     private IParamGSBusiness paramGSBusiness;

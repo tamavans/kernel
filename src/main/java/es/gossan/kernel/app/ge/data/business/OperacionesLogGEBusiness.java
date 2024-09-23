@@ -3,7 +3,8 @@ package es.gossan.kernel.app.ge.data.business;
 import java.util.Date;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,7 +23,7 @@ import es.gossan.kernel.system.param.business.IParamGSBusiness;
 public class OperacionesLogGEBusiness extends AdapterBasicBusiness<OperacionesLogGEDTO, OperacionesLogGEMapper> implements IOperacionesLogGEBusiness {
 
     private static final long serialVersionUID = 3196815797980953172L;
-    private static final Logger logger = Logger.getLogger(OperacionesLogGEBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(OperacionesLogGEBusiness.class);
 
     private IParamGSBusiness paramGSBusiness;
 

@@ -6,7 +6,8 @@ import java.util.List;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,7 +31,7 @@ import es.gossan.kernel.security.dto.GosUserDTO;
 public class IntroCarteraCOBusiness extends AdapterBasicBusiness<IntroCarteraCODTO, IntroCarteraCOMapper> implements IIntroCarteraCOBusiness {
 
     private static final long serialVersionUID = -2998582327430272502L;
-    private static final Logger logger = Logger.getLogger(IntroCarteraCOBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(IntroCarteraCOBusiness.class);
 
     private static final String COD_INTRO_CARTERA = "codIntroCartera";
     private static final String COD_INCIDENCIA = "codIncidencia";
