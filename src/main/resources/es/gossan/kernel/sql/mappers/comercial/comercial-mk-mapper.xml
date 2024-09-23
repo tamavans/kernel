@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.ComercialMKMapper">
+
+
+    <insert id="save" parameterType="ComercialMKDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select MK_SEQ_COMERCIAL.nextval as id from dual
+        </selectKey>
+        INSERT INTO MK_COMERCIAL (
+                COD_COMERCIAL,
+                COD_PLAN,
+                TXT_NOMBRE,
+                TXT_CONTACTO,
+                TXT_DEPTO,
+                TXT_TELEFONO,
+                TXT_FAX,
+                TXT_EMAIL,
+                TXT_CCC,
+                COD_DIRECCION,
+                TXT_NOTAS)
+        VALUES (#{id},
+                #{plan.id},
+                #{name},
+                #{txtContacto,javaType=String,jdbcType=VARCHAR},
+                #{txtDepto,javaType=String,jdbcType=VARCHAR},
+                #{txtTelefono,javaType=String,jdbcType=VARCHAR},
+                #{txtFax,javaType=String,jdbcType=VARCHAR},
+                #{txtEmail,javaType=String,jdbcType=VARCHAR},
+                #{txtCcc,javaType=String,jdbcType=VARCHAR},
+                #{direccion.id,javaType=long,jdbcType=NUMERIC},
+                #{txtNotas,javaType=String,jdbcType=VARCHAR}
+                )
+    </insert>
+
+    <update id="update" parameterType="ComercialMKDTO">
+        UPDATE MK_COMERCIAL
+        <set>
+                COD_PLAN = #{plan.id},
+                TXT_NOMBRE = #{name},
+                TXT_CONTACTO = #{txtContacto,javaType=String,jdbcType=VARCHAR},
+                TXT_DEPTO = #{txtDepto,javaType=String,jdbcType=VARCHAR},
+                TXT_TELEFONO = #{txtTelefono,javaType=String,jdbcType=VARCHAR},
+                TXT_FAX = #{txtFax,javaType=String,jdbcType=VARCHAR},
+                TXT_EMAIL = #{txtEmail,javaType=String,jdbcType=VARCHAR},
+                TXT_CCC = #{txtCcc,javaType=String,jdbcType=VARCHAR},
+                COD_DIRECCION =  #{direccion.id,javaType=long,jdbcType=NUMERIC},
+                TXT_NOTAS = #{txtNotas,javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_COMERCIAL = #{id}
+    </update>
+
+    <delete id="delete" parameterType="ComercialMKDTO">
+        DELETE FROM MK_COMERCIAL
+        WHERE COD_COMERCIAL = #{id}
+    </delete>
+
+    <select id="getById" parameterType="ComercialMKDTO"  resultMap="mapComercial">
+        SELECT
+            p.COD_COMERCIAL,
+            p.COD_PLAN as PLAN_COD_PLAN,
+            s.TXT_NOMBRE as PLAN_TXT_NOMRE,
+            p.TXT_NOMBRE,
+            p.TXT_CONTACTO,
+            p.TXT_DEPTO,
+            p.TXT_TELEFONO,
+            p.TXT_FAX,
+            p.TXT_EMAIL,
+            p.TXT_CCC,
+            d.COD_DIRECCION,
+            p.TXT_NOTAS
+        FROM MK_COMERCIAL p   inner join  MK_PLAN_COMISIONES s on (p.cod_plan = s.cod_plan) 
+                    LEFT JOIN CC_DIRECCION d ON (p.cod_direccion = d.cod_direccion)
+        WHERE p.COD_COMERCIAL = #{id}
+    </select>
+
+
+    <select id="getAll" resultMap="mapComercial">
+        SELECT
+            p.COD_COMERCIAL,
+            p.COD_PLAN as PLAN_COD_PLAN,
+            s.TXT_NOMBRE as PLAN_TXT_NOMRE,
+            p.TXT_NOMBRE,
+            p.TXT_CONTACTO,
+            p.TXT_DEPTO,
+            p.TXT_TELEFONO,
+            p.TXT_FAX,
+            p.TXT_EMAIL,
+            p.TXT_CCC,
+            p.COD_DIRECCION,
+            p.TXT_NOTAS
+        FROM MK_COMERCIAL p  inner join  MK_PLAN_COMISIONES s on (p.cod_plan = s.cod_plan)
+        ORDER BY TXT_NOMBRE
+    </select>
+
+    <select id="find" parameterType="ComercialMKDTO" resultMap="mapComercial">
+        SELECT
+            p.COD_COMERCIAL,
+            p.COD_PLAN as PLAN_COD_PLAN,
+            s.TXT_NOMBRE as PLAN_TXT_NOMRE,
+            p.TXT_NOMBRE,
+            p.TXT_CONTACTO,
+            p.TXT_DEPTO,
+            p.TXT_TELEFONO,
+            p.TXT_FAX,
+            p.TXT_EMAIL,
+            p.TXT_CCC,
+            p.COD_DIRECCION,
+            p.TXT_NOTAS
+        FROM MK_COMERCIAL p  inner join  MK_PLAN_COMISIONES s on (p.cod_plan = s.cod_plan)
+        <where>
+            <if test="name != null and name != '' ">
+               p.TXT_NOMBRE like #{name}
+            </if>
+            <if test="txtContacto != null and txtContacto != '' ">
+                AND p.TXT_CONTACTO like  #{txtContacto}
+            </if>
+            <if test="txtDepto != null and txtDepto != '' ">
+                AND p.TXT_DEPTO like #{txtDepto}
+            </if>
+            <if test="txtTelefono != null and txtTelefono != '' ">
+                AND p.TXT_TELEFONO like #{txtTelefono}
+            </if>
+            <if test="txtFax != null and txtFax != '' ">
+                AND p.TXT_FAX like #{txtFax}
+            </if>
+            <if test="txtEmail != null and txtEmail != '' ">
+                AND p.TXT_EMAIL like #{txtEmail}
+            </if>
+            <if test="txtCcc != null and txtCcc != '' ">
+                AND p.TXT_CCC like #{txtCcc}
+            </if>
+            <if test="direccion != null and direccion.id != null">
+                AND p.COD_DIRECCION = #{direccion.id}
+            </if>
+            <if test="txtNotas != null and txtNotas != ''  ">
+                AND p.TXT_NOTAS like #{txtNotas}
+            </if>
+        </where>
+        ORDER BY p.TXT_NOMBRE
+    </select>
+
+    <select id="exists" parameterType="ComercialMKDTO" resultType="int">
+        SELECT count(*)
+        FROM MK_COMERCIAL
+        WHERE TXT_NOMBRE = #{name}
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_COMERCIAL <> #{id} ]]>
+        </if>
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap type="ComercialMKDTO" id="mapComercial">
+        <id property="id" column="COD_COMERCIAL" />
+        
+        <result column="COD_COMERCIAL" property="id" javaType="long" />
+        <result column="TXT_NOMBRE" property="name" javaType="String" />
+        <result column="TXT_CONTACTO" property="txtContacto" javaType="String" />
+        <result column="TXT_DEPTO" property="txtDepto" javaType="String" />
+        <result column="TXT_TELEFONO" property="txtTelefono" javaType="String" />
+        <result column="TXT_FAX" property="txtFax" javaType="String" />
+        <result column="TXT_EMAIL" property="txtEmail" javaType="String" />
+        <result column="TXT_CCC" property="txtCcc" javaType="String" />
+        <result column="TXT_NOTAS" property="txtNotas" javaType="String" />
+        
+        <association property="direccion" javaType="DireccionCCDTO">
+            <result column="COD_DIRECCION" property="id" javaType="long" />
+        </association>
+        
+        <association property="plan" javaType="PlanComisionesMKDTO" columnPrefix="PLAN_">
+            <id property="id" column="COD_PLAN" />
+            <result column="COD_PLAN" property="id" javaType="long" />
+            <result column="TXT_NOMBRE" property="name" javaType="String" />
+        </association>
+    </resultMap>
+
+</mapper>
