@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.CalixPRMapper">
+
+        
+    <select id="getById" parameterType="CalixPRDTO" resultMap="basicMap">
+        SELECT 
+            ID
+            , USERNAME
+            , PASSWD
+            , URLSERVICE
+            , NODENAME
+        FROM PR_CALIX
+        WHERE ID = #{id}
+    </select>
+    
+    
+    <select id="find"  parameterType="CalixPRDTO" resultMap="basicMap">
+        SELECT 
+            ID 
+            , USERNAME
+            , PASSWD
+            , URLSERVICE
+            , NODENAME
+        FROM PR_CALIX
+        <where>
+            <if test="nodeName != null">
+                NODENAME like #{nodeName}
+            </if>
+        </where>
+    </select>
+    
+    
+    <select id="findByLocalidad"  parameterType="CalixPRDTO" resultMap="basicMap">
+        SELECT 
+            ID 
+            , USERNAME
+            , PASSWD
+            , URLSERVICE
+            , NODENAME
+        FROM PR_CALIX
+        <where>
+            ID IN ( SELECT COD_CALIX FROM PR_CALIX_RELACION WHERE COD_LOCALIDAD = #{localidad} )
+        </where>
+    </select>
+
+    
+    <!-- Result Maps  -->
+    <resultMap type="CalixPRDTO" id="basicMap">
+        <id     column="ID"          property="id" />
+                                                                                
+        <result column="ID"          property="id"           javaType="Long" />
+        <result column="USERNAME"    property="username"     javaType="String" />
+        <result column="PASSWD"      property="passwd"       javaType="String" />
+        <result column="URLSERVICE"  property="urlService"   javaType="String" />
+        <result column="NODENAME"    property="nodeName"     javaType="String" />
+                                                                                        
+    </resultMap>
+</mapper>
