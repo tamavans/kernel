@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.PaqueteCategoriaClienteMKMapper">
+
+
+    <insert id="save" parameterType="PaqueteCategoriaClienteMKDTO">
+        
+         INSERT INTO MK_PAQUETE_CAT_CLIENTE (
+                COD_PAQUETE 
+                , CAT_CLIENTE
+            )
+        VALUES (#{paquete.id},
+                #{catCliente.id}
+                )
+    </insert>
+
+    <delete id="delete" parameterType="PaqueteCategoriaClienteMKDTO">
+        DELETE FROM MK_PAQUETE_CAT_CLIENTE
+        WHERE COD_PAQUETE = #{paquete.id}
+                AND CAT_CLIENTE = #{catCliente.id}
+    </delete>
+
+
+    <select id="getAll" resultMap="basicMap">
+        SELECT
+                pc.COD_PAQUETE 
+                ,pc.CAT_CLIENTE
+                ,p.TXT_PAQUETE
+                ,c.TXT_CAT_CLIENTE
+        FROM  MK_PAQUETE_CAT_CLIENTE pc  INNER JOIN MK_PAQUETES p on (p.cod_paquete = pc.cod_paquete)
+                INNER JOIN CC_CAT_CLIENTE c  on (c.cod_cat_cliente = pc.cat_cliente)
+        ORDER BY p.TXT_PAQUETE
+                ,c.TXT_CAT_CLIENTE
+    </select>
+
+    <select id="find" parameterType="PaqueteCategoriaClienteMKDTO" resultMap="basicMap">
+        SELECT
+                pc.COD_PAQUETE 
+                ,pc.CAT_CLIENTE
+                ,p.TXT_PAQUETE
+                ,c.TXT_CAT_CLIENTE
+        FROM  MK_PAQUETE_CAT_CLIENTE pc  INNER JOIN MK_PAQUETES p on (p.cod_paquete = pc.cod_paquete)
+                INNER JOIN CC_CAT_CLIENTE c  on (c.cod_cat_cliente = pc.cat_cliente)
+        <where>
+            <if test="paquete != null and paquete.id != null">
+                pc.COD_PAQUETE =  #{paquete.id}
+            </if>
+            <if test="servicio != null and servicio.id != null">
+                AND pc.CAT_CLIENTE = #{catCliente.id}
+            </if>
+        </where>
+        ORDER BY p.TXT_PAQUETE
+                ,c.TXT_CAT_CLIENTE
+    </select>
+    
+    <select id="exists" parameterType="PaqueteCategoriaClienteMKDTO" resultType="Long">
+        SELECT count(1)
+        FROM  MK_PAQUETE_CAT_CLIENTE pc  
+        WHERE pc.COD_PAQUETE =  #{paquete.id} AND pc.CAT_CLIENTE = #{catCliente.id}
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap type="PaqueteCategoriaClienteMKDTO" id="basicMap">
+        <id column="COD_PAQUETE" />
+        <id column="CAT_CLIENTE" />
+        
+        <association property="catCliente" javaType="CATClienteDTO" >
+            <id property="id" column="CAT_CLIENTE" />
+            <result column="CAT_CLIENTE" property="id" javaType="long" />
+            <result column="TXT_CAT_CLIENTE" property="name" javaType="String" />
+        </association>
+        
+        <association property="paquete" javaType="PaquetesMKDTO" >
+            <id property="id" column="COD_PAQUETE" />
+            <result column="COD_PAQUETE" property="id" javaType="long" />
+            <result column="TXT_PAQUETE" property="name" javaType="String" />
+        </association>
+        
+    </resultMap>
+
+</mapper>
