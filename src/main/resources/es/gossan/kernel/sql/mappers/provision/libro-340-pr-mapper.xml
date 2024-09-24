@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.Libro340PRMapper">
+
+    <insert id="save" parameterType="Libro340PRDTO">
+        
+        INSERT INTO PR_LIBRO_340 (
+                    NUM_EJERCICIO
+                        , NUM_PERIODO
+                        , NUM_SECUENCIAL
+                        , TXT_FICHERO_IMP 
+                        , TXT_FICHERO_GEN
+                        , TXT_USUARIO
+                        , FEC_ALTA
+            ) 
+        VALUES (#{ejercicio},
+                #{periodo},
+                #{secuencial},
+                #{ficheroGenerado, javaType=String,  jdbcType=VARCHAR},
+                #{ficheroImportado, javaType=String,  jdbcType=VARCHAR},
+                #{usuario, javaType=String,  jdbcType=VARCHAR},
+                #{fecha,   javaType=Date,    jdbcType=TIMESTAMP}
+               )
+    </insert>
+        
+    <select id="getById" parameterType="Libro340PRDTO" resultMap="basicMap">
+        SELECT 
+            NUM_EJERCICIO
+            , NUM_PERIODO
+            , NUM_SECUENCIAL
+            , TXT_FICHERO_IMP 
+            , TXT_FICHERO_GEN
+            , TXT_USUARIO
+            , FEC_ALTA
+        FROM PR_LIBRO_340
+        WHERE NUM_EJERCICIO = #{ejercicio}
+            AND NUM_PERIODO = #{periodo}
+            AND NUM_SECUENCIAL = #{secuencial}
+    </select>
+    
+    
+    <select id="find"  parameterType="Libro340PRDTO" resultMap="basicMap">
+        SELECT 
+            NUM_EJERCICIO
+            ,NUM_PERIODO
+            ,NUM_SECUENCIAL
+            , TXT_FICHERO_IMP 
+            , TXT_FICHERO_GEN
+            ,TXT_USUARIO
+            ,FEC_ALTA
+        FROM PR_LIBRO_340
+        <where>
+            <if test="ejercicio != null">
+                NUM_EJERCICIO = #{ejercicio}
+            </if>
+            <if test="periodo != null">
+                AND NUM_PERIODO = #{periodo}
+            </if>
+            <if test="secuencial != null">
+                AND NUM_SECUENCIAL = #{secuencial}
+            </if>
+        </where>
+    </select>
+    
+    <select id="consultaSecuencia"  parameterType="Libro340PRDTO" resultType="Integer">
+        SELECT NVL(MAX(NUM_SECUENCIAL),0) +1
+        FROM PR_LIBRO_340
+        WHERE
+                NUM_EJERCICIO = #{ejercicio}
+                AND NUM_PERIODO = #{periodo}
+    </select>
+    
+    
+    
+    <!-- Result Maps  -->
+    <resultMap type="Libro340PRDTO" id="basicMap">
+        <id column="NUM_EJERCICIO"    />
+        <id column="NUM_PERIODO"      />
+        <id column="NUM_SECUENCIAL"   />
+                                                                                
+        <result column="NUM_EJERCICIO"          property="ejercicio"            javaType="Integer" />
+        <result column="NUM_PERIODO"            property="periodo"              javaType="Integer" />
+        <result column="NUM_SECUENCIAL"         property="secuencial"           javaType="Integer" />
+        <result column="TXT_FICHERO_IMP"        property="ficheroImportado"     javaType="String" />
+        <result column="TXT_FICHERO_GEN"        property="ficheroGenerado"      javaType="String" />
+        <result column="TXT_USUARIO"            property="usuario"              javaType="String" />
+        <result column="FEC_ALTA"               property="fecha"                javaType="Date" />
+                                                                                        
+    </resultMap>
+</mapper>
