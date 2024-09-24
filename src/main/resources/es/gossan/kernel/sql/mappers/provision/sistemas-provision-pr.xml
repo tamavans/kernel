@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.SistemasProvisionPRMapper">
+
+        
+    <select id="getById" parameterType="SistemasProvisionPRDTO" resultMap="basicMap">
+        SELECT 
+            ID  
+            , TXT_NAME  
+            , IND_ALTA_COMPATIBLE  
+            , IND_VISIBLE_ABONADO  
+            , IND_VISILE_ALTA
+        FROM PR_SISTEMAS_PROVISION
+        WHERE ID = #{id}
+    </select>
+    
+    
+    <select id="find"  parameterType="SistemasProvisionPRDTO" resultMap="basicMap">
+        SELECT 
+            ID  
+            , TXT_NAME  
+            , IND_ALTA_COMPATIBLE  
+            , IND_VISIBLE_ABONADO  
+            , IND_VISILE_ALTA
+        FROM PR_SISTEMAS_PROVISION
+        <where>
+            <if test="indVisibleAbonado != null">
+                IND_VISIBLE_ABONADO = #{indVisibleAbonado}
+            </if>
+            <if test="indVisibleAlta != null">
+                AND IND_VISILE_ALTA = #{indVisibleAlta}
+            </if>
+            <if test="indAltaCompatible != null">
+                AND IND_ALTA_COMPATIBLE = #{indAltaCompatible}
+            </if>
+        </where>
+    </select>
+    
+
+    
+    <!-- Result Maps  -->
+    <resultMap type="SistemasProvisionPRDTO" id="basicMap">
+        <id     column="ID"          property="id" />
+                                                                                
+        <result column="ID"                     property="id"                       javaType="Long" />
+        <result column="TXT_NAME"               property="name"                     javaType="String" />
+        <result column="IND_ALTA_COMPATIBLE"    property="indAltaCompatible"        javaType="Integer" />
+        <result column="IND_VISIBLE_ABONADO"    property="indVisibleAbonado"        javaType="Integer" />
+        <result column="IND_VISILE_ALTA"        property="indVisibleAlta"           javaType="Integer" />
+                                                                                        
+    </resultMap>
+</mapper>
