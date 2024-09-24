@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.PayLogCOMapper">
+    
+    
+     <insert id="save" parameterType="PayLogCODTO">
+        Insert into CO_PAY_LOG (COD_CARTERA,TXT_ORDER,TXT_ENVIO,COD_CLIENTE) 
+        VALUES (
+        	#{codCartera,            javaType=long,          jdbcType=NUMERIC},
+        	#{txtOrder},
+        	#{txtEnvio},
+        	#{codCliente,            javaType=long,          jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <update id="update" parameterType="PaisGEDTO">
+        UPDATE CO_PAY_LOG
+        <set>
+             TXT_RESPUESTA = #{txtRespuesta, javaType=String, jdbcType=VARCHAR}, 
+             IND_EJECUTADO = #{indEjecutado}
+        </set>
+        WHERE TXT_ORDER = #{txtOrder}
+    </update>
+    
+    <select id="getByOrder" parameterType="PayLogCODTO" resultMap="payLogMapper">
+        SELECT COD_CARTERA,FEC_INTRO,TXT_ORDER,TXT_ENVIO, IND_EJECUTADO, TXT_RESPUESTA, COD_CLIENTE
+        FROM CO_PAY_LOG 
+        WHERE TXT_ORDER = #{txtOrder}
+    </select>
+    
+    <select id="newOrder" resultType="Long">
+        SELECT CO_SEQ_PAY_LOG_ORDER.NEXTVAL FROM DUAL
+    </select>
+    
+    <select id="estado" parameterType="PayLogCODTO" resultType="Long">
+        SELECT count(1) as TOTAL 
+        FROM CO_PAY_LOG
+        <where>
+        	AND IND_EJECUTADO = 1 
+            <![CDATA[
+                AND FEC_INTRO > sysdate -1
+            ]]>
+        	<if test="codCartera != null">
+                COD_CARTERA = #{codCartera}
+            </if>
+            <if test="codCliente != null">
+                COD_CLIENTE = #{codCliente}
+            </if>
+        </where>
+    </select>
+    
+    <resultMap type="PayLogCODTO" id="payLogMapper">
+        <result column="COD_CARTERA"        property="codCartera"       javaType="Long" />
+        <result column="FEC_INTRO"          property="fecIntro"         javaType="Date" />
+        <result column="IND_EJECUTADO"      property="indEjecutado"     javaType="Integer" />
+        <result column="TXT_ENVIO"          property="txtEnvio"         javaType="String" />
+        <result column="TXT_ORDER"          property="txtOrder"         javaType="String" />
+        <result column="TXT_RESPUESTA"      property="txtRespuesta"     javaType="String" />
+        <result column="COD_CLIENTE"        property="codCliente"       javaType="Long" />
+    </resultMap>
+    
+</mapper>
