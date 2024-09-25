@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.almacen.mapper.IVCTOAbonadoCCMapper">
+
+
+    <insert id="save" parameterType="IVCTOAbonadoCCDTO">
+        INSERT INTO CC_IV_CTO_ABONADO (
+                  COD_CTO 
+  				  ,NUM_PUERTO   
+				  ,COD_ABONADO  
+				  ,IND_ESTADO
+				  ,FEC_INTRO
+				  ,TXT_DESCRIPTION )
+        VALUES (#{cto.id},
+                #{puerto},
+                #{abonado.id,javaType=long,jdbcType=NUMERIC},
+                #{estado},
+                #{fecIntro, javaType=Date, jdbcType=TIMESTAMP},
+                #{description,javaType=String, jdbcType=VARCHAR}
+                )
+    </insert>
+
+    <update id="update" parameterType="IVCTOAbonadoCCDTO">
+        UPDATE CC_IV_CTO_ABONADO
+        <set>
+				  COD_ABONADO = #{abonado.id,javaType=long,jdbcType=NUMERIC}
+				  ,IND_ESTADO = #{estado}
+				  ,FEC_INTRO = #{fecIntro, javaType=Date, jdbcType=TIMESTAMP}
+				  ,TXT_DESCRIPTION = #{description,javaType=String, jdbcType=VARCHAR}
+        </set>
+        WHERE COD_CTO = #{cto.id} AND NUM_PUERTO = #{puerto} 
+    </update>
+    
+    <delete id="delete" parameterType="IVCTOAbonadoCCDTO">
+        DELETE FROM CC_IV_CTO_ABONADO
+        WHERE COD_CTO = #{cto.id}
+    </delete>
+
+	<select id="getById" parameterType="IVCTOAbonadoCCDTO" resultMap="basicMap" useCache="false">
+	 	SELECT
+            COD_CTO 
+  				  ,NUM_PUERTO   
+				  ,COD_ABONADO  
+				  ,IND_ESTADO
+				  ,FEC_INTRO 
+				  ,TXT_DESCRIPTION
+        FROM CC_IV_CTO_ABONADO
+        WHERE 
+               COD_CTO = #{cto.id}
+	            AND NUM_PUERTO = #{puerto}
+	</select>
+	
+    <select id="find" parameterType="IVCTOAbonadoCCDTO" resultMap="basicMap">
+        SELECT
+            COD_CTO 
+  				  ,NUM_PUERTO   
+				  ,COD_ABONADO  
+				  ,IND_ESTADO
+				  ,FEC_INTRO 
+				  ,TXT_DESCRIPTION
+        FROM CC_IV_CTO_ABONADO
+        <where>
+            <if test="cto != null and cto.id != null">
+               COD_CTO = #{cto.id}
+            </if>
+            <if test="puerto != null">
+	            AND NUM_PUERTO = #{puerto}
+            </if>
+            <if test="abonado != null and abonado.id != null">
+	            AND COD_ABONADO = #{abonado.id}
+            </if>
+        </where>
+        ORDER BY COD_CTO
+    </select>
+    
+    
+    <!-- Result Maps -->
+    <resultMap type="IVCTOAbonadoCCDTO" id="basicMap">
+        <id column="COD_CTO" />
+        <id column="NUM_PUERTO" />
+        
+        <result column="NUM_PUERTO" 		property="puerto" 		javaType="Integer" />
+        <result column="IND_ESTADO" 		property="estado" 		javaType="Integer" />
+        <result column="FEC_INTRO" 			property="fecIntro" 	javaType="Date" />
+        <result column="TXT_DESCRIPTION" 	property="description" 	javaType="String" />
+        
+        <association property="cto" javaType="IVCTOCCDTO">
+	        <result column="COD_CTO" 			property="id" 			javaType="long" />
+        </association>
+        
+        <association property="abonado" javaType="AbonadosCCDTO">
+	        <result column="COD_ABONADO" 			property="id" 			javaType="long" />
+        </association>
+    </resultMap>
+</mapper>
