@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.ClienteDescuentoTotalBIMapper">
+
+    <insert  id="save" parameterType="ClienteDescuentoTotalBIDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select BI_SEQ_CLIENTE_DESCUENTOS.nextval as id from dual
+        </selectKey>
+        INSERT INTO BI_CLIENTES_DESCUENTOS_TOTAL (
+             ID
+            ,COD_CLIENTE
+            ,COD_CONCEPTO
+            ,TXT_CONCEPTO
+            ,IND_TIPO
+            ,NUM_CANTIDAD
+            ,FEC_DESDE
+            ,FEC_HASTA
+            ,COD_ABONADO
+            ,INCLUIR_TRAFICO)
+        VALUES (
+          #{id},
+          #{codCliente,                     javaType=long,   jdbcType=NUMERIC},
+          #{codConcepto,                    javaType=long,   jdbcType=NUMERIC},
+          #{txtConcepto,                    javaType=String, jdbcType=VARCHAR},
+          #{indTipo,                        javaType=int,    jdbcType=NUMERIC},
+          #{numCantidad,                    javaType=double, jdbcType=NUMERIC},
+          #{fecDesde,                       javaType=Date,   jdbcType=TIMESTAMP},
+          #{fecHasta,                       javaType=Date,   jdbcType=TIMESTAMP},
+          #{codAbonado,                     javaType=long,   jdbcType=NUMERIC},
+          #{incluirTrafico,                 javaType=int,    jdbcType=NUMERIC}
+          )
+    </insert>
+
+    <update id="update"  parameterType="ClienteDescuentoTotalBIDTO">
+        UPDATE BI_CLIENTES_DESCUENTOS_TOTAL SET
+            COD_CLIENTE     =             #{codCliente,                     javaType=long,   jdbcType=NUMERIC},
+            COD_CONCEPTO    =             #{codConcepto,                    javaType=long,   jdbcType=NUMERIC},
+            TXT_CONCEPTO    =             #{txtConcepto,                    javaType=String, jdbcType=VARCHAR},
+            IND_TIPO        =             #{indTipo,                        javaType=int,    jdbcType=NUMERIC},
+            NUM_CANTIDAD    =             #{numCantidad,                    javaType=double, jdbcType=NUMERIC},
+            FEC_DESDE       =             #{fecDesde,                       javaType=Date,   jdbcType=TIMESTAMP},
+            FEC_HASTA       =             #{fecHasta,                       javaType=Date,   jdbcType=TIMESTAMP},
+            COD_ABONADO     =             #{codAbonado,                     javaType=long,   jdbcType=NUMERIC},
+            INCLUIR_TRAFICO =             #{incluirTrafico,                 javaType=int,    jdbcType=NUMERIC}
+        WHERE ID = #{id} 
+    </update>
+    
+    <delete id="delete" parameterType="ClienteDescuentoTotalBIDTO">
+        DELETE FROM BI_CLIENTES_DESCUENTOS_TOTAL
+        WHERE ID = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="ClienteDescuentoTotalBIDTO" resultMap="basicMapper">
+        SELECT 
+             D.ID
+            ,D.COD_CLIENTE
+            ,D.COD_CONCEPTO
+            ,D.TXT_CONCEPTO
+            ,C.TXT_CONCEPTO AS ORIG_TXT_CONCEPTO
+            ,D.IND_TIPO
+            ,D.NUM_CANTIDAD
+            ,D.FEC_DESDE
+            ,D.FEC_HASTA
+            ,D.COD_ABONADO
+            ,D.INCLUIR_TRAFICO
+        FROM BI_CLIENTES_DESCUENTOS_TOTAL D 
+            INNER JOIN BI_CONCEPTOS C ON (C.cod_Concepto = d.cod_concepto)
+         WHERE 
+            ID = #{id}
+    </select>
+
+
+    <select id="getAll" resultMap="basicMapper">
+        SELECT
+            D.ID
+            ,D.COD_CLIENTE
+            ,D.COD_CONCEPTO
+            ,D.TXT_CONCEPTO
+            ,C.TXT_CONCEPTO AS ORIG_TXT_CONCEPTO
+            ,D.IND_TIPO
+            ,D.NUM_CANTIDAD
+            ,D.FEC_DESDE
+            ,D.FEC_HASTA
+            ,D.COD_ABONADO
+            ,D.INCLUIR_TRAFICO
+        FROM BI_CLIENTES_DESCUENTOS_TOTAL D 
+            INNER JOIN BI_CONCEPTOS C ON (C.cod_Concepto = d.cod_concepto)
+        ORDER BY COD_CLIENTE, FEC_DESDE
+    </select>
+
+    <select id="find" parameterType="ClienteDescuentoTotalBIDTO" resultMap="basicMapper">
+        SELECT
+            D.ID
+            ,D.COD_CLIENTE
+            ,D.COD_CONCEPTO
+            ,D.TXT_CONCEPTO
+            ,C.TXT_CONCEPTO AS ORIG_TXT_CONCEPTO
+            ,D.IND_TIPO
+            ,D.NUM_CANTIDAD
+            ,D.FEC_DESDE
+            ,D.FEC_HASTA
+            ,D.COD_ABONADO
+            ,D.INCLUIR_TRAFICO
+        FROM BI_CLIENTES_DESCUENTOS_TOTAL D 
+            INNER JOIN BI_CONCEPTOS C ON (C.cod_Concepto = d.cod_concepto)
+        <where>
+            <if test="codCliente != null">
+                COD_CLIENTE = #{codCliente}
+            </if>
+            <if test="codAbonado != null">
+                AND COD_ABONADO = #{codAbonado}
+            </if>
+            <if test="codAbonado == null">
+            	AND COD_ABONADO IS NULL
+            </if>
+        </where>
+        ORDER BY COD_CLIENTE, FEC_DESDE
+    </select>
+    
+    <resultMap type="ClienteDescuentoTotalBIDTO" id="basicMapper">
+        <id column="ID" property="id" javaType="long"/>
+        <result column="ID"                     property="id"                   javaType="Long" />
+        <result column="COD_CLIENTE"            property="codCliente"           javaType="Long" />
+        <result column="COD_CONCEPTO"           property="codConcepto"          javaType="Long" />
+        <result column="TXT_CONCEPTO"           property="txtConcepto"          javaType="String" />
+        <result column="ORIG_TXT_CONCEPTO"      property="txtConceptoOrig"      javaType="String" />
+        <result column="IND_TIPO"               property="indTipo"              javaType="Integer" />
+        <result column="NUM_CANTIDAD"           property="numCantidad"          javaType="Double" />
+        <result column="FEC_DESDE"              property="fecDesde"             javaType="Date" />
+        <result column="FEC_HASTA"              property="fecHasta"             javaType="Date" />
+        <result column="COD_ABONADO"            property="codAbonado"           javaType="Long" />
+        <result column="INCLUIR_TRAFICO"        property="incluirTrafico"       javaType="Integer" />
+    </resultMap>
+    
+</mapper>
