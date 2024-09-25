@@ -1,0 +1,198 @@
+package es.gossan.kernel.system.communication.mail.business;
+
+import java.net.ConnectException;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
+import org.apache.commons.lang3.StringUtils;
+import org.apache.velocity.app.VelocityEngine;
+import org.apache.velocity.spring.VelocityEngineUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.mail.MailException;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.mail.javamail.MimeMessagePreparator;
+
+import es.gossan.common.dto.mail.AttachementDTO;
+import es.gossan.common.dto.mail.InLineDTO;
+import es.gossan.common.dto.mail.MailDTO;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
+import es.gossan.kernel.system.communication.mail.exception.MailGosException;
+import jakarta.mail.internet.MimeMessage;
+import jakarta.mail.util.ByteArrayDataSource;
+
+public class MailSender implements IMailSender {
+
+    private static final Logger logger = LoggerFactory.getLogger(MailSender.class);
+
+    private JavaMailSender javaMailSender;
+    private VelocityEngine velocityEngineResources;
+    private VelocityEngine velocityEngineDisk;
+    private String pathResourcesTemplate;
+
+    private static final Executor executor = Executors.newSingleThreadExecutor();
+
+    public MailSender(JavaMailSender javaMailSender, VelocityEngine velocityEngineResources, VelocityEngine velocityEngineDisk,
+            String pathResourcesTemplate) {
+        this.javaMailSender = javaMailSender;
+        this.velocityEngineResources = velocityEngineResources;
+        this.velocityEngineDisk = velocityEngineDisk;
+        this.pathResourcesTemplate = pathResourcesTemplate;
+    }
+
+    @Override
+    public void sendMail(MailDTO dto) throws MailGosException {
+
+        validate(dto);
+
+        try {
+            submit(dto, configMimeMessagePreparator(dto));
+        } catch (Exception ex) {
+            throw new MailGosException(ex.getMessage(), ex);
+        }
+    }
+
+    @Override
+    public void sendMailAsync(MailDTO dto) throws MailGosException {
+        validate(dto);
+
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    submit(dto, configMimeMessagePreparator(dto));
+                } catch (Exception ex) {
+                    logger.error(ex.getMessage(), ex);
+                }
+            }
+        });
+    }
+
+    private void validate(MailDTO dto) throws MailGosException {
+        if (dto == null)
+            throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0001);
+
+        if (StringUtils.isBlank(dto.getTemplate()))
+            throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "template");
+
+        if ((dto.getMails() == null || dto.getMails().isEmpty()) //
+                && (dto.getCcmails() == null || dto.getCcmails().isEmpty()) //
+                && (dto.getBccmails() == null || dto.getBccmails().isEmpty()))
+            throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "mails");
+
+        if (StringUtils.isBlank(dto.getFrom()) //
+                && StringUtils.isBlank(dto.getReply()))
+            throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "from");
+
+        if (StringUtils.isBlank(dto.getSubject()))
+            throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "subject");
+
+    }
+
+    private MimeMessagePreparator configMimeMessagePreparator(MailDTO dto) {
+        return new MimeMessagePreparator() {
+
+            public void prepare(MimeMessage mimeMessage) throws Exception {
+
+                MimeMessageHelper message = new MimeMessageHelper(mimeMessage, true, StandardCharsets.UTF_8.name());
+
+                message.setSubject(dto.getSubject());
+
+                if (StringUtils.isNotBlank(dto.getReply())) {
+                    if (!StringUtils.isBlank(dto.getReplyName())) {
+                        message.setFrom(dto.getReply(), dto.getReplyName());
+                    } else {
+                        message.setFrom(dto.getReply());
+                    }
+                } else {
+                    if (!StringUtils.isBlank(dto.getFromName())) {
+                        message.setFrom(dto.getFrom(), dto.getFromName());
+                    } else {
+                        message.setFrom(dto.getFrom());
+                    }
+                }
+
+                // Adjuntos
+                if (dto.getAttachements() != null) {
+                    for (AttachementDTO item : dto.getAttachements()) {
+                        if (!StringUtils.isBlank(item.getName()) && item.getData() != null) {
+                            message.addAttachment(item.getName(), new ByteArrayResource(item.getData()));
+                        }
+                    }
+                }
+
+                // Informamos los destinatarios
+                if (dto.getMails() != null && !dto.getMails().isEmpty())
+                    message.setTo(dto.getMails().toArray(new String[dto.getMails().size()]));
+
+                if (dto.getCcmails() != null && !dto.getCcmails().isEmpty())
+                    message.setCc(dto.getCcmails().toArray(new String[dto.getCcmails().size()]));
+
+                if (dto.getBccmails() != null && !dto.getBccmails().isEmpty())
+                    message.setBcc(dto.getBccmails().toArray(new String[dto.getBccmails().size()]));
+
+                // Map that contains model names as keys and model objects as values for velocity
+                Map<String, Object> model = new HashMap<>();
+
+                if (dto.getParamsTemplate() != null) {
+                    for (Entry<String, ?> entryValue : dto.getParamsTemplate().entrySet()) {
+                        model.put(entryValue.getKey(), entryValue.getValue());
+                    }
+                }
+
+                // Determinamos que VelocityEngine tenemos utilizar, Dick o Resources
+                VelocityEngine velocityEngine;
+
+                if (dto.getTemplate().contains(pathResourcesTemplate)) {
+                    velocityEngine = velocityEngineResources;
+                } else {
+                    velocityEngine = velocityEngineDisk;
+                }
+
+                // Generar el correo a partir de la plantilla.
+                message.setText(VelocityEngineUtils.mergeTemplateIntoString(velocityEngine, dto.getTemplate(), StandardCharsets.UTF_8.name(), model),
+                        true);
+
+                if (dto.getInline() != null) {
+                    for (InLineDTO inLineLoop : dto.getInline()) {
+                        message.addInline(inLineLoop.getId(), new ByteArrayDataSource(inLineLoop.getData(), inLineLoop.getType()));
+                    }
+                }
+            }
+        };
+    }
+
+    private void submit(MailDTO dto, MimeMessagePreparator mimeMessagePreparator) {
+        logger.debug("Enviando mail...");
+
+        try {
+            javaMailSender.send(mimeMessagePreparator);
+
+            if (dto.getMails() != null && !dto.getMails().isEmpty())
+                logger.debug("Mail enviado: {}", dto.getMails());
+
+            if (dto.getCcmails() != null && !dto.getCcmails().isEmpty())
+                logger.debug("Mail CC enviado: {}", dto.getCcmails());
+
+            if (dto.getBccmails() != null && !dto.getBccmails().isEmpty())
+                logger.debug("Mail BCC enviado: {}", dto.getBccmails());
+        } catch (MailException me) {
+            if (me.getRootCause() instanceof ConnectException) {
+                logger.info("Reintento de envío...");
+
+                javaMailSender.send(mimeMessagePreparator);
+
+                logger.debug("Mail enviado: {}", dto.getMails());
+            } else {
+                throw me;
+            }
+        }
+    }
+}

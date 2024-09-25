@@ -1,0 +1,13 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head>
+    <body style="font-family: Verdana,Arial,sans-serif; font-size: 12px; text-align:justify;">
+        <h3>GOSBILLING INFO</h3>
+        <p>El proceso ${nombre_proceso} ha finalizado.</p>
+        <b>Detalle del proceso: </b> <br />
+        <p>${detalle_proceso}</p>
+        
+        <p>Un Saludo.</p>
+    </body>
+</html>

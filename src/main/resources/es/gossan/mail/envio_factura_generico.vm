@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html> 
+    <head> 
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <title> ${empresa} (${mesanio}) </title> 
+        <style type="text/css"> html{}*{border:none;list-style:none;margin:0;padding:0;}body{background:#fff;font:62.5% Arial, Helvetica, sans-serif;letter-spacing:-.02em;}a{text-decoration:none;outline:none;}a:hover{text-decoration:underline;outline:none;}#headercontainer,#footercontainer,#container{width:99%;clear:both;float:left;}#container{background:#FFF;width:99%;}#contentcontainer{width:95%;height:auto;margin:0 auto; clear:both;}#headercontainer{background:#e81d13;padding:10px;}#footercontainer{background:#e81d13;}#footercontainer p{color:#fff;font-size:99%;margin:10px;}h1{font-size:3em;line-height:110%;margin-bottom:1em;color:#9ed9d1;}h2{font-size:2em;line-height:110%;margin-bottom:.1em;color:#e81d13;}h3{font-size:1.6em;line-height:110%;margin-bottom:.1em;color:#e81d13;}h4{font-size:1.4em;line-height:110%;margin-bottom:.1em;color:#707070;}p,ul{font-size:1.5em;line-height:130%;margin-bottom:1.5em;color:#707070;}li{list-style:disc;margin-left:1.5em;}#header{margin:0 auto;}table td{padding:5px;} </style> 
+    </head> 
+    <body> 
+        <div id="headercontainer"> 
+            <div id="header"> 
+                <center> 
+                </center> 
+            </div> 
+        </div> 
+        <div id="contentcontainer"> 
+            <table width="99%" border="0" cellspacing="0" cellpadding="0"> 
+                <tr> 
+                    <td valign="top"> 
+                        <h2> Estimado Cliente </h2> 
+                        <p class="intro"> 
+                                En primer lugar queremos darle las gracias por la confianza que usted ha depositado en nosotros y aprovechamos la ocasión para enviarle un cordial saludo. 
+                        </p> 
+                        <p> 
+                                A continuación le remitimos la factura de <strong>(${mesanio})</strong>, la cual se adjunta con este correo en formato PDF. 
+                        </p> 
+                        <p> 
+                                Para poder visualizar correctamente la factura, necesitará tener instalado en su ordenador un visor de archivos PDF, le recomendamos "Adobe Reader", que es completamente gratuito y es ofrecido en el idioma Español. 
+                        </p> 
+                        <p> 
+                                Puede descargar este programa pulsando en el siguiente botón:<br /> <a href="http://get.adobe.com/es/reader/"> <img src="${adobe_logo}" alt="Descargar Adobe Reader" /> </a> 
+                        </p> 
+                        <p> 
+                                Si usted desea hacernos cualquier consulta, por favor, no responda a este email, ya que este es un proceso automatizado, podrá encontrar los datos para contactar con nosotros al final de este correo. 
+                        </p> 
+                        <p> 
+                                Gracias nuevamente por su confianza.<br /> Equipo de administración de ${empresa}. 
+                        </p> 
+                    </td> 
+                   
+                </tr> 
+                <tr> 
+                </tr> 
+            </table> 
+        </div> 
+        <div id="footercontainer"> 
+            <p> 
+                Este correo electrónico es <strong>CONFIDENCIAL</strong>, siendo para el uso exclusivo del destinatario. 
+            </p> 
+            <p> 
+                Si usted recibe este mensaje y no es el destinatario señalado, o ha recibido esta comunicación por error, le informamos que está totalmente prohibida cualquier divulgación, distribución o reproducción de esta comunicación, y le rogamos que nos lo notifique, nos devuelva el mensaje original a la dirección arriba mencionada y borre el mensaje. Gracias. 
+            </p> 
+            <p> 
+                Antes de imprimir este mensaje, asegúrese de que es estrictamente necesario. Proteger el medio ambiente está también en su mano. 
+            </p> 
+        </div> 
+    </body> 
+</html>

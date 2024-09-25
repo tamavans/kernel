@@ -1,0 +1,60 @@
+<!doctype html>
+	<html
+		lang="es"
+		xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+		xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>Gossan</title>
+		<meta charset="utf-8">
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	</head>
+	<body>
+		<section>
+			<div>
+				<div>
+					<div>
+						#foreach( $item in $listLogItem )
+							<div>
+								<label>${item.label}</label>
+								<span>${item.value}</span>
+							</div>
+						#end
+					</div>
+					<br>
+					<br>
+					<div>
+						<table>
+							<thead>
+								<tr>
+									<th>Destino</th>
+									<th>Fecha y hora</th>
+									<th>Resultado</th>
+								</tr>
+							</thead>
+							<tbody>
+								#foreach( $item in $listLogItemSend )
+									<tr>
+										<td>${item.destiny}</td>
+										<td>${item.date}</td>
+										<td>${item.result}</td>
+									</tr>
+								#end
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</section>
+		<br>
+		<br>
+		<footer>
+			<div>
+				<div>
+					<p>Copyright © Gossan. Todos los derechos reservados.</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

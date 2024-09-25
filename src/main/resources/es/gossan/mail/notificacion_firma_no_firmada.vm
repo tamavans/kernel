@@ -1,0 +1,13 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head>
+    <body style="font-family: Verdana,Arial,sans-serif; font-size: 12px; text-align:justify;">
+        <p>Código cliente: ${codCliente}</p>
+        <p>Cliente: ${cliente}</p>
+        <p>Email: ${email}</p>
+        <p>Teléfono 1: ${telefono1}</p>
+        <p>Teléfono 2: ${telefono2}</p>
+	    <p>URL: <a href="${urlCliente}">${urlCliente}</a></p>
+    </body>
+</html>

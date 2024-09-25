@@ -1,0 +1,21 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </head>
+    <body style="font-family: Verdana,Arial,sans-serif; font-size: 12px; text-align:justify;">
+        <h3>Error de GosBilling</h3>
+        <fieldset>
+            <legend>Información General</legend>
+            Version: ${appversion}
+            Fecha: ${date}<br/>
+            Excepcion: ${msg} <br />
+            Perfil de Datos: ${perfil} <br/>
+            Cliente: ${cliente}
+        </fieldset>
+        <br />
+        <fieldset>
+            <legend>Detalle del error</legend>
+            <p> ${error} </p>
+        </fieldset>
+    </body>
+</html>

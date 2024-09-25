@@ -7,6 +7,7 @@ import java.util.Date;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.hc.core5.http.ClassicHttpResponse;
+import org.apache.hc.core5.http.HttpEntity;
 import org.apache.hc.core5.http.Method;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,6 +16,7 @@ import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.TipoDocumentoEnum;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
+import es.gossan.common.enumerados.facturas.impresion.OrigenPeticionEnum;
 import es.gossan.common.utils.security.GosPermisosEnum;
 import es.gossan.helpers.http.GosConnectionException;
 import es.gossan.helpers.http.GosRuleConnectionException;
@@ -49,7 +51,7 @@ public class GosResourcesConn {
             Long numFactInterno, boolean esFacturacion, boolean esSimulacion) throws BusinessException {
         try {
             if (url == null) {
-                logger.error("Falta parametro " + FinalParamGSEnum.SERVICIOS_EXTERNOS.getKey());
+                logger.error("Falta parametro {}", FinalParamGSEnum.SERVICIOS_EXTERNOS.getKey());
                 return false;
             }
 
@@ -150,6 +152,26 @@ public class GosResourcesConn {
         ClassicHttpResponse response = HTTPUtils.client.send(Method.GET, null, url + "&updatec=true", null, null);
 
         HTTPUtils.client.validateResponse(response);
+    }
+
+    public byte[] printBill(OrigenPeticionEnum origenPeticion, long codFactura) {
+        try {
+            String params = "";
+
+            params += "&origenPeticion=" + origenPeticion.getValor();
+
+            params += "&GetBill=" + codFactura;
+
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.GET, null, url + params, null, null);
+
+            HTTPUtils.client.validateResponse(response);
+
+            HttpEntity entity = response.getEntity();
+
+            return entity != null ? entity.getContent().readAllBytes() : null;
+        } catch (Exception e) {
+            return new byte[0];
+        }
     }
 
     public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {

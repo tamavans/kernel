@@ -46,4 +46,14 @@ public interface IContextApp {
      * @return Devuelve {@code true} si el perfil de conexión esta activo, en caso contrario {@code false}.
      */
     boolean isActiveConnectionProfile(ConnectionProfileEnum connectionProfile);
+
+    /**
+     * Método para almacenar información en el contexto de la aplicación
+     */
+    void setAttribute(String key, Object value);
+
+    /**
+     * Método para obtener información del contexto de la aplicación
+     */
+    Object getAttribute(String key);
 }
