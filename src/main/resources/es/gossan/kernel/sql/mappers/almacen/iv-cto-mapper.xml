@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.almacen.mapper.IVCTOCCMapper">
+
+
+    <insert id="save" parameterType="IVCTOCCDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_SEQ_IV_CTO.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_IV_CTO (
+                COD_CTO 
+  				,TXT_REFERENCIA  
+  				,COD_MODELO 
+  				,COD_DIRECCION 
+  				,COD_TIPO_INSTALACION  
+  				,TXT_FIBRA 
+  				,TXT_OBSERVACIONES  )
+        VALUES (#{id},
+                #{txtReferencia},
+                #{modelo.id},
+                #{direccion.id},
+                #{tipoInstalacion.id},
+                #{txtFibra},
+                #{txtObservaciones,javaType=String,jdbcType=VARCHAR}
+                )
+    </insert>
+
+    <update id="update" parameterType="IVCTOCCDTO">
+        UPDATE CC_IV_CTO
+        <set>
+  				TXT_REFERENCIA =  #{txtReferencia}
+  				,COD_MODELO  = #{modelo.id} 
+  				,COD_DIRECCION  = #{direccion.id} 
+  				,COD_TIPO_INSTALACION = #{tipoInstalacion.id}  
+  				,TXT_FIBRA =  #{txtFibra}
+  				,TXT_OBSERVACIONES = #{txtObservaciones,javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_CTO = #{id}
+    </update>
+
+    <delete id="delete" parameterType="IVCTOCCDTO">
+        DELETE FROM CC_IV_CTO
+        WHERE COD_CTO = #{id}
+    </delete>
+
+    <select id="getById" parameterType="IVCTOCCDTO"  resultMap="basicMap">
+        SELECT
+            cto.COD_CTO 
+  				,cto.TXT_REFERENCIA  
+  				,cto.COD_MODELO 
+  				,cto.COD_DIRECCION 
+  				,cto.COD_TIPO_INSTALACION  
+  				,cto.TXT_FIBRA 
+  				,cto.TXT_OBSERVACIONES
+                ,m.txt_modelo
+                ,T.TXT_NOMBRE
+                ,d.COD_TIPO_DIRECCION
+                ,d.COD_TIPO_CALLE
+                ,d.TXT_SOLO_CALLE
+                ,d.COD_LOCALIDAD
+                ,d.COD_PROVINCIA
+                ,d.COD_PAIS
+                ,d.COD_POSTAL
+                ,d.TXT_OBSERVACIONES as "TXT_OBSERVACIONES_DIR"
+                ,d.COD_EMPRESA
+                ,d.COD_UNIDAD
+                ,d.COD_NODO
+                ,d.TXT_ESCALERA
+                ,d.TXT_PLANTA
+                ,d.TXT_PUERTA
+                ,d.TXT_NUMERO
+                ,d.TXT_BLOQUE
+                ,d.TXT_LETRA
+                ,d.COD_CALLEJERO
+                ,d.TXT_COORDENADAS_X
+                ,d.TXT_COORDENADAS_Y
+                ,tdir.TXT_TIPO_DIRECCION
+                ,tcall.TXT_TIPO_CALLE
+                ,pais.TXT_PAIS
+                ,prov.TXT_PROVINCIA
+                ,loc.TXT_LOCALIDAD
+        FROM CC_IV_CTO cto inner join CC_IV_CTO_MODELO m ON (cto.cod_modelo = m.cod_modelo)
+                inner join CC_IV_CTO_TIPO_INSTALACION t on (t.cod_tipo = CTO.COD_TIPO_INSTALACION)
+                inner join CC_DIRECCION d on (d.cod_direccion = cto.cod_direccion)
+                INNER JOIN CC_TIPO_DIRECCION tdir ON (d.cod_tipo_direccion = tdir.cod_tipo_direccion)
+                INNER JOIN CC_TIPO_CALLE tcall  ON (d.cod_tipo_calle = tcall.cod_tipo_calle)
+                INNER JOIN GE_PAIS pais  ON (d.cod_pais = pais.cod_pais)
+                INNER JOIN GE_PROVINCIA prov  ON (d.cod_provincia = prov.cod_provincia)
+                INNER JOIN GE_LOCALIDAD loc  ON (d.cod_localidad = loc.cod_localidad)
+        WHERE COD_CTO = #{id}
+    </select>
+
+
+    <select id="getAll" resultMap="basicMap">
+        SELECT
+            cto.COD_CTO 
+  				,cto.TXT_REFERENCIA  
+  				,cto.COD_MODELO 
+  				,cto.COD_DIRECCION 
+  				,cto.COD_TIPO_INSTALACION  
+  				,cto.TXT_FIBRA 
+  				,cto.TXT_OBSERVACIONES
+                ,m.txt_modelo
+                ,T.TXT_NOMBRE
+                ,d.COD_TIPO_DIRECCION
+                ,d.COD_TIPO_CALLE
+                ,d.TXT_SOLO_CALLE
+                ,d.COD_LOCALIDAD
+                ,d.COD_PROVINCIA
+                ,d.COD_PAIS
+                ,d.COD_POSTAL
+                ,d.TXT_OBSERVACIONES as "TXT_OBSERVACIONES_DIR"
+                ,d.COD_EMPRESA
+                ,d.COD_UNIDAD
+                ,d.COD_NODO
+                ,d.TXT_ESCALERA
+                ,d.TXT_PLANTA
+                ,d.TXT_PUERTA
+                ,d.TXT_NUMERO
+                ,d.TXT_BLOQUE
+                ,d.TXT_LETRA
+                ,d.COD_CALLEJERO
+                ,d.TXT_COORDENADAS_X
+                ,d.TXT_COORDENADAS_Y
+                ,tdir.TXT_TIPO_DIRECCION
+                ,tcall.TXT_TIPO_CALLE
+                ,pais.TXT_PAIS
+                ,prov.TXT_PROVINCIA
+                ,loc.TXT_LOCALIDAD
+        FROM CC_IV_CTO cto inner join CC_IV_CTO_MODELO m ON (cto.cod_modelo = m.cod_modelo)
+                inner join CC_IV_CTO_TIPO_INSTALACION t on (t.cod_tipo = CTO.COD_TIPO_INSTALACION)
+                inner join CC_DIRECCION d on (d.cod_direccion = cto.cod_direccion)
+                INNER JOIN CC_TIPO_DIRECCION tdir ON (d.cod_tipo_direccion = tdir.cod_tipo_direccion)
+                INNER JOIN CC_TIPO_CALLE tcall  ON (d.cod_tipo_calle = tcall.cod_tipo_calle)
+                INNER JOIN GE_PAIS pais  ON (d.cod_pais = pais.cod_pais)
+                INNER JOIN GE_PROVINCIA prov  ON (d.cod_provincia = prov.cod_provincia)
+                INNER JOIN GE_LOCALIDAD loc  ON (d.cod_localidad = loc.cod_localidad)
+        ORDER BY COD_CTO
+    </select>
+
+    <select id="find" parameterType="IVCTOCCDTO" resultMap="basicMap">
+        SELECT
+            cto.COD_CTO 
+  				,cto.TXT_REFERENCIA  
+  				,cto.COD_MODELO 
+  				,cto.COD_DIRECCION 
+  				,cto.COD_TIPO_INSTALACION  
+  				,cto.TXT_FIBRA 
+  				,cto.TXT_OBSERVACIONES
+                ,m.txt_modelo
+                ,T.TXT_NOMBRE
+                ,d.COD_TIPO_DIRECCION
+                ,d.COD_TIPO_CALLE
+                ,d.TXT_SOLO_CALLE
+                ,d.COD_LOCALIDAD
+                ,d.COD_PROVINCIA
+                ,d.COD_PAIS
+                ,d.COD_POSTAL
+                ,d.TXT_OBSERVACIONES as "TXT_OBSERVACIONES_DIR"
+                ,d.COD_EMPRESA
+                ,d.COD_UNIDAD
+                ,d.COD_NODO
+                ,d.TXT_ESCALERA
+                ,d.TXT_PLANTA
+                ,d.TXT_PUERTA
+                ,d.TXT_NUMERO
+                ,d.TXT_BLOQUE
+                ,d.TXT_LETRA
+                ,d.COD_CALLEJERO
+                ,d.TXT_COORDENADAS_X
+                ,d.TXT_COORDENADAS_Y
+                ,tdir.TXT_TIPO_DIRECCION
+                ,tcall.TXT_TIPO_CALLE
+                ,pais.TXT_PAIS
+                ,prov.TXT_PROVINCIA
+                ,loc.TXT_LOCALIDAD
+        FROM CC_IV_CTO cto inner join CC_IV_CTO_MODELO m ON (cto.cod_modelo = m.cod_modelo)
+                inner join CC_IV_CTO_TIPO_INSTALACION t on (t.cod_tipo = CTO.COD_TIPO_INSTALACION)
+                inner join CC_DIRECCION d on (d.cod_direccion = cto.cod_direccion)
+                INNER JOIN CC_TIPO_DIRECCION tdir ON (d.cod_tipo_direccion = tdir.cod_tipo_direccion)
+                INNER JOIN CC_TIPO_CALLE tcall  ON (d.cod_tipo_calle = tcall.cod_tipo_calle)
+                INNER JOIN GE_PAIS pais  ON (d.cod_pais = pais.cod_pais)
+                INNER JOIN GE_PROVINCIA prov  ON (d.cod_provincia = prov.cod_provincia)
+                INNER JOIN GE_LOCALIDAD loc  ON (d.cod_localidad = loc.cod_localidad)
+        <where>
+            <if test="txtReferencia != null">
+               TXT_REFERENCIA like #{txtReferencia}
+            </if>
+            <if test="modelo != null and modelo.id != null">
+	            AND CTO.COD_MODELO = #{modelo.id}
+            </if>
+            <if test="direccion != null and direccion.localidad != null and direccion.localidad.id != null">
+	            AND LOC.COD_LOCALIDAD = #{direccion.localidad.id}
+            </if>
+            <if test="direccion != null and direccion.txtCalle != null">
+	            AND D.TXT_SOLO_CALLE like #{direccion.txtCalle}
+            </if>
+        </where>
+        ORDER BY COD_CTO
+    </select>
+
+    <select id="consultaReferencia" parameterType="IVCTOCCDTO" resultType="Integer">
+        SELECT count (1)
+        FROM CC_IV_CTO cto 
+        <where>
+               TXT_REFERENCIA like #{txtReferencia}
+            <if test="id != null">
+	            <![CDATA[
+		            AND CTO.COD_CTO <> #{id}
+	            ]]>
+            </if>        
+        </where>
+    </select>
+    
+    <select id="enUso" parameterType="IVCTOCCDTO" resultType="Integer">
+        select count(1) from CC_IV_CTO_ABONADO 
+        where cod_abonado is not null
+        	    AND COD_CTO = #{id}
+    </select>
+    
+    <select id="equiposDisponibles" resultType="Integer">
+        SELECT count (1)
+        FROM CC_IV_CTO
+        <![CDATA[
+        where rownum<10
+        ]]>
+    </select>
+    
+    <select id="findAvailable" parameterType="IVCTOCCDTO" resultMap="basicMap">
+        SELECT 
+            cto.COD_CTO 
+  				,cto.TXT_REFERENCIA 
+        FROM CC_IV_CTO cto 
+        <where>
+               TXT_REFERENCIA like #{txtReferencia}
+               AND (select count(1) from cc_iv_cto_abonado b where b.cod_abonado is null and b.cod_cto = cto.cod_cto) > 0 
+        </where>
+        ORDER BY cto.TXT_REFERENCIA
+    </select>
+    
+    
+  
+    <!-- Result Maps -->
+    <resultMap type="IVCTOCCDTO" id="basicMap">
+        <id property="id" column="COD_CTO" />
+        <result column="COD_CTO" 				property="id" 				javaType="long" />
+        <result column="TXT_REFERENCIA" 			property="txtReferencia" 	javaType="String" />
+        <result column="TXT_FIBRA" 				property="txtFibra" 		javaType="String" />
+        <result column="TXT_OBSERVACIONES" 		property="txtObservaciones" javaType="String" />
+        
+        <association property="direccion" javaType="DireccionCCDTO" resultMap="direccionMap" />
+
+        <association property="modelo" javaType="IVCTOModeloCCDTO">
+            <result column="COD_MODELO" property="id" 		javaType="long" />
+            <result column="txt_modelo" property="name" 	javaType="String" />
+        </association>
+
+        <association property="tipoInstalacion" javaType="IVCTOTipoInstalacionCCDTO">
+            <result column="COD_TIPO_INSTALACION" 	property="id" 	javaType="long" />
+            <result column="TXT_NOMBRE" 			property="name" javaType="String" />
+        </association>
+    </resultMap>
+
+
+    <!-- copiado de direcciones mapper -->
+    <resultMap type="DireccionCCDTO" id="direccionMap">
+        <id column="COD_DIRECCION" property="id" javaType="long" />
+        <result column="COD_DIRECCION" property="id" javaType="long" />
+
+        <result column="TXT_SOLO_CALLE" property="txtCalle" javaType="String" />
+        <result column="COD_POSTAL" property="codPostal" javaType="String" />
+        <result column="TXT_OBSERVACIONES_DIR" property="txtObservaciones" javaType="String" />
+        <result column="TXT_ESCALERA" property="txtEscalera" javaType="String" />
+        <result column="TXT_PLANTA" property="txtPlanta" javaType="String" />
+        <result column="TXT_PUERTA" property="txtPuerta" javaType="String" />
+        <result column="TXT_NUMERO" property="txtNumero" javaType="String" />
+        <result column="TXT_LETRA" property="txtLetra" javaType="String" />
+        <result column="TXT_BLOQUE" property="txtBloque" javaType="String" />
+        <result column="TXT_COORDENADAS_X" property="txtCoordenadasX" javaType="String" />
+        <result column="TXT_COORDENADAS_Y" property="txtCoordenadasY" javaType="String" />
+
+        <association property="tipoDireccion" javaType="TipoDireccionCCDTO">
+            <id property="id" column="COD_TIPO_DIRECCION" />
+            <result column="COD_TIPO_DIRECCION" property="id" javaType="long" />
+            <result column="TXT_TIPO_DIRECCION" property="name" javaType="String" />
+        </association>
+
+        <association property="tipoCalle" javaType="TipoCalleCCDTO">
+            <id property="id" column="COD_TIPO_CALLE" />
+            <result column="COD_TIPO_CALLE" property="id" javaType="long" />
+            <result column="TXT_TIPO_CALLE" property="name" javaType="String" />
+        </association>
+
+        <association property="localidad" javaType="LocalidadGEDTO">
+            <id property="id" column="COD_LOCALIDAD" />
+            <result column="COD_LOCALIDAD" property="id" javaType="long" />
+            <result column="TXT_LOCALIDAD" property="name" javaType="String" />
+
+            <association property="paisGEDTO" javaType="PaisGEDTO">
+                <id property="id" column="COD_PAIS" />
+                <result column="COD_PAIS" property="id" javaType="long" />
+                <result column="TXT_PAIS" property="name" javaType="String" />
+            </association>
+
+            <association property="provinciaGEDTO" javaType="ProvinciaGEDTO">
+                <id property="id" column="COD_PROVINCIA" />
+                <result column="COD_PROVINCIA" property="id" javaType="long" />
+                <result column="TXT_PROVINCIA" property="name" javaType="String" />
+            </association>
+        </association>
+
+        <association property="callejero" javaType="CallejeroCCDTO">
+            <result column="COD_CALLEJERO" property="codCallejero" javaType="String" />
+        </association>
+    </resultMap>
+</mapper>
