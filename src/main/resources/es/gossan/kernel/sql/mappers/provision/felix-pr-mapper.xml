@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.FelixPRMapper">
+
+    <insert id="save" parameterType="FelixPRDTO">        
+        INSERT INTO PR_FELIX (
+			COD_FELIX,
+    		TXT_NOMBRE,
+    		URL,
+    		TOKEN,
+    		COMPARTIDO,
+    		PERFIL,
+    		IND_DEFECTO
+		) 
+        VALUES (
+        	#{id,			javaType=long,		jdbcType=NUMERIC},
+			#{name,			javaType=String,	jdbcType=VARCHAR},
+			#{url,			javaType=String,	jdbcType=VARCHAR},
+			#{token,		javaType=String,	jdbcType=VARCHAR},
+			#{compartido,	javaType=int,		jdbcType=NUMERIC},
+			#{perfil,		javaType=String,	jdbcType=VARCHAR},
+			#{indDefecto,	javaType=int,		jdbcType=NUMERIC}
+		)
+    </insert>
+    
+    <update id="update" parameterType="CodigoPostalGEDTO">
+        UPDATE PR_FELIX
+        <set>
+    		TXT_NOMBRE =	#{name,			javaType=String,	jdbcType=VARCHAR},
+    		URL =			#{url,			javaType=String,	jdbcType=VARCHAR},
+    		TOKEN = 		#{token,		javaType=String,	jdbcType=VARCHAR},
+    		COMPARTIDO =	#{compartido,	javaType=int,		jdbcType=NUMERIC},
+    		PERFIL = 		#{perfil,		javaType=String,	jdbcType=VARCHAR},
+    		IND_DEFECTO =	#{indDefecto,	javaType=int,		jdbcType=NUMERIC}
+        </set>
+        WHERE COD_FELIX = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="FelixPRDTO">
+        DELETE FROM PR_FELIX 
+        WHERE COD_FELIX = #{id}
+    </delete>
+    
+	<select id="getById" parameterType="FelixPRDTO" resultMap="basicMap">
+        SELECT 
+			COD_FELIX,
+    		TXT_NOMBRE,
+    		URL,
+    		TOKEN,
+    		COMPARTIDO,
+    		PERFIL,
+    		IND_DEFECTO
+        FROM PR_FELIX
+        WHERE COD_FELIX = #{id}
+    </select>
+    
+     <select id="getAll" resultType="FelixPRDTO"  resultMap="basicMap">
+        SELECT 
+			COD_FELIX,
+    		TXT_NOMBRE,
+    		URL,
+    		TOKEN,
+    		COMPARTIDO,
+    		PERFIL,
+    		IND_DEFECTO
+        FROM PR_FELIX
+    </select>
+    
+    <select id="find"  parameterType="FelixPRDTO" resultMap="basicMap">
+        SELECT 
+			COD_FELIX,
+    		TXT_NOMBRE,
+    		URL,
+    		TOKEN,
+    		COMPARTIDO,
+    		PERFIL,
+    		IND_DEFECTO
+         FROM PR_FELIX
+        <where>
+            <if test="name != null">
+                UPPER(TXT_NOMBRE) like UPPER(#{name})
+            </if>
+            <if test="direccion != null and direccion.codPostal != null and direccion.localidad != null and direccion.localidad.id != null">
+                AND COD_FELIX IN (SELECT COD_FELIX FROM GE_CODIGO_POSTAL  WHERE COD_POSTAL = #{direccion.codPostal} 
+                        AND COD_LOCALIDAD = #{direccion.localidad.id})
+            </if>
+            <if test="indDefecto != null">
+                AND IND_DEFECTO = #{indDefecto}
+            </if>
+        </where>
+        ORDER BY TXT_NOMBRE
+    </select>
+    
+    <resultMap type="FelixPRDTO" id="basicMap">
+        <id column="COD_FELIX"	property="id" />
+                                                                                
+        <result column="COD_FELIX"		property="id"			javaType="Long" />
+        <result column="TXT_NOMBRE"		property="name"			javaType="String" />
+        <result column="URL"			property="url"			javaType="String" />
+        <result column="TOKEN"			property="token"		javaType="String" />
+        <result column="COMPARTIDO"		property="compartido"	javaType="Integer" />
+        <result column="PERFIL"			property="perfil"		javaType="String" />
+        <result column="IND_DEFECTO"	property="indDefecto"	javaType="Integer" />                                                 
+    </resultMap>
+</mapper>
