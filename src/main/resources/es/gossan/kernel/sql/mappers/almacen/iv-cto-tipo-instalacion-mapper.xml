@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.almacen.mapper.IVCTOTipoInstalacionCCMapper">
+
+
+    <select id="getAll" resultMap="basicMap">
+        SELECT
+            COD_TIPO
+			  	,TXT_NOMBRE
+        FROM CC_IV_CTO_TIPO_INSTALACION
+        ORDER BY TXT_NOMBRE
+    </select>
+    
+    
+    <select id="find" parameterType="IVCTOTipoInstalacionCCDTO" resultMap="basicMap">
+    	SELECT
+          COD_TIPO
+			  	,TXT_NOMBRE
+        FROM CC_IV_CTO_TIPO_INSTALACION
+        <where>
+            <if test="name != null">
+               TXT_NOMBRE like #{name}
+            </if>
+        </where>
+        ORDER BY TXT_NOMBRE
+    </select>
+
+
+    <!-- Result Maps -->
+    <resultMap type="IVCTOTipoInstalacionCCDTO" id="basicMap">
+        <id property="id" column="COD_TIPO" />
+        <result column="COD_TIPO" property="id" javaType="long" />
+        <result column="TXT_NOMBRE" property="name" javaType="String" />
+    </resultMap>
+
+</mapper>
