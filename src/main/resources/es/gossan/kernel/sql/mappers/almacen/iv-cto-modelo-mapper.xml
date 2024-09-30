@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.almacen.mapper.IVCTOModeloCCMapper">
+
+
+    <insert id="save" parameterType="IVCTOModeloCCDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_SEQ_IV_CTO_MODELO.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_IV_CTO_MODELO (
+                COD_MODELO
+			  	,TXT_MODELO
+			  	,NUM_PUERTOS 
+			  	,TXT_DESCRIPCION )
+        VALUES (#{id},
+                #{name},
+                #{numPuertos},
+                #{description,javaType=String,jdbcType=VARCHAR}
+                )
+    </insert>
+
+    <update id="update" parameterType="IVCTOModeloCCDTO">
+        UPDATE CC_IV_CTO_MODELO
+        <set>
+                TXT_MODELO = #{name},
+                NUM_PUERTOS = #{numPuertos},
+                TXT_DESCRIPCION = #{description,javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_MODELO = #{id}
+    </update>
+
+    <delete id="delete" parameterType="IVCTOModeloCCDTO">
+        DELETE FROM CC_IV_CTO_MODELO
+        WHERE COD_MODELO = #{id}
+    </delete>
+
+    <select id="getById" parameterType="IVCTOModeloCCDTO"  resultMap="basicMap">
+        SELECT
+            COD_MODELO
+			  	,TXT_MODELO
+			  	,NUM_PUERTOS 
+			  	,TXT_DESCRIPCION
+        FROM CC_IV_CTO_MODELO
+        WHERE COD_MODELO = #{id}
+    </select>
+
+
+    <select id="getAll" resultMap="basicMap">
+        SELECT
+            COD_MODELO
+			  	,TXT_MODELO
+			  	,NUM_PUERTOS 
+			  	,TXT_DESCRIPCION
+        FROM CC_IV_CTO_MODELO
+        ORDER BY TXT_MODELO
+    </select>
+
+    <select id="find" parameterType="IVCTOModeloCCDTO" resultMap="basicMap">
+        SELECT
+            COD_MODELO
+			  	,TXT_MODELO
+			  	,NUM_PUERTOS 
+			  	,TXT_DESCRIPCION
+        FROM CC_IV_CTO_MODELO
+        <where>
+            <if test="name != null">
+               TXT_MODELO like #{name}
+            </if>
+        </where>
+        ORDER BY TXT_MODELO
+    </select>
+
+
+    <!-- Result Maps -->
+    <resultMap type="IVCTOModeloCCDTO" id="basicMap">
+        <id property="id" column="COD_MODELO" />
+        <result column="COD_MODELO" property="id" javaType="long" />
+        <result column="TXT_MODELO" property="name" javaType="String" />
+        <result column="NUM_PUERTOS" property="numPuertos" javaType="int" />
+        <result column="TXT_DESCRIPCION" property="description" javaType="String" />
+    </resultMap>
+
+</mapper>
