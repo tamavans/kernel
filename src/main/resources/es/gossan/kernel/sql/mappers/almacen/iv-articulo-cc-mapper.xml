@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.almacen.mapper.IVArticulosCCMapper">
+
+    <insert id="save" parameterType="IVArticulosCCDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_SEQ_IV_ARTICULOS.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_IV_ARTICULOS (
+                COD_ARTICULO, 
+                TXT_ARTICULO, 
+                FEC_ACTUALIZACION, 
+                IMP_LISTA, 
+                IMP_VENTA,
+                IMP_COSTE, 
+                NUM_MARGEN, 
+                TXT_MARCA, 
+                TXT_MODELO, 
+                NUM_UMBRAL_MIN, 
+                NUM_UMBRAL_MAX, 
+                NUM_ATRIBUTOS, 
+                COD_CONCEPTO,
+                IND_GEN_CARGO_EXTRA,
+                COD_CATEGORIA,
+                IND_IDENTIFICADOR_ABONADO,
+                NUM_UNIDADES_MIN)
+        VALUES (#{id},
+                #{name},
+                #{fecActualizacion,javaType=Date,jdbcType=DATE},
+                #{impLista,javaType=double,jdbcType=NUMERIC},
+                #{impVenta,javaType=double,jdbcType=NUMERIC},
+                #{impCoste,javaType=double,jdbcType=NUMERIC},
+                #{numMargen,javaType=double,jdbcType=NUMERIC},
+                #{txtMarca,javaType=String,jdbcType=VARCHAR},
+                #{txtModelo,javaType=String,jdbcType=VARCHAR},
+                #{numUmbralMin,javaType=long,jdbcType=NUMERIC},
+                #{numUmbralMax,javaType=long,jdbcType=NUMERIC},
+                #{numAtributos,javaType=long,jdbcType=NUMERIC},
+                #{concepto.id,javaType=long,jdbcType=NUMERIC},
+                #{indGenCargoExtra,javaType=int,jdbcType=NUMERIC},
+                #{categoria.id,javaType=long,jdbcType=NUMERIC},
+                #{identificadorAbonado,javaType=int,jdbcType=NUMERIC},
+                #{unidadesMinimas,javaType=double,jdbcType=NUMERIC}
+                )
+    </insert>
+
+    <update id="update" parameterType="IVArticulosCCDTO">
+        UPDATE CC_IV_ARTICULOS
+        <set>
+                TXT_ARTICULO = #{name},
+                FEC_ACTUALIZACION = #{fecActualizacion,javaType=Date,jdbcType=DATE}, 
+                IMP_LISTA = #{impLista,javaType=double,jdbcType=NUMERIC}, 
+                IMP_VENTA = #{impVenta,javaType=double,jdbcType=NUMERIC},
+                IMP_COSTE = #{impCoste,javaType=double,jdbcType=NUMERIC},
+                NUM_MARGEN = #{numMargen,javaType=double,jdbcType=NUMERIC},
+                TXT_MARCA = #{txtMarca,javaType=String,jdbcType=VARCHAR},
+                TXT_MODELO = #{txtModelo,javaType=String,jdbcType=VARCHAR},
+                NUM_UMBRAL_MIN = #{numUmbralMin,javaType=long,jdbcType=NUMERIC}, 
+                NUM_UMBRAL_MAX = #{numUmbralMax,javaType=long,jdbcType=NUMERIC},
+                NUM_ATRIBUTOS = #{numAtributos,javaType=long,jdbcType=NUMERIC},
+                COD_CONCEPTO = #{concepto.id,javaType=long,jdbcType=NUMERIC},
+                IND_GEN_CARGO_EXTRA =  #{indGenCargoExtra,javaType=int,jdbcType=NUMERIC},
+                COD_CATEGORIA =#{categoria.id,javaType=long,jdbcType=NUMERIC},
+                NUM_UNIDADES_MIN =#{unidadesMinimas,javaType=double,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_ARTICULO = #{id}
+    </update>
+
+    <delete id="delete" parameterType="IVArticulosCCDTO">
+        DELETE FROM CC_IV_ARTICULOS
+        WHERE COD_ARTICULO = #{id}
+    </delete>
+
+    <select id="getById" parameterType="IVArticulosCCDTO"  resultMap="basicCCVIArticulo">
+        SELECT
+            COD_ARTICULO, TXT_ARTICULO, FEC_ACTUALIZACION, IMP_LISTA, IMP_VENTA,
+            IMP_COSTE, NUM_MARGEN, TXT_MARCA, TXT_MODELO, NUM_UMBRAL_MIN, NUM_UMBRAL_MAX, NUM_ATRIBUTOS, a.COD_CONCEPTO, b.TXT_CONCEPTO,
+            IND_GEN_CARGO_EXTRA,
+            NUM_UNIDADES_MIN,
+            a.COD_CATEGORIA,
+            cat.TXT_NOMBRE,
+            IND_IDENTIFICADOR_ABONADO
+        FROM CC_IV_ARTICULOS a LEFT JOIN BI_CONCEPTOS b ON (a.COD_CONCEPTO = b.COD_CONCEPTO)
+               LEFT JOIN CC_IV_CAT_ARTICULO cat ON (cat.COD_CATEGORIA = a.cod_categoria)
+        WHERE COD_ARTICULO = #{id}
+    </select>
+
+    <select id="getByIdMin" parameterType="IVArticulosCCDTO"  resultMap="basicCCVIArticulo">
+        SELECT
+            COD_ARTICULO, TXT_ARTICULO, TXT_MARCA, TXT_MODELO
+        FROM CC_IV_ARTICULOS a 
+        WHERE COD_ARTICULO = #{id}
+    </select>
+
+    <select id="getAll" resultMap="basicCCVIArticulo">
+        SELECT
+            COD_ARTICULO, TXT_ARTICULO, FEC_ACTUALIZACION, IMP_LISTA, IMP_VENTA,
+            IMP_COSTE, NUM_MARGEN, TXT_MARCA, TXT_MODELO, NUM_UMBRAL_MIN, NUM_UMBRAL_MAX, NUM_ATRIBUTOS, a.COD_CONCEPTO, b.TXT_CONCEPTO,
+            IND_GEN_CARGO_EXTRA,
+            NUM_UNIDADES_MIN,
+            a.COD_CATEGORIA,
+            cat.TXT_NOMBRE,
+            IND_IDENTIFICADOR_ABONADO
+        FROM CC_IV_ARTICULOS a LEFT JOIN BI_CONCEPTOS b ON (a.COD_CONCEPTO = b.COD_CONCEPTO)
+                    LEFT JOIN CC_IV_CAT_ARTICULO cat ON (cat.COD_CATEGORIA = a.cod_categoria)
+        ORDER BY TXT_ARTICULO
+    </select>
+
+    <select id="find" parameterType="IVArticulosCCDTO" resultMap="basicCCVIArticulo">
+        SELECT
+            COD_ARTICULO, TXT_ARTICULO, FEC_ACTUALIZACION, IMP_LISTA, IMP_VENTA,
+            NUM_UNIDADES_MIN,
+            IMP_COSTE, NUM_MARGEN, TXT_MARCA, TXT_MODELO, NUM_UMBRAL_MIN, NUM_UMBRAL_MAX, NUM_ATRIBUTOS, a.COD_CONCEPTO, b.TXT_CONCEPTO,
+            IND_GEN_CARGO_EXTRA,
+            a.COD_CATEGORIA,
+            cat.TXT_NOMBRE,
+            b.IND_DEBE,
+            IND_IDENTIFICADOR_ABONADO
+        FROM CC_IV_ARTICULOS a LEFT JOIN BI_CONCEPTOS b ON (a.COD_CONCEPTO = b.COD_CONCEPTO)
+                    LEFT JOIN CC_IV_CAT_ARTICULO cat ON (cat.COD_CATEGORIA = a.cod_categoria)
+        <where>
+            <if test="name != null">
+                TXT_ARTICULO like #{name}
+            </if>
+            <if test="impLista != null">
+                AND IMP_LISTA = #{impLista}
+            </if>
+            <if test="impVenta != null">
+                AND IMP_VENTA = #{impVenta}
+            </if>
+            <if test="impCoste != null">
+                AND IMP_COSTE = #{impCoste}
+            </if>
+            <if test="numMargen != null">
+                AND NUM_MARGEN = #{numMargen}
+            </if>
+            <if test="txtMarca != null">
+                AND TXT_MARCA like #{txtMarca}
+            </if>
+            <if test="txtModelo != null">
+                AND TXT_MODELO like #{txtModelo}
+            </if>
+            <if test="numUmbralMin != null">
+                AND NUM_UMBRAL_MIN = #{numUmbralMin}
+            </if>
+            <if test="numUmbralMax != null">
+                AND NUM_UMBRAL_MAX = #{numUmbralMax}
+            </if>
+            <if test="concepto != null and concepto.id != null">
+                AND a.COD_CONCEPTO = #{concepto.id}
+            </if>
+            <if test="concepto != null and concepto.name != null">
+                AND b.TXT_CONCEPTO like #{concepto.name}
+            </if>
+            <if test="categoria != null and categoria.id != null">
+                AND a.cod_categoria like #{categoria.id}
+            </if>
+            <if test="codAlmacen != null ">
+                AND a.COD_ARTICULO IN (SELECT COD_ARTICULO FROM CC_IV_STOCKS WHERE COD_ALMACEN = #{codAlmacen})
+            </if>
+            <if test="indGenCargoExtra != null">
+            <![CDATA[
+                AND a.IND_GEN_CARGO_EXTRA = #{indGenCargoExtra}
+            ]]>
+            </if>
+            <if test="numAtributos != null">
+                AND a.NUM_ATRIBUTOS = #{numAtributos}
+            </if>
+            
+            <if test="identificadorAbonado != null">
+                <choose>
+                    <when test="identificadorAbonado == 1">
+                        AND a.IND_IDENTIFICADOR_ABONADO = 1
+                    </when>
+                    <otherwise>
+                        <![CDATA[
+                            AND ( a.IND_IDENTIFICADOR_ABONADO is null or 
+                                a.IND_IDENTIFICADOR_ABONADO <>1 
+                            )
+                        ]]>
+                    </otherwise>
+                </choose>
+            </if>
+            
+        </where>
+        ORDER BY TXT_ARTICULO
+    </select>
+    
+    <select id="findArticuloMarcaModelo" parameterType="IVArticulosCCDTO" resultMap="basicCCVIArticulo">
+        SELECT A.COD_ARTICULO,
+               A.TXT_ARTICULO,
+               A.TXT_MARCA,
+               A.TXT_MODELO,
+               A.NUM_ATRIBUTOS
+          FROM CC_IV_ARTICULOS A
+        <where>
+            <if test="name != null">
+                TXT_ARTICULO || ' ' || TXT_MARCA || ' ' || TXT_MODELO like #{name}
+            </if>
+        </where>
+        ORDER BY TXT_ARTICULO
+    </select>
+    
+    <select id="exists" parameterType="IVArticulosCCDTO" resultType="int">
+        SELECT count(*)
+        FROM CC_IV_ARTICULOS
+        WHERE UPPER(TXT_ARTICULO) = UPPER(#{name})
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_ARTICULO <> #{id} ]]>
+        </if>
+    </select>
+    
+    <select id="existsMarcaModelo" parameterType="IVArticulosCCDTO" resultType="int">
+        SELECT count(*)
+        FROM CC_IV_ARTICULOS
+        WHERE 
+                UPPER(TXT_ARTICULO) like UPPER(#{name})
+                AND UPPER(TXT_MODELO) like UPPER(#{txtModelo})
+                AND UPPER(TXT_MARCA) like UPPER(#{txtMarca})
+        <![CDATA[ AND rownum <=1 ]]>
+        <if test="id != null">
+           <![CDATA[ AND COD_ARTICULO <> #{id} ]]>
+        </if>
+    </select>
+
+    <select id="getComboAll" resultType="IVArticulosCCDTO">
+        SELECT
+        COD_ARTICULO as "id", 
+        TXT_ARTICULO as "name"
+        FROM CC_IV_ARTICULOS 
+        ORDER BY TXT_ARTICULO
+    </select>
+    
+    <select id="buscarPorConcepto" parameterType="IVArticulosCCDTO"  resultMap="basicCCVIArticulo">
+        SELECT
+            COD_ARTICULO, TXT_ARTICULO, FEC_ACTUALIZACION, IMP_LISTA, IMP_VENTA,
+            IMP_COSTE, NUM_MARGEN, TXT_MARCA, TXT_MODELO, NUM_UMBRAL_MIN, NUM_UMBRAL_MAX, NUM_ATRIBUTOS, a.COD_CONCEPTO, 
+            IND_GEN_CARGO_EXTRA
+        FROM CC_IV_ARTICULOS a 
+        WHERE COD_CONCEPTO = #{concepto.id}
+            AND IND_GEN_CARGO_EXTRA = 1
+    </select>
+    
+    <select id="enUso" parameterType="IVArticulosCCDTO" resultType="int">
+        select sum (total)
+        from (
+            select count (1) as total
+            from cc_iv_stocks 
+            where cod_articulo = #{id}
+            
+            union 
+            
+            select count (1) as total
+            from BI_CARGOS
+            where cod_articulo = #{id}
+            
+            union
+            
+            select count(1) as total
+            from CC_IV_ORDEN_LISTA
+            where cod_articulo = #{id}
+            
+            union
+            
+            select count (1) as total
+            from CC_ABONADO_ARTICULO
+            where COD_ARTICULO = #{id}
+        )
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap type="IVArticulosCCDTO" id="basicCCVIArticulo">
+        <id property="id" column="COD_ARTICULO" />
+        <result column="COD_ARTICULO"                   property="id"                            javaType="long" />
+        <result column="TXT_ARTICULO"                   property="name"                          javaType="String" />
+        <result column="FEC_ACTUALIZACION"              property="fecActualizacion"              javaType="Date" />
+        <result column="IMP_LISTA"                      property="impLista"                      javaType="double" />
+        <result column="IMP_VENTA"                      property="impVenta"                      javaType="double" />
+        <result column="IMP_COSTE"                      property="impCoste"                      javaType="double" />
+        <result column="NUM_MARGEN"                     property="numMargen"                     javaType="double" />
+        <result column="TXT_MARCA"                      property="txtMarca"                      javaType="String" />
+        <result column="TXT_MODELO"                     property="txtModelo"                     javaType="String" />
+        <result column="NUM_UMBRAL_MIN"                 property="numUmbralMin"                  javaType="long" />
+        <result column="NUM_UMBRAL_MAX"                 property="numUmbralMax"                  javaType="long" />
+        <result column="NUM_ATRIBUTOS"                  property="numAtributos"                  javaType="long" />
+        <result column="IND_GEN_CARGO_EXTRA"            property="indGenCargoExtra"              javaType="int" />
+        <result column="IND_IDENTIFICADOR_ABONADO"      property="identificadorAbonado"          javaType="int" />
+        <result column="NUM_UNIDADES_MIN"               property="unidadesMinimas"               javaType="double" />
+        
+        <association property="concepto" javaType="ConceptosBIDTO">
+            <result column="COD_CONCEPTO" property="id" javaType="long" />
+            <result column="TXT_CONCEPTO" property="name" javaType="String" />
+            <result column="IND_DEBE" property="indDebe" javaType="long" />
+        </association>
+        
+        <association property="categoria" javaType="IVCATArticulosCCDTO">
+            <result column="COD_CATEGORIA" property="id" javaType="long" />
+            <result column="TXT_NOMBRE" property="name" javaType="String" />
+        </association>
+    </resultMap>
+
+</mapper>
