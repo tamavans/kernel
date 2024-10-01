@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.ConceptosAteneaPRMapper">
+   
+   <select id="getAll" resultMap="basicMap">
+        SELECT 
+                 COD_CONCEPTO
+                 , COD_ATENEA
+        FROM PR_CONCEPTO_ATENEA
+    </select>
+    
+    <select id="find"  parameterType="ConceptoAteneaPRDTO" resultMap="basicMap">
+        SELECT 
+                 COD_CONCEPTO
+                 , COD_ATENEA
+        FROM PR_CONCEPTO_ATENEA
+        <where>
+            <if test="codConcepto != null">
+                AND COD_CONCEPTO = #{codConcepto}
+            </if>
+            <if test="codAtenea != null">
+                AND COD_ATENEA = #{codAtenea}
+            </if>
+        </where>
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="ConceptoAteneaPRDTO" id="basicMap">
+        <id column="COD_CONCEPTO"    />
+        <id column="COD_ATENEA"    />
+        
+        <result column="COD_ATENEA"        property="codAtenea"                 javaType="String" />
+        <result column="COD_CONCEPTO"      property="codConcepto"               javaType="Long" />
+    </resultMap>
+</mapper>
