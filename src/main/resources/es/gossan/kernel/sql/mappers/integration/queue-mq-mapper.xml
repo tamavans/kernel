@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.mq.mapper.QueueMQMapper">
+	
+    <select id="getById" parameterType="QueueMQDTO" resultMap="paramMap">
+        SELECT
+            ID,
+            NAME,
+            LATENCY
+        FROM MQ_QUEUES 
+        WHERE ID = #{id}  
+    </select>
+    
+    <select id="find" parameterType="QueueMQDTO" resultMap="paramMap">
+        SELECT
+            ID,
+            NAME,
+            LATENCY
+        FROM MQ_QUEUES 
+        <where>
+            <if test="id != null">
+            	ID = #{id}
+            </if>
+            <if test="name != null">
+                AND NAME LIKE #{name}
+            </if>
+            <if test="latency != null">
+                AND LATENCY = #{latency}
+            </if>
+        </where>
+    </select>
+    
+	<resultMap type="QueueMQDTO" id="paramMap">
+        <id column="ID" property="id" javaType="Long"/>
+        
+        <result		column="ID"			property="id" 			javaType="Long"/>
+        <result		column="NAME"		property="name"			javaType="String"/>
+        <result		column="LATENCY"	property="latency"		javaType="Long"/>
+    </resultMap>
+</mapper>
