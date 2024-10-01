@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.ServiciosAteneaPRMapper">
+    
+    <select id="find"  parameterType="ServiciosAteneaPRDTO" resultMap="basicMap">
+        SELECT 
+                 COD_SERVICIO
+                 , COD_ATENEA
+                 , INT_TIPO
+        FROM PR_SERVICIO_ATENEA
+        <where>
+            <if test="indTipo!= null">
+                AND IND_TIPO = #{indTipo}
+            </if>
+            <if test="codServicio != null">
+                AND COD_SERVICIO = #{codServicio}
+            </if>
+            <if test="codAtenea != null">
+                AND COD_ATENEA = #{codAtenea}
+            </if>
+        </where>
+    </select>
+    
+    <select id="findByPackage" resultMap="basicMap">
+        SELECT 
+                 COD_SERVICIO
+                 , COD_ATENEA
+                 , INT_TIPO
+        FROM PR_SERVICIO_ATENEA
+        where
+           COD_SERVICIO IN (SELECT PS.COD_SERVICIO 
+                    FROM MK_PAQUETE_SERVICIO PS WHERE PS.COD_PAQUETE = #{codPackage})
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="ServiciosAteneaPRDTO" id="basicMap">
+        <id column="COD_SERVICIO"    />
+        <id column="COD_ATENEA"    />
+        
+        <result column="COD_ATENEA"        property="codAtenea"                 javaType="String" />
+        <result column="COD_SERVICIO"      property="codServicio"               javaType="Long" />
+        <result column="INT_TIPO"          property="indTipo"                   javaType="Integer" />
+    </resultMap>
+</mapper>
