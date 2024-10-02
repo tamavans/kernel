@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.ServiciosMKMapper">
+
+
+    <insert id="save" parameterType="ServiciosMKDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select MK_SEQ_SERVICIO.nextval as id from dual
+        </selectKey>
+        INSERT INTO MK_SERVICIOS (
+            COD_SERVICIO,
+            COD_CONCEPTO_CARGO,
+            COD_CONCEPTO_DESCUENTO,
+            COD_CONCEPTO_DEV_DESCUENTO,
+            COD_CONCEPTO_DEVOLUCION,
+            COD_PRODUCTO,
+            FEC_DESDE,
+            FEC_HASTA,
+            IND_ACTIVO,
+            IND_FACTURACION,
+            IND_PROVISONABLE,
+            TXT_CLASE_PROVISION,
+            TXT_SERVICIO,
+            IND_VISIBLE_FACTURA
+        ) VALUES (
+            #{id},
+            #{conceptoCargo.id},
+            #{conceptoDescuento.id},
+            #{conceptoDescuentoDevolucion.id},
+            #{conceptoCargoDevolucion.id},
+            #{producto.id},
+            #{fecDesde},
+            #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            1,
+            #{indFacturacion, javaType=es.gossan.common.utils.dto.enums.IndFacturacionEnum, jdbcType=NUMERIC},
+            #{indProvisonable, javaType=Boolean, jdbcType=NUMERIC},
+            #{txtClaseProvision, javaType=String, jdbcType=VARCHAR},
+            #{name},
+            #{indVisibleFactura, javaType=Boolean, jdbcType=NUMERIC}
+        )
+    </insert>
+    
+
+    <update id="update" parameterType="ServiciosMKDTO">
+        UPDATE MK_SERVICIOS
+        <set>
+            COD_CONCEPTO_CARGO          =   #{conceptoCargo.id},
+            COD_CONCEPTO_DESCUENTO      =   #{conceptoDescuento.id},
+            COD_CONCEPTO_DEV_DESCUENTO  =   #{conceptoDescuentoDevolucion.id},
+            COD_CONCEPTO_DEVOLUCION     =   #{conceptoCargoDevolucion.id},
+            COD_PRODUCTO                =   #{producto.id},
+            FEC_DESDE                   =   #{fecDesde},
+            FEC_HASTA                   =   #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            IND_FACTURACION             =   #{indFacturacion, javaType=es.gossan.common.utils.dto.enums.IndFacturacionEnum, jdbcType=NUMERIC},
+            IND_PROVISONABLE            =   #{indProvisonable, javaType=Boolean, jdbcType=NUMERIC},
+            TXT_CLASE_PROVISION         =   #{txtClaseProvision, javaType=String, jdbcType=VARCHAR},
+            TXT_SERVICIO                =   #{name},
+            IND_VISIBLE_FACTURA         =   #{indVisibleFactura, javaType=Boolean, jdbcType=NUMERIC} 
+        </set>
+        WHERE COD_SERVICIO = #{id}
+    </update>
+
+    <delete id="delete" parameterType="ServiciosMKDTO">
+        DELETE FROM MK_SERVICIOS
+        WHERE COD_SERVICIO = #{id}
+    </delete>
+
+    <select id="getById" parameterType="ServiciosMKDTO" resultMap="mapServicioMK">
+        SELECT 
+            serv.COD_SERVICIO,
+            serv.TXT_SERVICIO,
+            serv.COD_PRODUCTO,
+            serv.COD_CONCEPTO_CARGO,
+            serv.COD_CONCEPTO_DEVOLUCION,
+            serv.COD_CONCEPTO_DESCUENTO,
+            serv.COD_CONCEPTO_DEV_DESCUENTO,
+            serv.IND_FACTURACION,
+            serv.IND_PROVISONABLE,
+            serv.IND_ACTIVO,
+            serv.FEC_DESDE,
+            serv.FEC_HASTA,
+            serv.TXT_CLASE_PROVISION,
+            serv.IND_VISIBLE_FACTURA,
+            prod.DES_PRODUCTO,
+            cargo.txt_concepto as cargo_txt_concepto,
+            devcargo.txt_concepto as devcargo_txt_concepto,
+            descuento.txt_concepto as descuento_txt_concepto,
+            devdescuento.txt_concepto as devdescuento_txt_concepto
+        FROM MK_SERVICIOS serv LEFT JOIN GE_PRODUCTO prod ON (serv.cod_producto = prod.cod_producto)
+              LEFT JOIN BI_CONCEPTOS cargo ON (cargo.cod_concepto = serv.COD_CONCEPTO_CARGO)
+              LEFT JOIN BI_CONCEPTOS devcargo ON (devcargo.cod_concepto = serv.COD_CONCEPTO_DEVOLUCION)
+              LEFT JOIN BI_CONCEPTOS descuento ON (descuento.cod_concepto = serv.COD_CONCEPTO_DESCUENTO)
+              LEFT JOIN BI_CONCEPTOS devdescuento ON (devdescuento.cod_concepto = serv.COD_CONCEPTO_DEV_DESCUENTO)
+        WHERE serv.COD_SERVICIO = #{id}
+    </select>
+
+
+    <select id="getAll" resultMap="mapServicioMK">
+        SELECT 
+            serv.COD_SERVICIO,
+            serv.TXT_SERVICIO,
+            serv.COD_PRODUCTO,
+            serv.COD_CONCEPTO_CARGO,
+            serv.COD_CONCEPTO_DEVOLUCION,
+            serv.COD_CONCEPTO_DESCUENTO,
+            serv.COD_CONCEPTO_DEV_DESCUENTO,
+            serv.IND_FACTURACION,
+            serv.IND_PROVISONABLE,
+            serv.IND_ACTIVO,
+            serv.FEC_DESDE,
+            serv.FEC_HASTA,
+            serv.TXT_CLASE_PROVISION,
+            serv.IND_VISIBLE_FACTURA,
+            prod.DES_PRODUCTO
+        FROM MK_SERVICIOS serv LEFT JOIN GE_PRODUCTO prod ON (serv.cod_producto = prod.cod_producto)
+        ORDER BY serv.TXT_SERVICIO
+    </select>
+
+    <select id="find" parameterType="ServiciosMKDTO" resultMap="mapServicioMK">
+        SELECT 
+            serv.COD_SERVICIO,
+            serv.TXT_SERVICIO,
+            serv.COD_PRODUCTO,
+            serv.COD_CONCEPTO_CARGO,
+            serv.COD_CONCEPTO_DEVOLUCION,
+            serv.COD_CONCEPTO_DESCUENTO,
+            serv.COD_CONCEPTO_DEV_DESCUENTO,
+            serv.IND_FACTURACION,
+            serv.IND_PROVISONABLE,
+            serv.IND_ACTIVO,
+            serv.FEC_DESDE,
+            serv.FEC_HASTA,
+            serv.TXT_CLASE_PROVISION,
+            serv.IND_VISIBLE_FACTURA,
+            prod.DES_PRODUCTO
+        FROM MK_SERVICIOS serv LEFT JOIN GE_PRODUCTO prod ON (serv.cod_producto = prod.cod_producto)
+        <where>
+            <if test="name != null">
+                serv.TXT_SERVICIO like #{name}
+            </if>
+            <if test="txtClaseProvision != null">
+                AND serv.TXT_CLASE_PROVISION like #{txtClaseProvision}
+            </if>
+            <if test="indFacturacion != null">
+                AND  serv.IND_FACTURACION = #{indFacturacion}
+            </if>
+            <if test="indProvisonable != null">
+                AND  serv.IND_PROVISONABLE = #{indProvisonable}
+            </if>
+            <if test="fecDesde != null">
+                AND  serv.FEC_DESDE = #{fecDesde}
+            </if>
+            <if test="fecHasta != null">
+                AND  serv.FEC_HASTA = #{fecHasta}
+            </if>
+            <if test="producto != null and producto.id != null">
+                AND serv.COD_PRODUCTO = #{producto.id}
+            </if>
+            <if test="producto != null and producto.name != null">
+                AND prod.DES_PRODUCTO like #{producto.name}
+            </if>
+            
+            <if test="fecDesdeIni != null and fecDesdeFin != null ">
+                AND serv.FEC_DESDE between #{fecDesdeIni} and #{fecDesdeFin}
+            </if>
+            
+            <if test="fecDesdeIni != null and fecDesdeFin == null ">
+                AND serv.FEC_DESDE >= #{fecDesdeIni}
+            </if>
+            
+            <if test="fecDesdeIni == null and fecDesdeFin != null ">
+                AND #{fecDesdeFin} >= serv.FEC_DESDE 
+            </if>
+            
+            <if test="fecHastaIni != null and fecHastaFin != null ">
+                AND serv.FEC_HASTA between #{fecHastaIni} and #{fecHastaFin}
+            </if>
+            
+            <if test="fecHastaIni != null and fecHastaFin == null ">
+                AND serv.FEC_HASTA >= #{fecHastaIni}
+            </if>
+            
+            <if test="fecHastaIni == null and fecHastaFin != null ">
+                AND #{fecHastaFin} >= serv.FEC_HASTA
+            </if>
+            
+            <if test="noPaquete != null ">
+                AND NOT EXISTS (SELECT p.COD_SERVICIO FROM MK_PAQUETE_SERVICIO p WHERE p.COD_SERVICIO = serv.COD_SERVICIO AND p.COD_PAQUETE = #{noPaquete}  AND p.FEC_HASTA is null)
+            </if>
+            
+            <if test="paquete != null ">
+                AND EXISTS (SELECT p.COD_SERVICIO FROM MK_PAQUETE_SERVICIO p 
+                                WHERE p.COD_SERVICIO = serv.COD_SERVICIO AND p.COD_PAQUETE = #{paquete} AND p.FEC_HASTA is null)
+            </if>
+            
+            <if test="paquete != null and opcional != null">
+                AND EXISTS (SELECT p.COD_SERVICIO
+                              FROM MK_PAQUETE_SERVICIO p 
+                             WHERE p.COD_SERVICIO = serv.COD_SERVICIO
+                               AND p.COD_PAQUETE = #{paquete}
+                               AND p.FEC_HASTA is null
+                               AND p.IND_OPCIONAL = #{opcional})
+            </if>
+            
+            <if test="vigencia != null and vigencia">
+                <![CDATA[
+                AND (serv.fec_hasta is null OR sysdate <= serv.fec_hasta)
+                ]]>
+            </if>
+            
+            <if test="filtrarCtaContable != null and filtrarCtaContable">
+                 AND exists (
+                      select cod_concepto
+                      from bi_conceptos
+                      where cod_concepto in 
+                              (serv.COD_CONCEPTO_CARGO,
+                              serv.COD_CONCEPTO_DEVOLUCION,
+                              serv.COD_CONCEPTO_DESCUENTO,
+                              serv.COD_CONCEPTO_DEV_DESCUENTO)
+                            and COD_CTACONTABLE is null
+                        )
+            </if>
+            <if test="listServ != null">
+                AND serv.COD_SERVICIO IN 
+                <foreach item="item" index="index" collection="listServ" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY TXT_SERVICIO
+    </select>
+    
+    
+    <select id="obtenerServiciosVigentes" parameterType="ServiciosMKDTO" resultMap="mapServicioMK">
+        SELECT 
+            serv.COD_SERVICIO,
+            serv.TXT_SERVICIO,
+            serv.IND_ACTIVO,
+            serv.FEC_DESDE,
+            serv.FEC_HASTA
+        FROM MK_SERVICIOS serv 
+        <where>
+            <![CDATA[
+                    (serv.fec_hasta is null OR sysdate <= serv.fec_hasta)
+            ]]>
+            <if test="name != null">
+                serv.TXT_SERVICIO like #{name}
+            </if>
+            <if test="listServ != null">
+                AND serv.COD_SERVICIO NOT IN 
+                <foreach item="item" index="index" collection="listServ" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY TXT_SERVICIO
+    </select>
+    
+    
+    <select id="obtenerServiciosSinAsignar" parameterType="ServiciosMKDTO" resultMap="mapServicioMK">
+        SELECT 
+            serv.COD_SERVICIO,
+            serv.TXT_SERVICIO,
+            serv.IND_ACTIVO,
+            serv.FEC_DESDE,
+            serv.FEC_HASTA,
+            prod.DES_PRODUCTO,
+            serv.COD_CONCEPTO_CARGO,
+            serv.COD_CONCEPTO_DEVOLUCION,
+            serv.COD_CONCEPTO_DESCUENTO,
+            serv.COD_CONCEPTO_DEV_DESCUENTO
+        FROM MK_SERVICIOS serv LEFT JOIN GE_PRODUCTO prod ON (serv.cod_producto = prod.cod_producto)
+        <where>
+            SERV.COD_SERVICIO NOT IN ( SELECT DISTINCT (COD_SERVICIO) FROM MK_PAQUETE_SERVICIO )
+            AND SERV.COD_SERVICIO NOT IN ( SELECT DISTINCT (COD_SERVICIO) FROM CC_ABONADO_SERVICIO )  
+        </where>
+        ORDER BY TXT_SERVICIO
+    </select>
+    
+    <select id="obtenerPaquetes" parameterType="ServiciosMKDTO" resultType="String">
+        SELECT DISTINCT (p.TXT_PAQUETE)
+        FROM MK_PAQUETES p INNER JOIN MK_PAQUETE_SERVICIO serv ON (p.cod_paquete = serv.cod_paquete)
+        WHERE serv.cod_servicio = #{id}
+        ORDER BY p.TXT_PAQUETE
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap id="mapServicioMK" type="ServiciosMKDTO">
+        <id property="id" column="COD_SERVICIO" />
+        <result column="COD_SERVICIO"                   property="id" javaType="long" />
+        <result column="TXT_SERVICIO"                   property="name" javaType="String" />
+         <result column="TXT_CLASE_PROVISION"                   property="txtClaseProvision" javaType="String" />
+        
+        <result column="FEC_DESDE"                      property="fecDesde" javaType="Date" />
+        <result column="FEC_HASTA"                      property="fecHasta" javaType="Date" />
+        
+        <result column="IND_VISIBLE_FACTURA"            property="indVisibleFactura"	javaType="Boolean"	jdbcType="NUMERIC" />
+        
+        <result column="IND_FACTURACION"                property="indFacturacion" javaType="es.gossan.common.utils.dto.enums.IndFacturacionEnum" jdbcType="NUMERIC" />
+        <result column="IND_PROVISONABLE"               property="indProvisonable"	javaType="Boolean"	jdbcType="NUMERIC" />
+        
+        <association property="conceptoCargo" javaType="ConceptosBIDTO">
+            <result column="COD_CONCEPTO_CARGO"             property="id" javaType="long" />
+            <result column="cargo_txt_concepto"             property="name" javaType="String" />
+        </association>
+        
+        <association property="conceptoCargoDevolucion" javaType="ConceptosBIDTO">
+            <result column="COD_CONCEPTO_DEVOLUCION"        property="id" javaType="long" />
+            <result column="devcargo_txt_concepto"          property="name" javaType="String" />
+        </association>
+        
+        <association property="conceptoDescuento" javaType="ConceptosBIDTO">
+            <result column="COD_CONCEPTO_DESCUENTO"         property="id" javaType="long" />
+            <result column="descuento_txt_concepto"         property="name" javaType="String" />
+        </association>
+        
+        <association property="conceptoDescuentoDevolucion" javaType="ConceptosBIDTO">
+            <result column="COD_CONCEPTO_DEV_DESCUENTO"     property="id" javaType="long" />
+            <result column="devdescuento_txt_concepto"      property="name" javaType="String" />
+        </association>
+
+        <association property="producto" javaType="ProductoGEDTO">
+            <id property="id" column="COD_PRODUCTO" />
+            <result column="COD_PRODUCTO"      property="id" javaType="long" />
+            <result column="DES_PRODUCTO"      property="name" javaType="String" />
+        </association>
+    </resultMap>
+
+</mapper>
