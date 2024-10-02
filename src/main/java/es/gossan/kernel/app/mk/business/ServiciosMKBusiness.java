@@ -50,7 +50,6 @@ public class ServiciosMKBusiness extends AdapterBasicBusiness<ServiciosMKDTO, Se
     private static final String PRODUCTO = "producto";
     private static final String PRODUCTO_ID = "producto.id";
     private static final String IND_ADELANTADO = "IndAdelantado";
-    private static final String COD_GRUPO_SERVICIO = "codGrupoServicio";
     private static final String IND_FACTURACION = "indFacturacion";
     private static final String IND_PROVISIONABLE = "indProvisonable";
     private static final String IND_VISIBLE_FACTURA = "indVisibleFactura";
@@ -254,8 +253,6 @@ public class ServiciosMKBusiness extends AdapterBasicBusiness<ServiciosMKDTO, Se
             throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, PRODUCTO_ID);
         if (dto.getIndAdelantado() == null)
             throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, IND_ADELANTADO);
-        if (dto.getCodGrupoServicio() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, COD_GRUPO_SERVICIO);
         if (dto.getIndFacturacion() == null)
             throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, IND_FACTURACION);
 

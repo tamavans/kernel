@@ -14,7 +14,6 @@ import es.gossan.common.dto.app.mk.comercial.ServiciosMKDTO;
 import es.gossan.common.utils.IUtilsMessages;
 import es.gossan.common.utils.dto.enums.IndAdelantadoEnum;
 import es.gossan.common.utils.dto.enums.IndFacturacionEnum;
-import es.gossan.kernel.app.mk.business.ServiciosMKBusiness;
 import es.gossan.kernel.app.mk.mapper.ServiciosMKMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.error.management.ClassIdEnum;
@@ -30,7 +29,6 @@ public class ServiciosMKBusinessTest {
     private static final String PRODUCTO = "producto";
     private static final String PRODUCTO_ID = "producto.id";
     private static final String IND_ADELANTADO = "IndAdelantado";
-    private static final String COD_GRUPO_SERVICIO = "codGrupoServicio";
     private static final String IND_FACTURACION = "indFacturacion";
     private static final String IND_PROVISIONABLE = "indProvisonable";
     private static final String IND_VISIBLE_FACTURA = "indVisibleFactura";
@@ -120,23 +118,6 @@ public class ServiciosMKBusinessTest {
         servicio.setProducto(new ProductoGEDTO());
         servicio.getProducto().setId(1L);
         final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), IND_ADELANTADO);
-
-        Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeCreate(servicio));
-
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
-        Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0023.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
-    }
-
-    @Test
-    public void beforeCreateThrowExceptionWhenCodGrupoServicioIsNull() {
-        final ServiciosMKDTO servicio = new ServiciosMKDTO();
-        servicio.setName("name");
-        servicio.setFecDesde(new Date());
-        servicio.setProducto(new ProductoGEDTO());
-        servicio.getProducto().setId(1L);
-        servicio.setIndAdelantado(IndAdelantadoEnum.ADELANTADO);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), COD_GRUPO_SERVICIO);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeCreate(servicio));
 
@@ -251,23 +232,6 @@ public class ServiciosMKBusinessTest {
         servicio.setProducto(new ProductoGEDTO());
         servicio.getProducto().setId(1L);
         final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), IND_ADELANTADO);
-
-        Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
-
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
-        Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0023.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
-    }
-
-    @Test
-    public void beforeModifyThrowExceptionWhenCodGrupoServicioIsNull() {
-        final ServiciosMKDTO servicio = new ServiciosMKDTO(1l);
-        servicio.setName("name");
-        servicio.setFecDesde(new Date());
-        servicio.setProducto(new ProductoGEDTO());
-        servicio.getProducto().setId(1L);
-        servicio.setIndAdelantado(IndAdelantadoEnum.ADELANTADO);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), COD_GRUPO_SERVICIO);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
 
