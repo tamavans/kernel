@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.PaquetesMKMapper">
+
+
+    <insert id="save" parameterType="PaquetesMKDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select MK_SEQ_PAQUETE.nextval as id from dual
+        </selectKey>
+        INSERT INTO MK_PAQUETES (
+            COD_PAQUETE,
+            COD_PRODUCTO,
+            FEC_DESDE,
+            FEC_HASTA,
+            IND_MOSTRAR,
+            TXT_PAQUETE,
+            IND_TELEFONIA,
+            COD_PENALIZACION,
+            TASA_AUTODECLARACION
+        ) VALUES (
+            #{id},
+            #{producto.id},
+            #{fecDesde},
+            #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            #{indMostrar, javaType=Boolean, jdbcType=NUMERIC},
+            #{name},
+            #{indTelefonia, javaType=Boolean, jdbcType=NUMERIC},
+            #{penalizacion.id, javaType=Long, jdbcType=NUMERIC},
+            #{tasaAutodeclaracion, javaType=Boolean, jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <update id="update" parameterType="PaquetesMKDTO">
+         UPDATE MK_PAQUETES
+        <set>
+            TXT_PAQUETE = #{name},
+            IND_MOSTRAR = #{indMostrar, javaType=Boolean, jdbcType=NUMERIC},
+            COD_PRODUCTO = #{producto.id, javaType=Long, jdbcType=NUMERIC},
+            IND_TELEFONIA = #{indTelefonia, javaType=Boolean, jdbcType=NUMERIC},
+            COD_PENALIZACION = #{penalizacion.id, javaType=Long, jdbcType=NUMERIC},
+            FEC_DESDE = #{fecDesde},
+            FEC_HASTA = #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            TASA_AUTODECLARACION = #{tasaAutodeclaracion, javaType=Boolean, jdbcType=NUMERIC}
+        </set>
+        WHERE COD_PAQUETE = #{id} 
+    </update>
+    
+    <delete id="delete" parameterType="PaquetesMKDTO">
+        DELETE FROM MK_PAQUETES
+        WHERE COD_PAQUETE= #{id}
+    </delete>
+
+	<select id="getById" parameterType="PaquetesMKDTO"  resultMap="mapPaqueteMK">
+		SELECT p.FEC_DESDE,
+		       p.FEC_HASTA,
+		       p.COD_PAQUETE,
+		       p.TXT_PAQUETE,
+		       p.COD_PRODUCTO,
+		       p.IND_MOSTRAR,
+		       p.IND_TELEFONIA,
+		       p.COD_PENALIZACION,
+		       p.TASA_AUTODECLARACION,
+		       prod.DES_PRODUCTO,
+		       ps.COD_SERVICIO PS_COD_SERVICIO,
+		       ps.COD_PAQUETE PS_COD_PAQUETE,
+		       ps.COD_SEC PS_COD_SEC,
+		       ps.IND_OPCIONAL PS_IND_OPCIONAL,
+		       ps.IND_FACTURABLE PS_IND_FACTURABLE,
+		       ps.FEC_DESDE PS_FEC_DESDE,
+		       ps.FEC_HASTA PS_FEC_HASTA,
+		       ps.IMP_PRECIO PS_IMP_PRECIO,
+		       ps.NUM_CICLOS_FACT PS_NUM_CICLOS_FACT,
+		       ps.NUM_CICLOS_APLICAR PS_NUM_CICLOS_APLICAR,
+		       ps.IND_VISIBLE PS_IND_VISIBLE,
+		       serv.TXT_SERVICIO PS_SV_TXT_SERVICIO,
+		       serv.COD_PRODUCTO PS_SV_COD_PRODUCTO,
+		       serv.COD_CONCEPTO_CARGO PS_SV_COD_CONCEPTO_CARGO,
+		       serv.COD_CONCEPTO_DEVOLUCION PS_SV_COD_CONCEPTO_DEVOLUCION,
+		       serv.COD_CONCEPTO_DESCUENTO PS_SV_COD_CONCEPTO_DESCUENTO,
+		       serv.COD_CONCEPTO_DEV_DESCUENTO PS_SV_COD_CONCEPTO_DEV_DESCUENTO,
+		       serv.IND_FACTURACION PS_SV_IND_FACTURACION,
+		       serv.IND_PROVISONABLE PS_SV_IND_PROVISONABLE,
+		       serv.IND_ACTIVO PS_SV_IND_ACTIVO,
+		       serv.FEC_DESDE PS_SV_FEC_DESDE,
+		       serv.FEC_HASTA PS_SV_FEC_HASTA,
+		       serv.TXT_CLASE_PROVISION PS_SV_TXT_CLASE_PROVISION
+		  FROM MK_PAQUETES  p
+		       LEFT JOIN GE_PRODUCTO prod ON p.cod_producto = prod.cod_producto
+		       LEFT JOIN
+		       (SELECT *
+		          FROM MK_PAQUETE_SERVICIO PS_
+		         WHERE PS_.COD_SEC =
+		               (SELECT MAX (PS__.COD_SEC)
+		                  FROM MK_PAQUETE_SERVICIO PS__
+		                 WHERE     PS_.COD_SERVICIO = PS__.COD_SERVICIO
+		                       AND PS_.COD_PAQUETE = PS__.COD_PAQUETE)) ps
+		           ON (ps.COD_PAQUETE = p.COD_PAQUETE)
+		       LEFT JOIN MK_SERVICIOS serv ON (ps.COD_SERVICIO = serv.COD_SERVICIO)
+		 WHERE p.COD_PAQUETE = #{id}
+		<if test="listadoDominio != null ">
+			AND p.COD_PAQUETE IN (SELECT COD_PAQUETE
+			                        FROM MK_PAQUETE_DOMINIO
+			                       WHERE COD_EMPRESA IN
+			                       <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
+			                           #{item.id}
+			                       </foreach>
+			                     )
+		</if>
+		ORDER BY SERV.TXT_SERVICIO
+	</select>
+
+    <select id="find" parameterType="PaquetesMKDTO" resultMap="mapPaqueteMK">
+        SELECT 
+            p.FEC_DESDE,
+            p.FEC_HASTA,
+            p.COD_PAQUETE,
+            p.TXT_PAQUETE,
+            p.COD_PRODUCTO,
+            p.IND_MOSTRAR,
+            p.IND_TELEFONIA,
+            P.COD_PENALIZACION,
+            p.TASA_AUTODECLARACION,
+            prod.DES_PRODUCTO
+        FROM MK_PAQUETES p LEFT JOIN GE_PRODUCTO prod ON (p.cod_producto = prod.cod_producto)
+        <where>
+            <if test="fecDesde != null">
+                p.FEC_DESDE = #{fecDesde}
+            </if>
+            <if test="listadoDominio != null ">
+                AND p.COD_PAQUETE IN (SELECT COD_PAQUETE
+                                        FROM MK_PAQUETE_DOMINIO
+                                       WHERE COD_EMPRESA IN
+							               <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
+							               		#{item.id}
+							               </foreach>
+							         )
+            </if>
+            <if test="fecHasta != null">
+                AND  p.FEC_HASTA = #{fecHasta}
+            </if>
+            <if test="name != null">
+                AND p.TXT_PAQUETE like #{name}
+            </if>
+            <if test="indMostrar != null">
+                AND  p.IND_MOSTRAR = #{indMostrar}
+            </if>
+            <if test="producto != null and producto.id != null">
+                AND p.COD_PRODUCTO = #{producto.id}
+            </if>
+            <if test="producto != null and producto.name != null">
+                AND prod.DES_PRODUCTO like #{producto.name}
+            </if>
+            <if test="fecDesdeIni != null and fecDesdeFin != null ">
+                AND p.FEC_DESDE between #{fecDesdeIni} and #{fecDesdeFin}
+            </if>
+            <if test="fecDesdeIni != null and fecDesdeFin == null ">
+                AND p.FEC_DESDE >= #{fecDesdeIni}
+            </if>
+            <if test="fecDesdeIni == null and fecDesdeFin != null ">
+                AND #{fecDesdeFin} >= p.FEC_DESDE 
+            </if>
+            
+            <if test="fecHastaIni != null and fecHastaFin != null ">
+                AND p.FEC_HASTA between #{fecHastaIni} and #{fecHastaFin}
+            </if>
+            <if test="fecHastaIni != null and fecHastaFin == null ">
+                AND p.FEC_HASTA >= #{fecHastaIni}
+            </if>
+            <if test="fecHastaIni == null and fecHastaFin != null ">
+                AND #{fecHastaFin} >= p.FEC_HASTA 
+            </if>
+            <if test="filtrarPorGRPImpresion != null">
+                AND (
+                    p.COD_PAQUETE IN ( SELECT DISTINCT s.COD_PAQUETE FROM mk_paquete_grp_impresion s WHERE s.COD_GRP_IMPRESION = #{filtrarPorGRPImpresion} )
+                        
+                    or p.COD_PAQUETE NOT IN (SELECT DISTINCT s.COD_PAQUETE FROM mk_paquete_grp_impresion s)
+                )
+            </if>
+            <if test="filtrarPorCatCliente != null">
+                AND (
+                        p.COD_PAQUETE IN ( select pcc.cod_paquete from MK_PAQUETE_CAT_CLIENTE pcc where pcc.cat_cliente = #{filtrarPorCatCliente} )
+                        or p.COD_PAQUETE NOT IN (SELECT DISTINCT s.COD_PAQUETE FROM MK_PAQUETE_CAT_CLIENTE s)
+                    ) 
+            </if>
+            <if test="vigenteSoloEntreFecha">
+                AND (( TO_DATE( TO_CHAR(sysdate,'DD/MM/YYYY') ,'DD/MM/YYYY') BETWEEN TO_DATE (TO_CHAR(p.FEC_DESDE,'DD/MM/YYYY'),'DD/MM/YYYY') 
+                             AND TO_DATE( TO_CHAR(p.FEC_HASTA,'DD/MM/YYYY'),'DD/MM/YYYY') ) OR p.FEC_HASTA IS NULL)
+            </if>
+            <if test="filterProducts != null">
+                AND p.COD_PRODUCTO in 
+                <foreach item="item" collection="filterProducts" open="(" separator="," close=")">
+                             #{item}
+                </foreach>
+            </if>
+            <if test="filterRelPackage != null">
+                AND p.cod_paquete in (select cod_paquete_relacionado from MK_PAQUETE_RELACION rp where rp.cod_paquete = #{filterRelPackage})
+            </if>
+        </where>
+        ORDER BY p.TXT_PAQUETE
+    </select>
+    
+    
+    <select id="obtenerPaquetes4Agrupacion" parameterType="PaquetesMKDTO" resultMap="mapPaqueteMK">
+         SELECT 
+            p.COD_PAQUETE,
+            p.TXT_PAQUETE
+        FROM MK_PAQUETES p 
+                LEFT JOIN MK_PAQUETE_AGRUPACIONES AGR ON (p.COD_PAQUETE = AGR.COD_PAQUETE)
+        WHERE agr.cod_agrupacion = #{codAgrupacion}
+        ORDER BY p.TXT_PAQUETE
+    </select>
+    
+    <select id="comprobarPaqueteEnUso" parameterType="PaquetesMKDTO" resultType="Long"  >
+       SELECT SUM(total)
+        FROM (
+		        SELECT count (1) as total
+		         FROM CC_ABONADOS 
+		        WHERE cod_paquete = #{id}
+	        UNION 
+		        SELECT count (1) as total
+	             FROM MK_PAQUETE_CAT_CLIENTE 
+	            WHERE cod_paquete = #{id}
+        )
+    </select>
+    
+    
+    
+    <!-- Result Maps -->
+    <resultMap id="mapPaqueteMK" type="PaquetesMKDTO">
+        <id property="id" column="COD_PAQUETE" />
+        <result column="COD_PAQUETE"           property="id"                      javaType="long" />
+        <result column="TXT_PAQUETE"           property="name"                    javaType="String" />
+        <result column="FEC_DESDE"             property="fecDesde"                javaType="Date" />
+        <result column="FEC_HASTA"             property="fecHasta"                javaType="Date" />
+        <result column="IND_MOSTRAR"           property="indMostrar"              javaType="Boolean"		jdbcType="NUMERIC"/>
+        <result column="IND_TELEFONIA"         property="indTelefonia"            javaType="Boolean"		jdbcType="NUMERIC"/>
+        <result column="TASA_AUTODECLARACION"  property="tasaAutodeclaracion"     javaType="Boolean"		jdbcType="NUMERIC"/>
+        
+        <association property="producto"  javaType="ProductoGEDTO">
+            <id property="id" column="COD_PRODUCTO" />
+            <result column="COD_PRODUCTO"      property="id"        javaType="long" />
+            <result column="DES_PRODUCTO"      property="name"      javaType="String" />
+        </association>
+        
+		<association property="penalizacion"  javaType="PenalizacionCCDTO">
+			<id property="id" column="COD_PENALIZACION" />
+			<result column="COD_PENALIZACION"      property="id"        javaType="long" />
+        </association>
+        
+        <collection property="servicios" ofType="PaqueteServicioMKDTO" resultMap="es.gossan.kernel.app.mk.mapper.PaqueteServicioMKMapper.mapPaqueteServicioMK" columnPrefix="PS_"/>
+    </resultMap>
+    
+</mapper>
