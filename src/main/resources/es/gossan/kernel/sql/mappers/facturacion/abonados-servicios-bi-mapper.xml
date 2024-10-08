@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.AbonadosServicioBIMapper">
+
+    <insert id="save" parameterType="AbonadosServicioBIDTO">
+        INSERT INTO BI_ABONADOSERVICIO (
+              COD_ABONADO        ,
+              COD_SEC            ,
+              COD_SERVICIO       ,
+              FEC_DESDE          ,
+              FEC_HASTA          ,
+              NUM_CONTADOR_DESC  ,
+              NUM_CONTADOR_ORIG  ,
+              IMP_SERVICIO       ,
+              NUM_CICLOS_APLICAR_SERVICIO,
+              IND_PRORRATEO,
+              NUM_UNIDADES,
+              IND_TIPO_DESCUENTO,
+              NUM_DESCUENTO,
+              TXT_CONCEPTO,
+              TXT_DESCUENTO)
+         VALUES (
+            #{codAbonado},
+            (SELECT NVL(MAX (COD_SEC),0)+1 FROM BI_ABONADOSERVICIO WHERE COD_ABONADO = #{codAbonado} AND COD_SERVICIO=#{codServicio}), 
+            #{codServicio},
+            #{fecDesde,                       javaType=Date,      jdbcType=TIMESTAMP},
+            #{fecHasta,                       javaType=Date,      jdbcType=TIMESTAMP},
+            #{numContadorDesc,                javaType=long,      jdbcType=NUMERIC},
+            #{numContadorOrig,                javaType=long,      jdbcType=NUMERIC},
+            #{impServicio,                    javaType=double,    jdbcType=NUMERIC},
+            #{numCiclosAplicarServicio,       javaType=long,      jdbcType=NUMERIC},
+            #{indProrrate,                    javaType=int,       jdbcType=NUMERIC},
+            #{numUnidades,                    javaType=double,    jdbcType=NUMERIC},
+            #{indTipoDescuento,               javaType=int,       jdbcType=NUMERIC},
+            #{numDescuento,                   javaType=double,    jdbcType=NUMERIC},
+            #{txtConcepto,                    javaType=String,    jdbcType=VARCHAR},
+            #{txtDescuento,                   javaType=String,    jdbcType=VARCHAR}
+            )
+    </insert>
+    
+    <update id="update" parameterType="AbonadosServicioBIDTO">
+        UPDATE BI_ABONADOSERVICIO
+        <set>
+            FEC_DESDE = #{fecDesde},
+            FEC_HASTA = #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            IMP_SERVICIO =                  #{impServicio,                    javaType=double,    jdbcType=NUMERIC},
+            NUM_CONTADOR_DESC =             #{numContadorDesc,                javaType=long,      jdbcType=NUMERIC},
+            NUM_CONTADOR_ORIG =             #{numContadorOrig,                javaType=long,      jdbcType=NUMERIC},
+            NUM_CICLOS_APLICAR_SERVICIO =   #{numCiclosAplicarServicio,       javaType=long,      jdbcType=NUMERIC},
+            IND_PRORRATEO =                 #{indProrrate,                    javaType=int,       jdbcType=NUMERIC},
+            NUM_UNIDADES =                  #{numUnidades,                    javaType=double,    jdbcType=NUMERIC},
+            IND_TIPO_DESCUENTO =            #{indTipoDescuento,               javaType=int,       jdbcType=NUMERIC},
+            NUM_DESCUENTO =                 #{numDescuento,                   javaType=double,    jdbcType=NUMERIC},
+            TXT_CONCEPTO =                  #{txtConcepto,                    javaType=String,    jdbcType=VARCHAR},
+            TXT_DESCUENTO =                 #{txtDescuento,                   javaType=String,    jdbcType=VARCHAR}
+        </set>
+        WHERE  COD_ABONADO = #{codAbonado} 
+                AND COD_SEC =  #{id}
+                AND COD_SERVICIO =  #{codServicio}
+    </update>
+    
+    <update id="updateRehabilitacionProrrateo" parameterType="AbonadosServicioBIDTO">
+        UPDATE  bi_abonadoservicio abs 
+        <set>
+            abs.ind_prorrateo = 1
+        </set>
+        WHERE  abs.cod_abonado = #{codAbonado}
+          AND  abs.cod_sec = ( SELECT MAX (sabs.cod_sec) FROM bi_abonadoservicio sabs WHERE sabs.cod_abonado = abs.cod_abonado AND sabs.cod_servicio = abs.cod_servicio)
+          <![CDATA[
+              AND ( fec_hasta IS NULL OR  to_date(to_char (SYSDATE,'DDMMYYYY'),'DDMMYYYY') <= to_date(to_char (abs.fec_hasta,'DDMMYYYY'),'DDMMYYYY') )
+              AND abs.cod_servicio <> -999
+          ]]>
+    </update>
+
+    <update id="cerrarSuspension" parameterType="AbonadoServicioCCDTO">
+        update BI_ABONADOSERVICIO
+        set
+            fec_hasta = trunc(sysdate)
+        where 
+            cod_servicio = -999 and cod_abonado = #{codAbonado} 
+                and fec_hasta is null
+    </update>
+   
+    <delete id="delete" parameterType="AbonadosServicioBIDTO">
+        DELETE FROM BI_ABONADOSERVICIO
+        WHERE COD_SEC= #{codSec}
+            AND COD_ABONADO= #{codAbonado} 
+            AND COD_SERVICIO= #{codServicio}
+    </delete>
+
+    <delete id="eliminarPorAbonado" parameterType="AbonadosServicioBIDTO">
+        DELETE FROM BI_ABONADOSERVICIO
+        WHERE COD_ABONADO= #{codAbonado} 
+    </delete>
+    
+    <delete id="eliminarSuspensionesVigenteYFuturas" parameterType="AbonadoServicioCCDTO">
+        delete from BI_ABONADOSERVICIO 
+        where cod_servicio = -999 and cod_abonado = #{codAbonado}
+            and (fec_hasta is null or fec_hasta>= trunc(sysdate))
+    </delete>
+
+    <delete id="deleteServiciosNoVinculados" parameterType="AbonadosServicioBIDTO">
+        DELETE 
+        FROM BI_ABONADOSERVICIO ABS
+        WHERE ABS.COD_SERVICIO NOT IN (SELECT COD_SERVICIO 
+                                    FROM MK_PAQUETE_SERVICIO 
+                                    WHERE COD_PAQUETE IN (
+                                      SELECT DISTINCT A.COD_PAQUETESERVICIO FROM BI_ABONADOS A
+                                          WHERE A.COD_ABONADO = ABS.COD_ABONADO)
+                                          )
+              AND ABS.COD_ABONADO = #{codAbonado} 
+              <![CDATA[
+                  AND ABS.COD_SERVICIO <> -999
+              ]]>
+    </delete>
+ 
+    <select id="getById" parameterType="AbonadosServicioBIDTO" resultMap="basiAbonadoServicio">
+        SELECT 
+          COD_ABONADO,
+          COD_SEC,
+          COD_SERVICIO,
+          FEC_DESDE,
+          FEC_HASTA,
+          NUM_CONTADOR_DESC,
+          NUM_CONTADOR_ORIG,
+          IMP_SERVICIO,
+          NUM_UNIDADES,
+          NUM_CICLOS_APLICAR_SERVICIO, 
+          IND_PRORRATEO,
+          IND_TIPO_DESCUENTO,
+          NUM_DESCUENTO,
+          TXT_CONCEPTO,
+          TXT_DESCUENTO
+        FROM BI_ABONADOSERVICIO
+        <where>
+            <choose>
+                <when test="codSec != null">
+                     COD_SEC= #{codSec}
+                </when>
+                <otherwise>
+                     COD_SEC= (SELECT NVL(MAX (COD_SEC),0) FROM BI_ABONADOSERVICIO WHERE COD_ABONADO = #{codAbonado} AND COD_SERVICIO=#{codServicio})
+                </otherwise>
+            </choose>
+             AND COD_ABONADO= #{codAbonado} 
+             AND COD_SERVICIO= #{codServicio}
+        </where>
+    </select>
+    
+    <select id="find" parameterType="AbonadosServicioBIDTO" resultMap="basiAbonadoServicio">
+        SELECT 
+          COD_ABONADO,
+          COD_SEC,
+          COD_SERVICIO,
+          FEC_DESDE,
+          FEC_HASTA,
+          NUM_CONTADOR_DESC,
+          NUM_CONTADOR_ORIG,
+          IMP_SERVICIO,
+          NUM_UNIDADES,
+          NUM_CICLOS_APLICAR_SERVICIO,
+          IND_PRORRATEO,
+          IND_TIPO_DESCUENTO,
+          NUM_DESCUENTO
+        FROM BI_ABONADOSERVICIO abs
+        <where>
+            <choose>
+                <when test="codSec != null">
+                    COD_SEC= #{codSec}
+                </when>
+                <otherwise>
+                    COD_SEC = ( SELECT MAX (s.COD_SEC) FROM BI_ABONADOSERVICIO s WHERE s.cod_abonado = abs.cod_abonado and s.cod_servicio = abs.cod_servicio)
+                </otherwise>
+            </choose>
+            
+            <if test="codAbonado != null" >
+                 AND COD_ABONADO= #{codAbonado} 
+            </if>
+            <if test="codServicio != null">
+                 AND COD_SERVICIO= #{codServicio}
+            </if>
+        </where>
+    </select>
+    
+    <select id="findSinCodSec" parameterType="AbonadosServicioBIDTO" resultMap="basiAbonadoServicio">
+        SELECT 
+          COD_ABONADO,
+          COD_SEC,
+          COD_SERVICIO,
+          FEC_DESDE,
+          FEC_HASTA,
+          NUM_CONTADOR_DESC,
+          NUM_CONTADOR_ORIG,
+          IMP_SERVICIO,
+          NUM_UNIDADES,
+          NUM_CICLOS_APLICAR_SERVICIO,
+          IND_PRORRATEO,
+          IND_TIPO_DESCUENTO,
+          NUM_DESCUENTO
+        FROM BI_ABONADOSERVICIO abs
+        <where>
+            <if test="codAbonado != null" >
+                 AND COD_ABONADO= #{codAbonado} 
+            </if>
+            <if test="codServicio != null">
+                 AND COD_SERVICIO= #{codServicio}
+            </if>
+        </where>
+    </select>
+    
+    <select id="serviciosParaRehabilitar" parameterType="AbonadosServicioBIDTO" resultMap="basiAbonadoServicio">
+        SELECT  A.COD_ABONADO,
+            A.COD_SEC,
+            A.COD_SERVICIO,
+            A.FEC_DESDE,
+            A.FEC_HASTA,
+            A.NUM_CONTADOR_DESC,
+            A.NUM_CONTADOR_ORIG,
+            A.IMP_SERVICIO,
+            A.NUM_UNIDADES,
+            A.NUM_CICLOS_APLICAR_SERVICIO,
+            A.IND_PRORRATEO,
+            A.IND_TIPO_DESCUENTO,
+            A.NUM_DESCUENTO
+            FROM BI_ABONADOSERVICIO A,
+                    MK_SERVICIOS E
+            WHERE   
+                    A.COD_SEC = (    
+                                    SELECT MAX (sub.COD_SEC) 
+                                    FROM BI_ABONADOSERVICIO sub 
+                                    WHERE sub.cod_abonado = A.cod_abonado 
+                                            AND sub.cod_servicio = a.cod_servicio
+                                            AND sub.COD_ABONADO= a.COD_ABONADO
+                                  ) 
+                    AND A.COD_ABONADO    = #{codAbonado}
+                    AND A.COD_SERVICIO   = E.COD_SERVICIO
+                    AND E.IND_FACTURACION= #{tipoFacturacion}
+    </select>
+    
+    <select id="existeServicioYNoBaja" parameterType="AbonadosServicioBIDTO" resultType="int">
+        select count(1)
+        from bi_abonadoservicio bs
+        where cod_abonado = #{codAbonado}
+          and cod_servicio = #{codServicio}
+          and bs.cod_sec = ( select MAX (subb.cod_sec) 
+                            from bi_abonadoservicio subb 
+                            where subb.cod_servicio = bs.cod_Servicio 
+                                  and subb.cod_abonado= bs.cod_abonado)
+          and bs.fec_hasta is null
+    </select>
+
+    <select id="findCCMatch" parameterType="AbonadosServicioBIDTO" resultMap="basiAbonadoServicio">
+        SELECT 
+          COD_ABONADO,
+          COD_SEC,
+          COD_SERVICIO,
+          FEC_DESDE,
+          FEC_HASTA,
+          NUM_CONTADOR_DESC,
+          NUM_CONTADOR_ORIG,
+          IMP_SERVICIO,
+          NUM_UNIDADES,
+          NUM_CICLOS_APLICAR_SERVICIO,
+          IND_PRORRATEO,
+          IND_TIPO_DESCUENTO,
+          NUM_DESCUENTO,
+          TXT_CONCEPTO,
+          TXT_DESCUENTO
+        FROM BI_ABONADOSERVICIO
+        <where>
+            COD_ABONADO= #{codAbonado} 
+            AND COD_SERVICIO= #{codServicio}
+            AND TRUNC(FEC_DESDE) = TRUNC(#{fecDesde})
+            <choose>
+                <when test="fecHasta != null">
+                     AND TRUNC(FEC_HASTA) = TRUNC(#{fecHasta})
+                </when>
+                <otherwise>
+                    AND FEC_HASTA is null
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+
+    <select id="solapeDeFechasGenerico" parameterType="AbonadosServicioBIDTO" resultType="int">
+        SELECT COUNT(*)
+          FROM BI_ABONADOSERVICIO ASE
+         WHERE ASE.COD_ABONADO = #{codAbonado}
+           AND ASE.COD_SERVICIO = #{codServicio}
+           <if test="id != null">
+	           <![CDATA[
+	              AND ASE.COD_SEC <> #{id}
+	           ]]>
+           </if>
+           AND NOT (
+           <![CDATA[
+              NVL (ASE.FEC_HASTA, TO_DATE ('01/01/4000', 'DD/MM/YYYY')) <= TO_DATE(TO_CHAR(#{fecDesde}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+           ]]>
+           OR
+           <if test="fecHasta == null">
+	           <![CDATA[
+	              ASE.FEC_DESDE >= TO_DATE ('01/01/4000', 'DD/MM/YYYY')
+	           ]]>
+           </if>
+           <if test="fecHasta != null">
+	           <![CDATA[
+	              ASE.FEC_DESDE >= TO_DATE(TO_CHAR(#{fecHasta}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+	           ]]>
+           </if>
+           )
+    </select>
+
+    <resultMap type="AbonadosServicioBIDTO" id="basiAbonadoServicio">
+        <id column="COD_ABONADO" />
+        <id column="COD_SERVICIO" />
+        <id column="COD_SEC" />
+
+        <result column="COD_ABONADO"                    property="codAbonado"                   javaType="Long" />
+        <result column="COD_SEC"                        property="codSec"                       javaType="Long" />
+        <result column="COD_SERVICIO"                   property="codServicio"                  javaType="Long" />
+        <result column="FEC_DESDE"                      property="fecDesde"                     javaType="Date" />
+        <result column="FEC_HASTA"                      property="fecHasta"                     javaType="Date" />
+        <result column="NUM_CONTADOR_DESC"              property="numContadorDesc"              javaType="Long" />
+        <result column="NUM_CONTADOR_ORIG"              property="numContadorOrig"              javaType="Long" />
+        <result column="IMP_SERVICIO"                   property="impServicio"                  javaType="Double" />
+        <result column="NUM_UNIDADES"                   property="numUnidades"                  javaType="Double" />
+        <result column="NUM_CICLOS_APLICAR_SERVICIO"    property="numCiclosAplicarServicio"     javaType="Long" />
+        <result column="IND_PRORRATEO"                  property="indProrrate"                  javaType="Integer" />
+        <result column="IND_TIPO_DESCUENTO"             property="indTipoDescuento"             javaType="Integer" />
+        <result column="NUM_DESCUENTO"                  property="numDescuento"                 javaType="Double" />
+        <result column="TXT_CONCEPTO"                   property="txtConcepto"                  javaType="String" />
+        <result column="TXT_DESCUENTO"                  property="txtDescuento"                 javaType="String" />
+    </resultMap>
+    
+</mapper>

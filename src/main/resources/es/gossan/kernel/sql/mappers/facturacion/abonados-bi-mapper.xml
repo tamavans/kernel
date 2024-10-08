@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.AbonadosBIMapper">
+
+
+    <insert id="save" parameterType="AbonadosBIDTO">
+        INSERT INTO BI_ABONADOS (
+          COD_ABONADO,
+          COD_SEC,
+          COD_CLIENTE,
+          FEC_DESDE,
+          FEC_HASTA,
+          TXT_TERMINAL,
+          COD_PATRONTASABLE,
+          COD_PAQUETESERVICIO,
+          COD_AGRUPACIONDESCUENTOS,
+          NUM_FACTINTERNO,
+          IND_ACTUACION,
+          COD_PATRONTASABLE_DESCUENTO,
+          COD_CICLO,
+          COD_PREPAGO,
+          COD_CTAFACTURABLE)
+       VALUES (
+          #{id,                             javaType=long,      jdbcType=NUMERIC},
+          (SELECT NVL(MAX (COD_SEC),0)+1 FROM BI_ABONADOS WHERE COD_ABONADO = #{id, javaType=long,jdbcType=NUMERIC}) ,
+          #{codCliente,                     javaType=long,      jdbcType=NUMERIC},
+          #{fecDesde,                       javaType=Date,      jdbcType=TIMESTAMP},
+          #{fecHasta,                       javaType=Date,      jdbcType=TIMESTAMP},
+          #{txtTerminal,                    javaType=String,    jdbcType=VARCHAR},
+          #{codPatrontasable,               javaType=String,    jdbcType=VARCHAR},
+          #{codPaqueteservicio,             javaType=long,      jdbcType=NUMERIC},
+          #{codAgrupaciondescuentos,        javaType=long,      jdbcType=NUMERIC},
+          #{factura.id,                     javaType=long,      jdbcType=NUMERIC},
+          #{indActuacion,                   javaType=int,       jdbcType=NUMERIC},
+          #{codPatrontasableDescuento,      javaType=long,      jdbcType=NUMERIC},
+          #{codCiclo,                       javaType=long,      jdbcType=NUMERIC},
+          #{codPrepago,                     javaType=int,       jdbcType=NUMERIC},
+          #{codCtafacturable,               javaType=long,      jdbcType=NUMERIC})
+    </insert>
+    
+    <update id="update" parameterType="AbonadosBIDTO">
+        UPDATE BI_ABONADOS
+        SET TXT_TERMINAL=               #{txtTerminal},
+            COD_PATRONTASABLE=          #{codPatrontasable,               javaType=String,    jdbcType=VARCHAR},
+            COD_PAQUETESERVICIO=        #{codPaqueteservicio,             javaType=long,      jdbcType=NUMERIC},
+            COD_AGRUPACIONDESCUENTOS=   #{codAgrupaciondescuentos,        javaType=long,      jdbcType=NUMERIC},
+            COD_PATRONTASABLE_DESCUENTO=#{codPatrontasableDescuento,      javaType=long,      jdbcType=NUMERIC},
+            COD_CICLO=                  #{codCiclo,                       javaType=long,      jdbcType=NUMERIC},
+            COD_PREPAGO=                #{codPrepago,                     javaType=int,       jdbcType=NUMERIC},
+            COD_CTAFACTURABLE=          #{codCtafacturable,               javaType=long,      jdbcType=NUMERIC},
+            FEC_DESDE=                  #{fecDesde},
+            FEC_HASTA=                  #{fecHasta,                       javaType=Date,      jdbcType=TIMESTAMP}
+           <!--  
+           -->
+        WHERE COD_ABONADO = #{id}
+                AND COD_SEC = #{codSec}
+    </update>
+
+	<update id="cambiarAbonadoCliente" parameterType="AbonadosBIDTO">
+		UPDATE BI_ABONADOS
+		   SET COD_CLIENTE = #{codCliente},
+		       COD_CICLO = #{codCiclo}
+		 WHERE COD_ABONADO = #{id}
+	</update>
+
+    <update id="baja" parameterType="AbonadosBIDTO">
+        UPDATE BI_ABONADOS b
+            SET FEC_HASTA=                  #{fecHasta,    javaType=Date,      jdbcType=TIMESTAMP},
+                IND_ACTUACION =             #{indActuacion},
+                IND_ACTUACION_OLD=          #{indActuacionOld,                javaType=int,       jdbcType=NUMERIC}
+        WHERE b.COD_ABONADO=        #{id}
+                AND b.COD_SEC =     #{codSec}
+    </update>
+    
+    <update id="anularBaja" parameterType="AbonadosBIDTO">
+        UPDATE BI_ABONADOS b
+            SET FEC_HASTA=                  #{fecHasta,    javaType=Date,      jdbcType=TIMESTAMP},
+                IND_ACTUACION =             #{indActuacion},
+                IND_ACTUACION_OLD=          #{indActuacionOld,                javaType=int,       jdbcType=NUMERIC},
+                COD_PERIODO_FACTURADO = null
+        WHERE b.COD_ABONADO=        #{id}
+                AND b.COD_SEC =     #{codSec}
+    </update>
+    
+    <update id="modificarFechaHasta" parameterType="AbonadosBIDTO">
+        UPDATE BI_ABONADOS b
+            SET FEC_HASTA=#{fecHasta}
+        WHERE b.COD_ABONADO=#{id}
+                AND b.COD_SEC = #{codSec}
+    </update>
+   
+    <delete id="deletePostBajaLogica" parameterType="AbonadosCCDTO">
+        DELETE FROM BI_ABONADOS
+        WHERE COD_ABONADO = #{id}
+        AND COD_SEC > ( #{codSec} )
+    </delete>
+    
+    
+    <delete id="eliminarPorDesinstalacion" parameterType="AbonadosCCDTO">
+        DELETE FROM BI_ABONADOS
+        WHERE COD_ABONADO = #{id}
+    </delete>
+    
+    <delete id="eliminarAbonadosDescTarif" parameterType="AbonadosCCDTO">
+        DELETE
+        FROM CC_ABONADOS_DESC_TARIF d
+        WHERE COD_ABONADO = #{id}
+                AND COD_SEC not in ( SELECT COD_SEC FROM BI_ABONADOS b WHERE d.cod_abonado = b.cod_abonado )
+    </delete>
+
+    <select id="getById" parameterType="AbonadosBIDTO" resultMap="mapAbonadosBI" useCache="false" flushCache="true">
+        SELECT 
+                COD_ABONADO,
+                COD_AGRUPACIONDESCUENTOS, 
+                COD_CICLO,
+                COD_CLIENTE,
+                COD_CTAFACTURABLE,
+                COD_PAQUETESERVICIO,
+                COD_PATRONTASABLE,
+                COD_PATRONTASABLE_DESCUENTO,
+                COD_PERIODO_FACTURADO,
+                COD_PREPAGO,
+                COD_SEC,
+                FEC_DESDE,
+                FEC_HASTA,
+                IND_ACTUACION,
+                NUM_FACTINTERNO,
+                NUM_MINUTOSLIBRES,
+                TXT_TERMINAL,
+                IND_ACTUACION_OLD
+        FROM BI_ABONADOS b 
+        WHERE 
+            COD_ABONADO = #{id}
+            AND COD_SEC = (SELECT MAX(s.COD_SEC) FROM  BI_ABONADOS s WHERE s.COD_ABONADO = b.COD_ABONADO ) 
+    </select>
+    
+     <select id="find" parameterType="AbonadosBIDTO" resultMap="mapAbonadosBI" useCache="false" flushCache="true">
+             SELECT 
+                COD_ABONADO,
+                COD_AGRUPACIONDESCUENTOS, 
+                COD_CICLO,
+                COD_CLIENTE,
+                COD_CTAFACTURABLE,
+                COD_PAQUETESERVICIO,
+                COD_PATRONTASABLE,
+                COD_PATRONTASABLE_DESCUENTO,
+                COD_PERIODO_FACTURADO,
+                COD_PREPAGO,
+                COD_SEC,
+                FEC_DESDE,
+                FEC_HASTA,
+                IND_ACTUACION,
+                NUM_FACTINTERNO,
+                NUM_MINUTOSLIBRES,
+                TXT_TERMINAL,
+                IND_ACTUACION_OLD
+        FROM BI_ABONADOS b 
+        <where>
+            COD_SEC = (SELECT MAX(s.COD_SEC) FROM  BI_ABONADOS s WHERE s.COD_ABONADO = b.COD_ABONADO ) 
+            <if test="id != null">
+                AND COD_ABONADO = #{id}
+            </if>
+        </where>
+     </select>
+    
+    <select id="maxCodSec" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT MAX(s.COD_SEC) 
+        FROM  BI_ABONADOS s 
+        WHERE s.COD_ABONADO = #{id}
+    </select>
+    
+    <select id="consultaAbonadoVigenteFecBaja" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT MIN (COD_SEC)
+        FROM BI_ABONADOS
+        WHERE 
+            COD_ABONADO = #{id}
+            AND COD_SEC IN (
+                SELECT cod_sec
+                FROM BI_ABONADOS
+                WHERE COD_ABONADO = #{id}
+                    AND (
+                     <![CDATA[  
+                            to_date(to_char(FEC_DESDE,'DD/MM/YYYY'),'DD/MM/YYYY') <= to_date(to_char(#{fecHasta},'DD/MM/YYYY'),'DD/MM/YYYY') 
+                            AND ( FEC_HASTA IS NULL OR to_date(to_char(FEC_HASTA ,'DD/MM/YYYY'),'DD/MM/YYYY') >= to_date(to_char(#{fecHasta},'DD/MM/YYYY'),'DD/MM/YYYY') )
+                     ]]>
+                    )
+            )
+    </select>
+    
+    <select id="versiones" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT COUNT(1) 
+        FROM  BI_ABONADOS s 
+        WHERE s.COD_ABONADO = #{id}
+    </select>
+    
+    <select id="facturado" parameterType="AbonadosCCDTO" resultType="Long">
+        select sum (total)
+        from (
+            select count(1) as total from BI_FACTURA_ABONADOS where cod_abonado =  #{id}
+          union
+          <![CDATA[
+            select count(1) as total from BI_ABONADOS where cod_abonado = #{id} and IND_ACTUACION <> 1
+          ]]>
+        )
+    </select>
+    
+    <resultMap type="AbonadosBIDTO" id="mapAbonadosBI">
+        <id column="COD_ABONADO" />
+        <id column="COD_SEC" />
+        
+        <result column="COD_ABONADO"                    property="id"                           javaType="Long"/>
+        <result column="COD_AGRUPACIONDESCUENTOS"       property="codAgrupaciondescuentos"      javaType="Long"/>
+        <result column="COD_CICLO"                      property="codCiclo"                     javaType="Long"/>
+        <result column="COD_CLIENTE"                    property="codCliente"                   javaType="Long"/>
+        <result column="COD_CTAFACTURABLE"              property="codCtafacturable"             javaType="Long"/>
+        <result column="COD_PAQUETESERVICIO"            property="codPaqueteservicio"           javaType="Long"/>
+        <result column="COD_PATRONTASABLE"              property="codPatrontasable"             javaType="String"/>
+        <result column="COD_PATRONTASABLE_DESCUENTO"    property="codPatrontasableDescuento"    javaType="Long"/>
+        <result column="COD_PERIODO_FACTURADO"          property="codPeriodoFacturado"          javaType="Long"/>
+        <result column="COD_PREPAGO"                    property="codPrepago"                   javaType="Integer"/>
+        <result column="COD_SEC"                        property="codSec"                       javaType="Long"/>
+        <result column="FEC_DESDE"                      property="fecDesde"                     javaType="Date"/>
+        <result column="FEC_HASTA"                      property="fecHasta"                     javaType="Date"/>
+        <result column="IND_ACTUACION"                  property="indActuacion"                 javaType="Integer"/>
+        <result column="IND_ACTUACION_OLD"              property="indActuacionOld"              javaType="Integer"/>
+        <result column="NUM_MINUTOSLIBRES"              property="numMinutoslibres"             javaType="Long"/>
+        <result column="TXT_TERMINAL"                   property="txtTerminal"                  javaType="String"/>
+        
+        <association property="factura" javaType="FacturaBIDTO">
+            <result column="NUM_FACTINTERNO" property="id" javaType="long"/>
+        </association>
+    </resultMap>
+    
+</mapper>
