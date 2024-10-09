@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.almacen.mapper.IVStocksAtributosCCMapper">
+
+    <insert id="save" parameterType="IVStocksAtributosCCDTO">
+        INSERT INTO CC_IV_STOCKS_ATRIBUTOS (
+                COD_ARTICULO,
+                COD_ALMACEN,
+                COD_SEQ,
+                COD_ATRIBUTO,
+                TXT_ATRIBUTO,
+                COD_ABONADO,
+                COD_ORDEN)
+        VALUES (#{stock.articulo.id},
+                #{stock.almacen.id},
+                #{codSeq},
+                #{codAtributo},
+                #{txtAtributo,javaType=String,jdbcType=VARCHAR},
+                #{codAbonado,javaType=long,jdbcType=NUMERIC},
+                #{codOrden,javaType=long,jdbcType=NUMERIC}
+                )
+    </insert>
+
+    <update id="update" parameterType="IVStocksAtributosCCDTO">
+        UPDATE CC_IV_STOCKS_ATRIBUTOS
+        <set>
+                TXT_ATRIBUTO = #{txtAtributo,javaType=String,jdbcType=VARCHAR},
+                COD_ABONADO = #{codAbonado,javaType=long,jdbcType=NUMERIC}
+        </set>
+        WHERE   COD_ARTICULO = #{stock.articulo.id}
+                AND COD_ALMACEN = #{stock.almacen.id}
+                AND COD_SEQ = #{codSeq}
+                AND COD_ATRIBUTO =#{codAtributo}
+    </update>
+
+    <update id="updateAlmacenAlmacen" parameterType="IVStocksAtributosCCDTO">
+        UPDATE CC_IV_STOCKS_ATRIBUTOS
+        <set>
+                COD_SEQ =       #{newCodSeq,            javaType=long,  jdbcType=NUMERIC},
+                COD_ALMACEN =   #{newCodAlmacen,        javaType=long,  jdbcType=NUMERIC}
+        </set>
+        WHERE   COD_ARTICULO = #{stock.articulo.id}
+                AND COD_ALMACEN = #{stock.almacen.id}
+                AND COD_SEQ = #{codSeq}
+    </update>
+
+    <delete id="delete" parameterType="IVStocksAtributosCCDTO">
+        DELETE FROM CC_IV_STOCKS_ATRIBUTOS
+        WHERE   COD_ARTICULO = #{stock.articulo.id}
+                AND COD_ALMACEN = #{stock.almacen.id}
+                AND COD_SEQ = #{codSeq}
+    </delete>
+    
+    <select id="getAll" resultMap="basicStockAtribCC">
+        SELECT
+                sat.COD_ARTICULO,
+                sat.COD_ALMACEN,
+                sat.COD_SEQ,
+                sat.COD_ATRIBUTO,
+                sat.TXT_ATRIBUTO,
+                sat.COD_ABONADO
+        FROM  CC_IV_STOCKS_ATRIBUTOS sat
+        ORDER BY  sat.COD_SEQ
+    </select>
+
+    <select id="find" parameterType="IVStocksAtributosCCDTO" resultMap="basicStockAtribCC">
+         SELECT
+                sat.COD_ARTICULO,
+                sat.COD_ALMACEN,
+                sat.COD_SEQ,
+                sat.COD_ATRIBUTO,
+                sat.TXT_ATRIBUTO,
+                sat.COD_ABONADO
+        FROM  CC_IV_STOCKS_ATRIBUTOS sat
+        <where>
+            <if test="stock != null and stock.articulo != null and stock.articulo.id != null and stock.articulo.id>0">
+                sat.COD_ARTICULO = #{stock.articulo.id}
+            </if>
+            <if test="stock != null and stock.almacen != null and stock.almacen.id != null and stock.almacen.id>0">
+                AND sat.COD_ALMACEN = #{stock.almacen.id}
+            </if>
+            <if test="codAbonado != null">
+                AND sat.cod_abonado  =  #{codAbonado}
+            </if>
+            <if test="libres != null and libres">
+                AND sat.cod_abonado  is null
+            </if>
+            <if test="codAtributo != null">
+                AND sat.cod_atributo =  #{codAtributo}
+            </if>
+            <if test="codSeq != null">
+                AND sat.cod_seq =  #{codSeq}
+            </if>
+            <if test="txtAtributo != null">
+                AND sat.TXT_ATRIBUTO LIKE  #{txtAtributo}
+            </if>
+        </where>
+        ORDER BY sat.COD_SEQ
+    </select>
+    
+    <select id="findWithAbonado" parameterType="IVStocksAtributosCCDTO" resultMap="basicStockAtribCC">
+         SELECT
+                sat.COD_ARTICULO,
+                sat.COD_ALMACEN,
+                sat.COD_SEQ,
+                sat.COD_ATRIBUTO,
+                sat.TXT_ATRIBUTO,
+                sat.COD_ABONADO,
+                ab.TXT_TERMINAL,
+                ab.COD_CLIENTE
+        FROM  CC_IV_STOCKS_ATRIBUTOS sat 
+              LEFT JOIN CC_ABONADOS ab on ( ab.cod_abonado = sat.cod_abonado )
+        <where>
+            ( sat.cod_abonado is null or ab.COD_SEC = (select max(s.COD_SEC) from CC_ABONADOS s where s.cod_abonado = sat.cod_abonado) )
+            <if test="stock != null and stock.articulo != null and stock.articulo.id != null and stock.articulo.id>0">
+                AND sat.COD_ARTICULO = #{stock.articulo.id}
+            </if>
+            <if test="stock != null and stock.almacen != null and stock.almacen.id != null and stock.almacen.id>0">
+                AND sat.COD_ALMACEN = #{stock.almacen.id}
+            </if>
+        </where>
+        ORDER BY sat.COD_SEQ,sat.COD_ATRIBUTO
+    </select>
+    
+    <select id="findByArticulo" parameterType="IVStocksAtributosCCDTO" resultMap="basicStockAtribCC">
+         SELECT
+                sat.COD_ARTICULO,
+                sat.COD_ALMACEN,
+                sat.COD_SEQ, -- indica el codigo de equipo
+                sat.COD_ATRIBUTO,
+                sat.TXT_ATRIBUTO,
+                sat.COD_ABONADO,
+                alm.TXT_ALMACEN
+        FROM  CC_IV_STOCKS_ATRIBUTOS sat 
+                INNER JOIN CC_IV_ALMACEN alm ON (sat.COD_ALMACEN = alm.COD_ALMACEN) 
+        WHERE 
+            sat.cod_atributo=1
+                AND sat.cod_articulo =  #{stock.articulo.id}
+                AND sat.cod_abonado is null
+                AND sat.TXT_ATRIBUTO is not null
+        ORDER BY alm.TXT_ALMACEN, sat.TXT_ATRIBUTO
+    </select>
+    
+    <select id="obtenerTelefonos" parameterType="IVStocksAtributosCCDTO" resultMap="basicStockAtribCC">
+        SELECT s.COD_ALMACEN, 
+               s.COD_ARTICULO,  
+               s.TXT_ATRIBUTO, 
+               s.COD_SEQ, 
+               s.cod_atributo, 
+               a.TXT_ALMACEN 
+        FROM CC_IV_STOCKS_ATRIBUTOS s INNER JOIN CC_IV_ALMACEN a ON (s.cod_almacen = a.cod_almacen)
+        WHERE s.cod_atributo = 1
+              AND s.cod_articulo = #{stock.articulo.id}
+              AND s.TXT_ATRIBUTO IS NOT NULL
+              <choose>
+                    <when test="codAbonado != null">
+                      AND s.COD_ABONADO = #{codAbonado}
+                    </when>
+                    <otherwise>
+                      AND s.COD_ABONADO IS NULL
+                    </otherwise>
+              </choose>
+    </select>
+    
+    <resultMap type="IVStocksAtributosCCDTO" id="basicStockAtribCC">
+        <id column="COD_ARTICULO" />
+        <id column="COD_ALMACEN" />
+        <id column="COD_SEQ" property="codSeq"/>
+        <id column="COD_ATRIBUTO" property="codAtributo" />
+            
+        <result column="COD_SEQ"      property="codSeq" javaType="long" />
+        <result column="COD_ATRIBUTO" property="codAtributo" javaType="long" />
+        <result column="COD_ABONADO"  property="codAbonado" javaType="long" />
+        <result column="COD_CLIENTE"  property="cliente" javaType="long" />
+        <result column="TXT_TERMINAL"  property="txtTerminal" javaType="String" />
+        <result column="TXT_ATRIBUTO" property="txtAtributo" javaType="String" />
+        
+        <association property="stock" javaType="IVStocksCCDTO">
+            <id column="COD_ALMACEN"  />
+            <id column="COD_ARTICULO" />
+            
+            <association property="articulo" javaType="IVArticulosCCDTO">
+                <id column="COD_ARTICULO" property="id" />
+                <result column="COD_ARTICULO" property="id" javaType="long" />
+            </association>
+            
+            <association property="almacen" javaType="IVAlmacenCCDTO">
+                <id column="COD_ALMACEN" property="id" />
+                <result column="COD_ALMACEN" property="id" javaType="long" />
+                <result column="TXT_ALMACEN" property="name" javaType="String" />
+            </association>
+        </association>
+    </resultMap>
+</mapper>

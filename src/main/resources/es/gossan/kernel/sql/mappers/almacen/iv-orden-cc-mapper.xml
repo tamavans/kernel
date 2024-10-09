@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.almacen.mapper.IVOrdenesCCMapper">
+
+    <insert id="save" parameterType="IVOrdenesCCDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_SEQ_IV_ORDEN.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_IV_ORDENES (
+                COD_ORDEN,
+                TXT_ORDEN,
+                IND_ORDEN,
+                FEC_ORDEN,
+                IND_ESTADO,
+                FEC_FIN,
+                COD_ORIGEN,
+                COD_DESTINO)
+        VALUES (#{id},
+                #{name},
+                #{indOrden},
+                #{fecOrden,javaType=Date,jdbcType=TIMESTAMP},
+                #{estado.id,javaType=long,jdbcType=NUMERIC},
+                #{fecFin,javaType=Date,jdbcType=TIMESTAMP},
+                #{codOrigen,javaType=long,jdbcType=NUMERIC},
+                #{codDestino,javaType=long,jdbcType=NUMERIC}
+                )
+    </insert>
+
+    <update id="update" parameterType="IVOrdenesCCDTO">
+        UPDATE CC_IV_ORDENES
+        <set>
+                TXT_ORDEN = #{name},
+                IND_ORDEN = #{indOrden},
+                FEC_ORDEN = #{fecOrden,javaType=Date,jdbcType=TIMESTAMP},
+                IND_ESTADO = #{estado.id,javaType=long,jdbcType=NUMERIC},
+                FEC_FIN = #{fecFin,javaType=Date,jdbcType=TIMESTAMP},
+                COD_ORIGEN = #{codOrigen,javaType=long,jdbcType=NUMERIC},
+                COD_DESTINO = #{codDestino,javaType=long,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_ORDEN = #{id}
+    </update>
+
+    <delete id="delete" parameterType="IVOrdenesCCDTO">
+        DELETE FROM CC_IV_ORDENES
+        WHERE COD_ORDEN = #{id}
+    </delete>
+
+    <select id="getById" parameterType="IVOrdenesCCDTO"  resultMap="basicOrdenCC">
+        SELECT
+            o.COD_ORDEN
+            ,o.TXT_ORDEN
+            ,o.IND_ORDEN
+            ,o.FEC_ORDEN
+            ,o.FEC_FIN
+            ,o.COD_ORIGEN
+            ,o.COD_DESTINO
+            ,o.IND_ESTADO
+            ,s.TXT_DESCRIPCION
+        FROM CC_IV_ORDENES o INNER JOIN SP_ESTADOS s ON (o.IND_ESTADO = s.COD_ESTADO)
+        WHERE COD_ORDEN = #{id}
+    </select>
+
+    <select id="getAll" resultMap="basicOrdenCC">
+        SELECT
+            o.COD_ORDEN
+            ,o.TXT_ORDEN
+            ,o.IND_ORDEN
+            ,o.FEC_ORDEN
+            ,o.FEC_FIN
+            ,o.COD_ORIGEN
+            ,o.COD_DESTINO
+            ,o.IND_ESTADO
+            ,s.TXT_DESCRIPCION
+        FROM CC_IV_ORDENES o INNER JOIN SP_ESTADOS s ON (o.IND_ESTADO = s.COD_ESTADO)
+        WHERE 
+        <![CDATA[o.IND_ORDEN <> 4 ]]> 
+        ORDER BY TXT_ORDEN, COD_ORDEN
+    </select>
+
+    <select id="find" parameterType="IVOrdenesCCDTO" resultMap="basicOrdenCC">
+        SELECT
+            o.COD_ORDEN
+            ,o.TXT_ORDEN
+            ,o.IND_ORDEN
+            ,o.FEC_ORDEN
+            ,o.FEC_FIN
+            ,o.COD_ORIGEN
+            ,o.COD_DESTINO
+            ,o.IND_ESTADO
+            ,s.TXT_DESCRIPCION
+        FROM CC_IV_ORDENES o INNER JOIN SP_ESTADOS s ON (o.IND_ESTADO = s.COD_ESTADO)
+        <where>
+        	<![CDATA[ AND o.IND_ORDEN IN (1, 3) ]]>	
+            <if test="name != null">
+               o.TXT_ORDEN like #{name}
+            </if>
+            <if test="indOrden != null">
+               AND o.IND_ORDEN = #{indOrden}
+            </if>
+            <if test="listaOrden != null">
+                AND o.IND_ORDEN IN 
+                <foreach item="item" index="index" collection="listaOrden" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="estado != null and estado.id != null">
+                AND o.IND_ESTADO = #{estado.id}
+            </if>
+            
+            <if test="codOrigen != null">
+                AND o.COD_ORIGEN = #{codOrigen}
+            </if>
+            <if test="codDestino != null">
+                AND o.COD_DESTINO = #{codDestino}
+            </if>
+            <if test="articulo != null">
+                AND ( select count(1) from CC_IV_ORDEN_LISTA l where l.COD_ORDEN = o.COD_ORDEN AND l.COD_ARTICULO = #{articulo}) >0
+            </if>
+        </where>
+        ORDER BY TXT_ORDEN, COD_ORDEN
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap type="IVOrdenesCCDTO" id="basicOrdenCC">
+        <id property="id" column="COD_ORDEN" />
+        <result column="COD_ORDEN" property="id" javaType="long" />
+        <result column="TXT_ORDEN" property="name" javaType="String" />
+        <result column="IND_ORDEN" property="indOrden" javaType="int" />
+        <result column="FEC_ORDEN" property="fecOrden" javaType="Date" />
+        <result column="FEC_FIN" property="fecFin" javaType="Date" />
+        <result column="COD_ORIGEN" property="codOrigen" javaType="long" />
+        <result column="COD_DESTINO" property="codDestino" javaType="long" />
+
+        <association property="estado" javaType="EstadosSPDTO">
+            <result column="IND_ESTADO" property="id" javaType="long" />
+            <result column="TXT_DESCRIPCION" property="name" javaType="String" />
+        </association>
+    </resultMap>
+
+</mapper>

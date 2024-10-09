@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.almacen.mapper.IVOrdenListaCCMapper">
+
+    <insert id="save" parameterType="IVOrdenListaCCDTO">
+        INSERT INTO CC_IV_ORDEN_LISTA (
+                COD_ORDEN,
+                COD_SEQ,
+                COD_ARTICULO,
+                NUM_UNIDADES,
+                IND_ESTADO,
+                FEC_FIN,
+                IND_FACTURADO,
+                IMP_COSTE)
+        VALUES (#{codOrden},
+                #{codSeq},
+                #{articulo.id,javaType=long,jdbcType=NUMERIC},
+                #{numUnidades,javaType=double,jdbcType=NUMERIC},
+                #{estado.id,javaType=long,jdbcType=NUMERIC},
+                #{fecFin,javaType=Date,jdbcType=DATE},
+                #{indFacturado,javaType=int,jdbcType=NUMERIC},
+                #{impCoste, javaType=Double,jdbcType=NUMERIC}
+                )
+    </insert>
+
+    <update id="update" parameterType="IVOrdenListaCCDTO">
+        UPDATE CC_IV_ORDEN_LISTA
+        <set>
+                COD_ARTICULO =  #{articulo.id,javaType=long,jdbcType=NUMERIC},
+                NUM_UNIDADES = #{numUnidades,javaType=double,jdbcType=NUMERIC},
+                IND_ESTADO = #{estado.id,javaType=long,jdbcType=NUMERIC}, 
+                FEC_FIN = #{fecFin,javaType=Date,jdbcType=DATE},
+                IND_FACTURADO = #{indFacturado,javaType=int,jdbcType=NUMERIC},
+                IMP_COSTE = #{impCoste, javaType=Double,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_ORDEN = #{codOrden}
+                AND COD_SEQ = #{codSeq}
+    </update>
+
+    <delete id="delete" parameterType="IVOrdenListaCCDTO">
+        DELETE FROM CC_IV_ORDEN_LISTA
+        WHERE COD_ORDEN = #{codOrden}
+                AND COD_SEQ = #{codSeq}
+    </delete>
+
+    <select id="getById" parameterType="IVOrdenListaCCDTO"  resultMap="basicOrdenListaCC">
+        SELECT
+          ol.COD_ORDEN,
+          ol.COD_SEQ,
+          ol.COD_ARTICULO,
+          art.TXT_ARTICULO,
+          ol.NUM_UNIDADES,
+          ol.IND_ESTADO,
+          ol.FEC_FIN,
+          ol.IND_FACTURADO,
+          es.TXT_DESCRIPCION,
+          ol.IMP_COSTE
+        FROM CC_IV_ORDEN_LISTA ol LEFT JOIN SP_ESTADOS es ON (ol.IND_ESTADO = es.COD_ESTADO)
+                LEFT JOIN CC_IV_ARTICULOS art ON (ol.COD_ARTICULO = art.COD_ARTICULO)
+        WHERE COD_ORDEN = #{codOrden}
+                AND COD_SEQ = #{codSeq}
+    </select>
+
+    <select id="getAll" resultMap="basicOrdenListaCC">
+       SELECT
+          ol.COD_ORDEN,
+          ol.COD_SEQ,
+          ol.COD_ARTICULO,
+          art.TXT_ARTICULO,
+          ol.NUM_UNIDADES,
+          ol.IND_ESTADO,
+          ol.FEC_FIN,
+          ol.IND_FACTURADO,
+          es.TXT_DESCRIPCION,
+          ol.IMP_COSTE
+        FROM CC_IV_ORDEN_LISTA ol LEFT JOIN SP_ESTADOS es ON (ol.IND_ESTADO = es.COD_ESTADO)
+                LEFT JOIN CC_IV_ARTICULOS art ON (ol.COD_ARTICULO = art.COD_ARTICULO)
+        ORDER BY COD_ORDEN, COD_SEQ
+    </select>
+
+    <select id="find" parameterType="IVOrdenListaCCDTO" resultMap="basicOrdenListaCC">
+        SELECT
+          ol.COD_ORDEN,
+          ol.COD_SEQ,
+          ol.COD_ARTICULO,
+          art.TXT_ARTICULO,
+          art.TXT_MARCA, 
+          art.TXT_MODELO, 
+          ol.NUM_UNIDADES,
+          ol.IND_ESTADO,
+          ol.FEC_FIN,
+          ol.IND_FACTURADO,
+          es.TXT_DESCRIPCION,
+          ol.IMP_COSTE
+        FROM CC_IV_ORDEN_LISTA ol LEFT JOIN SP_ESTADOS es ON (ol.IND_ESTADO = es.COD_ESTADO)
+                LEFT JOIN CC_IV_ARTICULOS art ON (ol.COD_ARTICULO = art.COD_ARTICULO)
+        <where>
+            <if test="codOrden != null">
+                ol.COD_ORDEN = #{codOrden}
+            </if>
+            <if test="articulo != null and articulo.id != null">
+                AND ol.COD_ARTICULO = #{articulo.id}
+            </if>
+            <if test="articulo != null and articulo.name != null">
+                AND art.TXT_ARTICULO = #{articulo.name}
+            </if>
+            <if test="numUnidades != null">
+                AND ol.NUM_UNIDADES = #{numUnidades}
+            </if>
+            <if test="estado != null and estado.id != null">
+                AND ol.IND_ESTADO = #{estado.id}
+            </if>
+            <if test="estado != null and estado.name != null">
+                AND es.TXT_DESCRIPCION = #{estado.name}
+            </if>
+            <if test="fecFin != null">
+                AND ol.FEC_FIN = #{fecFin}
+            </if>
+            <if test="indFacturado != null">
+                AND ol.IND_FACTURADO = #{indFacturado}
+            </if>
+        </where>
+        ORDER BY COD_ORDEN, COD_SEQ
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap type="IVOrdenListaCCDTO" id="basicOrdenListaCC">
+         <id column="COD_SEQ" />
+         <id column="COD_ORDEN" />
+         
+        <result column="COD_SEQ" property="codSeq" javaType="long" />
+        <result column="COD_ORDEN" property="codOrden" javaType="long" />
+        <result column="NUM_UNIDADES" property="numUnidades" javaType="double" />
+        <result column="FEC_FIN" property="fecCierre" javaType="Date" />
+        <result column="IND_FACTURADO" property="indFacturado" javaType="int" />
+        <result column="IMP_COSTE" property="impCoste" javaType="Double" />
+
+        <association property="estado" javaType="EstadosSPDTO">
+            <result column="IND_ESTADO" property="id" javaType="long" />
+            <result column="TXT_DESCRIPCION" property="name" javaType="String" />
+        </association>
+        
+        <association property="articulo" javaType="IVArticulosCCDTO">
+            <result column="COD_ARTICULO" property="id"         javaType="long" />
+            <result column="TXT_ARTICULO" property="name"       javaType="String" />
+            <result column="TXT_MARCA"    property="txtMarca"   javaType="String" />
+            <result column="TXT_MODELO"   property="txtModelo"  javaType="String" />
+        </association>
+    </resultMap>
+
+</mapper>
