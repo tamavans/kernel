@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.almacen.mapper.IVStocksCCMapper">
+
+    <insert id="save" parameterType="IVStocksCCDTO">
+        INSERT INTO CC_IV_STOCKS (
+                COD_ARTICULO,
+                COD_ALMACEN,
+                TXT_SITUACION)
+        VALUES (#{articulo.id},
+                #{almacen.id},
+                #{situacion,javaType=String,jdbcType=VARCHAR}
+                )
+    </insert>
+
+    <update id="update" parameterType="IVStocksCCDTO">
+        UPDATE CC_IV_STOCKS
+        <set>
+                TXT_SITUACION = #{situacion,javaType=String, jdbcType=VARCHAR},
+        </set>
+        WHERE   COD_ARTICULO = #{articulo.id} AND
+                COD_ALMACEN = #{almacen.id}
+    </update>
+
+    <delete id="delete" parameterType="IVStocksCCDTO">
+        DELETE FROM CC_IV_STOCKS
+        WHERE COD_ARTICULO = #{articulo.id} AND
+                COD_ALMACEN = #{almacen.id}
+    </delete>
+
+    <select id="getById" parameterType="IVStocksCCDTO"  resultMap="basicStockCC">
+        SELECT
+                s.COD_ARTICULO,
+                s.COD_ALMACEN,
+                s.TXT_SITUACION,
+                a.txt_articulo,
+                a.TXT_MARCA,
+                a.TXT_MODELO,
+                alm.txt_almacen
+        FROM CC_IV_STOCKS s INNER JOIN CC_IV_ARTICULOS a ON (s.cod_articulo = a.cod_articulo)
+              INNER JOIN CC_IV_ALMACEN alm ON (s.cod_almacen = alm.cod_almacen)  
+        WHERE   s.COD_ARTICULO = #{articulo.id} AND
+                s.COD_ALMACEN = #{almacen.id}
+    </select>
+    
+    <select id="getAll" resultMap="basicStockCC">
+        SELECT
+                s.COD_ARTICULO,
+                s.COD_ALMACEN,
+                s.TXT_SITUACION,
+                a.txt_articulo,
+                a.TXT_MARCA,
+                a.TXT_MODELO,
+                alm.txt_almacen
+        FROM CC_IV_STOCKS s INNER JOIN CC_IV_ARTICULOS a ON (s.cod_articulo = a.cod_articulo)
+              INNER JOIN CC_IV_ALMACEN alm ON (s.cod_almacen = alm.cod_almacen)  
+        ORDER BY alm.txt_almacen, a.txt_articulo
+    </select>
+
+    <select id="find" parameterType="IVStocksCCDTO" resultMap="basicStockCC">
+        SELECT
+                s.COD_ARTICULO,
+                s.COD_ALMACEN,
+                s.TXT_SITUACION,
+                a.txt_articulo,
+                a.TXT_MARCA,
+                a.TXT_MODELO,
+                alm.txt_almacen
+        FROM CC_IV_STOCKS s INNER JOIN CC_IV_ARTICULOS a ON (s.cod_articulo = a.cod_articulo)
+              INNER JOIN CC_IV_ALMACEN alm ON (s.cod_almacen = alm.cod_almacen)  
+        <where>
+            <if test="articulo != null and articulo.id != null and articulo.id>0">
+                s.COD_ARTICULO = #{articulo.id}
+            </if>
+            <if test="articulo != null and articulo.name != null">
+                AND a.txt_articulo like #{articulo.name}
+            </if>
+            <if test="almacen != null and almacen.id != null and almacen.id>0">
+                AND s.COD_ALMACEN = #{almacen.id}
+            </if>
+            <if test="almacen != null and almacen.name != null">
+                AND alm.txt_almacen like #{almacen.name}
+            </if>
+            <if test="situacion != null">
+                AND s.TXT_SITUACION like #{situacion}
+            </if>
+            <if test="referencia != null">
+                and  exists ( select ats.COD_ARTICULO 
+                                from CC_IV_STOCKS_ATRIBUTOS ats
+                                where ats.cod_articulo = s.cod_articulo
+                                       and ats.cod_almacen = s.cod_almacen
+                                       and ats.cod_atributo = 1
+                                       and ats.txt_atributo like #{referencia})
+            </if>
+        </where>
+        ORDER BY alm.txt_almacen, a.txt_articulo
+    </select>
+    
+    <select id="exsist" parameterType="IVStocksCCDTO" resultType="Integer">
+        SELECT Count(*) as existe
+        FROM CC_IV_STOCKS
+        WHERE COD_ARTICULO = #{articulo.id} AND
+              COD_ALMACEN = #{almacen.id} 
+              <![CDATA[
+              AND rownum <=1
+              ]]>
+    </select>
+    
+    <select id="calcularTotal" parameterType="IVStocksCCDTO" resultType="int">
+        SELECT Count(*) as todos
+        FROM CC_IV_STOCKS_ATRIBUTOS
+        WHERE cod_atributo = 1
+           AND COD_ARTICULO = #{articulo.id} AND COD_ALMACEN = #{almacen.id} 
+    </select>
+    
+    <select id="calcularAsignados" parameterType="IVStocksCCDTO" resultType="int">
+        SELECT Count(*) as asignados
+        FROM CC_IV_STOCKS_ATRIBUTOS
+        WHERE cod_atributo = 1 and cod_abonado is not null
+         AND COD_ARTICULO = #{articulo.id} AND COD_ALMACEN = #{almacen.id} 
+    </select>
+    
+    <select id="calcularLibres" parameterType="IVStocksCCDTO" resultType="int">
+        SELECT Count(*) as libres
+        FROM CC_IV_STOCKS_ATRIBUTOS
+        WHERE cod_atributo = 1 and cod_abonado is null and txt_atributo is not null
+            AND COD_ARTICULO = #{articulo.id} AND COD_ALMACEN = #{almacen.id} 
+    </select>
+    
+    <select id="calcularSinReferencia" parameterType="IVStocksCCDTO" resultType="int">
+        SELECT Count(*) as sinRef
+        FROM CC_IV_STOCKS_ATRIBUTOS
+        WHERE cod_atributo = 1 and cod_abonado is null and txt_atributo is null 
+            AND COD_ARTICULO = #{articulo.id} AND COD_ALMACEN = #{almacen.id} 
+    </select>
+    
+    <select id="calcularSeqMaxima" parameterType="IVStocksCCDTO" resultType="int">
+        SELECT max(cod_seq)
+        FROM CC_IV_STOCKS_ATRIBUTOS
+        WHERE cod_atributo = 1
+        GROUP BY cod_almacen, cod_articulo
+        HAVING COD_ARTICULO = #{articulo.id} AND COD_ALMACEN = #{almacen.id} 
+    </select>
+    
+    <select id="calcularEntradasTotales" parameterType="IVStocksCCDTO" resultType="Double">
+        SELECT SUM(NUM_UNIDADES)
+        FROM CC_IV_ORDEN_LISTA
+        WHERE 
+        cod_articulo = #{articulo.id}
+        AND FEC_FIN is not null
+        AND cod_orden = ANY (
+            SELECT cod_orden
+            FROM CC_IV_ORDENES
+        <![CDATA[    WHERE ind_orden in (1,3,5) ]]>
+                AND cod_destino = #{almacen.id} 
+        <![CDATA[AND (( ind_orden = 3 AND cod_origen <> cod_destino) OR ind_orden <>3 )]]>
+          )
+    </select>
+    
+    <select id="calcularSalidasTotales" parameterType="IVStocksCCDTO" resultType="Double">
+        SELECT SUM(NUM_UNIDADES)
+        FROM CC_IV_ORDEN_LISTA
+        WHERE 
+        cod_articulo = #{articulo.id}
+        AND FEC_FIN is not null
+        AND cod_orden = ANY (
+        SELECT cod_orden
+        FROM CC_IV_ORDENES
+        WHERE 
+          <![CDATA[  ind_orden in (2,3,4) ]]> 
+          AND cod_origen =  #{almacen.id} 
+          <![CDATA[ AND (( ind_orden = 3 AND cod_origen <> cod_destino) OR ind_orden <>3 )]]>
+          )
+    </select>
+    <!-- se elimina la condicion cod_destino is null -->
+
+    <select id="calcularEntradasTotalesMenosProveedor" parameterType="IVStocksCCDTO" resultType="Double">
+        SELECT SUM(NUM_UNIDADES)
+        FROM CC_IV_ORDEN_LISTA
+        WHERE 
+        cod_articulo = #{articulo.id}
+        AND FEC_FIN is not null
+        AND cod_orden = ANY (
+            SELECT cod_orden
+            FROM CC_IV_ORDENES
+        <![CDATA[    WHERE ind_orden in (3,5) ]]>
+                AND cod_destino = #{almacen.id} 
+        <![CDATA[AND (( ind_orden = 3 AND cod_origen <> cod_destino) OR ind_orden <>3 )]]>
+          )
+    </select>
+
+    <!-- Result Maps -->
+    <resultMap type="IVStocksCCDTO" id="basicStockCC">
+        <!-- result column="NUM_UNIDADES" property="unidades" javaType="int" / -->
+        <result column="TXT_SITUACION" property="situacion" javaType="String" />
+        
+        <association property="articulo" javaType="IVArticulosCCDTO">
+            <result column="COD_ARTICULO" property="id" javaType="long" />
+            <result column="txt_articulo" property="name" javaType="String" />
+            <result column="TXT_MARCA" property="txtMarca" javaType="String" />
+            <result column="TXT_MODELO" property="txtModelo" javaType="String" />
+        </association>
+        
+        <association property="almacen" javaType="IVAlmacenCCDTO">
+            <result column="COD_ALMACEN" property="id" javaType="long" />
+            <result column="txt_almacen" property="name" javaType="String" />
+        </association>
+    </resultMap>
+
+    <resultMap type="IVStocksCCDTO" id="stockCCAttrib">
+        <!-- result column="NUM_UNIDADES" property="unidades" javaType="int" / -->
+        <id column="COD_ARTICULO" />
+        <id column="COD_ALMACEN" />
+        
+        <result column="TXT_SITUACION" property="situacion" javaType="String" />
+        
+        <association property="articulo" javaType="IVArticulosCCDTO">
+            <id column="COD_ARTICULO" property="id" />
+            <result column="COD_ARTICULO" property="id" javaType="long" />
+            <result column="txt_articulo" property="name" javaType="String" />
+        </association>
+        
+        <association property="almacen" javaType="IVAlmacenCCDTO">
+            <id column="COD_ALMACEN" property="id" />
+            <result column="COD_ALMACEN" property="id" javaType="long" />
+            <result column="txt_almacen" property="name" javaType="String" />
+        </association>
+        
+        <collection property="atributos" ofType="IVStocksAtributosCCDTO" javaType="ArrayList" columnPrefix="attrib_">
+            <id column="COD_SEQ" property="codSeq"/>
+            <id column="COD_ATRIBUTO" property="codAtributo" />
+            
+            <result column="COD_SEQ"      property="codSeq" javaType="long" />
+            <result column="COD_ATRIBUTO" property="codAtributo" javaType="long" />
+            <result column="COD_ABONADO"  property="codAbonado" javaType="long" />
+            <result column="TXT_ATRIBUTO" property="txtAtributo" javaType="String" />
+        </collection>
+    </resultMap>
+
+</mapper>
