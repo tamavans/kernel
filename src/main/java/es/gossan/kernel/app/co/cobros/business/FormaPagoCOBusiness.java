@@ -1,8 +1,10 @@
 package es.gossan.kernel.app.co.cobros.business;
 
 import java.sql.SQLException;
+import java.util.Objects;
 
 import org.apache.commons.lang3.StringUtils;
+import org.iban4j.IbanUtil;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -10,7 +12,6 @@ import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
 import es.gossan.common.dto.app.co.cobros.FormaPagoEnum;
 import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.UtilsEnum;
-import es.gossan.common.utils.validate.ValidateCCCIBAN;
 import es.gossan.common.utils.validate.ValidateCIFNIF;
 import es.gossan.kernel.app.co.cobros.mapper.FormaPagoCOMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -139,7 +140,7 @@ public class FormaPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, Fo
             }
         }
 
-        if (dto.getIndTipo() == FormaPagoEnum.TRANSFERENCIA.getValue() && !validateIBAN(dto.getCodCCCCobro())) {
+        if (Objects.equals(dto.getIndTipo(), FormaPagoEnum.TRANSFERENCIA.getValue()) && !validateIBAN(dto.getCodCCCCobro())) {
             throw new RuleException(utilsMessages.getMessage( //
                     FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_FIELD_INVALID, //
                     utilsMessages.getMessage(FinalKeyPropertiesEnum.FORMA_PAGO_FIELD_TRANSFERENCIA_IBAN)));
@@ -155,8 +156,6 @@ public class FormaPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, Fo
     }
 
     private boolean validateIBAN(String iban) {
-        iban = UtilsEnum.cleanSpacesAndDashes(iban);
-
-        return ValidateCCCIBAN.instance.validarIBAN(iban);
+        return IbanUtil.isValid(iban);
     }
 }

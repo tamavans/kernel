@@ -3,13 +3,13 @@ package es.gossan.kernel.app.cc.almacen.business;
 import java.sql.SQLException;
 
 import org.apache.commons.lang3.StringUtils;
+import org.iban4j.IbanUtil;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.cc.almacen.IVProveedorCCDTO;
 import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.security.GosPermisosEnum;
-import es.gossan.common.utils.validate.ValidateCCCIBAN;
 import es.gossan.kernel.app.cc.almacen.mapper.IVProveedorCCMapper;
 import es.gossan.kernel.app.ge.direccion.business.IDireccionCCBusiness;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -99,18 +99,8 @@ public class IVProveedorCCBusiness extends AdapterBasicBusiness<IVProveedorCCDTO
         if (StringUtils.isBlank(dto.getName()))
             throw new ApiException(ClassIdEnum.CLASS_0009, GenericErrorEnum.ERROR_0002, NAME);
 
-        if (!StringUtils.isBlank(dto.getTxtCcc())) {
-            String ccc = StringUtils.upperCase(StringUtils.replace(StringUtils.replace(dto.getTxtCcc(), " ", ""), "-", ""));
-
-            if (!StringUtils.isBlank(ccc) && ccc.length() == 20 && ValidateCCCIBAN.instance.validarCCCC(ccc)) {
-                ccc = ValidateCCCIBAN.instance.getIBAN(ccc);
-            }
-
-            if (!ValidateCCCIBAN.instance.validarIBAN(ccc)) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_IV_PROVEEDOR_CC_VAL_CCC));
-            } else {
-                dto.setTxtCcc(ccc);
-            }
+        if (!StringUtils.isBlank(dto.getTxtCcc()) && !IbanUtil.isValid(dto.getTxtCcc())) {
+            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_IV_PROVEEDOR_CC_VAL_CCC));
         }
 
         try {
