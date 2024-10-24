@@ -19,7 +19,6 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.error.management.ClassIdEnum;
-import es.gossan.kernel.error.management.ErrorManagement;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 
 @RunWith(MockitoJUnitRunner.class)
@@ -37,7 +36,7 @@ public class AbonadosDescTarifCCBusinessTest {
     @Test
     public void descuentosPorFechasThrowApiExceptionWhenDtoIsNull() {
         final AbonadosDescTarifCCDTO abonado = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> abonadosDescTarifCCBusiness.descuentosPorFechas(abonado));
 
@@ -49,7 +48,7 @@ public class AbonadosDescTarifCCBusinessTest {
     @Test
     public void descuentosPorFechasThrowApiExceptionWhenAbonadoIsNull() {
         final AbonadosDescTarifCCDTO abonado = new AbonadosDescTarifCCDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ABONADO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ABONADO);
 
         Throwable error = Assertions.catchThrowable(() -> abonadosDescTarifCCBusiness.descuentosPorFechas(abonado));
 
@@ -62,7 +61,7 @@ public class AbonadosDescTarifCCBusinessTest {
     public void descuentosPorFechasThrowApiExceptionWhenAbonadoIdIsNull() {
         final AbonadosDescTarifCCDTO abonado = new AbonadosDescTarifCCDTO();
         abonado.setAbonado(new AbonadosCCDTO());
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ABONADO_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ABONADO_ID);
 
         Throwable error = Assertions.catchThrowable(() -> abonadosDescTarifCCBusiness.descuentosPorFechas(abonado));
 
@@ -77,7 +76,7 @@ public class AbonadosDescTarifCCBusinessTest {
         final AbonadosCCDTO ab = new AbonadosCCDTO();
         ab.setId(1L);
         abonado.setAbonado(ab);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ABONADO_FEC_DESDE);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ABONADO_FEC_DESDE);
 
         Throwable error = Assertions.catchThrowable(() -> abonadosDescTarifCCBusiness.descuentosPorFechas(abonado));
 
@@ -104,7 +103,7 @@ public class AbonadosDescTarifCCBusinessTest {
     @Test
     public void obtenerDescuentosAbonadoThrowApiExceptionWhenDtoIsNull() {
         final AbonadosDescTarifCCDTO abonado = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> abonadosDescTarifCCBusiness.obtenerDescuentosAbonado(abonado));
 
@@ -116,7 +115,7 @@ public class AbonadosDescTarifCCBusinessTest {
     @Test
     public void obtenerDescuentosAbonadoThrowApiExceptionWhenAbonadoIsNull() {
         final AbonadosDescTarifCCDTO abonado = new AbonadosDescTarifCCDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ABONADO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ABONADO);
 
         Throwable error = Assertions.catchThrowable(() -> abonadosDescTarifCCBusiness.obtenerDescuentosAbonado(abonado));
 
@@ -129,7 +128,7 @@ public class AbonadosDescTarifCCBusinessTest {
     public void obtenerDescuentosAbonadoThrowApiExceptionWhenAbonadoIdIsNull() {
         final AbonadosDescTarifCCDTO abonado = new AbonadosDescTarifCCDTO();
         abonado.setAbonado(new AbonadosCCDTO());
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ABONADO_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ABONADO_ID);
 
         Throwable error = Assertions.catchThrowable(() -> abonadosDescTarifCCBusiness.obtenerDescuentosAbonado(abonado));
 

@@ -2,27 +2,96 @@ package es.gossan.kernel.core.exceptions;
 
 import java.util.List;
 
+import es.gossan.kernel.error.management.IClassErrorEnum;
+import es.gossan.kernel.error.management.IClassIdEnum;
+
 public class RuleException extends BusinessInternalException {
 
     private static final long serialVersionUID = 8693805011577139041L;
 
+    private final String code;
+    private final transient Object[] messageArgs;
+
     public RuleException(String message, Throwable cause) {
         super(message, cause);
+
+        code = null;
+        messageArgs = null;
     }
 
     public RuleException(String message) {
         super(message);
+
+        code = null;
+        messageArgs = null;
     }
 
     public RuleException(List<String> messages) {
         super(messages);
+
+        code = null;
+        messageArgs = null;
     }
 
     public RuleException(List<String> messages, String cause) {
         super(messages, new Exception(cause));
+
+        code = null;
+        messageArgs = null;
     }
 
     public RuleException(List<String> messages, Throwable cause) {
         super(messages, cause);
+
+        code = null;
+        messageArgs = null;
+    }
+
+    public RuleException(IClassIdEnum classId, IClassErrorEnum classError) {
+        super(classError.getMessage());
+
+        code = exceptionCode(classId, classError);
+        messageArgs = null;
+    }
+
+    public RuleException(IClassIdEnum classId, IClassErrorEnum classError, String... args) {
+        super(classError.getMessage());
+
+        code = exceptionCode(classId, classError);
+        messageArgs = args;
+    }
+
+    public RuleException(Throwable cause, IClassIdEnum classId, IClassErrorEnum classError) {
+        super(classError.getMessage(), cause);
+
+        code = exceptionCode(classId, classError);
+        messageArgs = null;
+    }
+
+    public RuleException(Throwable cause, IClassIdEnum classId, IClassErrorEnum classError, Object... args) {
+        super(classError.getMessage(), cause);
+
+        code = exceptionCode(classId, classError);
+        messageArgs = args;
+    }
+
+    /**
+     * 
+     * @param classId
+     *            Objecto con el identificador de la clase que ha generado el error.
+     * @param classError
+     *            Objecto con información del error generado.
+     * @return Cadena de texto formada por la concatennación del número identificador de la clase y el número identificador del error.
+     */
+    private String exceptionCode(IClassIdEnum classId, IClassErrorEnum classError) {
+        return String.format("%s%s", classId.getCode(), classError.getCode());
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public Object[] getMessageArgs() {
+        return messageArgs;
     }
 }

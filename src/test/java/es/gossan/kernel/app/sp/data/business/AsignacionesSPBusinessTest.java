@@ -18,7 +18,6 @@ import es.gossan.kernel.app.sp.data.mapper.AsignacionesSPMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.error.management.ClassIdEnum;
-import es.gossan.kernel.error.management.ErrorManagement;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 
 @RunWith(MockitoJUnitRunner.class)
@@ -40,7 +39,7 @@ public class AsignacionesSPBusinessTest {
     @Test
     public void beforeCreateThrowApiExceptionWhenDtoIsNull() {
         final AsignacionesSPDTO asignacion = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeCreate(asignacion));
 
@@ -53,7 +52,7 @@ public class AsignacionesSPBusinessTest {
     public void beforeCreateThrowApiExceptionWhenNameIsNull() {
         final AsignacionesSPDTO asignacion = new AsignacionesSPDTO();
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeCreate(asignacion));
 
@@ -69,7 +68,7 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.exists(any(AsignacionesSPDTO.class))).thenReturn(1);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(ClassErrorEnum.ERROR_1002.getDescription());
+        final String expectedMessage = ClassErrorEnum.ERROR_1002.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeCreate(asignacion));
 
@@ -83,7 +82,7 @@ public class AsignacionesSPBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenDtoIsNull() {
         final AsignacionesSPDTO asignacion = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeModify(asignacion));
 
@@ -95,7 +94,7 @@ public class AsignacionesSPBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenIdIsNull() {
         final AsignacionesSPDTO asignacion = new AsignacionesSPDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeModify(asignacion));
 
@@ -108,7 +107,7 @@ public class AsignacionesSPBusinessTest {
     public void beforeModifyThrowApiExceptionWhenNameIsNull() {
         final AsignacionesSPDTO asignacion = new AsignacionesSPDTO();
         asignacion.setId(1L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeModify(asignacion));
 
@@ -125,7 +124,7 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.exists(any(AsignacionesSPDTO.class))).thenReturn(1);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(ClassErrorEnum.ERROR_1002.getDescription());
+        final String expectedMessage = ClassErrorEnum.ERROR_1002.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeModify(asignacion));
 
@@ -144,7 +143,7 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoAccionAsistente(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(ClassErrorEnum.ERROR_1001.getDescription());
+        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
@@ -162,7 +161,7 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoIncidenciaAsistente(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(ClassErrorEnum.ERROR_1001.getDescription());
+        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
@@ -180,7 +179,7 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoIncidencia(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(ClassErrorEnum.ERROR_1001.getDescription());
+        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
@@ -198,7 +197,7 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoPlanIncidencia(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(ClassErrorEnum.ERROR_1001.getDescription());
+        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
@@ -216,7 +215,7 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoGeoPosition(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(ClassErrorEnum.ERROR_1001.getDescription());
+        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
@@ -234,7 +233,7 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoPaqueteIncidencia(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(ClassErrorEnum.ERROR_1001.getDescription());
+        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
@@ -247,7 +246,7 @@ public class AsignacionesSPBusinessTest {
     @Test
     public void beforeDeleteThrowApiExceptionWhenDtoIsNull() {
         final AsignacionesSPDTO asignacion = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeDelete(asignacion));
 
@@ -261,7 +260,7 @@ public class AsignacionesSPBusinessTest {
     @Test
     public void obtenerAsignacionesIncidenciasThrowApiExceptionWhenDtoIsNull() {
         final AsignacionesSPDTO asignacion = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.obtenerAsignacionesIncidencias(asignacion));
 
@@ -274,7 +273,7 @@ public class AsignacionesSPBusinessTest {
     public void obtenerAsignacionesIncidenciasThrowApiExceptionWhenCodIncidenciaIsNull() {
         final AsignacionesSPDTO asignacion = new AsignacionesSPDTO();
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), COD_INCIDENCIA);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INCIDENCIA);
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.obtenerAsignacionesIncidencias(asignacion));
 
@@ -288,7 +287,7 @@ public class AsignacionesSPBusinessTest {
         final AsignacionesSPDTO asignacion = new AsignacionesSPDTO();
         asignacion.setCodIncidencia(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), COD_SEQ);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_SEQ);
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.obtenerAsignacionesIncidencias(asignacion));
 

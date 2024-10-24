@@ -44,16 +44,16 @@ public class IVOrdenListaCCBusiness extends AdapterBasicBusiness<IVOrdenListaCCD
         ;
 
         private final String code;
-        private final String description;
+        private final String message;
 
         private ClassErrorEnum(String code, String description) {
             this.code = code;
-            this.description = description;
+            this.message = description;
         }
 
         @Override
-        public String getDescription() {
-            return description;
+        public String getMessage() {
+            return message;
         }
 
         @Override
@@ -63,7 +63,7 @@ public class IVOrdenListaCCBusiness extends AdapterBasicBusiness<IVOrdenListaCCD
 
         @Override
         public String toString() {
-            return code + ": " + description;
+            return code + ": " + message;
         }
     }
 

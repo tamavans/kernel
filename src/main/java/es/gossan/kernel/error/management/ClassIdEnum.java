@@ -13,6 +13,7 @@ import es.gossan.kernel.app.cc.clientes.business.ClienteAtributoCCBusiness;
 import es.gossan.kernel.app.co.cobros.business.CanceladoCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IntroCarteraCOBusiness;
 import es.gossan.kernel.app.ge.direccion.business.DireccionCCBusiness;
+import es.gossan.kernel.app.mk.business.ComercialMKBusiness;
 import es.gossan.kernel.app.mk.business.PaqueteServicioMKBusiness;
 import es.gossan.kernel.app.mk.business.PaquetesMKBusiness;
 import es.gossan.kernel.app.mk.business.ServiciosMKBusiness;
@@ -152,6 +153,10 @@ public enum ClassIdEnum implements IClassIdEnum {
     // * Class: {@link FacturaMailBusiness}
     // */
     // CLASS_0031("0031", FacturaMailBusiness.class.getName()),
+    /**
+     * Class: {@link ComercialMKBusiness}
+     */
+    CLASS_0032("0032", ComercialMKBusiness.class.getName()),
 
     // Importante!! Actualizar esta misma clase en el resto de proyectos (Gosbilling, be-gossan y kernel).
 

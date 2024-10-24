@@ -12,11 +12,50 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.IClassErrorEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class ComercialMKBusiness extends AdapterBasicBusiness<ComercialMKDTO, ComercialMKMapper> implements IComercialMKBusiness {
 
     private static final long serialVersionUID = 19462005097885998L;
+
+    private enum ClassErrorEnum implements IClassErrorEnum {
+
+        /**
+         * Description: El campo Comerciales es obligatorio
+         */
+        ERROR_1001("1001", FinalKeyPropertiesEnum.MESSAGE_COMERCIAL_VALIDAR_NOMBRE), //
+        /**
+         * Description: El campo Plan es obligatorio
+         */
+        ERROR_1002("1002", FinalKeyPropertiesEnum.MESSAGE_COMERCIAL_VALIDAR_PLAN), //
+
+        ;
+
+        private final String code;
+        private final String message;
+
+        private ClassErrorEnum(String code, String message) {
+            this.code = code;
+            this.message = message;
+        }
+
+        @Override
+        public String getMessage() {
+            return message;
+        }
+
+        @Override
+        public String getCode() {
+            return code;
+        }
+
+        @Override
+        public String toString() {
+            return code + ": " + message;
+        }
+    }
 
     @Override
     public void init() {
@@ -28,10 +67,10 @@ public class ComercialMKBusiness extends AdapterBasicBusiness<ComercialMKDTO, Co
         super.beforeCreate(dto);
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_COMERCIAL_VALIDAR_NOMBRE));
+            throw new RuleException(ClassIdEnum.CLASS_0032, ClassErrorEnum.ERROR_1001);
 
         if (dto.getPlan() == null || dto.getPlan().getId() == null)
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_COMERCIAL_VALIDAR_PLAN));
+            throw new RuleException(ClassIdEnum.CLASS_0032, ClassErrorEnum.ERROR_1002);
     }
 
     @Override
@@ -39,9 +78,9 @@ public class ComercialMKBusiness extends AdapterBasicBusiness<ComercialMKDTO, Co
         super.beforeModify(dto);
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_COMERCIAL_VALIDAR_NOMBRE));
+            throw new RuleException(ClassIdEnum.CLASS_0032, ClassErrorEnum.ERROR_1001);
 
         if (dto.getPlan() == null || dto.getPlan().getId() == null)
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_COMERCIAL_VALIDAR_PLAN));
+            throw new RuleException(ClassIdEnum.CLASS_0032, ClassErrorEnum.ERROR_1002);
     }
 }

@@ -13,7 +13,6 @@ import es.gossan.kernel.app.cc.almacen.mapper.IVArticulosCCMapper;
 import es.gossan.kernel.app.mk.business.IGRPServicioConceptoBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.error.management.ClassIdEnum;
-import es.gossan.kernel.error.management.ErrorManagement;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.security.GosSecurity;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
@@ -52,7 +51,7 @@ public class IVArticulosCCBusinessTest {
     @Test
     public void beforeCreateThrowApiExceptionWhenDtoIsNull() {
         final IVArticulosCCDTO articulo = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeCreate(articulo));
 
@@ -65,7 +64,7 @@ public class IVArticulosCCBusinessTest {
     public void beforeCreateThrowApiExceptionWhenTxtMarcaIsNull() {
         final IVArticulosCCDTO articulo = new IVArticulosCCDTO();
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TXT_MARCA);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TXT_MARCA);
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeCreate(articulo));
 
@@ -79,7 +78,7 @@ public class IVArticulosCCBusinessTest {
         final IVArticulosCCDTO articulo = new IVArticulosCCDTO();
         articulo.setTxtMarca(TXT_MARCA);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TXT_MODELO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TXT_MODELO);
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeCreate(articulo));
 
@@ -94,7 +93,7 @@ public class IVArticulosCCBusinessTest {
         articulo.setTxtMarca(TXT_MARCA);
         articulo.setTxtModelo(TXT_MODELO);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeCreate(articulo));
 
@@ -110,7 +109,7 @@ public class IVArticulosCCBusinessTest {
         articulo.setTxtModelo(TXT_MODELO);
         articulo.setName(NAME);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), COD_GRUPO_SERVICIO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_GRUPO_SERVICIO);
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeCreate(articulo));
 
@@ -127,7 +126,7 @@ public class IVArticulosCCBusinessTest {
         articulo.setName(NAME);
         articulo.setCodGrupoServicio(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), COD_PRODUCTO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_PRODUCTO);
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeCreate(articulo));
 
@@ -141,7 +140,7 @@ public class IVArticulosCCBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenDtoIsNull() {
         final IVArticulosCCDTO articulo = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeModify(articulo));
 
@@ -153,7 +152,7 @@ public class IVArticulosCCBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenIdIsNull() {
         final IVArticulosCCDTO articulo = new IVArticulosCCDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeModify(articulo));
 
@@ -166,7 +165,7 @@ public class IVArticulosCCBusinessTest {
     public void beforeModifyThrowApiExceptionWhenTxtMarcaIsNull() {
         final IVArticulosCCDTO articulo = new IVArticulosCCDTO();
         articulo.setId(1L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TXT_MARCA);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TXT_MARCA);
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeModify(articulo));
 
@@ -180,7 +179,7 @@ public class IVArticulosCCBusinessTest {
         final IVArticulosCCDTO articulo = new IVArticulosCCDTO();
         articulo.setId(1L);
         articulo.setTxtMarca(TXT_MARCA);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TXT_MODELO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TXT_MODELO);
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeModify(articulo));
 
@@ -195,7 +194,7 @@ public class IVArticulosCCBusinessTest {
         articulo.setId(1L);
         articulo.setTxtMarca(TXT_MARCA);
         articulo.setTxtModelo(TXT_MODELO);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeModify(articulo));
 
@@ -212,7 +211,7 @@ public class IVArticulosCCBusinessTest {
         articulo.setTxtModelo(TXT_MODELO);
         articulo.setName(NAME);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), CONCEPTO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), CONCEPTO);
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeModify(articulo));
 
@@ -226,7 +225,7 @@ public class IVArticulosCCBusinessTest {
     @Test
     public void beforeDeleteThrowApiExceptionWhenDtoIsNull() {
         final IVArticulosCCDTO articulo = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivArticulosCCBusiness.beforeDelete(articulo));
 

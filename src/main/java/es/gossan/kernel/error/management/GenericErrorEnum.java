@@ -54,16 +54,16 @@ public enum GenericErrorEnum implements IClassErrorEnum {
     ;
 
     private final String code;
-    private final String description;
+    private final String message;
 
-    private GenericErrorEnum(String code, String description) {
+    private GenericErrorEnum(String code, String message) {
         this.code = code;
-        this.description = description;
+        this.message = message;
     }
 
     @Override
-    public String getDescription() {
-        return description;
+    public String getMessage() {
+        return message;
     }
 
     @Override
@@ -73,6 +73,6 @@ public enum GenericErrorEnum implements IClassErrorEnum {
 
     @Override
     public String toString() {
-        return code + ": " + description;
+        return code + ": " + message;
     }
 }

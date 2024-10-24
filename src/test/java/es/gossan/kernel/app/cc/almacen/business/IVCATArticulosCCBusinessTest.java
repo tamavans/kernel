@@ -11,7 +11,6 @@ import es.gossan.common.dto.app.cc.almacen.IVCATArticulosCCDTO;
 import es.gossan.kernel.app.cc.almacen.mapper.IVCATArticulosCCMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.error.management.ClassIdEnum;
-import es.gossan.kernel.error.management.ErrorManagement;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.security.GosSecurity;
 
@@ -34,7 +33,7 @@ public class IVCATArticulosCCBusinessTest {
     @Test
     public void beforeCreateThrowApiExceptionWhenDtoIsNull() {
         final IVCATArticulosCCDTO categoria = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivCATArticulosCCBusiness.beforeCreate(categoria));
 
@@ -46,7 +45,7 @@ public class IVCATArticulosCCBusinessTest {
     @Test
     public void beforeCreateThrowApiExceptionWhenNameIsNull() {
         final IVCATArticulosCCDTO categoria = new IVCATArticulosCCDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> ivCATArticulosCCBusiness.beforeCreate(categoria));
 
@@ -60,7 +59,7 @@ public class IVCATArticulosCCBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenDtoIsNull() {
         final IVCATArticulosCCDTO categoria = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivCATArticulosCCBusiness.beforeModify(categoria));
 
@@ -72,7 +71,7 @@ public class IVCATArticulosCCBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenIdIsNull() {
         final IVCATArticulosCCDTO categoria = new IVCATArticulosCCDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> ivCATArticulosCCBusiness.beforeModify(categoria));
 
@@ -85,7 +84,7 @@ public class IVCATArticulosCCBusinessTest {
     public void beforeModifyThrowApiExceptionWhenNameIsNull() {
         final IVCATArticulosCCDTO categoria = new IVCATArticulosCCDTO();
         categoria.setId(1L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> ivCATArticulosCCBusiness.beforeModify(categoria));
 
@@ -99,7 +98,7 @@ public class IVCATArticulosCCBusinessTest {
     @Test
     public void beforeDeleteThrowApiExceptionWhenDtoIsNull() {
         final IVCATArticulosCCDTO categoria = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivCATArticulosCCBusiness.beforeDelete(categoria));
 

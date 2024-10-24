@@ -15,7 +15,6 @@ import es.gossan.common.utils.IUtilsMessages;
 import es.gossan.kernel.app.mk.mapper.PaquetesMKMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.error.management.ClassIdEnum;
-import es.gossan.kernel.error.management.ErrorManagement;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 
 @RunWith(MockitoJUnitRunner.class)
@@ -41,7 +40,7 @@ public class PaquetesMKBusinessTest {
     @Test
     public void beforeCreateThrowExceptionWhenDTOIsNull() {
         final PaquetesMKDTO paquete = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
         ;
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeCreate(paquete));
@@ -54,7 +53,7 @@ public class PaquetesMKBusinessTest {
     @Test
     public void beforeCreateThrowExceptionWhenNameIsNull() {
         final PaquetesMKDTO paquete = new PaquetesMKDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeCreate(paquete));
 
@@ -67,7 +66,7 @@ public class PaquetesMKBusinessTest {
     public void beforeCreateThrowExceptionWhenFecDesdeIsNull() {
         final PaquetesMKDTO paquete = new PaquetesMKDTO();
         paquete.setName("name");
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), FEC_DESDE);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FEC_DESDE);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeCreate(paquete));
 
@@ -81,7 +80,7 @@ public class PaquetesMKBusinessTest {
         final PaquetesMKDTO paquete = new PaquetesMKDTO();
         paquete.setName("name");
         paquete.setFecDesde(new Date());
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), PRODUCTO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PRODUCTO);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeCreate(paquete));
 
@@ -96,7 +95,7 @@ public class PaquetesMKBusinessTest {
         paquete.setName("name");
         paquete.setFecDesde(new Date());
         paquete.setProducto(new ProductoGEDTO());
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), PRODUCTO_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PRODUCTO_ID);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeCreate(paquete));
 
@@ -110,7 +109,7 @@ public class PaquetesMKBusinessTest {
     @Test
     public void beforeModifyThrowExceptionWhenDTOIsNull() {
         final PaquetesMKDTO paquete = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeModify(paquete));
 
@@ -122,7 +121,7 @@ public class PaquetesMKBusinessTest {
     @Test
     public void beforeModifyThrowExceptionWhenIdIsNull() {
         final PaquetesMKDTO paquete = new PaquetesMKDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeModify(paquete));
 
@@ -134,7 +133,7 @@ public class PaquetesMKBusinessTest {
     @Test
     public void beforeModifyThrowExceptionWhenNameIsNull() {
         final PaquetesMKDTO paquete = new PaquetesMKDTO(1l);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeModify(paquete));
 
@@ -147,7 +146,7 @@ public class PaquetesMKBusinessTest {
     public void beforeModifyThrowExceptionWhenFecDesdeIsNull() {
         final PaquetesMKDTO paquete = new PaquetesMKDTO(1l);
         paquete.setName("name");
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), FEC_DESDE);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FEC_DESDE);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeModify(paquete));
 
@@ -161,7 +160,7 @@ public class PaquetesMKBusinessTest {
         final PaquetesMKDTO paquete = new PaquetesMKDTO(1l);
         paquete.setName("name");
         paquete.setFecDesde(new Date());
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), PRODUCTO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PRODUCTO);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeModify(paquete));
 
@@ -176,7 +175,7 @@ public class PaquetesMKBusinessTest {
         paquete.setName("name");
         paquete.setFecDesde(new Date());
         paquete.setProducto(new ProductoGEDTO());
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), PRODUCTO_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PRODUCTO_ID);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeModify(paquete));
 
@@ -190,7 +189,7 @@ public class PaquetesMKBusinessTest {
     @Test
     public void beforeDeleteThrowExceptionWhenDTOIsNull() {
         final PaquetesMKDTO paquete = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeDelete(paquete));
 
@@ -202,7 +201,7 @@ public class PaquetesMKBusinessTest {
     @Test
     public void beforeDeleteThrowExceptionWhenIdIsNull() {
         final PaquetesMKDTO paquete = new PaquetesMKDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeDelete(paquete));
 
@@ -215,7 +214,7 @@ public class PaquetesMKBusinessTest {
     public void beforeDeleteThrowExceptionWhenIdIsInvalid() {
         final PaquetesMKDTO paquete = new PaquetesMKDTO();
         paquete.setId(0L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0005.getDescription(), ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0005.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.beforeDelete(paquete));
 
@@ -229,7 +228,7 @@ public class PaquetesMKBusinessTest {
     @Test
     public void obtenerPaquetes4AgrupacionThrowExceptionWhenDTOIsNull() {
         final PaquetesMKDTO paquete = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.obtenerPaquetes4Agrupacion(paquete));
 
@@ -241,7 +240,7 @@ public class PaquetesMKBusinessTest {
     @Test
     public void obtenerPaquetes4AgrupacionThrowExceptionWhenCodAgrupacionIsNull() {
         final PaquetesMKDTO paquete = new PaquetesMKDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), COD_AGRUPACION);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_AGRUPACION);
 
         Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.obtenerPaquetes4Agrupacion(paquete));
 

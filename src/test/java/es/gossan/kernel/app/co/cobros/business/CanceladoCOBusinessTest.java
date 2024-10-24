@@ -11,7 +11,6 @@ import es.gossan.common.dto.app.co.cobros.CanceladoCODTO;
 import es.gossan.kernel.app.co.cobros.mapper.CanceladoCOMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.error.management.ClassIdEnum;
-import es.gossan.kernel.error.management.ErrorManagement;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 
 @RunWith(MockitoJUnitRunner.class)
@@ -33,7 +32,7 @@ public class CanceladoCOBusinessTest {
     @Test
     public void totalDeudaCanceladaThrowApiExceptionWhenDtoIsNull() {
         final CanceladoCODTO dto = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.totalDeudaCancelada(dto));
 
@@ -45,7 +44,7 @@ public class CanceladoCOBusinessTest {
     @Test
     public void totalDeudaCanceladaThrowApiExceptionWhenCodClienteIsNull() {
         final CanceladoCODTO dto = new CanceladoCODTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), COD_CLIENTE);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_CLIENTE);
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.totalDeudaCancelada(dto));
 
@@ -59,7 +58,7 @@ public class CanceladoCOBusinessTest {
     @Test
     public void obtenerDeudaCanceladaThrowApiExceptionWhenDtoIsNull() {
         final CanceladoCODTO dto = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.obtenerDeudaCancelada(dto));
 
@@ -71,7 +70,7 @@ public class CanceladoCOBusinessTest {
     @Test
     public void obtenerDeudaCanceladaThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final CanceladoCODTO dto = new CanceladoCODTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), COD_INTRO_CARTERA);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.obtenerDeudaCancelada(dto));
 
@@ -85,7 +84,7 @@ public class CanceladoCOBusinessTest {
     @Test
     public void updateCambioFacturaThrowApiExceptionWhenDtoIsNull() {
         final CanceladoCODTO dto = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.updateCambioFactura(dto));
 
@@ -97,7 +96,7 @@ public class CanceladoCOBusinessTest {
     @Test
     public void updateCambioFacturaThrowApiExceptionWhenNumFacInternoIsNull() {
         final CanceladoCODTO dto = new CanceladoCODTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NUM_FAC_INTERNO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NUM_FAC_INTERNO);
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.updateCambioFactura(dto));
 
@@ -110,7 +109,7 @@ public class CanceladoCOBusinessTest {
     public void updateCambioFacturaThrowApiExceptionWhenNumFacturaIsNull() {
         final CanceladoCODTO dto = new CanceladoCODTO();
         dto.setNumFacInterno(1L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NUM_FACTURA);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NUM_FACTURA);
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.updateCambioFactura(dto));
 

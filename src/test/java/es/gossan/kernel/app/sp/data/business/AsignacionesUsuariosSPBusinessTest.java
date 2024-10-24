@@ -19,7 +19,6 @@ import es.gossan.kernel.app.sp.data.mapper.AsignacionesUsuariosSPMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.error.management.ClassIdEnum;
-import es.gossan.kernel.error.management.ErrorManagement;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 
 @RunWith(MockitoJUnitRunner.class)
@@ -40,7 +39,7 @@ public class AsignacionesUsuariosSPBusinessTest {
     @Test
     public void beforeCreateThrowApiExceptionWhenDtoIsNull() {
         final AsignacionesUsuariosSPDTO asignacionUsuario = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionUsuarioesUsuariosSPBusiness.beforeCreate(asignacionUsuario));
 
@@ -53,7 +52,7 @@ public class AsignacionesUsuariosSPBusinessTest {
     public void beforeCreateThrowApiExceptionWhenAsignacionIsNull() {
         final AsignacionesUsuariosSPDTO asignacionUsuario = new AsignacionesUsuariosSPDTO();
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ASIGNACION);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ASIGNACION);
 
         Throwable error = Assertions.catchThrowable(() -> asignacionUsuarioesUsuariosSPBusiness.beforeCreate(asignacionUsuario));
 
@@ -67,7 +66,7 @@ public class AsignacionesUsuariosSPBusinessTest {
         final AsignacionesUsuariosSPDTO asignacionUsuario = new AsignacionesUsuariosSPDTO();
         asignacionUsuario.setAsignacion(new AsignacionesSPDTO());
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ASIGNACION_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ASIGNACION_ID);
 
         Throwable error = Assertions.catchThrowable(() -> asignacionUsuarioesUsuariosSPBusiness.beforeCreate(asignacionUsuario));
 
@@ -81,7 +80,7 @@ public class AsignacionesUsuariosSPBusinessTest {
         final AsignacionesUsuariosSPDTO asignacionUsuario = new AsignacionesUsuariosSPDTO();
         asignacionUsuario.setAsignacion(new AsignacionesSPDTO(1L));
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), USUARIO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), USUARIO);
 
         Throwable error = Assertions.catchThrowable(() -> asignacionUsuarioesUsuariosSPBusiness.beforeCreate(asignacionUsuario));
 
@@ -98,7 +97,7 @@ public class AsignacionesUsuariosSPBusinessTest {
 
         when(asignacionUsuarioesSPMapper.exists(any(AsignacionesUsuariosSPDTO.class))).thenReturn(1);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(ClassErrorEnum.ERROR_1001.getDescription());
+        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionUsuarioesUsuariosSPBusiness.beforeCreate(asignacionUsuario));
 
@@ -112,7 +111,7 @@ public class AsignacionesUsuariosSPBusinessTest {
     @Test
     public void beforeDeleteThrowApiExceptionWhenDtoIsNull() {
         final AsignacionesUsuariosSPDTO asignacionUsuario = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionUsuarioesUsuariosSPBusiness.beforeDelete(asignacionUsuario));
 

@@ -12,7 +12,6 @@ import es.gossan.kernel.app.cc.almacen.mapper.IVProveedorCCMapper;
 import es.gossan.kernel.app.ge.direccion.business.IDireccionCCBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.error.management.ClassIdEnum;
-import es.gossan.kernel.error.management.ErrorManagement;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.security.GosSecurity;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
@@ -43,7 +42,7 @@ public class IVProveedorCCBusinessTest {
     @Test
     public void beforeCreateThrowApiExceptionWhenDtoIsNull() {
         final IVProveedorCCDTO proveedor = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivProveedorCCBusiness.beforeCreate(proveedor));
 
@@ -56,7 +55,7 @@ public class IVProveedorCCBusinessTest {
     public void beforeCreateThrowApiExceptionWhenNameIsNull() {
         final IVProveedorCCDTO proveedor = new IVProveedorCCDTO();
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> ivProveedorCCBusiness.beforeCreate(proveedor));
 
@@ -70,7 +69,7 @@ public class IVProveedorCCBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenDtoIsNull() {
         final IVProveedorCCDTO proveedor = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivProveedorCCBusiness.beforeModify(proveedor));
 
@@ -82,7 +81,7 @@ public class IVProveedorCCBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenIdIsNull() {
         final IVProveedorCCDTO proveedor = new IVProveedorCCDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> ivProveedorCCBusiness.beforeModify(proveedor));
 
@@ -95,7 +94,7 @@ public class IVProveedorCCBusinessTest {
     public void beforeModifyThrowApiExceptionWhenNameIsNull() {
         final IVProveedorCCDTO proveedor = new IVProveedorCCDTO();
         proveedor.setId(1L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> ivProveedorCCBusiness.beforeModify(proveedor));
 
@@ -109,7 +108,7 @@ public class IVProveedorCCBusinessTest {
     @Test
     public void beforeDeleteThrowApiExceptionWhenDtoIsNull() {
         final IVProveedorCCDTO proveedor = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivProveedorCCBusiness.beforeDelete(proveedor));
 

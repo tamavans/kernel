@@ -20,7 +20,6 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
-import es.gossan.kernel.error.management.ErrorManagement;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.security.GosSecurity;
 
@@ -66,7 +65,7 @@ public class IVCTOCCBusinessTest {
     @Test
     public void beforeCreateThrowApiExceptionWhenDtoIsNull() {
         final IVCTOCCDTO CTO = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeCreate(CTO));
 
@@ -79,7 +78,7 @@ public class IVCTOCCBusinessTest {
     public void beforeCreateThrowApiExceptionWhenTxtReferenciaIsNull() {
         final IVCTOCCDTO CTO = new IVCTOCCDTO();
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TXT_REFERENCIA);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TXT_REFERENCIA);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeCreate(CTO));
 
@@ -93,7 +92,7 @@ public class IVCTOCCBusinessTest {
         final IVCTOCCDTO CTO = new IVCTOCCDTO();
         CTO.setTxtReferencia(TXT_REFERENCIA);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), MODELO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), MODELO);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeCreate(CTO));
 
@@ -108,7 +107,7 @@ public class IVCTOCCBusinessTest {
         CTO.setTxtReferencia(TXT_REFERENCIA);
         CTO.setModelo(modelo);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), MODELO_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), MODELO_ID);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeCreate(CTO));
 
@@ -124,7 +123,7 @@ public class IVCTOCCBusinessTest {
         CTO.setModelo(modelo);
         CTO.getModelo().setId(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), DIRECCION);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), DIRECCION);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeCreate(CTO));
 
@@ -141,7 +140,7 @@ public class IVCTOCCBusinessTest {
         CTO.getModelo().setId(1L);
         CTO.setDireccion(direccion);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), DIRECCION_LOCALIDAD_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), DIRECCION_LOCALIDAD_ID);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeCreate(CTO));
 
@@ -160,7 +159,7 @@ public class IVCTOCCBusinessTest {
         CTO.getDireccion().setLocalidad(localidad);
         CTO.getDireccion().getLocalidad().setId(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TIPO_INSTALACION);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TIPO_INSTALACION);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeCreate(CTO));
 
@@ -180,7 +179,7 @@ public class IVCTOCCBusinessTest {
         CTO.getDireccion().getLocalidad().setId(1L);
         CTO.setTipoInstalacion(tipoInstalacion);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TIPO_INSTALACION_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TIPO_INSTALACION_ID);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeCreate(CTO));
 
@@ -201,7 +200,7 @@ public class IVCTOCCBusinessTest {
         CTO.setTipoInstalacion(tipoInstalacion);
         CTO.getTipoInstalacion().setId(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TXT_FIBRA);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TXT_FIBRA);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeCreate(CTO));
 
@@ -225,7 +224,7 @@ public class IVCTOCCBusinessTest {
 
         when(ivCTOModeloCCBusiness.findById(CTO.getModelo())).thenReturn(null);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0004.getDescription(), MODELO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0004.getMessage(), MODELO);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.afterCreate(CTO, CTO));
 
@@ -239,7 +238,7 @@ public class IVCTOCCBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenDtoIsNull() {
         final IVCTOCCDTO CTO = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeModify(CTO));
 
@@ -251,7 +250,7 @@ public class IVCTOCCBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenIdIsNull() {
         final IVCTOCCDTO CTO = new IVCTOCCDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeModify(CTO));
 
@@ -264,7 +263,7 @@ public class IVCTOCCBusinessTest {
     public void beforeModifyThrowApiExceptionWhenTxtReferenciaIsNull() {
         final IVCTOCCDTO CTO = new IVCTOCCDTO();
         CTO.setId(1L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TXT_REFERENCIA);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TXT_REFERENCIA);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeModify(CTO));
 
@@ -279,7 +278,7 @@ public class IVCTOCCBusinessTest {
         CTO.setId(1L);
         CTO.setTxtReferencia(TXT_REFERENCIA);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), MODELO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), MODELO);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeModify(CTO));
 
@@ -295,7 +294,7 @@ public class IVCTOCCBusinessTest {
         CTO.setTxtReferencia(TXT_REFERENCIA);
         CTO.setModelo(modelo);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), MODELO_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), MODELO_ID);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeModify(CTO));
 
@@ -312,7 +311,7 @@ public class IVCTOCCBusinessTest {
         CTO.setModelo(modelo);
         CTO.getModelo().setId(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), DIRECCION);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), DIRECCION);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeModify(CTO));
 
@@ -330,7 +329,7 @@ public class IVCTOCCBusinessTest {
         CTO.getModelo().setId(1L);
         CTO.setDireccion(direccion);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), DIRECCION_LOCALIDAD_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), DIRECCION_LOCALIDAD_ID);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeModify(CTO));
 
@@ -350,7 +349,7 @@ public class IVCTOCCBusinessTest {
         CTO.getDireccion().setLocalidad(localidad);
         CTO.getDireccion().getLocalidad().setId(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TIPO_INSTALACION);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TIPO_INSTALACION);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeModify(CTO));
 
@@ -371,7 +370,7 @@ public class IVCTOCCBusinessTest {
         CTO.getDireccion().getLocalidad().setId(1L);
         CTO.setTipoInstalacion(tipoInstalacion);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TIPO_INSTALACION_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TIPO_INSTALACION_ID);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeModify(CTO));
 
@@ -393,7 +392,7 @@ public class IVCTOCCBusinessTest {
         CTO.setTipoInstalacion(tipoInstalacion);
         CTO.getTipoInstalacion().setId(1L);
 
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), TXT_FIBRA);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TXT_FIBRA);
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeCreate(CTO));
 
@@ -407,7 +406,7 @@ public class IVCTOCCBusinessTest {
     @Test
     public void beforeDeleteThrowApiExceptionWhenDtoIsNull() {
         final IVCTOCCDTO CTO = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivCTOCCBusiness.beforeDelete(CTO));
 

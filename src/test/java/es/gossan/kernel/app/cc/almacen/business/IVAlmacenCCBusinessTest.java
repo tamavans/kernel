@@ -17,7 +17,6 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.error.management.ClassIdEnum;
-import es.gossan.kernel.error.management.ErrorManagement;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.security.GosSecurity;
 
@@ -41,7 +40,7 @@ public class IVAlmacenCCBusinessTest {
     @Test
     public void beforeCreateThrowApiExceptionWhenDtoIsNull() {
         final IVAlmacenCCDTO almacen = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivAlmacenCCBusiness.beforeCreate(almacen));
 
@@ -53,7 +52,7 @@ public class IVAlmacenCCBusinessTest {
     @Test
     public void beforeCreateThrowApiExceptionWhenNameIsNull() {
         final IVAlmacenCCDTO almacen = new IVAlmacenCCDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> ivAlmacenCCBusiness.beforeCreate(almacen));
 
@@ -67,7 +66,7 @@ public class IVAlmacenCCBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenDtoIsNull() {
         final IVAlmacenCCDTO almacen = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivAlmacenCCBusiness.beforeModify(almacen));
 
@@ -79,7 +78,7 @@ public class IVAlmacenCCBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenIdIsNull() {
         final IVAlmacenCCDTO almacen = new IVAlmacenCCDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> ivAlmacenCCBusiness.beforeModify(almacen));
 
@@ -92,7 +91,7 @@ public class IVAlmacenCCBusinessTest {
     public void beforeModifyThrowApiExceptionWhenNameIsNull() {
         final IVAlmacenCCDTO almacen = new IVAlmacenCCDTO();
         almacen.setId(1L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> ivAlmacenCCBusiness.beforeModify(almacen));
 
@@ -106,7 +105,7 @@ public class IVAlmacenCCBusinessTest {
     @Test
     public void beforeDeleteThrowApiExceptionWhenDtoIsNull() {
         final IVAlmacenCCDTO almacen = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivAlmacenCCBusiness.beforeDelete(almacen));
 
@@ -120,7 +119,7 @@ public class IVAlmacenCCBusinessTest {
     @Test
     public void obtenerAlmacenesPorAticuloThrowApiExceptionWhenDtoIsNull() {
         final IVAlmacenCCDTO almacen = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> ivAlmacenCCBusiness.obtenerAlmacenesPorAticulo(almacen));
 
@@ -132,7 +131,7 @@ public class IVAlmacenCCBusinessTest {
     @Test
     public void obtenerAlmacenesPorAticuloThrowApiExceptionWhenCodArticuloIsNull() {
         final IVAlmacenCCDTO almacen = new IVAlmacenCCDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), COD_ARTICULO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_ARTICULO);
 
         Throwable error = Assertions.catchThrowable(() -> ivAlmacenCCBusiness.obtenerAlmacenesPorAticulo(almacen));
 

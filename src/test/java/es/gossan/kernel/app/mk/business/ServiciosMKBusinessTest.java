@@ -17,7 +17,6 @@ import es.gossan.common.utils.dto.enums.IndFacturacionEnum;
 import es.gossan.kernel.app.mk.mapper.ServiciosMKMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.error.management.ClassIdEnum;
-import es.gossan.kernel.error.management.ErrorManagement;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 
 @RunWith(MockitoJUnitRunner.class)
@@ -46,7 +45,7 @@ public class ServiciosMKBusinessTest {
     @Test
     public void beforeCreateThrowExceptionWhenDTOIsNull() {
         final ServiciosMKDTO servicio = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
         ;
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeCreate(servicio));
@@ -59,7 +58,7 @@ public class ServiciosMKBusinessTest {
     @Test
     public void beforeCreateThrowExceptionWhenNameIsNull() {
         final ServiciosMKDTO servicio = new ServiciosMKDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeCreate(servicio));
 
@@ -72,7 +71,7 @@ public class ServiciosMKBusinessTest {
     public void beforeCreateThrowExceptionWhenFecDesdeIsNull() {
         final ServiciosMKDTO servicio = new ServiciosMKDTO();
         servicio.setName("name");
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), FEC_DESDE);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FEC_DESDE);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeCreate(servicio));
 
@@ -86,7 +85,7 @@ public class ServiciosMKBusinessTest {
         final ServiciosMKDTO servicio = new ServiciosMKDTO();
         servicio.setName("name");
         servicio.setFecDesde(new Date());
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), PRODUCTO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PRODUCTO);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeCreate(servicio));
 
@@ -101,7 +100,7 @@ public class ServiciosMKBusinessTest {
         servicio.setName("name");
         servicio.setFecDesde(new Date());
         servicio.setProducto(new ProductoGEDTO());
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), PRODUCTO_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PRODUCTO_ID);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeCreate(servicio));
 
@@ -117,7 +116,7 @@ public class ServiciosMKBusinessTest {
         servicio.setFecDesde(new Date());
         servicio.setProducto(new ProductoGEDTO());
         servicio.getProducto().setId(1L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), IND_ADELANTADO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), IND_ADELANTADO);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeCreate(servicio));
 
@@ -135,7 +134,7 @@ public class ServiciosMKBusinessTest {
         servicio.getProducto().setId(1L);
         servicio.setIndAdelantado(IndAdelantadoEnum.ADELANTADO);
         servicio.setCodGrupoServicio(1L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), IND_FACTURACION);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), IND_FACTURACION);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeCreate(servicio));
 
@@ -149,7 +148,7 @@ public class ServiciosMKBusinessTest {
     @Test
     public void beforeModifyThrowExceptionWhenDTOIsNull() {
         final ServiciosMKDTO servicio = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
 
@@ -161,7 +160,7 @@ public class ServiciosMKBusinessTest {
     @Test
     public void beforeModifyThrowExceptionWhenIdIsNull() {
         final ServiciosMKDTO servicio = new ServiciosMKDTO();
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
 
@@ -173,7 +172,7 @@ public class ServiciosMKBusinessTest {
     @Test
     public void beforeModifyThrowExceptionWhenNameIsNull() {
         final ServiciosMKDTO servicio = new ServiciosMKDTO(1l);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), NAME);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
 
@@ -186,7 +185,7 @@ public class ServiciosMKBusinessTest {
     public void beforeModifyThrowExceptionWhenFecDesdeIsNull() {
         final ServiciosMKDTO servicio = new ServiciosMKDTO(1l);
         servicio.setName("name");
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), FEC_DESDE);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FEC_DESDE);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
 
@@ -200,7 +199,7 @@ public class ServiciosMKBusinessTest {
         final ServiciosMKDTO servicio = new ServiciosMKDTO(1l);
         servicio.setName("name");
         servicio.setFecDesde(new Date());
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), PRODUCTO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PRODUCTO);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
 
@@ -215,7 +214,7 @@ public class ServiciosMKBusinessTest {
         servicio.setName("name");
         servicio.setFecDesde(new Date());
         servicio.setProducto(new ProductoGEDTO());
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), PRODUCTO_ID);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PRODUCTO_ID);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
 
@@ -231,7 +230,7 @@ public class ServiciosMKBusinessTest {
         servicio.setFecDesde(new Date());
         servicio.setProducto(new ProductoGEDTO());
         servicio.getProducto().setId(1L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), IND_ADELANTADO);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), IND_ADELANTADO);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
 
@@ -249,7 +248,7 @@ public class ServiciosMKBusinessTest {
         servicio.getProducto().setId(1L);
         servicio.setIndAdelantado(IndAdelantadoEnum.ADELANTADO);
         servicio.setCodGrupoServicio(1L);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), IND_FACTURACION);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), IND_FACTURACION);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
 
@@ -268,7 +267,7 @@ public class ServiciosMKBusinessTest {
         servicio.setIndAdelantado(IndAdelantadoEnum.ADELANTADO);
         servicio.setCodGrupoServicio(1L);
         servicio.setIndFacturacion(IndFacturacionEnum.PERIODICA);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), IND_PROVISIONABLE);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), IND_PROVISIONABLE);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
 
@@ -288,7 +287,7 @@ public class ServiciosMKBusinessTest {
         servicio.setCodGrupoServicio(1L);
         servicio.setIndFacturacion(IndFacturacionEnum.PERIODICA);
         servicio.setIndProvisonable(true);
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0002.getDescription(), IND_VISIBLE_FACTURA);
+        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), IND_VISIBLE_FACTURA);
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeModify(servicio));
 
@@ -302,7 +301,7 @@ public class ServiciosMKBusinessTest {
     @Test
     public void beforeDeleteThrowExceptionWhenDTOIsNull() {
         final ServiciosMKDTO servicio = null;
-        final String expectedMessage = ErrorManagement.exceptionMessage(GenericErrorEnum.ERROR_0001.getDescription());
+        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> serviciosMKBusiness.beforeDelete(servicio));
 

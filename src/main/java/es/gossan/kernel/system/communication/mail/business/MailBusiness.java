@@ -34,16 +34,16 @@ public class MailBusiness implements IMailBusiness, Serializable {
         ;
 
         private final String code;
-        private final String description;
+        private final String message;
 
-        private ClassErrorEnum(String code, String description) {
+        private ClassErrorEnum(String code, String message) {
             this.code = code;
-            this.description = description;
+            this.message = message;
         }
 
         @Override
-        public String getDescription() {
-            return description;
+        public String getMessage() {
+            return message;
         }
 
         @Override
@@ -53,7 +53,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
 
         @Override
         public String toString() {
-            return code + ": " + description;
+            return code + ": " + message;
         }
     }
 

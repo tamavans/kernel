@@ -93,13 +93,13 @@ public class BusinessException extends BusinessInternalException {
 
     public BusinessException(IClassIdEnum classId, IClassErrorEnum subCode) {
         super(BusinessErrorCode.ERROR_INTERNO.getCode(),
-                new Exception(String.join("", classId.getCode(), subCode.getCode(), ": ", subCode.getDescription())));
+                new Exception(String.join("", classId.getCode(), subCode.getCode(), ": ", subCode.getMessage())));
         args = null;
     }
 
     public BusinessException(IClassIdEnum classId, IClassErrorEnum subCode, Object... args) {
         super(BusinessErrorCode.ERROR_INTERNO.getCode(),
-                new Exception(String.format(String.join("", classId.getCode(), subCode.getCode(), ": ", subCode.getDescription()), args)));
+                new Exception(String.format(String.join("", classId.getCode(), subCode.getCode(), ": ", subCode.getMessage()), args)));
         this.args = null;
     }
 
