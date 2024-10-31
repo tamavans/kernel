@@ -1,5 +1,6 @@
 package es.gossan.kernel.core.exceptions;
 
+import java.util.Arrays;
 import java.util.List;
 
 import es.gossan.kernel.error.management.IClassErrorEnum;
@@ -93,5 +94,18 @@ public class RuleException extends BusinessInternalException {
 
     public Object[] getMessageArgs() {
         return messageArgs;
+    }
+
+    @Override
+    public String toString() {
+        String message = super.toString();
+
+        if (messageArgs != null && messageArgs.length > 0)
+            message += " ## args: " + Arrays.toString(messageArgs);
+
+        if (code != null)
+            message += " ## code: " + code;
+
+        return message;
     }
 }
