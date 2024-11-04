@@ -1,5 +1,7 @@
 package es.gossan.kernel.core.exceptions;
 
+import java.util.Arrays;
+
 import es.gossan.kernel.error.management.IClassErrorEnum;
 import es.gossan.kernel.error.management.IClassIdEnum;
 
@@ -50,5 +52,18 @@ public class ApiException extends BusinessInternalException {
 
     public Object[] getMessageArgs() {
         return messageArgs;
+    }
+
+    @Override
+    public String toString() {
+        String message = super.toString();
+
+        if (messageArgs != null && messageArgs.length > 0)
+            message += " ## args: " + Arrays.toString(messageArgs);
+
+        if (code != null)
+            message += " ## code: " + code;
+
+        return message;
     }
 }
