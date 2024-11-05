@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.abonados.mapper.AbonadoServicioCCMapper">
+
+
+    <insert id="save" parameterType="AbonadoServicioCCDTO">
+        INSERT INTO CC_ABONADO_SERVICIO (
+            COD_SEC,
+            COD_ABONADO,
+            COD_SERVICIO,
+            FEC_DESDE,
+            FEC_HASTA,
+            IMP_PRECIO,
+            NUM_CICLOS_FACT,
+            NUM_CICLOS_APLICAR,
+            IND_FACTURABLE,
+            IND_PRORRATEO,
+            TXT_CONCEPTO,
+            COD_ARTICULOS,
+            NUM_UNIDADES,
+            IND_TIPO_DESCUENTO,
+            NUM_DESCUENTO,
+            EXTRA_DATA,
+            TXT_DESCUENTO,
+            COD_MOTIVO_OPER,
+            OBS_MOTIVO_OPER
+        ) 
+        VALUES (
+            #{id},
+            #{abonado.id},
+            #{servicio.id},
+            #{fecDesde},
+            #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            #{impPrecio, javaType=Double, jdbcType=NUMERIC},
+            #{numCiclosFact},
+            #{numCiclosAplicar, javaType=long, jdbcType=NUMERIC},
+            #{indFacturable},
+            #{indProrrateo},
+            #{txtConcepto, javaType=String,jdbcType=VARCHAR},
+            #{articulos, javaType=String,jdbcType=VARCHAR},
+            #{numUnidades, javaType=Double, jdbcType=NUMERIC},
+            #{indTipoDescuento, javaType=int, jdbcType=NUMERIC},
+            #{numDescuento, javaType=Double, jdbcType=NUMERIC},
+            #{extraData, javaType=String,jdbcType=VARCHAR},
+            #{txtDescuento, javaType=String, jdbcType=VARCHAR},
+            #{motivoOper.id, javaType=long, jdbcType=NUMERIC},
+            #{obsMotivoOper, javaType=String, jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <update id="update" parameterType="AbonadoServicioCCDTO">
+        UPDATE CC_ABONADO_SERVICIO
+        <set>
+            FEC_DESDE = #{fecDesde},
+            FEC_HASTA = #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            IMP_PRECIO = #{impPrecio, javaType=Double, jdbcType=NUMERIC},
+            NUM_CICLOS_FACT = #{numCiclosFact},
+            NUM_CICLOS_APLICAR = #{numCiclosAplicar, javaType=long, jdbcType=NUMERIC},
+            IND_FACTURABLE =  #{indFacturable},
+            IND_PRORRATEO = #{indProrrateo},
+            TXT_CONCEPTO = #{txtConcepto, javaType=String,jdbcType=VARCHAR},
+            COD_ARTICULOS = #{articulos, javaType=String,jdbcType=VARCHAR},
+            NUM_UNIDADES = #{numUnidades, javaType=Double, jdbcType=NUMERIC},
+            IND_TIPO_DESCUENTO = #{indTipoDescuento, javaType=int, jdbcType=NUMERIC},
+            NUM_DESCUENTO = #{numDescuento, javaType=Double, jdbcType=NUMERIC},
+            TXT_DESCUENTO = #{txtDescuento, javaType=String, jdbcType=VARCHAR},
+            COD_MOTIVO_OPER = #{motivoOper.id, javaType=long, jdbcType=NUMERIC},
+            OBS_MOTIVO_OPER = #{obsMotivoOper, javaType=String, jdbcType=VARCHAR}
+        </set>
+        WHERE  COD_ABONADO = #{abonado.id} 
+                AND COD_SEC =  #{id}
+                AND COD_SERVICIO =  #{servicio.id}
+    </update>
+
+    <update id="cerrarSuspension" parameterType="AbonadoServicioCCDTO">
+        update cc_abonado_servicio
+        set
+            fec_hasta = trunc(sysdate)
+        where 
+            cod_servicio = -999 and cod_abonado = #{abonado.id} 
+                and fec_hasta is null
+    </update>
+    
+    <delete id="delete" parameterType="AbonadoServicioCCDTO">
+        DELETE FROM CC_ABONADO_SERVICIO
+        WHERE COD_ABONADO = #{abonado.id} AND COD_SEC =  #{id}  AND COD_SERVICIO =  #{servicio.id}
+    </delete>
+    
+    
+    <delete id="deleteServicioAbonado" parameterType="AbonadoServicioCCDTO">
+        DELETE FROM CC_ABONADO_SERVICIO
+        WHERE COD_ABONADO = #{abonado.id} AND COD_SERVICIO =  #{servicio.id}
+    </delete>
+    
+    
+    <delete id="deleteServiciosNoVinculados" parameterType="AbonadoServicioCCDTO">
+        DELETE 
+        FROM CC_ABONADO_SERVICIO ABS
+        WHERE ABS.COD_SERVICIO NOT IN (SELECT COD_SERVICIO 
+                                    FROM MK_PAQUETE_SERVICIO 
+                                    WHERE COD_PAQUETE IN (
+                                      SELECT DISTINCT COD_PAQUETE FROM CC_ABONADOS A
+                                          WHERE A.COD_ABONADO = ABS.COD_ABONADO)
+                                          )
+              AND ABS.COD_ABONADO = #{abonado.id} 
+              <![CDATA[
+                  AND ABS.COD_SERVICIO <> -999
+              ]]>
+    </delete>
+    
+    <delete id="eliminarSuspensionesVigenteYFuturas" parameterType="AbonadoServicioCCDTO">
+        delete from cc_abonado_servicio 
+        where cod_servicio = -999 and cod_abonado = #{abonado.id}
+            and (fec_hasta is null or fec_hasta>= trunc(sysdate))
+    </delete>
+
+    <select id="getById" parameterType="AbonadoServicioCCDTO" resultMap="mapAbonadoServicio">
+        SELECT
+            abs.COD_SEC,
+            abs.COD_ABONADO,
+            abs.COD_SERVICIO,
+            abs.FEC_DESDE,
+            abs.FEC_HASTA,
+            abs.IMP_PRECIO,
+            abs.NUM_UNIDADES,
+            abs.NUM_CICLOS_FACT,
+            abs.NUM_CICLOS_APLICAR,
+            abs.IND_FACTURABLE,
+            abs.IND_PRORRATEO,
+            abs.TXT_CONCEPTO,
+            abs.COD_ARTICULOS,
+            abs.IND_TIPO_DESCUENTO,
+            abs.NUM_DESCUENTO,
+            abs.TXT_DESCUENTO,
+            abs.COD_MOTIVO_OPER,
+            abs.OBS_MOTIVO_OPER,
+            abs.EXTRA_DATA,
+            serv.COD_SERVICIO				S_COD_SERVICIO,
+            serv.TXT_SERVICIO				S_TXT_SERVICIO,
+            serv.COD_PRODUCTO				S_COD_PRODUCTO,
+            serv.COD_CONCEPTO_CARGO			S_COD_CONCEPTO_CARGO,
+            serv.COD_CONCEPTO_DEVOLUCION	S_COD_CONCEPTO_DEVOLUCION,
+            serv.COD_CONCEPTO_DESCUENTO		S_COD_CONCEPTO_DESCUENTO,
+            serv.COD_CONCEPTO_DEV_DESCUENTO	S_COD_CONCEPTO_DEV_DESCUENTO,
+            serv.IND_FACTURACION			S_IND_FACTURACION,
+            serv.IND_PROVISONABLE			S_IND_PROVISONABLE,
+            serv.IND_ACTIVO					S_IND_ACTIVO,
+            serv.FEC_DESDE					S_FEC_DESDE,
+            serv.FEC_HASTA					S_FEC_HASTA,
+            serv.TXT_CLASE_PROVISION		S_TXT_CLASE_PROVISION,
+            prod.DES_PRODUCTO				S_DES_PRODUCTO
+        FROM CC_ABONADO_SERVICIO abs 
+          INNER JOIN MK_SERVICIOS serv ON (abs.cod_servicio = serv.cod_servicio) 
+          LEFT JOIN GE_PRODUCTO prod ON (serv.cod_producto = prod.cod_producto)
+        WHERE abs.COD_ABONADO = #{abonado.id}
+              AND abs.COD_SERVICIO = #{servicio.id}
+              <choose>
+                <when test="id != null">
+                    AND abs.COD_SEC = #{id}
+                </when>
+                <otherwise>
+                    AND abs.COD_SEC = ( SELECT MAX (sub.COD_SEC)
+                                    FROM CC_ABONADO_SERVICIO sub
+                                    WHERE sub.COD_ABONADO = abs.COD_ABONADO
+                                            AND  sub.COD_SERVICIO = abs.COD_SERVICIO
+                                )
+                </otherwise>
+            </choose>
+    </select>
+    
+    <select id="getByIdSuspension" parameterType="AbonadoServicioCCDTO" resultMap="mapAbonadoServicio">
+        SELECT COD_SEC,
+               COD_ABONADO,
+               COD_SERVICIO,
+               FEC_DESDE,
+               FEC_HASTA
+          FROM CC_ABONADO_SERVICIO 
+         WHERE COD_ABONADO = #{abonado.id}
+           AND COD_SERVICIO = -999
+           AND COD_SEC = #{id}
+    </select>
+    
+    <select id="validarBonificaionOnly" parameterType="AbonadoServicioCCDTO" resultType="long">
+        SELECT count(*) as total
+        FROM CC_ABONADO_SERVICIO ab
+        WHERE ab.cod_sec = ( SELECT MAX(sub.cod_sec)
+                             FROM CC_ABONADO_SERVICIO sub
+                             WHERE sub.cod_abonado = ab.cod_abonado
+                                  )
+              AND COD_SERVICIO = 31
+              AND FEC_HASTA IS NULL
+              AND COD_ABONADO = #{abonado.id}
+    </select>
+    
+    <select id="getAll" resultMap="mapAbonadoServicio">
+        SELECT 
+            abs.COD_SEC,
+            abs.COD_ABONADO,
+            abs.COD_SERVICIO,
+            abs.FEC_DESDE,
+            abs.FEC_HASTA,
+            abs.IMP_PRECIO,
+            abs.NUM_UNIDADES,
+            abs.NUM_CICLOS_FACT,
+            abs.NUM_CICLOS_APLICAR,
+            abs.IND_FACTURABLE,
+            abs.IND_PRORRATEO,
+            abs.TXT_CONCEPTO,
+            abs.COD_ARTICULOS,
+            abs.IND_TIPO_DESCUENTO,
+            abs.NUM_DESCUENTO,
+            abs.COD_MOTIVO_OPER,
+            abs.OBS_MOTIVO_OPER,
+            abs.EXTRA_DATA,
+            serv.COD_SERVICIO				S_COD_SERVICIO,
+            serv.TXT_SERVICIO 				S_TXT_SERVICIO,
+            serv.COD_PRODUCTO				S_COD_PRODUCTO,
+            serv.COD_CONCEPTO_CARGO			S_COD_CONCEPTO_CARGO,
+            serv.COD_CONCEPTO_DEVOLUCION	S_COD_CONCEPTO_DEVOLUCION,
+            serv.COD_CONCEPTO_DESCUENTO		S_COD_CONCEPTO_DESCUENTO,
+            serv.COD_CONCEPTO_DEV_DESCUENTO	S_COD_CONCEPTO_DEV_DESCUENTO,
+            serv.IND_FACTURACION			S_IND_FACTURACION,
+            serv.IND_PROVISONABLE			S_IND_PROVISONABLE,
+            serv.IND_ACTIVO					S_IND_ACTIVO,
+            serv.FEC_DESDE					S_FEC_DESDE,
+            serv.FEC_HASTA					S_FEC_HASTA,
+            serv.TXT_CLASE_PROVISION		S_TXT_CLASE_PROVISION,
+            prod.DES_PRODUCTO				S_DES_PRODUCTO
+        FROM CC_ABONADO_SERVICIO abs 
+          INNER JOIN MK_SERVICIOS serv ON (abs.cod_servicio = serv.cod_servicio) 
+          LEFT JOIN GE_PRODUCTO prod ON (serv.cod_producto = prod.cod_producto)
+        ORDER BY abs.TXT_CONCEPTO, serv.TXT_SERVICIO
+    </select>
+    
+    <select id="find"  parameterType="AbonadoServicioCCDTO" resultMap="mapAbonadoServicio">
+        SELECT 
+            abs.COD_SEC,
+            abs.COD_ABONADO,
+            abs.COD_SERVICIO,
+            abs.FEC_DESDE,
+            abs.FEC_HASTA,
+            abs.IMP_PRECIO,
+            abs.NUM_UNIDADES,
+            abs.NUM_CICLOS_FACT,
+            abs.NUM_CICLOS_APLICAR,
+            abs.IND_FACTURABLE,
+            abs.IND_PRORRATEO,
+            abs.TXT_CONCEPTO,
+            abs.COD_ARTICULOS,
+            abs.IND_TIPO_DESCUENTO,
+            abs.NUM_DESCUENTO,
+            abs.TXT_DESCUENTO,
+            abs.COD_MOTIVO_OPER,
+            abs.OBS_MOTIVO_OPER,
+            abs.EXTRA_DATA,
+            serv.COD_SERVICIO				S_COD_SERVICIO,
+            serv.TXT_SERVICIO				S_TXT_SERVICIO,
+            serv.COD_PRODUCTO				S_COD_PRODUCTO,
+            serv.COD_CONCEPTO_CARGO			S_COD_CONCEPTO_CARGO,
+            serv.COD_CONCEPTO_DEVOLUCION	S_COD_CONCEPTO_DEVOLUCION,
+            serv.COD_CONCEPTO_DESCUENTO		S_COD_CONCEPTO_DESCUENTO,
+            serv.COD_CONCEPTO_DEV_DESCUENTO	S_COD_CONCEPTO_DEV_DESCUENTO,
+            serv.IND_FACTURACION			S_IND_FACTURACION,
+            serv.IND_PROVISONABLE			S_IND_PROVISONABLE,
+            serv.IND_ACTIVO					S_IND_ACTIVO,
+            serv.FEC_DESDE					S_FEC_DESDE,
+            serv.FEC_HASTA					S_FEC_HASTA,
+            serv.TXT_CLASE_PROVISION		S_TXT_CLASE_PROVISION,
+            prod.DES_PRODUCTO				S_DES_PRODUCTO
+        FROM CC_ABONADO_SERVICIO abs 
+          INNER JOIN MK_SERVICIOS serv ON (abs.cod_servicio = serv.cod_servicio) 
+          LEFT JOIN GE_PRODUCTO prod ON (serv.cod_producto = prod.cod_producto)
+        <where>
+            <if test="abonado != null and abonado.id != null">
+                abs.COD_ABONADO = #{abonado.id}
+            </if>
+            <if test="servicio != null and servicio.id != null">
+                AND  abs.COD_SERVICIO = #{servicio.id}
+            </if>
+            <choose>
+                <when test="id != null">
+                    AND abs.COD_SEC = #{id}
+                </when>
+                <otherwise>
+                    AND abs.COD_SEC = ( SELECT MAX (sub.COD_SEC)
+                                    FROM CC_ABONADO_SERVICIO sub
+                                    WHERE sub.COD_ABONADO = abs.COD_ABONADO
+                                            AND  sub.COD_SERVICIO = abs.COD_SERVICIO
+                                            AND abs.FEC_DESDE      = sub.FEC_DESDE
+                                )
+                </otherwise>
+            </choose>
+        </where>
+        ORDER BY abs.FEC_DESDE, abs.TXT_CONCEPTO, serv.TXT_SERVICIO
+    </select>
+    
+    <select id="findRequiredServices" parameterType="AbonadoServicioCCDTO" resultMap="mapAbonadoServicio">
+        SELECT 
+            ps.FEC_DESDE,
+            ps.FEC_HASTA,
+            ps.IMP_PRECIO,
+            serv.COD_SERVICIO				S_COD_SERVICIO,
+            serv.TXT_SERVICIO				S_TXT_SERVICIO,
+            serv.COD_PRODUCTO				S_COD_PRODUCTO,
+            serv.COD_CONCEPTO_CARGO			S_COD_CONCEPTO_CARGO,
+            serv.COD_CONCEPTO_DEVOLUCION	S_COD_CONCEPTO_DEVOLUCION,
+            serv.COD_CONCEPTO_DESCUENTO		S_COD_CONCEPTO_DESCUENTO,
+            serv.COD_CONCEPTO_DEV_DESCUENTO S_COD_CONCEPTO_DEV_DESCUENTO,
+            serv.IND_FACTURACION			S_IND_FACTURACION,
+            serv.IND_PROVISONABLE			S_IND_PROVISONABLE,
+            serv.IND_ACTIVO					S_IND_ACTIVO,
+            serv.FEC_DESDE					S_FEC_DESDE,
+            serv.FEC_HASTA					S_FEC_HASTA,
+            serv.TXT_CLASE_PROVISION		S_TXT_CLASE_PROVISION
+        FROM MK_SERVICIOS serv INNER JOIN MK_PAQUETE_SERVICIO ps ON (serv.cod_servicio = ps.cod_servicio)
+        WHERE
+            ps.cod_paquete = ANY (
+                SELECT COD_PAQUETE 
+                FROM CC_ABONADOS abs
+                WHERE 
+                     abs.COD_ABONADO = #{abonado.id}
+                     <![CDATA[
+                     and (fec_baja is null or sysdate <= TRUNC(fec_baja))
+                     and ( cod_sec>1 and sysdate >= TRUNC(abs.fec_desde)
+                            or cod_sec = 1 and (
+                                abs.FEC_INSTALACION is null and sysdate >= TRUNC(abs.fec_desde) 
+                                or  abs.FEC_INSTALACION is not null and sysdate >= TRUNC(abs.FEC_INSTALACION) 
+                             )
+                         )  
+                     and (abs.fec_hasta is null or TRUNC(sysdate) <= TRUNC(abs.fec_hasta))
+                     ]]>
+            )
+            and ps.IND_OPCIONAL=0
+    </select>
+    
+    <select id="obtenerServiciosVigentesAbonados"  parameterType="AbonadoServicioCCDTO" resultMap="mapAbonadoServicio">
+        SELECT 
+            abs.COD_SEC,
+            abs.COD_ABONADO,
+            abs.COD_SERVICIO,
+            abs.FEC_DESDE,
+            abs.FEC_HASTA,
+            abs.IMP_PRECIO,
+            abs.NUM_UNIDADES,
+            abs.NUM_CICLOS_FACT,
+            abs.NUM_CICLOS_APLICAR,
+            abs.IND_FACTURABLE,
+            abs.IND_PRORRATEO,
+            abs.TXT_CONCEPTO,
+            abs.COD_ARTICULOS,
+            abs.IND_TIPO_DESCUENTO,
+            abs.NUM_DESCUENTO,
+            serv.COD_SERVICIO				S_COD_SERVICIO,
+            serv.TXT_SERVICIO				S_TXT_SERVICIO,
+            serv.COD_PRODUCTO				S_COD_PRODUCTO,
+            serv.COD_CONCEPTO_CARGO 		S_COD_CONCEPTO_CARGO,
+            serv.COD_CONCEPTO_DEVOLUCION	S_COD_CONCEPTO_DEVOLUCION,
+            serv.COD_CONCEPTO_DESCUENTO		S_COD_CONCEPTO_DESCUENTO,
+            serv.COD_CONCEPTO_DEV_DESCUENTO	S_COD_CONCEPTO_DEV_DESCUENTO,
+            serv.IND_FACTURACION			S_IND_FACTURACION,
+            serv.IND_PROVISONABLE			S_IND_PROVISONABLE,
+            serv.IND_ACTIVO					S_IND_ACTIVO,
+            serv.FEC_DESDE					S_FEC_DESDE,
+            serv.FEC_HASTA					S_FEC_HASTA,
+            serv.TXT_CLASE_PROVISION		S_TXT_CLASE_PROVISION
+        FROM CC_ABONADO_SERVICIO abs 
+          INNER JOIN MK_SERVICIOS serv ON (abs.cod_servicio = serv.cod_servicio) 
+        WHERE
+            abs.COD_ABONADO = #{abonado.id}
+            AND (
+                  TO_DATE(TO_CHAR(sysdate, 'YYYY/MM/DD'), 'YYYY/MM/DD') BETWEEN TO_DATE(TO_CHAR(abs.FEC_DESDE, 'YYYY/MM/DD'), 'YYYY/MM/DD')
+                  AND  TO_DATE(NVL(TO_CHAR(abs.FEC_HASTA, 'YYYY/MM/DD'), TO_CHAR(sysdate, 'YYYY/MM/DD')), 'YYYY/MM/DD')
+                  OR TO_DATE(TO_CHAR(abs.FEC_DESDE, 'YYYY/MM/DD'), 'YYYY/MM/DD')> TO_DATE(TO_CHAR(sysdate, 'YYYY/MM/DD'), 'YYYY/MM/DD') 
+                )
+            AND abs.COD_SEC = ( SELECT MAX (sub.COD_SEC)
+                                    FROM CC_ABONADO_SERVICIO sub
+                                    WHERE sub.COD_ABONADO = abs.COD_ABONADO
+                                            AND  sub.COD_SERVICIO = abs.COD_SERVICIO
+                                )
+        ORDER BY abs.TXT_CONCEPTO, serv.TXT_SERVICIO
+    </select>
+    
+    <select id="findBasic"  parameterType="AbonadoServicioCCDTO" resultMap="mapAbonadoServicio">
+        SELECT 
+            abs.COD_SEC,
+            abs.COD_ABONADO,
+            abs.COD_SERVICIO,
+            abs.FEC_DESDE,
+            abs.FEC_HASTA,
+            abs.IMP_PRECIO,
+            abs.NUM_UNIDADES,
+            abs.NUM_CICLOS_FACT,
+            abs.NUM_CICLOS_APLICAR,
+            abs.IND_FACTURABLE,
+            abs.IND_PRORRATEO,
+            abs.TXT_CONCEPTO,
+            abs.COD_ARTICULOS,
+            abs.IND_TIPO_DESCUENTO,
+            abs.NUM_DESCUENTO
+        FROM CC_ABONADO_SERVICIO abs 
+        <where>
+            <if test="abonado != null and abonado.id != null">
+                abs.COD_ABONADO = #{abonado.id}
+            </if>
+            <if test="servicio != null and servicio.id != null">
+                AND  abs.COD_SERVICIO = #{servicio.id}
+            </if>
+            <if test="vigente">
+              AND (
+                  TO_DATE(TO_CHAR(sysdate, 'YYYY/MM/DD'), 'YYYY/MM/DD') BETWEEN TO_DATE(TO_CHAR(abs.FEC_DESDE, 'YYYY/MM/DD'), 'YYYY/MM/DD')
+                  AND  TO_DATE(NVL(TO_CHAR(abs.FEC_HASTA, 'YYYY/MM/DD'), TO_CHAR(sysdate, 'YYYY/MM/DD')), 'YYYY/MM/DD')
+                  OR TO_DATE(TO_CHAR(abs.FEC_DESDE, 'YYYY/MM/DD'), 'YYYY/MM/DD')> TO_DATE(TO_CHAR(sysdate, 'YYYY/MM/DD'), 'YYYY/MM/DD') 
+                )
+            </if>
+            <choose>
+                <when test="id != null">
+                    AND abs.COD_SEC = #{id}
+                </when>
+                <otherwise>
+                    AND abs.COD_SEC = ( SELECT MAX (sub.COD_SEC)
+                                    FROM CC_ABONADO_SERVICIO sub
+                                    WHERE sub.COD_ABONADO = abs.COD_ABONADO
+                                            AND  sub.COD_SERVICIO = abs.COD_SERVICIO
+                                            AND abs.FEC_DESDE      = sub.FEC_DESDE
+                                )
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+    
+    <select id="obtenerTodosPorAbonado" parameterType="AbonadoServicioCCDTO" resultMap="mapAbonadoServicio">
+    SELECT 
+            abs.COD_SEC,
+            abs.COD_ABONADO,
+            abs.COD_SERVICIO,
+            abs.FEC_DESDE,
+            abs.FEC_HASTA,
+            abs.IMP_PRECIO,
+            abs.NUM_UNIDADES,
+            abs.NUM_CICLOS_FACT,
+            abs.NUM_CICLOS_APLICAR,
+            abs.IND_FACTURABLE,
+            abs.IND_PRORRATEO,
+            abs.TXT_CONCEPTO,
+            abs.COD_ARTICULOS,
+            abs.IND_TIPO_DESCUENTO,
+            abs.NUM_DESCUENTO,
+            abs.TXT_DESCUENTO,
+            abs.EXTRA_DATA,
+            serv.COD_SERVICIO				S_COD_SERVICIO,
+            serv.TXT_SERVICIO				S_TXT_SERVICIO,
+            serv.COD_PRODUCTO				S_COD_PRODUCTO,
+            serv.COD_CONCEPTO_CARGO			S_COD_CONCEPTO_CARGO,
+            serv.COD_CONCEPTO_DEVOLUCION	S_COD_CONCEPTO_DEVOLUCION,
+            serv.COD_CONCEPTO_DESCUENTO		S_COD_CONCEPTO_DESCUENTO,
+            serv.COD_CONCEPTO_DEV_DESCUENTO	S_COD_CONCEPTO_DEV_DESCUENTO,
+            serv.IND_FACTURACION			S_IND_FACTURACION,
+            serv.IND_PROVISONABLE			S_IND_PROVISONABLE,
+            serv.IND_ACTIVO					S_IND_ACTIVO,
+            serv.FEC_DESDE					S_FEC_DESDE,
+            serv.FEC_HASTA					S_FEC_HASTA,
+            serv.TXT_CLASE_PROVISION		S_TXT_CLASE_PROVISION
+        FROM CC_ABONADO_SERVICIO abs 
+          INNER JOIN MK_SERVICIOS serv ON (abs.cod_servicio = serv.cod_servicio) 
+        WHERE
+            abs.COD_ABONADO = #{abonado.id}
+    </select>
+    
+    
+    <select id="exsteAbonadoServicio"   parameterType="AbonadoServicioCCDTO"  resultType="long">
+        SELECT  NVL( MAX(abs.COD_SEC),0)
+        FROM CC_ABONADO_SERVICIO abs 
+        WHERE
+            abs.COD_ABONADO = #{abonado.id}
+            AND abs.COD_SERVICIO = #{servicio.id}
+    </select>
+    
+    <select id="obtenerSuspensiones" parameterType="AbonadoServicioCCDTO" resultMap="mapAbonadoServicio">
+        SELECT abs.COD_SEC,
+          abs.COD_ABONADO,
+          abs.COD_SERVICIO,
+          abs.FEC_DESDE,
+          abs.FEC_HASTA,
+          abs.IMP_PRECIO,
+          abs.NUM_UNIDADES,
+          abs.NUM_CICLOS_FACT,
+          abs.NUM_CICLOS_APLICAR,
+          abs.IND_FACTURABLE,
+          abs.IND_PRORRATEO,
+          abs.TXT_CONCEPTO,
+          abs.COD_ARTICULOS,
+          abs.IND_TIPO_DESCUENTO,
+          abs.NUM_DESCUENTO,
+          abs.COD_MOTIVO_OPER,
+          abs.OBS_MOTIVO_OPER,
+          MO.TXT_MOTIVO TXT_MOTIVO_OPER
+        FROM CC_ABONADO_SERVICIO ABS
+             LEFT JOIN GE_MOTIVOS_OPER MO ON ABS.COD_MOTIVO_OPER = MO.COD_MOTIVO
+        WHERE abs.COD_ABONADO = #{abonado.id}
+            AND abs.COD_SERVICIO  = -999
+            <if test="fecDesde != null">
+                <![CDATA[
+                    AND (TRUNC(abs.FEC_DESDE) >= to_date(to_char(#{fecDesde},'DD/MM/YYYY'),'DD/MM/YYYY')
+                            or  abs.FEC_HASTA IS NULL 
+                            or TRUNC(abs.fec_hasta) > to_date(to_char(#{fecDesde},'DD/MM/YYYY'),'DD/MM/YYYY') )
+                ]]>
+            </if>
+            ORDER BY abs.FEC_DESDE
+    </select>
+    
+    <select id="serviciosParaRehabilitar" parameterType="AbonadoServicioCCDTO" resultMap="mapAbonadoServicio">
+        SELECT  A.COD_SEC,
+                A.COD_ABONADO,
+                A.COD_SERVICIO,
+                A.FEC_DESDE,
+                A.FEC_HASTA,
+                A.IMP_PRECIO,
+                A.NUM_UNIDADES,
+                A.NUM_CICLOS_FACT,
+                A.NUM_CICLOS_APLICAR,
+                A.IND_FACTURABLE,
+                A.IND_PRORRATEO,
+                A.TXT_CONCEPTO,
+                A.COD_ARTICULOS,
+                A.IND_TIPO_DESCUENTO,
+                A.NUM_DESCUENTO
+        FROM CC_ABONADO_SERVICIO A,
+                MK_SERVICIOS E
+        WHERE   
+                A.COD_SEC = (    
+                                SELECT MAX (sub.COD_SEC) 
+                                FROM CC_ABONADO_SERVICIO sub 
+                                WHERE sub.cod_abonado = A.cod_abonado 
+                                        AND sub.cod_servicio = a.cod_servicio
+                                        AND sub.COD_ABONADO= a.COD_ABONADO
+                              ) 
+                AND A.COD_ABONADO    = #{abonado.id}
+                AND A.COD_SERVICIO   =E.COD_SERVICIO
+                AND E.IND_FACTURACION= #{tipoFacturacion}
+    </select>
+    
+    
+    <select id="obtenerCiclosPendientes" parameterType="AbonadoServicioCCDTO" resultType="Long">
+        select NUM_CICLOS_APLICAR_SERVICIO 
+        from bi_abonadoservicio b 
+        where b.COD_ABONADO    = #{abonado.id}
+                AND b.COD_SERVICIO   =  #{servicio.id}
+                AND b.COD_SEC = ( SELECT MAX(S.COD_SEC) 
+                                    FROM BI_ABONADOSERVICIO S 
+                                    WHERE S.COD_SERVICIO = B.COD_SERVICIO AND S.COD_ABONADO = B.COD_ABONADO ) 
+    </select>
+    
+    <select id="solapeDeFechasGenerico" parameterType="AbonadoServicioCCDTO" resultType="int">
+        SELECT COUNT(*)
+          FROM CC_ABONADO_SERVICIO ASE
+         WHERE ASE.COD_ABONADO = #{abonado.id}
+           AND ASE.COD_SERVICIO = #{servicio.id}
+           <if test="id != null">
+	           <![CDATA[
+	              AND ASE.COD_SEC <> #{id}
+	           ]]>
+           </if>
+           AND NOT (
+           <![CDATA[
+              NVL (ASE.FEC_HASTA, TO_DATE ('01/01/4000', 'DD/MM/YYYY')) <= TO_DATE(TO_CHAR(#{fecDesde}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+           ]]>
+           OR
+           <if test="fecHasta == null">
+	           <![CDATA[
+	              ASE.FEC_DESDE >= TO_DATE ('01/01/4000', 'DD/MM/YYYY')
+	           ]]>
+           </if>
+           <if test="fecHasta != null">
+	           <![CDATA[
+	              ASE.FEC_DESDE >= TO_DATE(TO_CHAR(#{fecHasta}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+	           ]]>
+           </if>
+           )
+    </select>
+    
+    <!-- Result Maps -->
+    <resultMap id="mapAbonadoServicio" type="AbonadoServicioCCDTO">
+        <id column="COD_SEC" />
+        <id column="COD_SERVICIO" />
+        <id column="COD_ABONADO" />
+        
+        <result column="COD_SEC"              property="id" 				javaType="long" />
+        <result column="TXT_CONCEPTO"         property="txtConcepto" 		javaType="String" />
+        <result column="FEC_DESDE"            property="fecDesde"           javaType="Date" />
+        <result column="FEC_HASTA"            property="fecHasta"           javaType="Date" />
+        <result column="IMP_PRECIO"           property="impPrecio"          javaType="double" />
+        <result column="NUM_UNIDADES"         property="numUnidades"        javaType="double" />
+        <result column="NUM_CICLOS_FACT"      property="numCiclosFact"      javaType="long" />
+        <result column="NUM_CICLOS_APLICAR"   property="numCiclosAplicar"   javaType="long" />
+        <result column="IND_TIPO_DESCUENTO"   property="indTipoDescuento"   javaType="int" />
+        <result column="NUM_DESCUENTO"        property="numDescuento"       javaType="double" />
+        <result column="TXT_DESCUENTO"        property="txtDescuento"       javaType="String" />
+        <result column="EXTRA_DATA"           property="extraData"          javaType="String" />
+        <result column="IND_FACTURABLE"       property="indFacturable"      javaType="int" />
+        <result column="IND_PRORRATEO"        property="indProrrateo"       javaType="int" />
+        <result column="COD_ARTICULOS"        property="articulos"          javaType="String" />
+        <result column="OBS_MOTIVO_OPER"      property="obsMotivoOper"      javaType="String" />
+        
+        <association property="abonado" javaType="AbonadosCCDTO">
+            <id property="id" column="COD_ABONADO" />
+            <result column="COD_ABONADO"      property="id"                 javaType="long" />
+        </association>
+        
+        <association property="servicio" columnPrefix="S_" resultMap="es.gossan.kernel.app.mk.mapper.ServiciosMKMapper.mapServicioMK" />
+        
+        <association property="motivoOper" javaType="MotivosOperGEDTO">
+            <id property="id" column="COD_MOTIVO_OPER" />
+            <result column="COD_MOTIVO_OPER"  property="id"                 javaType="long" />
+            <result column="TXT_MOTIVO_OPER"  property="name"               javaType="String" />
+        </association>
+    </resultMap>
+
+</mapper>
