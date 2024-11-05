@@ -303,7 +303,8 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
 
     @Override
     protected void beforeFindById(PaqueteServicioMKDTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeFindById(dto);
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
     }
 
     public void modifyAll(List<PaqueteServicioMKDTO> servicios) throws BusinessException, RuleException, ApiException {
