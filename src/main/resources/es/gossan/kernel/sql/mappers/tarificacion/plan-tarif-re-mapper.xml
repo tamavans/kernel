@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ra.tarificacion.mapper.PlanTarifRAMapper">
+
+
+    <select id="getById" parameterType="PlanTarifRADTO" resultMap="basicPlanTarif">
+        SELECT 
+            pt.COD_PLANTARIF,
+            pt.DES_PLANTARIF,
+            pt.COD_PRODUCTO,
+            pt.TIP_PLANTARIF,
+            pt.FEC_DESDE,
+            pt.FEC_HASTA,
+            pt.TIP_UNIDADES,
+            pt.NUM_UNIDADES,
+            pt.COD_EMPRESA,
+            pt.NUM_SEGUNDOS_LIBRES,
+            pt.IND_TARIFICACION,
+            pt.IMP_CAPACIDAD,
+            pt.IND_VISIBLE,
+            prod.DES_PRODUCTO 
+        FROM RA_PLANTARIF pt left join ge_producto prod on (prod.cod_producto = pt.cod_producto)
+        WHERE pt.COD_PLANTARIF = #{codPlantarif}
+    </select>
+
+    <select id="getAll" resultMap="basicPlanTarif">
+        SELECT 
+            pt.COD_PLANTARIF,
+            pt.DES_PLANTARIF,
+            pt.COD_PRODUCTO,
+            pt.TIP_PLANTARIF,
+            pt.FEC_DESDE,
+            pt.FEC_HASTA,
+            pt.TIP_UNIDADES,
+            pt.NUM_UNIDADES,
+            pt.COD_EMPRESA,
+            pt.NUM_SEGUNDOS_LIBRES,
+            pt.IND_TARIFICACION,
+            pt.IND_VISIBLE,
+            pt.IMP_CAPACIDAD
+        FROM RA_PLANTARIF pt
+        ORDER BY pt.DES_PLANTARIF
+    </select>
+
+    <select id="find"  parameterType="PlanTarifRADTO" resultMap="basicPlanTarif">
+        SELECT 
+            pt.COD_PLANTARIF,
+            pt.DES_PLANTARIF,
+            pt.COD_PRODUCTO,
+            pt.TIP_PLANTARIF,
+            pt.FEC_DESDE,
+            pt.FEC_HASTA,
+            pt.TIP_UNIDADES,
+            pt.NUM_UNIDADES,
+            pt.COD_EMPRESA,
+            pt.NUM_SEGUNDOS_LIBRES,
+            pt.IND_TARIFICACION,
+            pt.IMP_CAPACIDAD,
+            pt.IND_VISIBLE,
+            t.DES_TIPPLANTAR
+        FROM RA_PLANTARIF pt 
+                LEFT JOIN RA_TIPPLANTARIF t ON (pt.TIP_PLANTARIF = t.TIP_PLANTARIF)
+        <where>
+            <if test="name != null">
+                pt.DES_PLANTARIF like #{name}
+            </if>
+            <if test="producto != null and producto.id != null">
+                AND pt.COD_PRODUCTO = #{producto.id}
+            </if>
+            <if test="codPlantarif != null">
+                AND pt.COD_PLANTARIF like #{codPlantarif}
+            </if>
+            <if test="tipPlanTarifRADTO != null and tipPlanTarifRADTO.tipPlanTarif != null">
+                AND pt.TIP_PLANTARIF = #{tipPlanTarifRADTO.tipPlanTarif}
+            </if>
+             <if test="fecDesde != null and fecDesdeHasta != null ">
+                AND pt.FEC_DESDE between #{fecDesde} and #{fecDesdeHasta}
+            </if>
+            <if test="fecDesde != null and fecDesdeHasta == null ">
+                AND pt.FEC_DESDE >= #{fecDesde}
+            </if>
+            <if test="fecDesde == null and fecDesdeHasta != null ">
+                AND #{fecDesdeHasta} >= pt.FEC_DESDE 
+            </if>
+            <if test="fecHasta != null and fecHastaHasta != null ">
+                AND  pt.FEC_HASTA between #{fecHasta} and #{fecHastaHasta}
+            </if>
+            <if test="fecHasta != null and fecHastaHasta == null ">
+                AND  pt.FEC_HASTA >= #{fecHasta}
+            </if>
+            <if test="fecHasta == null and fecHastaHasta != null ">
+                AND #{fecHastaHasta} >=  pt.FEC_HASTA
+            </if>
+        </where>
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="PlanTarifRADTO" id="basicPlanTarif">
+        <id property="codPlantarif" column="COD_PLANTARIF" />
+        <result property="codPlantarif"  column="COD_PLANTARIF" javaType="String"/>
+        <result property="name"  column="DES_PLANTARIF" javaType="String"/>
+        <result property="fecDesde"  column="FEC_DESDE" javaType="Date"/>
+        <result property="fecHasta"  column="FEC_HASTA" javaType="Date"/>
+        <result property="indTarificacion"  column="IND_TARIFICACION" javaType="Integer"/>
+
+        <result property="indVisible"  column="IND_VISIBLE" javaType="Integer"/>
+        
+        <association property="tipPlanTarifRADTO" javaType="TipPlanTarifRADTO">
+            <id property="tipPlanTarif" column="TIP_PLANTARIF" />
+            <result  column="TIP_PLANTARIF"   property="tipPlanTarif"       javaType="String" />
+            <result  column="DES_TIPPLANTAR"  property="name"               javaType="String" />
+        </association>
+        
+        <association property="producto" javaType="ProductoGEDTO">
+            <id property="id" column="COD_PRODUCTO" />
+            <result  column="COD_PRODUCTO"  property="id"       javaType="long" />
+            <result  column="DES_PRODUCTO"  property="name"     javaType="String"/>
+        </association>
+    </resultMap>
+</mapper>
