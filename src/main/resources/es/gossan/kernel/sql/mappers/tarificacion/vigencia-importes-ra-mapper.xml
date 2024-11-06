@@ -3,7 +3,7 @@
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="es.gossan.be.app.ra.tarificacion.mapper.VigenciaImportesRAMapper">
+<mapper namespace="es.gossan.kernel.app.ra.tarificacion.mapper.VigenciaImportesRAMapper">
 
     <select id="findExportar"  parameterType="VigenciaImportesRADTO" resultType="Date">
         SELECT FEC_VIGENCIA
