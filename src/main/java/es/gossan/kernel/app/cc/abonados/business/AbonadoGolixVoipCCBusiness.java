@@ -10,7 +10,6 @@ import es.gossan.common.dto.app.cc.abonados.AbonadoGolixVoipCCDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
 import es.gossan.common.dto.app.pr.ProvisionEnum;
 import es.gossan.common.lang.FinalKeyPropertiesEnum;
-import es.gossan.common.utils.IUtilsMessages;
 import es.gossan.kernel.app.cc.abonados.mapper.AbonadoGolixVoipCCMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -18,6 +17,7 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.utils.IUtilsMessages;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class AbonadoGolixVoipCCBusiness extends AdapterBasicBusiness<AbonadoGolixVoipCCDTO, AbonadoGolixVoipCCMapper>

@@ -11,9 +11,9 @@ import org.mockito.junit.MockitoJUnitRunner;
 
 import es.gossan.common.dto.app.ge.ProductoGEDTO;
 import es.gossan.common.dto.app.mk.comercial.PaquetesMKDTO;
-import es.gossan.common.utils.IUtilsMessages;
 import es.gossan.kernel.app.mk.mapper.PaquetesMKMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 

@@ -11,11 +11,11 @@ import org.mockito.junit.MockitoJUnitRunner;
 
 import es.gossan.common.dto.app.ge.ProductoGEDTO;
 import es.gossan.common.dto.app.mk.comercial.ServiciosMKDTO;
-import es.gossan.common.utils.IUtilsMessages;
 import es.gossan.common.utils.dto.enums.IndAdelantadoEnum;
 import es.gossan.common.utils.dto.enums.IndFacturacionEnum;
 import es.gossan.kernel.app.mk.mapper.ServiciosMKMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 

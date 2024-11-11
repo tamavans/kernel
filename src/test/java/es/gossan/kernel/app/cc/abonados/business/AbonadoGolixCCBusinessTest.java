@@ -13,9 +13,9 @@ import es.gossan.common.dto.app.cc.abonados.AbonadoGolixCCDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
 import es.gossan.common.dto.app.pr.ProvisionEnum;
 import es.gossan.common.lang.FinalKeyPropertiesEnum;
-import es.gossan.common.utils.IUtilsMessages;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.utils.IUtilsMessages;
 
 @RunWith(MockitoJUnitRunner.class)
 public class AbonadoGolixCCBusinessTest {

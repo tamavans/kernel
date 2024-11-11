@@ -28,9 +28,9 @@ import es.gossan.common.dto.app.ge.query.QueryInfoDTO;
 import es.gossan.common.dto.app.re.informes.LogReportDTO;
 import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.Constantes;
-import es.gossan.common.utils.IUtilsMessages;
 import es.gossan.kernel.app.re.informes.business.ILogReportingBusiness;
 import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.utils.IUtilsMessages;
 
 public class QueryExecute {
 
