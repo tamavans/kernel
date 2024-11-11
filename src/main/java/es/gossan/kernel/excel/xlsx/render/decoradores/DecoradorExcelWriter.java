@@ -16,8 +16,6 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
-import es.gossan.common.utils.UtilsMessagesEnum;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.excel.dto.CeldaExcelDTO;
@@ -264,29 +262,24 @@ public abstract class DecoradorExcelWriter implements IExcelWriter {
      * Método que setea el valor de la celda a partir del tipo de valor que le llega del parser.
      */
     private void asignarValorCelda(CeldaExcelDTO celda, XSSFCell celdaExcel) {
-        if (celda.getValor() instanceof String) {
-            String valor = (String) celda.getValor();
+        if (celda.getValor() instanceof String valor) {
             // Si el estilo es del tipo cabecera, lo pasamos a mayusculas.
             if (celda.getEstilo() != null && (celda.getEstilo().equals(TipoEstilo.CABECERA))) {
                 valor = valor.toUpperCase();
             }
             celdaExcel.setCellValue(valor);
-        } else if (celda.getValor() instanceof Integer) {
-            celdaExcel.setCellValue(Double.parseDouble(String.valueOf(celda.getValor())));
-        } else if (celda.getValor() instanceof Long) {
-            celdaExcel.setCellValue(Double.parseDouble(String.valueOf(celda.getValor())));
-        } else if (celda.getValor() instanceof Double) {
-            celdaExcel.setCellValue((Double) celda.getValor());
-        } else if (celda.getValor() instanceof BigDecimal) {
-            celdaExcel.setCellValue(((BigDecimal) celda.getValor()).doubleValue());
-        } else if (celda.getValor() instanceof Date) {
-            celdaExcel.setCellValue((Date) celda.getValor());
-        } else if (celda.getValor() instanceof Boolean) {
-            if (celda.getValor().equals(Boolean.TRUE)) {
-                celdaExcel.setCellValue(UtilsMessagesEnum.inverse(contextApp.getRequestLocale()).getMessage(FinalKeyPropertiesEnum.COMBOS_SI));
-            } else {
-                celdaExcel.setCellValue(UtilsMessagesEnum.inverse(contextApp.getRequestLocale()).getMessage(FinalKeyPropertiesEnum.COMBOS_NO));
-            }
+        } else if (celda.getValor() instanceof Integer valor) {
+            celdaExcel.setCellValue(valor);
+        } else if (celda.getValor() instanceof Long valor) {
+            celdaExcel.setCellValue(valor);
+        } else if (celda.getValor() instanceof Double valor) {
+            celdaExcel.setCellValue(valor);
+        } else if (celda.getValor() instanceof BigDecimal valor) {
+            celdaExcel.setCellValue(valor.doubleValue());
+        } else if (celda.getValor() instanceof Date valor) {
+            celdaExcel.setCellValue(valor);
+        } else if (celda.getValor() instanceof Boolean valor) {
+            celdaExcel.setCellValue(valor);
         }
     }
 
