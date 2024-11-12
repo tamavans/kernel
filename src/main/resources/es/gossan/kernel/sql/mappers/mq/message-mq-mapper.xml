@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.mq.mapper.MessageMQMapper">
+
+    <insert id="save" parameterType="MessageMQDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select MQ_SEQ_MESSAGES.nextval as id from dual
+        </selectKey>
+        INSERT INTO MQ_MESSAGES (
+        	ID,
+        	QUEUE,
+        	MESSAGE,
+        	STATUS,
+        	DATE_IN,
+        	DATE_EX,
+        	STATUS_DETAIL
+        ) 
+        VALUES (
+        	#{id},
+        	#{queue.id,			javaType=long,		jdbcType=NUMERIC},
+        	#{message,			javaType=String,	jdbcType=VARCHAR},
+        	0,
+        	SYSDATE,
+        	#{dateEx,           javaType=Date,   	jdbcType=TIMESTAMP},
+        	#{statusDetail, 	javaType=String,	jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <select id="find" parameterType="MessageMQDTO" resultMap="paramMap">
+        SELECT
+            ID,
+            QUEUE,
+            MESSAGE,
+            STATUS,
+            DATE_IN,
+            DATE_EX
+        FROM MQ_MESSAGES 
+        <where>
+            <if test="queue != null and queue.id != null"  >
+                QUEUE = #{queue.id}
+            </if>
+            <if test="message != null">
+                AND MESSAGE LIKE #{message}
+            </if>
+            <if test="intStatus != null">
+                AND STATUS = #{intStatus}
+            </if>
+        </where>
+    </select>
+    
+    <delete id="delete" parameterType="MessageMQDTO">
+        DELETE FROM MQ_MESSAGES
+        WHERE ID = #{id}
+       
+    </delete>
+    
+    <resultMap type="MessageMQDTO" id="paramMap">
+        <id column="ID" property="id" javaType="Long"/>
+        <result     column="ID"      property="id"           javaType="Long"/>
+        <result     column="MESSAGE"       property="message"         javaType="String"/>
+        <result     column="STATUS"   property="intStatus"     javaType="Integer"/>
+        <result     column="DATE_IN"   property="dateIn"     javaType="date"/>
+        <result     column="DATE_EX"   property="dateEx"     javaType="date"/>
+        
+        <association property="queue" javaType="QueueMQDTO">
+            <result column="QUEUE" property="id" javaType="Long" />
+        </association>
+        
+    </resultMap>
+</mapper>
