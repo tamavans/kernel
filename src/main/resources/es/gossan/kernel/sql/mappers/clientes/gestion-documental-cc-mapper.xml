@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.clientes.mapper.GestionDocumentalCCMapper">
+
+    <insert id="save" parameterType="GestionDocumentalCCDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_SEQ_GESTIONDOCUMENTAL.nextval as id from dual
+        </selectKey>
+        INSERT INTO
+            CC_GESTIONDOCUMENTAL
+                (
+                    ID,
+                    TXT_NOMBRE,
+                    TXT_DESCRIPCION,
+                    FEC_FICHERO,
+                    COD_CLIENTE,
+                    TXT_TIPO,
+                    COD_INCIDENCIA,
+                    IND_ESTADO,
+                    COD_ABONADO,
+                    EXTERNAL_ID,
+                    TXT_USUARIO
+                )
+            VALUES
+                (
+                    #{id},
+                    #{name},
+                    #{description, javaType=String,jdbcType=VARCHAR},
+                    #{fecFichero},
+                    #{codCliente},
+                    #{tipo, javaType=String,jdbcType=VARCHAR},
+                    #{codIncidencia, javaType=long, jdbcType=NUMERIC},
+                    #{indEstado, javaType=int, jdbcType=NUMERIC},
+                    #{codAbonado, javaType=long, jdbcType=NUMERIC},
+                    #{externalId, javaType=String,jdbcType=VARCHAR},
+                    #{usuario, javaType=String,jdbcType=VARCHAR}
+                )
+    </insert>
+
+    <update id="update" parameterType="GestionDocumentalCCDTO">
+        UPDATE CC_GESTIONDOCUMENTAL
+        <set>
+            TXT_NOMBRE = #{name},
+            FEC_FICHERO = sysdate,
+            TXT_DESCRIPCION = #{description, javaType=String,jdbcType=VARCHAR},
+            TXT_TIPO = #{tipo, javaType=String, jdbcType=VARCHAR},
+            IND_ESTADO = #{indEstado, javaType=int, jdbcType=NUMERIC},
+            EXTERNAL_ID = #{externalId, javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE ID = #{id}
+    </update>
+
+    <update id="modificarEstado" parameterType="GestionDocumentalCCDTO">
+        UPDATE CC_GESTIONDOCUMENTAL
+        <set>
+            IND_ESTADO = #{indEstado},
+            FEC_MODIF = sysdate
+        </set>
+        WHERE ID = #{id}
+    </update>
+        
+    <update id="cambioCliente" parameterType="GestionDocumentalCCDTO">
+        UPDATE CC_GESTIONDOCUMENTAL
+        <set>
+            COD_CLIENTE = #{codCliente}
+            , COD_ABONADO = NULL
+        </set>
+        WHERE ID = #{id}
+    </update>
+    
+    <update id="cambiarAbonadoCliente" parameterType="GestionDocumentalCCDTO">
+        UPDATE CC_GESTIONDOCUMENTAL 
+        SET COD_CLIENTE=#{codCliente} 
+        WHERE COD_ABONADO=#{codAbonado}
+    </update>
+
+    <delete id="delete" parameterType="GestionDocumentalCCDTO">
+        DELETE FROM CC_GESTIONDOCUMENTAL
+        WHERE ID = #{id}
+    </delete>
+
+    <select id="getById" parameterType="GestionDocumentalCCDTO" resultMap="mapGestionDocumental">
+        SELECT
+            ID,
+            TXT_NOMBRE,
+            FEC_FICHERO,
+            TXT_DESCRIPCION,
+            COD_CLIENTE,
+            TXT_TIPO,
+            IND_ESTADO,
+            EXTERNAL_ID,
+            TXT_USUARIO,
+            COD_INCIDENCIA
+        FROM CC_GESTIONDOCUMENTAL
+        WHERE ID = #{id}
+    </select>
+
+    <select id="getAll" resultMap="mapGestionDocumental">
+        SELECT
+            ID,
+            TXT_NOMBRE,
+            FEC_FICHERO,
+            TXT_DESCRIPCION,
+            COD_CLIENTE,
+            TXT_TIPO,
+            IND_ESTADO,
+            EXTERNAL_ID,
+            TXT_USUARIO,
+            COD_INCIDENCIA
+        FROM CC_GESTIONDOCUMENTAL
+        where  (IND_ESTADO is null or IND_ESTADO = 0)
+        ORDER BY TXT_NOMBRE
+    </select>
+    
+    <select id="find" parameterType="GestionDocumentalCCDTO" resultMap="mapGestionDocumental" useCache="true">
+        SELECT
+            ID,
+            TXT_NOMBRE,
+            FEC_FICHERO,
+            TXT_DESCRIPCION,
+            COD_CLIENTE,
+            TXT_TIPO,
+            IND_ESTADO,
+            EXTERNAL_ID,
+            TXT_USUARIO,
+            COD_INCIDENCIA
+        FROM CC_GESTIONDOCUMENTAL
+        <where>
+            
+            <if test="codCliente != null">
+                COD_CLIENTE = #{codCliente}
+            </if>
+            
+            <if test="codAbonado != null">
+            	AND COD_ABONADO = #{codAbonado}
+            </if>
+            
+            <if test="name != null">
+                AND TXT_NOMBRE like #{name}
+            </if>
+            
+            <if test="tipo != null">
+                AND TXT_TIPO = #{tipo}
+            </if>
+            
+            <if test="codIncidencia != null">
+                AND COD_INCIDENCIA = #{codIncidencia}
+            </if>
+            
+            <if test="indEstado != null">
+                <choose>
+                    <when test="indEstado == 0">
+                        AND (IND_ESTADO is null or IND_ESTADO = 0)
+                    </when>
+                    <otherwise>
+                        AND IND_ESTADO = #{indEstado}
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="indEstado == null">
+                AND (IND_ESTADO is null or IND_ESTADO = 0)
+            </if>
+            <if test="externalId != null">
+            	AND EXTERNAL_ID like #{externalId}
+            </if>
+            <if test="usuario != null">
+              AND TXT_USUARIO = #{usuario}
+            </if>
+        </where>
+        ORDER BY TXT_NOMBRE
+    </select>
+    
+    <select id="obtenerComboTipos" parameterType="GestionDocumentalCCDTO" resultType="String" useCache="true">
+        SELECT DISTINCT TXT_TIPO
+        FROM CC_GESTIONDOCUMENTAL
+        WHERE TXT_TIPO IS NOT NULL
+        ORDER BY TXT_TIPO
+    </select>
+    
+    <select id="obtenerDocumentosMigracion" parameterType="GestionDocumentalCCDTO" resultMap="mapGestionDocumental" useCache="true">
+        SELECT
+            ID,
+            TXT_NOMBRE,
+            FEC_FICHERO,
+            TXT_DESCRIPCION,
+            COD_CLIENTE,
+            TXT_TIPO,
+            IND_ESTADO,
+            EXTERNAL_ID,
+            COD_INCIDENCIA
+        FROM CC_GESTIONDOCUMENTAL
+        <where>
+            
+            <if test="idMax != null">
+                <![CDATA[
+                    ID <= #{idMax}
+                ]]>
+            </if>
+            
+            <if test="idMin != null">
+            <![CDATA[
+                AND ID >= #{idMin}
+                ]]>
+            </if>
+            
+        </where>
+        ORDER BY ID
+    </select>
+
+    <resultMap type="GestionDocumentalCCDTO" id="mapGestionDocumental">
+        <id column="ID" property="id" javaType="long"/>
+        
+        <result column="ID"                 property="id"               javaType="Long" />
+        <result column="TXT_NOMBRE"         property="name"             javaType="String" />
+        <result column="FEC_FICHERO"        property="fecFichero"       javaType="Date" />
+        <!-- result column="BIN_FICHERO"        property="binFichero"       jdbcType="BLOB"/  tiramos de disco -->
+        <result column="TXT_DESCRIPCION"    property="description"      javaType="String" />
+        <result column="COD_CLIENTE"        property="codCliente"       javaType="Long" />
+        <result column="TXT_TIPO"           property="tipo"             javaType="String" />
+        <result column="IND_ESTADO"         property="indEstado"        javaType="Integer" />
+        <result column="EXTERNAL_ID"        property="externalId"       javaType="String" />
+        <result column="TXT_USUARIO"        property="usuario"          javaType="String" />
+        <result column="COD_INCIDENCIA"     property="codIncidencia"    javaType="Long" />
+    </resultMap>
+            
+</mapper>
