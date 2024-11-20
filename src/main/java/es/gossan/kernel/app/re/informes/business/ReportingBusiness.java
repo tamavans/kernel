@@ -72,17 +72,17 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
     private static final Logger logger = LoggerFactory.getLogger(ReportingBusiness.class);
 
     @Autowired
-    private IContextApp contextApp;
+    private transient IContextApp contextApp;
 
     @Autowired
-    private IUtilsMessages utilsMessages;
+    private transient IUtilsMessages utilsMessages;
 
     @Qualifier("dataSource")
-    private DataSource dataSource;
+    private transient DataSource dataSource;
 
     private IParamGSBusiness paramGSBusiness;
     private IPeriodosBIBusiness periodosBIBusiness;
-    private ILogReportingBusiness logReportingBusiness;
+    private transient ILogReportingBusiness logReportingBusiness;
     private IInformesREBusiness informesREBusiness;
     private ICATClienteBusiness catClienteBusiness;
     private IFormaPagoCOBusiness formaPagoCOBusiness;
@@ -92,7 +92,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
     private IProvinciaGEBusiness provinciaGEBusiness;
     private ITecnologiaGEBusiness tecnologiaGEBusiness;
     private IPlanTarifRABusiness planTarifRABusiness;
-    private IExternalFunctionsBusiness externalFunctionsBusiness;
+    private transient IExternalFunctionsBusiness externalFunctionsBusiness;
 
     private boolean logInformesDDBB;
 
@@ -121,25 +121,25 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
         List<ItemDTO<Object>> formasPago = null;
 
         List<GRPImpresionDTO> listGRPImpresion = null;
-        List<ItemDTO<Object>> GRPImpresiones = null;
+        List<ItemDTO<Object>> grpImpresiones = null;
 
         List<CATClienteDTO> listCATCliente = null;
-        List<ItemDTO<Object>> CATClientes = null;
+        List<ItemDTO<Object>> catClientes = null;
 
         List<CajasCODTO> listCajas = null;
-        List<ItemDTO<Object>> Cajas = null;
+        List<ItemDTO<Object>> cajas = null;
 
         List<LocalidadGEDTO> listLocalidad = null;
-        List<ItemDTO<Object>> Localidades = null;
+        List<ItemDTO<Object>> localidades = null;
 
         List<ProvinciaGEDTO> listProvincia = null;
-        List<ItemDTO<Object>> Provincias = null;
+        List<ItemDTO<Object>> provincias = null;
 
         List<TecnologiaGEDTO> listTecnologia = null;
-        List<ItemDTO<Object>> Tecnologias = null;
+        List<ItemDTO<Object>> tecnologias = null;
 
         List<PlanTarifRADTO> listPlanTarifario = null;
-        List<ItemDTO<Object>> PlanesTarifarios = null;
+        List<ItemDTO<Object>> planesTarifarios = null;
 
         try {
             if (dto != null) {
@@ -176,7 +176,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
 
                         for (FieldItemDTO fitem : list) {
 
-                            if (fitem.getMode() == FieldTypeParser.COMBO.ordinal()) {// tipo combo
+                            if (fitem.getMode() == FieldTypeParser.COMBO) {
 
                                 if (StringUtils.indexOfIgnoreCase(fitem.getName(), "CODPERIODO") > -1
                                         || StringUtils.indexOfIgnoreCase(fitem.getName(), "COD_PERIODO") > -1) {
@@ -223,131 +223,131 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
 
                                     fitem.setList(formasPago);
                                 } else if (StringUtils.equalsIgnoreCase("COD_GRP_IMPRESION", fitem.getName())) {
-                                    if (GRPImpresiones == null) {
-                                        GRPImpresiones = new ArrayList<>();
+                                    if (grpImpresiones == null) {
+                                        grpImpresiones = new ArrayList<>();
 
                                         if (!fitem.isRequired()) {
-                                            GRPImpresiones.add(new ItemDTO<>(0, ""));
+                                            grpImpresiones.add(new ItemDTO<>(0, ""));
                                         }
 
                                         listGRPImpresion = grpImpresionBusiness.find(new GRPImpresionDTO());
 
                                         if (listGRPImpresion != null && !listGRPImpresion.isEmpty()) {
                                             for (GRPImpresionDTO item : listGRPImpresion) {
-                                                GRPImpresiones.add(new ItemDTO<>(item.getId(), item.getName()));
+                                                grpImpresiones.add(new ItemDTO<>(item.getId(), item.getName()));
                                             }
                                         }
                                     }
 
-                                    fitem.setList(GRPImpresiones);
+                                    fitem.setList(grpImpresiones);
                                 } else if (StringUtils.equalsIgnoreCase("COD_CAT_CLIENTE", fitem.getName())) {
-                                    if (CATClientes == null) {
-                                        CATClientes = new ArrayList<>();
+                                    if (catClientes == null) {
+                                        catClientes = new ArrayList<>();
 
                                         if (!fitem.isRequired()) {
-                                            CATClientes.add(new ItemDTO<>(0, ""));
+                                            catClientes.add(new ItemDTO<>(0, ""));
                                         }
 
                                         listCATCliente = catClienteBusiness.find(new CATClienteDTO());
 
                                         if (listCATCliente != null && !listCATCliente.isEmpty()) {
                                             for (CATClienteDTO item : listCATCliente) {
-                                                CATClientes.add(new ItemDTO<>(item.getId(), item.getName()));
+                                                catClientes.add(new ItemDTO<>(item.getId(), item.getName()));
                                             }
                                         }
                                     }
 
-                                    fitem.setList(CATClientes);
+                                    fitem.setList(catClientes);
                                 } else if (StringUtils.equalsIgnoreCase("COD_CAJA", fitem.getName())) {
-                                    if (Cajas == null) {
-                                        Cajas = new ArrayList<>();
+                                    if (cajas == null) {
+                                        cajas = new ArrayList<>();
 
                                         if (!fitem.isRequired()) {
-                                            Cajas.add(new ItemDTO<>(0, ""));
+                                            cajas.add(new ItemDTO<>(0, ""));
                                         }
 
                                         listCajas = cajasCOBusiness.find(new CajasCODTO());
 
                                         if (listCajas != null && !listCajas.isEmpty()) {
                                             for (CajasCODTO item : listCajas) {
-                                                Cajas.add(new ItemDTO<>(item.getId(), item.getName()));
+                                                cajas.add(new ItemDTO<>(item.getId(), item.getName()));
                                             }
                                         }
                                     }
 
-                                    fitem.setList(Cajas);
+                                    fitem.setList(cajas);
                                 } else if (StringUtils.equalsIgnoreCase("COD_LOCALIDAD", fitem.getName())) {
-                                    if (Localidades == null) {
-                                        Localidades = new ArrayList<>();
+                                    if (localidades == null) {
+                                        localidades = new ArrayList<>();
 
                                         if (!fitem.isRequired()) {
-                                            Localidades.add(new ItemDTO<>(0, ""));
+                                            localidades.add(new ItemDTO<>(0, ""));
                                         }
 
                                         listLocalidad = localidadGEBusiness.find(new LocalidadGEDTO());
 
                                         if (listLocalidad != null && !listLocalidad.isEmpty()) {
                                             for (LocalidadGEDTO item : listLocalidad) {
-                                                Localidades.add(new ItemDTO<>(item.getId(), item.getName()));
+                                                localidades.add(new ItemDTO<>(item.getId(), item.getName()));
                                             }
                                         }
                                     }
 
-                                    fitem.setList(Localidades);
+                                    fitem.setList(localidades);
                                 } else if (StringUtils.equalsIgnoreCase("COD_PROVINCIA", fitem.getName())) {
-                                    if (Provincias == null) {
-                                        Provincias = new ArrayList<>();
+                                    if (provincias == null) {
+                                        provincias = new ArrayList<>();
 
                                         if (!fitem.isRequired()) {
-                                            Provincias.add(new ItemDTO<>(0, ""));
+                                            provincias.add(new ItemDTO<>(0, ""));
                                         }
 
                                         listProvincia = provinciaGEBusiness.find(new ProvinciaGEDTO());
 
                                         if (listProvincia != null && !listProvincia.isEmpty()) {
                                             for (ProvinciaGEDTO item : listProvincia) {
-                                                Provincias.add(new ItemDTO<>(item.getId(), item.getName()));
+                                                provincias.add(new ItemDTO<>(item.getId(), item.getName()));
                                             }
                                         }
                                     }
 
-                                    fitem.setList(Provincias);
+                                    fitem.setList(provincias);
                                 } else if (StringUtils.equalsIgnoreCase("COD_TECNOLOGIA", fitem.getName())) {
-                                    if (Tecnologias == null) {
-                                        Tecnologias = new ArrayList<>();
+                                    if (tecnologias == null) {
+                                        tecnologias = new ArrayList<>();
 
                                         if (!fitem.isRequired()) {
-                                            Tecnologias.add(new ItemDTO<>(0, ""));
+                                            tecnologias.add(new ItemDTO<>(0, ""));
                                         }
 
                                         listTecnologia = tecnologiaGEBusiness.find(new TecnologiaGEDTO());
 
                                         if (listTecnologia != null && !listTecnologia.isEmpty()) {
                                             for (TecnologiaGEDTO item : listTecnologia) {
-                                                Tecnologias.add(new ItemDTO<>(item.getId(), item.getName()));
+                                                tecnologias.add(new ItemDTO<>(item.getId(), item.getName()));
                                             }
                                         }
                                     }
 
-                                    fitem.setList(Tecnologias);
+                                    fitem.setList(tecnologias);
                                 } else if (StringUtils.equalsIgnoreCase("COD_PLAN_TARIFARIO", fitem.getName())) {
-                                    if (PlanesTarifarios == null) {
-                                        PlanesTarifarios = new ArrayList<>();
+                                    if (planesTarifarios == null) {
+                                        planesTarifarios = new ArrayList<>();
 
                                         if (!fitem.isRequired()) {
-                                            PlanesTarifarios.add(new ItemDTO<>(0, ""));
+                                            planesTarifarios.add(new ItemDTO<>(0, ""));
                                         }
 
                                         listPlanTarifario = planTarifRABusiness.find(new PlanTarifRADTO());
 
                                         if (listPlanTarifario != null && !listPlanTarifario.isEmpty()) {
                                             for (PlanTarifRADTO item : listPlanTarifario) {
-                                                PlanesTarifarios.add(new ItemDTO<>(item.getCodPlantarif(), item.getName()));
+                                                planesTarifarios.add(new ItemDTO<>(item.getCodPlantarif(), item.getName()));
                                             }
                                         }
                                     }
 
-                                    fitem.setList(PlanesTarifarios);
+                                    fitem.setList(planesTarifarios);
                                 }
                             }
                         }
@@ -365,63 +365,15 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
         return dto;
     }
 
-    public String obtenerQuery(ReportingDTO dto) throws BusinessException {
-        InputStream is = null;
-        File file = null;
-        boolean valido = false;
-        String query;
-
-        try {
-            if (dto != null) {
-
-                if (dto.getIstream() != null) {
-                    is = dto.getIstream();
-                    valido = true;
-                } else {
-                    if (!StringUtils.isBlank(dto.getUrlFile())) {
-                        file = new File(dto.getUrlFile());
-                        if (file.isFile()) {
-                            valido = true;
-                        }
-                    }
-                }
-
-                if (valido) {
-                    IReportingParser iparser = null;
-
-                    if (is != null) {
-                        iparser = ReportingParserFacade.instance.getParser(is, utilsMessages);
-                    } else {
-                        iparser = ReportingParserFacade.instance.getParser(file, utilsMessages);
-                    }
-                    if (iparser != null) {
-                        query = iparser.parserQuery();
-                    } else {
-                        throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Error al parsear, el fichero existe?");
-                    }
-
-                } else {
-                    throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "ReportingBusiness: obtenerParametros. Flujo de entrada vacio.");
-                }
-            } else {
-                throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "ReportingBusiness: obtenerParametros. Parametros incorrectos.");
-            }
-        } catch (ReportingException e) {
-
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-        }
-        return query;
-    }
-
     @Override
     @Nullable
     public StreamDTO generarInforme(ReportingDTO dto) throws BusinessException, RuleException, ApiException {
-        StreamDTO stream = null;
+        StreamDTO stream;
         if (isDisableSyncReport(dto.getName())) {
-            stream = prepararInforme(dto, stream);
+            stream = doGenerarInforme(prepararInforme(dto));
         } else {
             synchronized (LockReport.class) {
-                stream = prepararInforme(dto, stream);
+                stream = doGenerarInforme(prepararInforme(dto));
             }
         }
         return stream;
@@ -443,37 +395,43 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
         return false;
     }
 
-    private StreamDTO prepararInforme(ReportingDTO dto, StreamDTO stream) throws BusinessException, RuleException, ApiException {
-        ReportingDTO data;
+    private ReportingDTO prepararInforme(ReportingDTO dto) throws BusinessException, RuleException, ApiException {
+        ReportingDTO dtoNew = null;
+
         if (dto != null && !StringUtils.isBlank(dto.getName())) {
             try {
-                data = new ReportingDTO();
-                data.setName(dto.getName());
-                data.setTipo(dto.getTipo());
+                dtoNew = new ReportingDTO();
+                dtoNew.setName(dto.getName());
+                dtoNew.setTipo(dto.getTipo());
                 InformesREDTO informe = informesREBusiness.findById(new InformesREDTO(dto.getName(), null));
                 if (informe != null) {
-                    data.setIstream(new ByteArrayInputStream(informe.getInforme().getBytes(StandardCharsets.UTF_8)));
-                    data.setFieldItem(ReportingParserFacade.instance.getParser(data.getIstream(), utilsMessages).parserData());
+                    dtoNew.setIstream(new ByteArrayInputStream(informe.getInforme().getBytes(StandardCharsets.UTF_8)));
+                    dtoNew.setFieldItem(ReportingParserFacade.instance.getParser(dtoNew.getIstream(), utilsMessages).parserData());
 
-                    setParametrosAndSubinformes(dto, data);
+                    setParametrosAndSubinformes(dtoNew, dto);
 
-                    stream = genRerportStream(data);
+                    return dtoNew;
                 }
             } catch (ReportingException re) {
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, re);
             }
 
         }
-        return stream;
+
+        return dtoNew;
     }
 
-    private void setParametrosAndSubinformes(ReportingDTO dto, ReportingDTO data) throws BusinessException, RuleException, ApiException {
-        if (data.getFieldItem() != null && !data.getFieldItem().isEmpty()) {
+    /**
+     * Asigna a los campos de dtoNew los valores existentes en los campos asociados de dto.<br>
+     * Asigna a los campos de dtoNew de tipo SUB_REPORT el contenido del sub-reporte.
+     */
+    private void setParametrosAndSubinformes(ReportingDTO dtoNew, ReportingDTO dto) throws BusinessException, RuleException, ApiException {
+        if (dtoNew.getFieldItem() != null && !dtoNew.getFieldItem().isEmpty()) {
             InformesREDTO infoFiltro = new InformesREDTO();
             InformesREDTO infovalue = null;
-            for (FieldItemDTO item : data.getFieldItem()) {
+            for (FieldItemDTO item : dtoNew.getFieldItem()) {
 
-                if (item.isSubreport()) {
+                if (item.getMode() == FieldTypeParser.SUB_REPORT) {
                     logger.info("###> CARGANDO SUBINFORME {}", item.getValue());
                     infoFiltro.setFichero(item.getValue());
                     infovalue = informesREBusiness.findById(infoFiltro);
@@ -493,7 +451,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
         if (list != null && !list.isEmpty()) {
             for (FieldItemDTO ele : list) {
                 if (StringUtils.equals(ele.getName(), item.getName())) {
-                    if (ele.getClase() != null && ele.getClase() == InputStream.class) {
+                    if (ele.getMode() == FieldTypeParser.SUB_REPORT) {
                         item.setIs(ele.getIs());
                     } else {
                         item.setValue(ele.getValue());
@@ -504,7 +462,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
         }
     }
 
-    public StreamDTO genRerportStream(ReportingDTO dto) throws BusinessException {
+    private StreamDTO doGenerarInforme(ReportingDTO dto) throws BusinessException {
         StreamDTO stream = null;
         LogReportDTO log = new LogReportDTO();
         log.setError(1);
@@ -539,8 +497,8 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
                     if (logInformesDDBB) {
                         logReportingBusiness.addTrace(log);
                     } else {
-                        logger.info("##### Informe>>  " + log.getTxtNombre() + " # error: " + log.getError() + " # ini: " + log.getNumIni()
-                                + " # fin: " + log.getNumFin());
+                        logger.info("##### Informe>>  {} # error: {} # ini: {} # fin: {}", log.getTxtNombre(), log.getError(), log.getNumIni(),
+                                log.getNumFin());
                     }
                 } catch (Exception ex) {
                     logger.error(ex.getMessage(), ex);
@@ -572,8 +530,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
             if (dom != null) {
                 dom.setValue(sbuild.substring(0, sbuild.length() - 1));
             } else {
-                dom = new FieldItemDTO(888, PARAMETRO_DOMINIO, sbuild.substring(0, sbuild.length() - 1));
-                dom.setClase(java.lang.String.class);
+                dom = new FieldItemDTO(FieldTypeParser.TEXTO, PARAMETRO_DOMINIO, sbuild.substring(0, sbuild.length() - 1));
                 dto.getFieldItem().add(dom);
             }
         } else {// no encuentra usuario.
@@ -585,8 +542,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
             if (dom != null) {// si existe a -1
                 dom.setValue("-1");
             } else { // si no existe se añade
-                dom = new FieldItemDTO(888, PARAMETRO_DOMINIO, "-1");
-                dom.setClase(java.lang.String.class);
+                dom = new FieldItemDTO(FieldTypeParser.TEXTO, PARAMETRO_DOMINIO, "-1");
                 dto.getFieldItem().add(dom);
             }
         }
@@ -603,56 +559,32 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
     }
 
     /**
-     * Genera el recibo mediante informes en Datavision o Jasper
+     * Genera el recibo mediante informes en Jasper
      */
-    private StreamDTO generarReciboInforme(Long numFactInterno, String numFactura)
-            throws ReportingException, RuleException, BusinessException, ApiException {
-        ReportingDTO repoDto = new ReportingDTO();
+    private StreamDTO generarReciboInforme(Long numFactInterno, String numFactura) throws RuleException, BusinessException, ApiException {
         StreamDTO recibo = null;
 
         if (numFactInterno != null) {
 
-            InformesREDTO dto = new InformesREDTO();
             CATClienteDTO catcliente = catClienteBusiness.obtenerCatClientePorNumFactInterno(numFactInterno);
+            ReportingDTO repoDto = new ReportingDTO();
 
             if (catcliente != null && !StringUtils.isBlank(catcliente.getTxtInforme())) {
-                dto.setFichero(StringUtils.trim(catcliente.getTxtInforme()));
+                repoDto.setName(StringUtils.trim(catcliente.getTxtInforme()));
             } else {
                 ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.INFORME_RECIBO);
                 if (param != null && !StringUtils.isBlank(param.getValor())) {
-                    dto.setFichero(param.getValor());
+                    repoDto.setName(param.getValor());
                 } else {
-                    dto.setFichero("RECIBO.xml");
+                    repoDto.setName("RECIBO.xml");
                 }
             }
-            dto = informesREBusiness.findById(dto);
 
-            repoDto.setFieldItem(ReportingParserFacade.instance
-                    .getParser(new ByteArrayInputStream(dto.getInforme().getBytes(StandardCharsets.UTF_8)), utilsMessages).parserData());
-            if (repoDto.getFieldItem() != null && !repoDto.getFieldItem().isEmpty()) {
-                InformesREDTO infoFiltro = new InformesREDTO();
-                InformesREDTO infovalue = null;
-                for (FieldItemDTO item : repoDto.getFieldItem()) {
-                    if (StringUtils.equalsIgnoreCase(item.getName(), "factinterno")) {
-                        item.setValue(String.valueOf(numFactInterno));
-                    }
-
-                    if (item.isSubreport()) {
-                        logger.info("###> CARGANDO SUBINFORME " + item.getValue());
-                        infoFiltro.setFichero(item.getValue());
-                        infovalue = informesREBusiness.findById(infoFiltro);
-                        if (infovalue == null || infovalue.getInforme() == null) {
-                            logger.info("###> NO EXISTE");
-                        } else {
-                            item.setIs(new ByteArrayInputStream(infovalue.getInforme().getBytes(StandardCharsets.UTF_8)));
-                        }
-                    }
-                }
-            }
-            repoDto.setName(dto.getFichero());
-            repoDto.setIstream(new ByteArrayInputStream(dto.getInforme().getBytes(StandardCharsets.UTF_8)));
             repoDto.setTipo(TipoReportingEnum.PDF);
-            recibo = genRerportStream(repoDto);
+            repoDto.setFieldItem(new ArrayList<>());
+            repoDto.getFieldItem().add(new FieldItemDTO(FieldTypeParser.ENTERO, "factinterno", numFactInterno.toString()));
+
+            recibo = generarInforme(repoDto);
 
             if (recibo != null) {
                 String fileName = null;
@@ -669,6 +601,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FACTURA_CLIENTES_IMPR_RECIBO));
             }
         }
+
         return recibo;
     }
 

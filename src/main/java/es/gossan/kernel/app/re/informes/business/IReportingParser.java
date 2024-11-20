@@ -10,9 +10,6 @@ public interface IReportingParser {
 
     List<FieldItemDTO> parserData() throws ReportingException;
 
-    List<FieldItemDTO> parserControl() throws ReportingException;
-
     byte[] generar(Connection conn, TipoReportingEnum tipo, List<FieldItemDTO> params) throws ReportingException;
 
-    String parserQuery() throws ReportingException;
 }
