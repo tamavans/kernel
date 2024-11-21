@@ -1,6 +1,5 @@
 package es.gossan.kernel.it.external;
 
-import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.sql.Connection;
@@ -56,11 +55,14 @@ public class ExternalFunctionsBusiness implements IExternalFunctionsBusiness {
 
             if (StringUtils.isNotBlank(classRecibo)) {
                 try (Connection connection = dsManager.getDataSource().getConnection()) {
+                    URL[] urls = { new URL("jar:file:" + pathJarFile + "!/") };
 
-                    Class<?> newClass = loadClass(classRecibo);
+                    try (URLClassLoader urlClassLoader = URLClassLoader.newInstance(urls, Thread.currentThread().getContextClassLoader())) {
+                        Class<?> newClass = urlClassLoader.loadClass(classRecibo);
 
-                    return new StreamDTO((byte[]) newClass.getMethod("generarReciboPDF", Connection.class, long.class).invoke(newClass.newInstance(),
-                            connection, numFactInterno), TipoReportingEnum.PDF.getContentType(), numFactura);
+                        return new StreamDTO((byte[]) newClass.getMethod("generarReciboPDF", Connection.class, long.class)
+                                .invoke(newClass.newInstance(), connection, numFactInterno), TipoReportingEnum.PDF.getContentType(), numFactura);
+                    }
                 } catch (Exception e) {
                     throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
                 }
@@ -69,14 +71,6 @@ public class ExternalFunctionsBusiness implements IExternalFunctionsBusiness {
             }
         } else {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Funcionalidad external functions no activa");
-        }
-    }
-
-    private Class<?> loadClass(String className) throws ClassNotFoundException, IOException {
-        URL[] urls = { new URL("jar:file:" + pathJarFile + "!/") };
-
-        try (URLClassLoader urlClassLoader = URLClassLoader.newInstance(urls, Thread.currentThread().getContextClassLoader())) {
-            return urlClassLoader.loadClass(className);
         }
     }
 
