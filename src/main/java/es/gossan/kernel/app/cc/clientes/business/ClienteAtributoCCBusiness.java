@@ -188,7 +188,7 @@ public class ClienteAtributoCCBusiness extends AdapterBasicBusiness<ClienteAtrib
         String vLanguageCountry = null;
         ClienteAtributoCCDTO vClienteAtributo = new ClienteAtributoCCDTO();
         vClienteAtributo.setCliente(cliente);
-        vClienteAtributo.setAtributo(new AtributosDTO(Constantes.ATRIBUTO_LOCALE_CLIENTE));
+        vClienteAtributo.setAtributo(new AtributosDTO(Constantes.Atributos.Cliente.LOCALE));
 
         List<ClienteAtributoCCDTO> vClienteAtributos;
         try {
