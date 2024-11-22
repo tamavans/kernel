@@ -151,5 +151,4 @@ public class ClienteBloqueoCCBusiness extends AdapterBasicBusiness<ClienteBloque
     public void setContextApp(IContextApp contextApp) {
         this.contextApp = contextApp;
     }
-
 }

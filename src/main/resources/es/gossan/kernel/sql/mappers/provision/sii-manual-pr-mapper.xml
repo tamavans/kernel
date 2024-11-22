@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.SIILogManualPRMapper">
+
+    <insert id="save" parameterType="SIILogManualPRDTO"> 
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select PR_SEQ_SII_LOG_MANUAL.nextval as id from dual
+        </selectKey>
+        INSERT INTO PR_SII_LOG_MANUAL (
+                COD_SII_LOG
+                , TXT_FICHERO
+                , TXT_USER
+                , IND_TIPO
+                , IND_EJERCICIO
+                , IND_PERIODO
+                , TXT_FILE_NAME
+                , NUM_SERIE
+                , IND_STATUS
+                , COD_ORIGEN
+            ) 
+        VALUES (
+                #{id},
+                #{fichero, javaType=String,  jdbcType=VARCHAR},
+                #{user, javaType=String,  jdbcType=VARCHAR},
+                #{indTipo, javaType=int,  jdbcType=NUMERIC},
+                #{indEjercicio, javaType=int,  jdbcType=NUMERIC},
+                #{indPeriodo, javaType=int,  jdbcType=NUMERIC},
+                #{nombreFichero, javaType=String,  jdbcType=VARCHAR},
+                #{numSerie, javaType=long,  jdbcType=NUMERIC},
+                #{status, javaType=int,  jdbcType=NUMERIC},
+                #{codOrigen, javaType=long,  jdbcType=NUMERIC}
+               )
+    </insert>
+        
+    <update id="update" parameterType="SIILogManualPRDTO">
+        UPDATE PR_SII_LOG_MANUAL
+        <set>
+             IND_STATUS = #{status}, 
+        </set>
+        WHERE COD_SII_LOG = #{id}
+    </update>
+        
+    <select id="getById" parameterType="SIILogManualPRDTO" resultMap="basicMap">
+        SELECT 
+                 COD_SII_LOG
+                 , FEC_INTRO
+                , TXT_USER
+                , TXT_FICHERO
+                , IND_TIPO
+                , IND_EJERCICIO
+                , IND_PERIODO
+                , TXT_FILE_NAME
+                , IND_STATUS
+        FROM PR_SII_LOG_MANUAL
+        WHERE COD_SII_LOG = #{id}
+    </select>
+    
+    
+    <select id="find"  parameterType="SIILogManualPRDTO" resultMap="basicMap">
+        SELECT 
+                 COD_SII_LOG
+                 , FEC_INTRO
+                , TXT_USER
+                , TXT_FICHERO
+                , IND_TIPO
+                , IND_EJERCICIO
+                , IND_PERIODO
+                , TXT_FILE_NAME
+                , IND_STATUS
+        FROM PR_SII_LOG_MANUAL
+        <where>
+            <if test="indTipo!= null">
+                AND IND_TIPO = #{indTipo}
+            </if>
+            <if test="fecMax != null">
+                <![CDATA[
+                    AND FEC_INTRO <= #{fecMax}
+                ]]>
+            </if>
+            <if test="fecMin != null">
+                <![CDATA[
+                   AND FEC_INTRO >= #{fecMin}
+                ]]>
+            </if>
+        </where>
+    </select>
+ 
+    
+    <!-- Result Maps  -->
+    <resultMap type="SIILogManualPRDTO" id="basicMap">
+        <id column="COD_SII_LOG"    />
+                                                                                
+        <result column="COD_SII_LOG"        property="id"                   javaType="Long" />
+        <result column="IND_TIPO"           property="indTipo"              javaType="Integer" />
+        <result column="FEC_INTRO"          property="fecIntro"             javaType="Date" />
+        <result column="TXT_USER"           property="user"                 javaType="String" />
+        <result column="TXT_FICHERO"        property="fichero"              javaType="String" />
+        <result column="TXT_FILE_NAME"      property="nombreFichero"        javaType="String" />
+        
+        <result column="IND_EJERCICIO"      property="indEjercicio"         javaType="Integer" />
+        <result column="IND_PERIODO"        property="indPeriodo"           javaType="Integer" />
+        <result column="IND_STATUS"         property="status"               javaType="Integer" />
+        <result column="COD_ORIGEN"         property="codOrigen"            javaType="Long" />
+    </resultMap>
+</mapper>
