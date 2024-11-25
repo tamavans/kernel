@@ -92,7 +92,7 @@
         ORDER BY FEC_DESDE 
     </select>
     
-    <select id="find" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    <select id="find" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
         SELECT
             COD_CICLO,
             COD_PERIODO,
@@ -156,7 +156,7 @@
         ORDER BY FEC_DESDE 
     </select>
     
-    <select id="findPeriodoCliente" parameterType="PeriodosBIDTO" resultType="Long" useCache="true">
+    <select id="findPeriodoCliente" parameterType="PeriodosBIDTO" resultType="Long">
         SELECT cod_periodo
         FROM (
               SELECT cod_periodo
@@ -182,7 +182,7 @@
     </select>
     
     
-    <select id="obtenerPeriodosPendienteCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    <select id="obtenerPeriodosPendienteCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
         SELECT cod_periodo,COD_CICLO, FEC_DESDE, FEC_HASTA
         FROM BI_PERIODOS
         WHERE IND_FACTURADO = 0
@@ -226,7 +226,7 @@
     </select>
     
     
-    <select id="obtenerPeriodosEnRAPorClientes" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    <select id="obtenerPeriodosEnRAPorClientes" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
         SELECT
             COD_CICLO,
             COD_PERIODO,
@@ -251,7 +251,7 @@
     </select>
     
     
-    <select id="obtenerPeriodoActualCiclo" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    <select id="obtenerPeriodoActualCiclo" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
         SELECT
             COD_CICLO,
             COD_PERIODO,
@@ -276,7 +276,7 @@
         ORDER BY FEC_DESDE DESC
     </select>
     
-    <select id="obtenerPeriodoActual" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    <select id="obtenerPeriodoActual" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
         SELECT
             COD_CICLO,
             COD_PERIODO,
@@ -292,7 +292,7 @@
         ORDER BY FEC_DESDE DESC
     </select>
     
-    <select id="obtenerPrimerPeriodoNoFacturado" parameterType="PeriodosBIDTO" resultType="Long" useCache="true">
+    <select id="obtenerPrimerPeriodoNoFacturado" parameterType="PeriodosBIDTO" resultType="Long">
         SELECT DISTINCT MIN(A.COD_PERIODO) 
         FROM BI_CLIENTES A,CO_INTRO_CARTERA B 
         WHERE B.COD_INTRO_CARTERA= #{codIntroCartera} 
@@ -300,13 +300,13 @@
                 AND IND_FACTURADO=0
     </select>
     
-    <select id="obtenerFechaMaximaPeriodo" parameterType="PeriodosBIDTO" resultType="Date" useCache="true">
+    <select id="obtenerFechaMaximaPeriodo" parameterType="PeriodosBIDTO" resultType="Date">
         SELECT MAX(FEC_HASTA)
         FROM BI_PERIODOS
         WHERE COD_CICLO=#{codCiclo}
     </select>
     
-    <select id="obtenerPeriodoAlarma" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    <select id="obtenerPeriodoAlarma" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
         SELECT A.COD_PERIODO 
         FROM BI_PERIODOS A,CC_CLIENTES B 
         WHERE B.COD_CLIENTE = #{codCliente}
@@ -321,7 +321,7 @@
     </select>
     
     <!--  siguiente periodo no creado, para crearlo!!! -->
-    <select id="obtenerSiguientePeriodoCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    <select id="obtenerSiguientePeriodoCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
             select cod_periodo, FEC_DESDE, FEC_HASTA 
             from (
                     select cod_periodo, FEC_DESDE, FEC_HASTA 
@@ -344,7 +344,7 @@
                 ]]> 
     </select>
     
-    <select id="obtenerPeriodoFechaCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    <select id="obtenerPeriodoFechaCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
     select cod_periodo, FEC_DESDE, FEC_HASTA 
                     from bi_periodos
                     where 
@@ -360,7 +360,7 @@
                     order by fec_desde ASC
     </select>
     
-    <select id="obtenerSiguientePeriodoAFacturarCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    <select id="obtenerSiguientePeriodoAFacturarCliente" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
          select cod_periodo, FEC_DESDE, FEC_HASTA 
             from (
                     select cod_periodo, FEC_DESDE, FEC_HASTA 
@@ -384,7 +384,7 @@
                 ]]> 
     </select>
     
-    <select  id="obtenerPeriodosClienteFecDesde" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    <select  id="obtenerPeriodosClienteFecDesde" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
             SELECT cod_periodo, fec_desde, fec_hasta
             FROM bi_periodos p
             WHERE cod_ciclo=#{codCiclo}
@@ -399,7 +399,7 @@
             ORDER BY fec_desde asc
     </select>
     
-    <select id="obtenerPeriodosFecha" parameterType="PeriodosBIDTO" resultType="Long" useCache="true">
+    <select id="obtenerPeriodosFecha" parameterType="PeriodosBIDTO" resultType="Long">
         select cod_periodo from bi_periodos 
         where 
         <![CDATA[
@@ -407,7 +407,7 @@
         ]]>
     </select>
     
-    <select id="obtenerPeriodoMes" parameterType="PeriodosBIDTO" resultMap="mapCargosBI" useCache="true">
+    <select id="obtenerPeriodoMes" parameterType="PeriodosBIDTO" resultMap="mapCargosBI">
         SELECT
             COD_CICLO,
             COD_PERIODO,
@@ -425,7 +425,7 @@
     </select>
     
        
-    <select id="obtenerPeriodosRangoFechas" parameterType="PeriodosBIDTO" resultType="Long" useCache="true">
+    <select id="obtenerPeriodosRangoFechas" parameterType="PeriodosBIDTO" resultType="Long">
         select cod_periodo from bi_periodos 
         where 
         <![CDATA[

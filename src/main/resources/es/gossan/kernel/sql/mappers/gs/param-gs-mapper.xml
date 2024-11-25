@@ -55,7 +55,7 @@
         ORDER BY ID
     </select>
     
-    <select id="find" parameterType="ParamGSDTO" resultMap="paramMap" useCache="true">
+    <select id="find" parameterType="ParamGSDTO" resultMap="paramMap">
         SELECT
             ID ,
             TIPO ,
@@ -71,21 +71,11 @@
         ORDER BY ID
     </select>
     
-    <select id="exist" parameterType="ParamGSDTO" resultType="int" useCache="true">
+    <select id="exist" parameterType="ParamGSDTO" resultType="int">
         SELECT count(ID)
         FROM GS_PARAM 
         WHERE ID = #{key}
     </select>
-    
-<!-- 	<select id="findByKey" parameterType="ParamGSDTO" resultMap="paramMap"> -->
-<!--         SELECT -->
-<!--             ID , -->
-<!--             TIPO , -->
-<!--             TOKEN , -->
-<!--             VALUE -->
-<!--         FROM GS_PARAM  -->
-<!--         WHERE ID = #{key}         -->
-<!--     </select> -->
     
     <resultMap type="ParamGSDTO" id="paramMap">
         <id column="ID" property="key" javaType="String" />

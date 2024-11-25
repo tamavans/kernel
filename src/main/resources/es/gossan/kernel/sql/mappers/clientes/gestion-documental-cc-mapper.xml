@@ -115,7 +115,7 @@
         ORDER BY TXT_NOMBRE
     </select>
     
-    <select id="find" parameterType="GestionDocumentalCCDTO" resultMap="mapGestionDocumental" useCache="true">
+    <select id="find" parameterType="GestionDocumentalCCDTO" resultMap="mapGestionDocumental">
         SELECT
             ID,
             TXT_NOMBRE,
@@ -173,14 +173,14 @@
         ORDER BY TXT_NOMBRE
     </select>
     
-    <select id="obtenerComboTipos" parameterType="GestionDocumentalCCDTO" resultType="String" useCache="true">
+    <select id="obtenerComboTipos" parameterType="GestionDocumentalCCDTO" resultType="String">
         SELECT DISTINCT TXT_TIPO
         FROM CC_GESTIONDOCUMENTAL
         WHERE TXT_TIPO IS NOT NULL
         ORDER BY TXT_TIPO
     </select>
     
-    <select id="obtenerDocumentosMigracion" parameterType="GestionDocumentalCCDTO" resultMap="mapGestionDocumental" useCache="true">
+    <select id="obtenerDocumentosMigracion" parameterType="GestionDocumentalCCDTO" resultMap="mapGestionDocumental">
         SELECT
             ID,
             TXT_NOMBRE,

@@ -72,7 +72,7 @@
         WHERE f.NUM_FACTINTERNO = #{id}
     </select>
     
-    <select id="facturasProcesadas" parameterType="FacturaBIDTO" resultType="long" useCache="true">
+    <select id="facturasProcesadas" parameterType="FacturaBIDTO" resultType="long">
         select count(*) 
         from BI_FACTURA_SIMULACION
         <where>
@@ -108,7 +108,7 @@
     </select>
     
     
-    <select id="find" parameterType="FacturaSimulacionBIDTO" resultMap="mapperFactura" useCache="true">
+    <select id="find" parameterType="FacturaSimulacionBIDTO" resultMap="mapperFactura">
         SELECT
             f.NUM_FACTINTERNO,
             f.NUM_FACTURA,
@@ -173,7 +173,7 @@
     </select>
     
     
-    <select id="findLikeFactura" parameterType="FacturaBIDTO" resultMap="mapperLikeFacturaDTO" useCache="true">
+    <select id="findLikeFactura" parameterType="FacturaBIDTO" resultMap="mapperLikeFacturaDTO">
         SELECT
             f.NUM_FACTINTERNO,
             f.NUM_FACTURA,
@@ -251,7 +251,7 @@
         </where>
     </select>
     
-    <select id="totalesFacturas" parameterType="FacturaSimulacionBIDTO" resultMap="mapperTotales" useCache="true">
+    <select id="totalesFacturas" parameterType="FacturaSimulacionBIDTO" resultMap="mapperTotales">
         SELECT SUM(s.tot_factura) as TOTAL , MAX(s.tot_factura) as FMAX, MIN(s.tot_factura) as FMIN ,  AVG(s.tot_factura) as FMEDIA
         FROM bi_factura_simulacion  s 
         <where>

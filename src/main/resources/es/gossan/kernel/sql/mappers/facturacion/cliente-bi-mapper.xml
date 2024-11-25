@@ -301,7 +301,7 @@
         ORDER BY TXT_NOMBRE, TXT_APELLIDO, TXT_LAST_APELLIDO
     </select>
 
-    <select id="find" parameterType="ClientesBIDTO" resultMap="basicCliente" useCache="true">
+    <select id="find" parameterType="ClientesBIDTO" resultMap="basicCliente">
          SELECT
             cli.FEC_DESDE
             ,cli.FEC_HASTA
@@ -400,7 +400,7 @@
         ORDER BY TXT_NOMBRE, TXT_APELLIDO, TXT_LAST_APELLIDO
     </select>
     
-    <select id="contarPeriodosNofacturados" parameterType="ClientesBIDTO" resultType="Long" useCache="true">
+    <select id="contarPeriodosNofacturados" parameterType="ClientesBIDTO" resultType="Long">
         select count(*) as total
         from bi_clientes
         where cod_cliente = #{id}
@@ -408,13 +408,13 @@
             and ind_facturado = 0
     </select>
     
-    <select id="comprobarClientePeriodoFacturado" parameterType="ClientesBIDTO" resultType="Long" useCache="true">
+    <select id="comprobarClientePeriodoFacturado" parameterType="ClientesBIDTO" resultType="Long">
 		select count(1) 
 		from bi_clientes 
 		where cod_cliente =#{id} and COD_PERIODO =#{codPeriodo} AND IND_FACTURADO=1
     </select>
     
-    <select id="obtenerPeriodoCliente" parameterType="ClientesBIDTO" resultType="Long" useCache="true">
+    <select id="obtenerPeriodoCliente" parameterType="ClientesBIDTO" resultType="Long">
         SELECT COD_PERIODO
         FROM BI_PERIODOS
         WHERE COD_CICLO= #{ciclo.id}

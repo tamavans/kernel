@@ -258,7 +258,7 @@
         ORDER BY a.FEC_AVISO DESC
     </select>
     
-    <select id="obtenerAlarmasSMS" parameterType="AlarmasRADTO" resultMap="basicAlarmasMapper" useCache="true">
+    <select id="obtenerAlarmasSMS" parameterType="AlarmasRADTO" resultMap="basicAlarmasMapper">
          SELECT COD_ALARMA,TXT_DIRMAIL,FEC_INTRO,TXT_SUBJECT  
          FROM RA_ALARMAS
          WHERE COD_CLIENTE= #{cliente.id}

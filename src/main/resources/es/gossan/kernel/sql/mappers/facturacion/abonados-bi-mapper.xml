@@ -111,7 +111,7 @@
                 AND COD_SEC not in ( SELECT COD_SEC FROM BI_ABONADOS b WHERE d.cod_abonado = b.cod_abonado )
     </delete>
 
-    <select id="getById" parameterType="AbonadosBIDTO" resultMap="mapAbonadosBI" useCache="false" flushCache="true">
+    <select id="getById" parameterType="AbonadosBIDTO" resultMap="mapAbonadosBI">
         SELECT 
                 COD_ABONADO,
                 COD_AGRUPACIONDESCUENTOS, 
@@ -137,7 +137,7 @@
             AND COD_SEC = (SELECT MAX(s.COD_SEC) FROM  BI_ABONADOS s WHERE s.COD_ABONADO = b.COD_ABONADO ) 
     </select>
     
-     <select id="find" parameterType="AbonadosBIDTO" resultMap="mapAbonadosBI" useCache="false" flushCache="true">
+     <select id="find" parameterType="AbonadosBIDTO" resultMap="mapAbonadosBI">
              SELECT 
                 COD_ABONADO,
                 COD_AGRUPACIONDESCUENTOS, 

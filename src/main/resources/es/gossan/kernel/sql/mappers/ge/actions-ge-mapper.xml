@@ -4,7 +4,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="es.gossan.kernel.app.ge.query.mapper.ActionsGEMapper">
-	<select id="getById" parameterType="ActionGEDTO" resultMap="basicMap" useCache="false">
+	<select id="getById" parameterType="ActionGEDTO" resultMap="basicMap">
 		SELECT
 			A.COD_ACTION,
 			A.TXT_NAME,

@@ -39,7 +39,7 @@
         WHERE COD_CTO = #{cto.id}
     </delete>
 
-	<select id="getById" parameterType="IVCTOAbonadoCCDTO" resultMap="basicMap" useCache="false">
+	<select id="getById" parameterType="IVCTOAbonadoCCDTO" resultMap="basicMap">
 	 	SELECT
             COD_CTO 
   				  ,NUM_PUERTO   
