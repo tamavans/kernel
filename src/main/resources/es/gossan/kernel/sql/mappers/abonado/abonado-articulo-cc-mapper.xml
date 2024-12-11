@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.abonados.mapper.AbonadoArticuloCCMapper">
+
+    <insert id="save" parameterType="AbonadoArticuloCCDTO">
+        INSERT INTO CC_ABONADO_ARTICULO (
+            COD_SEC,
+            COD_ABONADO,
+            COD_ARTICULO,
+            REF_ARTICULO,
+            NUM_SERIE,
+            FEC_INST,
+            FEC_DESINST,
+            IND_SNMP_CICLICO,
+            NUM_SEGUNDOS_CICLO,
+            FEC_ULTIMA_EJECUCION,
+            BOOL_PERMITE_TIME_OUT,
+            TXT_ALIAS,
+            TXT_AGRUPACION_UMBRALES,
+            NUM_REINTENTOS_SNMP,
+            COD_ULTIMA_ALARMA,
+            NUM_EJECUCION_CARGO,
+            COD_ALMACEN,
+            NUM_UNIDADES
+        ) 
+        VALUES (
+            #{id},
+            #{abonado.id},
+            #{articulo.id},
+            #{refArticulo, javaType=String,jdbcType=VARCHAR},
+            #{numSerie, javaType=String,jdbcType=VARCHAR},
+            #{fecInst, javaType=Date, jdbcType=TIMESTAMP},
+            #{fecDesinst, javaType=Date, jdbcType=TIMESTAMP},
+            #{indSnmpCiclico},
+            #{numSegundosCiclo},
+            #{fecUltimaEjecucion, javaType=Date, jdbcType=TIMESTAMP},
+            #{boolPermiteTimeOut, javaType=int, jdbcType=NUMERIC},
+            #{txtAlias, javaType=String,jdbcType=VARCHAR},
+            #{txtAgrupacionUmbrales, javaType=String,jdbcType=VARCHAR},
+            #{numReintentosSnmp},
+            #{codUltimaAlarma, javaType=Long, jdbcType=NUMERIC},
+            #{cargosExtra.id, javaType=Long, jdbcType=NUMERIC},
+            #{codAlmacen, javaType=Long, jdbcType=NUMERIC},
+            #{numUnidades, javaType=Double, jdbcType=NUMERIC}
+        )
+    </insert>
+    
+    <update id="update" parameterType="AbonadoArticuloCCDTO">
+        UPDATE CC_ABONADO_ARTICULO
+        <set>
+            REF_ARTICULO =  #{refArticulo, javaType=String,jdbcType=VARCHAR},   
+            NUM_SERIE = #{numSerie, javaType=String,jdbcType=VARCHAR},  
+            FEC_INST = #{fecInst, javaType=Date, jdbcType=TIMESTAMP},   
+            FEC_DESINST = #{fecDesinst, javaType=Date, jdbcType=TIMESTAMP}, 
+            IND_SNMP_CICLICO = #{indSnmpCiclico},   
+            NUM_SEGUNDOS_CICLO = #{numSegundosCiclo},   
+            FEC_ULTIMA_EJECUCION = #{fecUltimaEjecucion, javaType=Date, jdbcType=TIMESTAMP},    
+            BOOL_PERMITE_TIME_OUT = #{boolPermiteTimeOut, javaType=int, jdbcType=NUMERIC},  
+            TXT_ALIAS = #{txtAlias, javaType=String,jdbcType=VARCHAR},  
+            TXT_AGRUPACION_UMBRALES = #{txtAgrupacionUmbrales, javaType=String,jdbcType=VARCHAR},   
+            NUM_REINTENTOS_SNMP = #{numReintentosSnmp}, 
+            COD_ULTIMA_ALARMA   = #{codUltimaAlarma, javaType=Long, jdbcType=NUMERIC},
+            NUM_EJECUCION_CARGO = #{cargosExtra.id, javaType=Long, jdbcType=NUMERIC}   ,
+            COD_ALMACEN = #{codAlmacen, javaType=Long, jdbcType=NUMERIC},
+            NUM_UNIDADES = #{numUnidades, javaType=Double, jdbcType=NUMERIC}
+        </set>
+        WHERE  COD_ABONADO = #{abonado.id} 
+                AND COD_SEC =  #{id}
+                AND COD_ARTICULO =  #{articulo.id}
+    </update>
+
+    <update id="actualizarProcesoEnvio" parameterType="AbonadoArticuloCCDTO">
+        UPDATE CC_ABONADO_ARTICULO 
+            SET COD_ULTIMA_ALARMA = NULL 
+        WHERE COD_ULTIMA_ALARMA= #{codUltimaAlarma, javaType=Long, jdbcType=NUMERIC}
+    </update>
+    
+    <delete id="delete" parameterType="AbonadoArticuloCCDTO">
+        DELETE FROM CC_ABONADO_ARTICULO
+        WHERE COD_ABONADO = #{abonado.id} AND COD_SEC =  #{id}  AND COD_ARTICULO =  #{articulo.id}
+    </delete>
+    
+    <select id="getById" parameterType="AbonadoArticuloCCDTO" resultMap="mapAbArticulo">
+        SELECT
+            abatrib.COD_SEC,
+            abatrib.COD_ABONADO,
+            abatrib.COD_ARTICULO,
+            abatrib.REF_ARTICULO,
+            abatrib.NUM_SERIE,
+            abatrib.FEC_INST,
+            abatrib.FEC_DESINST,
+            abatrib.IND_SNMP_CICLICO,
+            abatrib.NUM_SEGUNDOS_CICLO,
+            abatrib.FEC_ULTIMA_EJECUCION,
+            abatrib.BOOL_PERMITE_TIME_OUT,
+            abatrib.TXT_ALIAS,
+            abatrib.TXT_AGRUPACION_UMBRALES,
+            abatrib.NUM_REINTENTOS_SNMP,
+            abatrib.COD_ULTIMA_ALARMA,
+            abatrib.COD_ALMACEN,
+            abatrib.NUM_UNIDADES,
+            art.TXT_ARTICULO,
+            abatrib.NUM_EJECUCION_CARGO,
+            art.IMP_VENTA,
+            art.IND_GEN_CARGO_EXTRA,
+            art.COD_CONCEPTO,
+            art.NUM_ATRIBUTOS
+        FROM CC_ABONADO_ARTICULO abatrib 
+          INNER JOIN CC_IV_ARTICULOS art ON (abatrib.COD_ARTICULO = art.COD_ARTICULO)
+        WHERE abatrib.COD_ABONADO = #{abonado.id}
+              AND abatrib.COD_ARTICULO = #{articulo.id}
+              AND abatrib.COD_SEC = #{id}
+    </select>
+    
+    <select id="getAll" resultMap="mapAbArticulo">
+        SELECT
+            abatrib.COD_SEC,
+            abatrib.COD_ABONADO,
+            abatrib.COD_ARTICULO,
+            abatrib.REF_ARTICULO,
+            abatrib.NUM_SERIE,
+            abatrib.FEC_INST,
+            abatrib.FEC_DESINST,
+            abatrib.IND_SNMP_CICLICO,
+            abatrib.NUM_SEGUNDOS_CICLO,
+            abatrib.FEC_ULTIMA_EJECUCION,
+            abatrib.BOOL_PERMITE_TIME_OUT,
+            abatrib.TXT_ALIAS,
+            abatrib.TXT_AGRUPACION_UMBRALES,
+            abatrib.NUM_REINTENTOS_SNMP,
+            abatrib.COD_ULTIMA_ALARMA,
+            abatrib.COD_ALMACEN,
+            abatrib.NUM_UNIDADES,
+            art.TXT_ARTICULO,
+            abatrib.NUM_EJECUCION_CARGO,
+            art.IMP_VENTA,
+            art.IND_GEN_CARGO_EXTRA,
+            art.COD_CONCEPTO,
+            art.NUM_ATRIBUTOS
+        FROM CC_ABONADO_ARTICULO abatrib 
+          INNER JOIN CC_IV_ARTICULOS art ON (abatrib.COD_ARTICULO = art.COD_ARTICULO)
+        ORDER BY abatrib.FEC_INST, art.TXT_ARTICULO
+    </select>
+    
+    <select id="find"  parameterType="AbonadoArticuloCCDTO" resultMap="mapAbArticulo">
+        SELECT
+            abatrib.COD_SEC,
+            abatrib.COD_ABONADO,
+            abatrib.COD_ARTICULO,
+            abatrib.REF_ARTICULO,
+            abatrib.NUM_SERIE,
+            abatrib.FEC_INST,
+            abatrib.FEC_DESINST,
+            abatrib.IND_SNMP_CICLICO,
+            abatrib.NUM_SEGUNDOS_CICLO,
+            abatrib.FEC_ULTIMA_EJECUCION,
+            abatrib.BOOL_PERMITE_TIME_OUT,
+            abatrib.TXT_ALIAS,
+            abatrib.TXT_AGRUPACION_UMBRALES,
+            abatrib.NUM_REINTENTOS_SNMP,
+            abatrib.COD_ULTIMA_ALARMA,
+            abatrib.COD_ALMACEN,
+            abatrib.NUM_UNIDADES,
+            art.TXT_ARTICULO,
+            abatrib.NUM_EJECUCION_CARGO,
+            art.IMP_VENTA,
+            art.IND_GEN_CARGO_EXTRA,
+            art.COD_CONCEPTO,
+            art.TXT_MARCA, 
+            art.TXT_MODELO,
+            art.NUM_ATRIBUTOS
+        FROM CC_ABONADO_ARTICULO abatrib 
+          INNER JOIN CC_IV_ARTICULOS art ON (abatrib.COD_ARTICULO = art.COD_ARTICULO)
+        <where>
+            <if test="abonado != null and abonado.id != null">
+                abatrib.COD_ABONADO = #{abonado.id}
+            </if>
+            <if test="articulo != null and articulo.id != null">
+                AND  abatrib.COD_ARTICULO = #{articulo.id}
+            </if>
+            <if test="id != null">
+                    AND abatrib.COD_SEC = #{id}
+            </if>
+            <if test="notCodArticulo != null">
+                <![CDATA[
+                    AND abatrib.COD_ARTICULO <> #{notCodArticulo}
+                ]]>
+            </if>
+            <if test="articuloIdentificaAbonado != null">
+                <choose>
+                    <when test="articuloIdentificaAbonado == 1">
+                        AND art.IND_IDENTIFICADOR_ABONADO = 1
+                    </when>
+                    <otherwise>
+                        <![CDATA[
+                            AND ( art.IND_IDENTIFICADOR_ABONADO is null or 
+                                art.IND_IDENTIFICADOR_ABONADO <>1 
+                            )
+                        ]]>
+                    </otherwise>
+                </choose>
+            </if>
+        </where>
+        ORDER BY abatrib.FEC_INST DESC, abatrib.FEC_DESINST DESC, art.TXT_ARTICULO
+    </select>
+    
+     <select id="obtenerMacClientes"  parameterType="AbonadoArticuloCCDTO" resultMap="mapAbArticuloMACs">
+        select a.ref_articulo, b.txt_terminal, a.NUM_SERIE
+        from cc_abonado_articulo a 
+              inner join cc_abonados b on (b.cod_abonado = a.cod_abonado)
+        where 
+            b.cod_sec = (select MAX(s.cod_sec) from cc_abonados s where s.cod_abonado = b.cod_abonado)
+            and b.cod_abonado in (select distinct (cod_abonado) from cc_abonados where cod_cliente = #{abonado.cliente.id} )
+            and a.fec_desinst is null
+            and a.fec_inst is not null
+     </select>
+    
+    <select id="existeAbonadoArticulo"   parameterType="AbonadoArticuloCCDTO"  resultType="long">
+        SELECT  NVL( MAX(abs.COD_SEC),0)
+        FROM CC_ABONADO_ARTICULO abs 
+        WHERE
+            abs.COD_ABONADO = #{abonado.id}
+            AND abs.COD_ARTICULO = #{articulo.id}
+    </select>
+    
+    <select id="obtenerArticulosInstalados" parameterType="AbonadoArticuloCCDTO" resultMap="mapAbArticulo">
+        SELECT
+            abatrib.COD_SEC,
+            abatrib.COD_ABONADO,
+            abatrib.COD_ARTICULO,
+            abatrib.REF_ARTICULO,
+            abatrib.COD_ALMACEN,
+            abatrib.NUM_SERIE
+        FROM CC_ABONADO_ARTICULO abatrib 
+        WHERE abatrib.COD_ABONADO in (select DISTINCT(cod_abonado)
+                                        FROM cc_abonados
+                                        WHERE cod_cliente=#{abonado.cliente.id}
+                                            <if test="abonado.id != null">
+                                                and cod_abonado = #{abonado.id}
+                                            </if>
+                                        )
+              <if test="articulosAFiltrar != null and articulosAFiltrar.size()>0">
+                  AND abatrib.COD_ARTICULO in
+                   <foreach item="item" collection="articulosAFiltrar" open="(" separator="," close=")">
+                             #{item}
+                    </foreach>
+              </if> 
+              and abatrib.FEC_DESINST is null
+    </select>
+    
+    <!-- Result Maps -->
+    <resultMap id="mapAbArticulo" type="AbonadoArticuloCCDTO">
+        <id column="COD_ABONADO" />
+        <id column="COD_SEC" />
+        <id column="COD_ARTICULO" />
+        
+        <result column="COD_SEC"  property="id" javaType="long" />
+
+        <result column="REF_ARTICULO"               property="refArticulo"              javaType="String" />
+        <result column="NUM_SERIE"                  property="numSerie"                 javaType="String" />
+        <result column="FEC_INST"                   property="fecInst"                  javaType="Date" />
+        <result column="FEC_DESINST"                property="fecDesinst"               javaType="Date" />
+        <result column="IND_SNMP_CICLICO"           property="indSnmpCiclico"           javaType="Integer" />
+        <result column="NUM_SEGUNDOS_CICLO"         property="numSegundosCiclo"         javaType="Long" />
+        <result column="FEC_ULTIMA_EJECUCION"       property="fecUltimaEjecucion"       javaType="Date" />
+        <result column="BOOL_PERMITE_TIME_OUT"      property="boolPermiteTimeOut"       javaType="Integer" />
+        <result column="TXT_ALIAS"                  property="txtAlias"                 javaType="String" />
+        <result column="TXT_AGRUPACION_UMBRALES"    property="txtAgrupacionUmbrales"    javaType="String" />
+        <result column="NUM_REINTENTOS_SNMP"        property="numReintentosSnmp"        javaType="Long" />
+        <result column="COD_ULTIMA_ALARMA"          property="codUltimaAlarma"          javaType="Long" />
+        <result column="COD_ALMACEN"                property="codAlmacen"               javaType="Long" />
+        <result column="NUM_UNIDADES"               property="numUnidades"              javaType="Double" />
+        
+        <association property="abonado" javaType="AbonadosCCDTO">
+            <id property="id" column="COD_ABONADO" />
+            <result column="COD_ABONADO" property="id" />
+        </association>
+        
+        <association property="cargosExtra" javaType="CargosBIDTO">
+            <id property="id" column="NUM_EJECUCION_CARGO" />
+            <result column="NUM_EJECUCION_CARGO" property="id" />
+        </association>
+        
+        <association property="articulo" javaType="IVArticulosCCDTO">
+            <id property="id" column="COD_ARTICULO" />
+            <result column="COD_ARTICULO"           property="id" />
+            <result column="TXT_ARTICULO"           property="name"                 javaType="String" />
+            <result column="IMP_VENTA"              property="impVenta"             javaType="Double" />
+            <result column="IND_GEN_CARGO_EXTRA"    property="indGenCargoExtra"     javaType="Integer" />
+            <result column="TXT_MARCA"              property="txtMarca"             javaType="String" />
+            <result column="TXT_MODELO"             property="txtModelo"            javaType="String" />
+            <result column="NUM_ATRIBUTOS"          property="numAtributos"         javaType="long" />
+            
+            <association property="concepto" javaType="ConceptosBIDTO">
+                <result column="COD_CONCEPTO" property="id" javaType="long" />
+            </association>
+        </association>
+    </resultMap>
+    
+    <resultMap id="mapAbArticuloMACs" type="AbonadoArticuloCCDTO">
+        <id column="REF_ARTICULO" />
+        <result column="REF_ARTICULO"  property="refArticulo"  javaType="String" />
+        <result column="txt_terminal" property="name" />
+        <result column="NUM_SERIE"                  property="numSerie"                 javaType="String" />
+    </resultMap>
+
+</mapper>

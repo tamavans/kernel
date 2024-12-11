@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.ReferenciasRemesaCOMapper">
+
+    <insert id="save" parameterType="ReferenciasRemesaCODTO">
+        INSERT INTO CO_REFERENCIAS_REMESA (
+            COD_CLIENTE,
+            REF_REMESA,
+            COD_REMESA,
+            FEC_MANDATO,
+            TXT_CTA_ACT,
+            TXT_CTA_ANT
+        ) VALUES (
+            #{codCliente},
+            #{refRemesa},
+            #{codRemesa, javaType=long,jdbcType=NUMERIC},
+            sysdate,
+            #{txtCtaAct},
+            #{txtCtaAnt, javaType=String,jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <update id="actualizarCuenta" parameterType="ReferenciasRemesaCODTO">
+        UPDATE CO_REFERENCIAS_REMESA
+        <set>
+            TXT_CTA_ANT= TXT_CTA_ACT,
+            TXT_CTA_ACT=#{txtCtaAct},
+            COD_REMESA_MODIF=#{codRemesa, javaType=long,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_CLIENTE = #{codCliente}
+    </update>
+    
+    <delete id="eliminarMandato" parameterType="ReferenciasRemesaCODTO">
+        DELETE FROM CO_REFERENCIAS_REMESA
+        WHERE  TXT_CTA_ACT=#{txtCtaAct}
+                AND COD_CLIENTE = #{codCliente}
+    </delete>
+    
+    <select id="getAll"  resultMap="mapper">
+        SELECT 
+            COD_CLIENTE,
+            REF_REMESA,
+            COD_REMESA,
+            FEC_MANDATO,
+            TXT_CTA_ACT,
+            TXT_CTA_ANT,
+            IND_FRST
+        FROM CO_REFERENCIAS_REMESA
+    </select>
+    
+    <select id="getById" parameterType="ReferenciasRemesaCODTO" resultMap="mapper">
+        SELECT 
+            COD_CLIENTE,
+            REF_REMESA,
+            COD_REMESA,
+            FEC_MANDATO,
+            TXT_CTA_ACT,
+            TXT_CTA_ANT
+        FROM CO_REFERENCIAS_REMESA
+        <where>
+            <if test="codCliente != null">
+                COD_CLIENTE = #{codCliente}
+            </if>
+        </where>
+    </select>
+    
+    <select id="find" parameterType="ReferenciasRemesaCODTO" resultMap="mapper">
+        SELECT 
+            COD_CLIENTE,
+            REF_REMESA,
+            COD_REMESA,
+            FEC_MANDATO,
+            TXT_CTA_ACT,
+            TXT_CTA_ANT
+        FROM CO_REFERENCIAS_REMESA
+        <where>
+            <if test="codCliente != null">
+                COD_CLIENTE = #{codCliente}
+            </if>
+            <if test="refRemesa != null">
+                AND REF_REMESA = #{refRemesa}
+            </if>
+        </where>
+    </select>
+    
+    <select id="tipoCliente" parameterType="ReferenciasRemesaCODTO" resultType="int">
+           select count (1)
+        from CC_CLIENTE_FACTURAS
+        <where>
+            <if test="codCliente != null">
+                COD_CLIENTE = #{codCliente}
+            </if>
+        </where>
+    </select>
+    
+    <update id="actualizaMandato" parameterType="ReferenciasRemesaCODTO" >
+        UPDATE CO_REFERENCIAS_REMESA
+        <set>
+            REF_REMESA=#{refRemesa}
+        </set>
+        <where>
+        	COD_CLIENTE = #{codCliente}
+        	<if test="txtCtaAct != null">
+                AND TXT_CTA_ACT = #{txtCtaAct}
+        	</if>
+        </where>
+    </update>
+    
+    <resultMap id="mapper" type="ReferenciasRemesaCODTO">
+         <id column="COD_CLIENTE"/>
+         
+         <result  column="COD_CLIENTE"       property="codCliente"      javaType="Long"/>
+         <result  column="REF_REMESA"        property="refRemesa"       javaType="String"/>
+         <result  column="COD_REMESA"        property="codRemesa"       javaType="Long"/>
+         <result  column="FEC_MANDATO"       property="fecMandato"      javaType="Date"/>
+         <result  column="TXT_CTA_ACT"       property="txtCtaAct"       javaType="String"/>
+         <result  column="TXT_CTA_ANT"       property="txtCtaAnt"       javaType="String"/>
+    </resultMap>
+</mapper>

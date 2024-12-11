@@ -1,0 +1,2340 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.abonados.mapper.AbonadosCCMapper">
+
+    <insert id="save" parameterType="AbonadosCCDTO">
+        INSERT INTO CC_ABONADOS (
+                        COD_ABONADO,
+                        COD_SEC,
+                        COD_CLIENTE,
+                        TXT_TERMINAL,
+                        COD_DIRECCION,
+                        FEC_ALTA,
+                        FEC_BAJA,
+                        FEC_INSTALACION,
+                        FEC_DESDE,
+                        FEC_HASTA,
+                        COD_PAQUETE,
+                        COD_AGRUPACIONDESCUENTO,
+                        COD_PLANTARIFARIO,
+                        COD_DESCUENTOTARIFARIO,
+                        TXT_OBSERVACIONES,
+                        IND_SNMP,
+                        TXT_ALIAS,
+                        COD_CICLO,
+                        COD_CTAFACTURABLE,
+                        NUM_MINUTOSLIBRES,
+                        COD_TECNOLOGIA,
+                        COD_PREPAGO,
+                        COD_PROVISION,
+                        COD_COMERCIAL,
+                        COD_ABONADO_PADRE,
+                        PR_STATUS,
+                        LOCK_STATUS,
+                        COD_PASS_TOKEN)
+        VALUES (
+        #{id, javaType=long,jdbcType=NUMERIC},
+        #{codSec, javaType=long,jdbcType=NUMERIC},
+        #{cliente.id, javaType=long,jdbcType=NUMERIC},
+        #{txtTerminal, javaType=String,jdbcType=VARCHAR},
+        #{direccion.id, javaType=long,jdbcType=NUMERIC},
+        #{fecAlta, javaType=Date, jdbcType=TIMESTAMP},
+        #{fecBaja, javaType=Date, jdbcType=TIMESTAMP},
+        #{fecInstalacion, javaType=Date, jdbcType=TIMESTAMP},
+        #{fecDesde, javaType=Date, jdbcType=TIMESTAMP},
+        #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+        #{paquete.id, javaType=long,jdbcType=NUMERIC},
+        #{agrupaciones.id, javaType=long,jdbcType=NUMERIC},
+        #{planTarifario.codPlantarif, javaType=String,jdbcType=VARCHAR},
+        #{descuentoTarifario.id, javaType=long,jdbcType=NUMERIC},
+        #{txtObservaciones, javaType=String,jdbcType=VARCHAR},
+        #{indSnmp, javaType=int,jdbcType=NUMERIC},
+        #{txtAlias, javaType=String,jdbcType=VARCHAR},
+        #{ciclo.id, javaType=long,jdbcType=NUMERIC},
+        #{indCtafacturable, javaType=int,jdbcType=NUMERIC},
+        #{numMinutoslibres, javaType=long,jdbcType=NUMERIC},
+        #{tecnologia.id, javaType=long,jdbcType=NUMERIC},
+        #{codPrepago, javaType=int,jdbcType=NUMERIC},
+        #{codProvision, javaType=int,jdbcType=NUMERIC},
+        #{codComercial, javaType=long,jdbcType=NUMERIC},
+        #{codAbonadoPadre, javaType=long,jdbcType=NUMERIC},
+        #{prStatus, javaType=int,jdbcType=NUMERIC},
+        #{lockStatus, javaType=int,jdbcType=NUMERIC},
+        #{codPassTokenSave, javaType=long,jdbcType=NUMERIC}
+        )
+    </insert>
+
+    <update id="update" parameterType="AbonadosCCDTO">
+        UPDATE CC_ABONADOS
+        <set>
+            TXT_TERMINAL = #{txtTerminal},
+            FEC_ALTA = #{fecAlta},
+            FEC_BAJA = #{fecBaja, javaType=Date, jdbcType=TIMESTAMP},
+            FEC_INSTALACION = #{fecInstalacion, javaType=Date, jdbcType=TIMESTAMP},
+            FEC_DESDE = #{fecDesde},
+            FEC_HASTA = #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            COD_PAQUETE = #{paquete.id, javaType=long,jdbcType=NUMERIC},
+            COD_AGRUPACIONDESCUENTO = #{agrupaciones.id, javaType=long,jdbcType=NUMERIC},
+            COD_PLANTARIFARIO = #{planTarifario.codPlantarif, javaType=String,jdbcType=VARCHAR},
+            COD_DESCUENTOTARIFARIO = #{descuentoTarifario.id, javaType=long,jdbcType=NUMERIC},
+            TXT_OBSERVACIONES = #{txtObservaciones, javaType=String,jdbcType=VARCHAR},
+            IND_SNMP = #{indSnmp},
+            TXT_ALIAS = #{txtAlias, javaType=String,jdbcType=VARCHAR},
+            COD_CICLO = #{ciclo.id, javaType=long,jdbcType=NUMERIC},
+            COD_CTAFACTURABLE = #{indCtafacturable, javaType=int,jdbcType=NUMERIC},
+            NUM_MINUTOSLIBRES = #{numMinutoslibres, javaType=long,jdbcType=NUMERIC},
+            COD_TECNOLOGIA = #{tecnologia.id, javaType=long,jdbcType=NUMERIC},
+            COD_PREPAGO = #{codPrepago},
+            COD_DIRECCION = #{direccion.id},
+            COD_PROVISION = #{codProvision, javaType=int,jdbcType=NUMERIC},
+            COD_COMERCIAL = #{codComercial, javaType=long,jdbcType=NUMERIC},
+            PR_STATUS = #{prStatus, javaType=int,jdbcType=NUMERIC},
+            COD_ABONADO_PADRE = #{codAbonadoPadre, javaType=long,jdbcType=NUMERIC},
+            LOCK_STATUS = #{lockStatus, javaType=int,jdbcType=NUMERIC},
+            COD_PASS_TOKEN = #{codPassTokenSave,  javaType=long,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_ABONADO = #{id} AND COD_SEC = #{codSec}
+    </update>
+    
+    <update id="updateLockStatus" parameterType="AbonadosCCDTO">
+        UPDATE CC_ABONADOS ab
+        <set>
+            LOCK_STATUS = #{lockStatus, javaType=int,jdbcType=NUMERIC}
+        </set>
+        <where>
+            COD_ABONADO = #{id} 
+            <choose>
+                <when test="codSec != null">
+                    AND ab.COD_SEC = #{codSec}
+                </when>
+                <otherwise>
+                    AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                    FROM CC_ABONADOS subAB
+                    WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                    )
+                </otherwise>
+            </choose>
+        </where>
+    </update>
+    
+    <update id="actualizarAboandoIPTV" parameterType="AbonadosCCDTO">
+        UPDATE CC_ABONADOS
+        <set>
+            TXT_TERMINAL = #{txtTerminal}
+        </set>
+        WHERE COD_ABONADO = #{id} AND COD_SEC = #{codSec}
+    </update>
+     
+    <update id="updateMigraManual" parameterType="AbonadosCCDTO">
+        UPDATE CC_ABONADOS ab
+        <set>
+            LOCK_STATUS = #{lockStatus, javaType=int,jdbcType=NUMERIC}
+            <if test="codComercial != null">
+                ,COD_COMERCIAL = #{codComercial, javaType=long,jdbcType=NUMERIC}
+            </if>
+        </set>
+        <where>
+            COD_ABONADO = #{id} 
+            AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                    FROM CC_ABONADOS subAB
+                    WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                    )
+        </where>
+    </update>
+
+    <update id="bajaLogica" parameterType="AbonadosCCDTO">
+        UPDATE CC_ABONADOS
+        SET 
+                FEC_HASTA = #{fecBaja},
+                FEC_BAJA = #{fecBaja},
+                FEC_INSTALACION = #{fecInstalacion, javaType=Date, jdbcType=TIMESTAMP},
+                COD_PASS_TOKEN = #{codPassTokenSave,  javaType=long,jdbcType=NUMERIC}
+        WHERE COD_ABONADO= #{id}
+        AND COD_SEC IN (SELECT MIN(cod_sec)
+                            FROM cc_abonados
+                            WHERE COD_ABONADO = #{id}
+                                AND FEC_BAJA IS NULL
+                                AND (
+                                    <![CDATA[
+                                            ( 
+                                                to_date(to_char(FEC_DESDE,'DD/MM/YYYY'),'DD/MM/YYYY') <= to_date(to_char(#{fecBaja},'DD/MM/YYYY'),'DD/MM/YYYY')
+                                                AND ( FEC_HASTA IS NULL OR to_date(to_char(FEC_HASTA ,'DD/MM/YYYY'),'DD/MM/YYYY') >= to_date(to_char(#{fecBaja},'DD/MM/YYYY'),'DD/MM/YYYY') )
+                                            )
+                                            OR
+                                            ( 
+                                                COD_SEC=1 AND FEC_INSTALACION IS NOT NULL
+                                                AND to_date(to_char(FEC_INSTALACION,'DD/MM/YYYY'),'DD/MM/YYYY') <= to_date(to_char(#{fecBaja},'DD/MM/YYYY'),'DD/MM/YYYY') 
+                                                AND ( FEC_HASTA IS NULL OR to_date(to_char(FEC_HASTA ,'DD/MM/YYYY'),'DD/MM/YYYY') >= to_date(to_char(#{fecBaja},'DD/MM/YYYY'),'DD/MM/YYYY') )
+                                            )
+                                    ]]>
+                                )
+                       )
+    </update>
+    
+    <update id="bajaLogicaCodSec" parameterType="AbonadosCCDTO">
+        UPDATE CC_ABONADOS
+        SET     FEC_HASTA = #{fecBaja},
+                FEC_BAJA = #{fecBaja},
+                FEC_INSTALACION = #{fecInstalacion, javaType=Date, jdbcType=TIMESTAMP},
+                COD_PASS_TOKEN = #{codPassTokenSave,  javaType=long,jdbcType=NUMERIC}
+        WHERE COD_ABONADO= #{id}
+        AND COD_SEC = #{codSec}
+    </update>
+
+    <update id="anularBajaAbonado" parameterType="AbonadosCCDTO">
+        UPDATE CC_ABONADOS
+        SET     FEC_HASTA=null,
+                FEC_BAJA=null,
+                COD_PASS_TOKEN = #{codPassTokenSave,  javaType=long,jdbcType=NUMERIC}
+        WHERE COD_ABONADO = #{id}
+        AND COD_SEC = #{codSec}
+    </update>
+
+	<update id="cambiarAbonadoCliente" parameterType="AbonadosCCDTO">
+		UPDATE CC_ABONADOS
+		   SET COD_CLIENTE = #{cliente.id},
+		       COD_CICLO = #{ciclo.id}
+		 WHERE COD_ABONADO = #{id}
+	</update>
+
+    <update id="acutalizarDireccionCambioCliente" parameterType="AbonadosCCDTO">
+        UPDATE CC_ABONADOS
+        SET COD_DIRECCION=(
+        SELECT A.COD_DIRECCION
+        FROM CC_DIRECCION A,CC_DIRECCION_CLIENTE B
+        WHERE A.COD_DIRECCION=B.COD_DIRECCION
+        AND B.COD_CLIENTE=#{cliente.id} AND A.COD_TIPO_DIRECCION=4)
+        WHERE COD_ABONADO=#{id}
+    </update>
+    
+    <update id="eliminarReferenciasStock"   parameterType="AbonadosCCDTO">
+        UPDATE CC_IV_STOCKS_ATRIBUTOS 
+             SET COD_ABONADO = NULL
+             WHERE cod_abonado = #{id}
+    </update>
+
+    <update id="refreshToken" parameterType="AbonadosCCDTO">
+        UPDATE CC_ABONADOS c
+        SET     COD_PASS_TOKEN = #{codPassTokenSave,  javaType=long,jdbcType=NUMERIC}
+        WHERE COD_ABONADO = #{id}
+                AND c.cod_sec = (SELECT MAX(s.cod_sec) FROM CC_ABONADOS s WHERE s.cod_abonado = c.cod_abonado)
+    </update>
+    
+    <update id="desinstalarAbonado" parameterType="AbonadosCCDTO">
+        UPDATE CC_ABONADOS c
+        SET     COD_PASS_TOKEN = #{codPassTokenSave,  javaType=long,jdbcType=NUMERIC}
+                , FEC_INSTALACION = null
+        WHERE COD_ABONADO = #{id}
+    </update>
+    
+    <update id="eliminarReferenciasIncidencias"   parameterType="AbonadosCCDTO">
+        UPDATE sp_incidencias
+             SET COD_ABONADO = NULL
+             WHERE cod_abonado = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="AbonadosCCDTO">
+        DELETE FROM CC_ABONADOS
+        WHERE COD_ABONADO = #{id} 
+    </delete>
+    
+    <!-- eliminar dependencias abonado -->
+    <delete id="deleteBIAbonadoServicios"   parameterType="AbonadosCCDTO">
+        DELETE BI_ABONADOSERVICIO WHERE cod_abonado= #{id}
+    </delete>
+
+    <delete id="deleteBIAbonado"            parameterType="AbonadosCCDTO">
+        DELETE BI_ABONADOS WHERE cod_abonado= #{id}
+    </delete>
+    
+    <delete id="deleteQEOperaciones"        parameterType="AbonadosCCDTO">
+        DELETE QE_OPERACIONES WHERE cod_tabla IN (2,3) AND cod_codigo= #{id}
+    </delete>
+    
+    <delete id="deleteAbonadosOBS"          parameterType="AbonadosCCDTO">
+        DELETE CC_ABONADO_OBS WHERE cod_abonado= #{id}
+    </delete>
+    
+    <delete id="deleteAbonadoServicios"     parameterType="AbonadosCCDTO">
+        DELETE CC_ABONADO_SERVICIO WHERE cod_abonado= #{id}
+    </delete>
+    
+    <delete id="deleteAbonadoConumoMinimo"  parameterType="AbonadosCCDTO">
+        DELETE CC_ABONADO_CONSUMO_MINIMO WHERE cod_abonado  = #{id}
+    </delete>
+    
+    <delete id="deleteDescuentoTarifario"  parameterType="AbonadosCCDTO">
+        DELETE CC_ABONADOS_DESC_TARIF WHERE cod_abonado  = #{id}
+    </delete>
+    
+    <delete id="deleteDireccionAbonado"  parameterType="AbonadosCCDTO">
+        DELETE CC_DIRECCION 
+        WHERE 
+            COD_DIRECCION  IN (SELECT COD_DIRECCION FROM CC_ABONADOS WHERE COD_ABONADO = #{id} ) 
+            AND COD_DIRECCION NOT IN (SELECT COD_DIRECCION FROM CC_DIRECCION_CLIENTE )
+    </delete>
+    
+    <delete id="deleteAbonadoCargosExtra"     parameterType="AbonadosCCDTO">
+        DELETE BI_CARGOS WHERE cod_abonado= #{id}
+    </delete>
+    
+    <delete id="deleteAbonadoAtributo"     parameterType="AbonadosCCDTO">
+        DELETE CC_ABONADO_ATRIBUTO WHERE cod_abonado= #{id}
+    </delete>
+    <!-- fin eliminar dependencias abonado -->
+    
+    <!-- se eliminan todos los registros con vigencia a futuro desde la fecha baja indicada -->
+    <delete id="deletePostBajaLogica" parameterType="AbonadosCCDTO">
+        DELETE FROM CC_ABONADOS
+        WHERE COD_ABONADO = #{id}
+        AND COD_SEC > ( #{codSec} )
+    </delete>
+    
+    <select id="obtenerFecDesdeInicial"  parameterType="AbonadosCCDTO" resultType="Date">
+        SELECT fec_desde
+        FROM cc_abonados c 
+        WHERE
+            c.cod_sec = (SELECT MIN(s.cod_sec) FROM CC_ABONADOS s WHERE s.cod_abonado = c.cod_abonado and s.fec_baja is null)
+            and cod_abonado =  #{id}
+    </select>
+
+    <select id="abonadoConClienteBaja" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT count (cod_cliente) as TOTAL
+        FROM cc_clientes c 
+        WHERE
+            c.cod_sec = (SELECT MAX(s.cod_sec) FROM CC_CLIENTES s WHERE s.cod_cliente = c.cod_cliente)
+            and fec_baja is not null
+            and cod_cliente = #{cliente.id}
+    </select>
+    
+    <select id="consultaVersionesAbonadoPostFecBaja" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT
+        count(cod_sec) as total
+        FROM cc_abonados
+        WHERE COD_ABONADO = #{id}
+            AND FEC_BAJA IS NULL
+            AND COD_SEC > 1
+            AND  to_date(to_char(FEC_DESDE,'DD/MM/YYYY'),'DD/MM/YYYY') >= to_date(to_char(#{fecBaja},'DD/MM/YYYY'),'DD/MM/YYYY')
+    </select>
+
+	<!-- obtenemso todos los aboando que estén vigentes (la subquery filtra) y de estos me quedo con el mímo por que el resto lo eliminamos -->
+    <select id="consultaAbonadoVigenteFecBaja" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT MIN (COD_SEC)
+        FROM CC_ABONADOS
+        WHERE 
+            COD_ABONADO = #{id}
+            AND COD_SEC IN (
+                SELECT cod_sec
+                FROM cc_abonados
+                WHERE COD_ABONADO = #{id}
+                    AND FEC_BAJA IS NULL
+                    AND (
+                     <![CDATA[  
+                        ( 
+                            to_date(to_char(FEC_DESDE,'DD/MM/YYYY'),'DD/MM/YYYY') <= to_date(to_char(#{fecBaja},'DD/MM/YYYY'),'DD/MM/YYYY') 
+                            AND ( FEC_HASTA IS NULL OR to_date(to_char(FEC_HASTA ,'DD/MM/YYYY'),'DD/MM/YYYY') >= to_date(to_char(#{fecBaja},'DD/MM/YYYY'),'DD/MM/YYYY') )
+                        )
+                        OR
+                        ( 
+                            COD_SEC=1 AND FEC_INSTALACION IS NOT NULL
+                            AND to_date(to_char(FEC_INSTALACION,'DD/MM/YYYY'),'DD/MM/YYYY') <= to_date(to_char(#{fecBaja},'DD/MM/YYYY'),'DD/MM/YYYY') 
+                            AND ( FEC_HASTA IS NULL OR to_date(to_char(FEC_HASTA ,'DD/MM/YYYY'),'DD/MM/YYYY') >= to_date(to_char(#{fecBaja},'DD/MM/YYYY'),'DD/MM/YYYY') )
+                        )
+                     ]]>
+                     <!-- No hay histórico hasta que no esté instalado, nunca vamos a tener un codsec=2 sin instalar -->
+                    )
+            )
+    </select>
+
+    <select id="getById" parameterType="AbonadosCCDTO" resultMap="basicAbonadoDesc">
+        
+        SELECT
+            ab.COD_ABONADO,
+            ab.COD_SEC,
+            ab.COD_CLIENTE as "codCliente",
+            ab.TXT_TERMINAL,
+            ab.COD_DIRECCION,
+            ab.FEC_ALTA,
+            ab.FEC_BAJA,
+            ab.FEC_INSTALACION,
+            ab.FEC_DESDE,
+            ab.FEC_HASTA,
+            ab.COD_PAQUETE PA_COD_PAQUETE,
+            ab.COD_AGRUPACIONDESCUENTO,
+            ab.COD_PLANTARIFARIO,
+            ab.TXT_OBSERVACIONES,
+            ab.IND_SNMP,
+            ab.TXT_ALIAS,
+            ab.COD_CICLO,
+            ab.COD_CTAFACTURABLE,
+            ab.NUM_MINUTOSLIBRES,
+            ab.COD_TECNOLOGIA,
+            ab.COD_PREPAGO,
+            ab.COD_DESCUENTOTARIFARIO,
+            ab.COD_PROVISION,
+            ab.COD_COMERCIAL,
+            ab.COD_ABONADO_PADRE,
+            ab.PR_STATUS,
+            ab.LOCK_STATUS,
+            pt.des_plantarif,
+            ciclo.DES_CICLO,
+            tec.DES_TECNOLOGIA,
+            paq.TXT_PAQUETE PA_TXT_PAQUETE,
+            paq.IND_TELEFONIA PA_IND_TELEFONIA,
+            dir.COD_TIPO_DIRECCION,
+            dir.COD_TIPO_CALLE,
+            dir.TXT_SOLO_CALLE,
+            dir.COD_LOCALIDAD,
+            dir.COD_PROVINCIA,
+            dir.COD_PAIS,
+            dir.COD_POSTAL,
+            dir.TXT_OBSERVACIONES as "TXT_OBSERVACIONES_DIR",
+            dir.COD_EMPRESA,
+            dir.COD_UNIDAD,
+            dir.COD_NODO,
+            dir.TXT_ESCALERA,
+            dir.TXT_PLANTA,
+            dir.TXT_PUERTA,
+            dir.TXT_NUMERO,
+            dir.TXT_BLOQUE,
+            dir.TXT_LETRA,
+            dir.COD_CALLEJERO,
+            dir.TXT_COORDENADAS_X,
+            dir.TXT_COORDENADAS_Y,
+            tdir.TXT_TIPO_DIRECCION,
+            tcall.TXT_TIPO_CALLE,
+            pais.TXT_PAIS,
+            prov.TXT_PROVINCIA,
+            loc.TXT_LOCALIDAD,
+            agr.TXT_AGRUPACION,
+            COD_PASS_TOKEN
+        FROM CC_ABONADOS ab
+            LEFT JOIN RA_PLANTARIF pt ON (ab.COD_PLANTARIFARIO = pt.COD_PLANTARIF)
+            LEFT JOIN BI_CICLOS ciclo ON (ab.COD_CICLO = ciclo.COD_CICLO)
+            LEFT JOIN GE_TECNOLOGIA tec ON (ab.COD_TECNOLOGIA = tec.COD_TECNOLOGIA)
+            LEFT JOIN MK_PAQUETES paq ON (ab.COD_PAQUETE = paq.COD_PAQUETE)
+            LEFT JOIN MK_AGRUPACIONES agr ON (ab.COD_AGRUPACIONDESCUENTO = agr.COD_AGRUPACION)
+            INNER JOIN CC_DIRECCION dir ON (ab.COD_DIRECCION = dir.COD_DIRECCION)
+            INNER JOIN CC_TIPO_DIRECCION tdir ON (dir.cod_tipo_direccion = tdir.cod_tipo_direccion)
+            INNER JOIN CC_TIPO_CALLE tcall  ON (dir.cod_tipo_calle = tcall.cod_tipo_calle)
+            INNER JOIN GE_PAIS pais  ON (dir.cod_pais = pais.cod_pais)
+            INNER JOIN GE_PROVINCIA prov  ON (dir.cod_provincia = prov.cod_provincia)
+            INNER JOIN GE_LOCALIDAD loc  ON (dir.cod_localidad = loc.cod_localidad)
+        WHERE ab.COD_ABONADO = #{id}
+        <choose>
+            <when test="codSec != null">
+                AND ab.COD_SEC = #{codSec}
+            </when>
+            <otherwise>
+                AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                FROM CC_ABONADOS subAB
+                WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                )
+            </otherwise>
+        </choose>
+        <if test="cliente != null and cliente.listadoDominio != null and cliente.listadoDominio.size()>0">
+                AND ab.cod_cliente in (
+                                    select cli.cod_cliente
+                                    from cc_clientes cli
+                                    where cli.cod_cliente = ab.cod_cliente
+                                        and cli.cod_empresa in 
+                                        <foreach item="item" collection="cliente.listadoDominio" open="(" separator="," close=")">
+                                                 #{item.id}
+                                        </foreach>
+                                        and cli.cod_sec = ( select max (scli.cod_sec)
+                                                            from cc_clientes scli
+                                                            where scli.cod_cliente = cli.cod_cliente)
+                                    )
+        </if>
+    </select>
+
+    <select id="getAll" resultMap="basicAbonado">
+        SELECT
+        ab.COD_ABONADO,
+        ab.COD_SEC,
+        ab.COD_CLIENTE as "codCliente",
+        ab.TXT_TERMINAL,
+        ab.COD_DIRECCION,
+        ab.FEC_ALTA,
+        ab.FEC_BAJA,
+        ab.FEC_INSTALACION,
+        ab.FEC_DESDE,
+        ab.FEC_HASTA,
+        ab.COD_PAQUETE PA_COD_PAQUETE,
+        ab.COD_AGRUPACIONDESCUENTO,
+        ab.COD_PLANTARIFARIO,
+        ab.TXT_OBSERVACIONES,
+        ab.IND_SNMP,
+        ab.TXT_ALIAS,
+        ab.COD_CICLO,
+        ab.COD_CTAFACTURABLE,
+        ab.NUM_MINUTOSLIBRES,
+        ab.COD_TECNOLOGIA,
+        ab.COD_PREPAGO,
+        ab.COD_COMERCIAL,
+        ab.COD_PROVISION,
+            ab.COD_ABONADO_PADRE,
+            ab.PR_STATUS,
+            ab.LOCK_STATUS,
+        pt.des_plantarif,
+        ciclo.DES_CICLO,
+        tec.DES_TECNOLOGIA,
+        paq.TXT_PAQUETE PA_TXT_PAQUETE,
+        paq.IND_TELEFONIA PA_IND_TELEFONIA
+        FROM CC_ABONADOS ab
+        LEFT JOIN RA_PLANTARIF pt ON (ab.COD_PLANTARIFARIO = pt.COD_PLANTARIF)
+        LEFT JOIN BI_CICLOS ciclo ON (ab.COD_CICLO = ciclo.COD_CICLO)
+        LEFT JOIN GE_TECNOLOGIA tec ON (ab.COD_TECNOLOGIA = tec.COD_TECNOLOGIA)
+        LEFT JOIN MK_PAQUETES paq ON (ab.COD_PAQUETE = paq.COD_PAQUETE)
+        WHERE
+        ab.FEC_BAJA is null
+        ORDER BY COD_CLIENTE, COD_ABONADO
+    </select>
+
+    <select id="find" parameterType="AbonadosCCDTO" resultMap="basicAbonado">
+        SELECT
+        ab.COD_ABONADO,
+        ab.COD_SEC,
+        ab.COD_CLIENTE as "codCliente",
+        ab.TXT_TERMINAL,
+        ab.COD_DIRECCION,
+        ab.FEC_ALTA,
+        ab.FEC_BAJA,
+        ab.FEC_INSTALACION,
+        ab.FEC_DESDE,
+        ab.FEC_HASTA,
+        ab.COD_PAQUETE PA_COD_PAQUETE,
+        ab.COD_AGRUPACIONDESCUENTO,
+        ab.COD_PLANTARIFARIO,
+        ab.TXT_OBSERVACIONES,
+        ab.IND_SNMP,
+        ab.TXT_ALIAS,
+        ab.COD_CICLO,
+        ab.COD_CTAFACTURABLE,
+        ab.NUM_MINUTOSLIBRES,
+        ab.COD_TECNOLOGIA,
+        ab.COD_PREPAGO,
+        ab.COD_PROVISION,
+        ab.COD_COMERCIAL,
+            ab.COD_ABONADO_PADRE,
+            ab.PR_STATUS,
+            ab.LOCK_STATUS,
+        pt.des_plantarif,
+        ciclo.DES_CICLO,
+        tec.DES_TECNOLOGIA,
+        paq.TXT_PAQUETE PA_TXT_PAQUETE,
+        paq.IND_TELEFONIA PA_IND_TELEFONIA,
+        dir.COD_TIPO_DIRECCION,
+        dir.COD_TIPO_CALLE,
+        dir.TXT_SOLO_CALLE,
+        dir.COD_LOCALIDAD,
+        dir.COD_PROVINCIA,
+        dir.COD_PAIS,
+        dir.COD_POSTAL,
+        dir.TXT_OBSERVACIONES as "TXT_OBSERVACIONES_DIR",
+        dir.COD_EMPRESA,
+        dir.COD_UNIDAD,
+        dir.COD_NODO,
+        dir.TXT_ESCALERA,
+        dir.TXT_PLANTA,
+        dir.TXT_PUERTA,
+        dir.TXT_NUMERO,
+        dir.TXT_BLOQUE,
+        dir.TXT_LETRA,
+        dir.COD_CALLEJERO,
+        dir.TXT_COORDENADAS_X,
+        dir.TXT_COORDENADAS_Y,
+        tdir.TXT_TIPO_DIRECCION,
+        tcall.TXT_TIPO_CALLE,
+        pais.TXT_PAIS,
+        prov.TXT_PROVINCIA,
+        loc.TXT_LOCALIDAD
+        FROM CC_ABONADOS ab
+        LEFT JOIN RA_PLANTARIF pt ON (ab.COD_PLANTARIFARIO = pt.COD_PLANTARIF)
+        LEFT JOIN BI_CICLOS ciclo ON (ab.COD_CICLO = ciclo.COD_CICLO)
+        LEFT JOIN GE_TECNOLOGIA tec ON (ab.COD_TECNOLOGIA = tec.COD_TECNOLOGIA)
+        LEFT JOIN MK_PAQUETES paq ON (ab.COD_PAQUETE = paq.COD_PAQUETE)
+        INNER JOIN CC_DIRECCION dir ON (ab.COD_DIRECCION = dir.COD_DIRECCION)
+        INNER JOIN CC_TIPO_DIRECCION tdir ON (dir.cod_tipo_direccion = tdir.cod_tipo_direccion)
+        INNER JOIN CC_TIPO_CALLE tcall ON (dir.cod_tipo_calle = tcall.cod_tipo_calle)
+        INNER JOIN GE_PAIS pais ON (dir.cod_pais = pais.cod_pais)
+        INNER JOIN GE_PROVINCIA prov ON (dir.cod_provincia = prov.cod_provincia)
+        INNER JOIN GE_LOCALIDAD loc ON (dir.cod_localidad = loc.cod_localidad)
+        <where>
+            <if test="limiteQuery != null">
+                <![CDATA[
+                   rownum < #{limiteQuery}
+                ]]>
+            </if>
+            <if test="cliente != null and  cliente.id != null">
+                AND ab.COD_CLIENTE = #{cliente.id}
+            </if>
+            <if test="fecBaja != null">
+                AND ab.FEC_BAJA = #{fecBaja}
+            </if>
+            <choose>
+                <when test="codSec != null">
+                    AND ab.COD_SEC = #{codSec}
+                </when>
+                <otherwise>
+                    AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                    FROM CC_ABONADOS subAB
+                    WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                    )
+                </otherwise>
+            </choose>
+            
+            <if test="txtTerminal != null">
+                AND ab.TXT_TERMINAL like #{txtTerminal}
+            </if>
+
+            <if test="txtAlias != null">
+                AND ab.TXT_ALIAS like #{txtAlias}
+            </if>
+
+            <if test="ciclo != null and ciclo.id != null">
+                AND ab.COD_CICLO = #{ciclo.id}
+            </if>
+
+            <if test="paquete != null and paquete.id != null">
+                AND ab.COD_PAQUETE = #{paquete.id}
+            </if>
+            
+            <if test="fpaquetes != null">
+                AND ab.COD_PAQUETE IN 
+                <foreach item="item" index="index" collection="fpaquetes" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            
+            <if test="planTarifario != null and planTarifario.codPlantarif != null">
+                AND ab.COD_PLANTARIFARIO = #{planTarifario.codPlantarif}
+            </if>
+            
+            <if test="filtroFechaInstall != null and filtroFechaInstall == 1">
+                AND ab.FEC_INSTALACION is  null
+            </if>
+            <if test="filtroFechaAltaBaja != null and filtroFechaAltaBaja == 2">
+                    AND ab.fec_baja is not null
+            </if>
+        </where>
+        ORDER BY COD_CLIENTE, ab.FEC_BAJA DESC, COD_ABONADO
+    </select>
+    
+    <select id="findFineGranular" parameterType="AbonadosCCDTO" resultMap="basicAbonadoDesc">
+        SELECT
+            ab.COD_ABONADO,
+            ab.COD_SEC,
+            ab.COD_CLIENTE,
+            ab.TXT_TERMINAL,
+            ab.COD_DIRECCION,
+            ab.FEC_ALTA,
+            ab.FEC_BAJA,
+            ab.FEC_INSTALACION,
+            ab.FEC_DESDE,
+            ab.FEC_HASTA,
+            ab.COD_PAQUETE PA_COD_PAQUETE,
+            ab.COD_AGRUPACIONDESCUENTO,
+            ab.COD_PLANTARIFARIO,
+            ab.COD_DESCUENTOTARIFARIO,
+            ab.TXT_OBSERVACIONES,
+            ab.IND_SNMP,
+            ab.TXT_ALIAS,
+            ab.COD_CICLO,
+            ab.COD_CTAFACTURABLE,
+            ab.NUM_MINUTOSLIBRES,
+            ab.COD_TECNOLOGIA,
+            ab.COD_PREPAGO,
+            ab.COD_PROVISION,
+            ab.COD_COMERCIAL,
+            ab.COD_ABONADO_PADRE,
+            ab.PR_STATUS,
+            ab.LOCK_STATUS,
+            pt.des_plantarif,
+            ciclo.DES_CICLO,
+            tec.DES_TECNOLOGIA,
+            paq.TXT_PAQUETE PA_TXT_PAQUETE,
+            paq.IND_TELEFONIA PA_IND_TELEFONIA,
+            dir.COD_TIPO_DIRECCION,
+            dir.COD_TIPO_CALLE,
+            dir.TXT_SOLO_CALLE,
+            dir.COD_LOCALIDAD,
+            dir.COD_PROVINCIA,
+            dir.COD_PAIS,
+            dir.COD_POSTAL,
+            dir.TXT_OBSERVACIONES as "TXT_OBSERVACIONES_DIR",
+            dir.COD_EMPRESA,
+            dir.COD_UNIDAD,
+            dir.COD_NODO,
+            dir.TXT_ESCALERA,
+            dir.TXT_PLANTA,
+            dir.TXT_PUERTA,
+            dir.TXT_NUMERO,
+            dir.TXT_BLOQUE,
+            dir.TXT_LETRA,
+            dir.COD_CALLEJERO,
+            dir.TXT_COORDENADAS_X,
+            dir.TXT_COORDENADAS_Y,
+            tdir.TXT_TIPO_DIRECCION,
+            tcall.TXT_TIPO_CALLE,
+            pais.TXT_PAIS,
+            prov.TXT_PROVINCIA,
+            loc.TXT_LOCALIDAD,
+            mk_agr.txt_agrupacion,
+            c.COD_CLIENTE as "codCliente",
+            c.TXT_NOMBRE as "txtNombre",
+            c.TXT_APELLIDO as "txtApellido",
+            c.TXT_LAST_APELLIDO as "txtLastApellido",
+            c.TXT_EMAIL as "TXT_EMAIL",
+            c.TXT_NUMTELF1, 
+            c.TXT_NUMTELF2,
+            c.COD_NUM_SERIE
+        FROM CC_ABONADOS AB INNER JOIN CC_CLIENTES C ON (AB.COD_CLIENTE = C.COD_CLIENTE)
+              INNER JOIN CC_DIRECCION dir ON (ab.COD_DIRECCION = dir.COD_DIRECCION)
+              INNER JOIN CC_TIPO_DIRECCION tdir ON (dir.cod_tipo_direccion = tdir.cod_tipo_direccion)
+              INNER JOIN CC_TIPO_CALLE tcall ON (dir.cod_tipo_calle = tcall.cod_tipo_calle)
+              INNER JOIN GE_PAIS PAIS  ON (dir.cod_pais = pais.cod_pais)
+              INNER JOIN GE_PROVINCIA prov ON (dir.cod_provincia = prov.cod_provincia)
+              INNER JOIN GE_LOCALIDAD LOC ON (DIR.COD_LOCALIDAD  = LOC.COD_LOCALIDAD)
+              LEFT JOIN MK_AGRUPACIONES mk_agr ON (mk_agr.cod_agrupacion = ab.COD_AGRUPACIONDESCUENTO)
+              LEFT JOIN RA_PLANTARIF PT ON (AB.COD_PLANTARIFARIO = PT.COD_PLANTARIF)
+              LEFT JOIN BI_CICLOS CICLO ON (AB.COD_CICLO = CICLO.COD_CICLO)
+              LEFT JOIN GE_TECNOLOGIA TEC ON (AB.COD_TECNOLOGIA = TEC.COD_TECNOLOGIA)
+              LEFT JOIN MK_PAQUETES paq ON (ab.COD_PAQUETE = paq.COD_PAQUETE)
+        <where>
+            ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+            FROM CC_ABONADOS subAB
+            WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+            )
+            AND c.COD_SEC = ( SELECT MAX (subC.COD_SEC)
+            FROM CC_CLIENTES subC
+            WHERE subC.COD_CLIENTE = c.COD_CLIENTE
+            )
+            <if test="limiteQuery != null">
+                <![CDATA[
+                   AND rownum < #{limiteQuery}
+                ]]>
+            </if>
+            <if test="cliente != null and  cliente.id != null">
+                AND ab.COD_CLIENTE = #{cliente.id}
+            </if>
+
+            <if test="cliente != null and  cliente.catCliente != null and  cliente.catCliente.id != null">
+                AND c.COD_CATCLIENTE = #{cliente.catCliente.id}
+            </if>
+            
+            <if test="cliente != null and  cliente.grpImpresion != null and  cliente.grpImpresion.id != null">
+                AND c.COD_GRPIMPRESION = #{cliente.grpImpresion.id}
+            </if>
+            
+            <if test="cliente != null and cliente.listadoDominio != null and cliente.listadoDominio.size()>0">
+                AND C.COD_EMPRESA IN
+                <foreach item="item" collection="cliente.listadoDominio" open="(" separator="," close=")">
+                         #{item.id}
+                </foreach>
+             </if>
+
+            <if test="codLocalidad != null ">
+                AND dir.COD_LOCALIDAD = #{codLocalidad}
+            </if>
+
+            <if test="calle != null ">
+                AND dir.TXT_CALLE like #{calle}
+            </if>
+
+            <if test="postal != null ">
+                AND dir.COD_POSTAL like #{postal}
+            </if>
+
+            <if test="txtTerminal != null">
+                AND ab.TXT_TERMINAL like #{txtTerminal}
+            </if>
+
+            <if test="txtAlias != null">
+                AND ab.TXT_ALIAS like #{txtAlias}
+            </if>
+
+            <if test="txtObservaciones != null">
+                AND ab.TXT_OBSERVACIONES like #{txtObservaciones}
+            </if>
+
+            <choose>
+                <when test="filtroFechaAltaBaja != null and filtroFechaAltaBaja == 3">
+                    AND ab.fec_baja is null
+                </when>
+                <when test="filtroFechaAltaBaja != null and filtroFechaAltaBaja == 4">
+                    AND ab.fec_baja is not null
+                </when>
+                <otherwise>
+                    <if test="fecAlta != null and fecHasta != null">
+                        AND ab.fec_alta between TO_DATE(TO_CHAR(#{fecAlta}, 'DD/MM/YYYY'), 'DD/MM/YYYY') and TO_DATE(TO_CHAR(#{fecHasta}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+                    </if>
+        
+                    <if test="fecBaja != null and fecHasta != null ">
+                        AND ab.fec_baja between TO_DATE(TO_CHAR(#{fecBaja}, 'DD/MM/YYYY'), 'DD/MM/YYYY') and TO_DATE(TO_CHAR(#{fecHasta}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+                    </if>
+                </otherwise>
+            </choose>
+
+            <if test="fecInstalacionDesde != null and fecInstalacionHasta != null ">
+                AND ab.FEC_INSTALACION between TO_DATE(TO_CHAR(#{fecInstalacionDesde}, 'DD/MM/YYYY'), 'DD/MM/YYYY') and TO_DATE(TO_CHAR(#{fecInstalacionHasta}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+            </if>
+            
+            <if test="filtroFechaInstall != null and filtroFechaInstall == 1">
+                AND ab.FEC_INSTALACION is null
+            </if>
+
+            <if test="filtroFechaInstall != null and filtroFechaInstall == 2">
+                AND ab.FEC_INSTALACION is not null
+            </if>
+            
+            <if test="filtroFechaInstall != null and filtroFechaInstall == 2 and fecInstalacionDesde != null and fecInstalacionHasta == null ">
+                AND ab.FEC_INSTALACION >= TO_DATE(TO_CHAR(#{fecInstalacionDesde}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+            </if>
+            
+            <if test="filtroFechaInstall != null and filtroFechaInstall == 2 and fecInstalacionDesde == null and fecInstalacionHasta != null ">
+            <![CDATA[
+                AND ab.FEC_INSTALACION <= TO_DATE(TO_CHAR(#{fecInstalacionHasta}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+            ]]>
+            </if>
+            
+            <if test="planTarifario != null and planTarifario.codPlantarif != null">
+                AND ab.COD_PLANTARIFARIO = #{planTarifario.codPlantarif}
+            </if>
+
+            <if test="descuentoTarifario != null and descuentoTarifario.id != null and (not modoDescuentoTarifario or  modoDescuentoTarifario == null)">
+                AND EXISTS ( SELECT abodes.cod_abonado
+                FROM CC_ABONADOS_DESC_TARIF abodes
+                WHERE abodes.COD_ABONADO = ab.COD_ABONADO
+                AND abodes.COD_SEC = ( SELECT MAX (B.COD_SEC)
+                                        FROM BI_ABONADOS b
+                                        WHERE b.COD_ABONADO=ABODES.COD_ABONADO
+                                    )
+                AND abodes.COD_DESCULLAM = #{descuentoTarifario.id}
+                )
+            </if>
+
+            <if test="descuentoTarifario != null and descuentoTarifario.id != null and modoDescuentoTarifario != null and modoDescuentoTarifario">
+                AND ab.COD_DESCUENTOTARIFARIO  = #{descuentoTarifario.id}
+            </if>
+
+            <if test="ciclo != null and ciclo.id != null">
+                AND ab.COD_CICLO = #{ciclo.id}
+            </if>
+
+            <if test="paquete != null and paquete.id != null">
+                AND ab.COD_PAQUETE = #{paquete.id}
+            </if>
+            
+            <if test="fpaquetes != null">
+                AND ab.COD_PAQUETE IN 
+                <foreach item="item" index="index" collection="fpaquetes" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+
+            <if test="agrupaciones != null and agrupaciones.id != null">
+                AND ab.COD_AGRUPACIONDESCUENTO = #{agrupaciones.id}
+            </if>
+            
+            <if test="tecnologia != null and tecnologia.id != null">
+                AND ab.COD_TECNOLOGIA = #{tecnologia.id}
+            </if>
+
+            <if test="codComercial != null">
+                AND ab.COD_COMERCIAL = #{codComercial}
+            </if>
+
+            <!-- filtrado de Servicios -->
+            <!-- servicios opcionales -->
+            <if test="tipoServicio != null and tipoServicio == 1">
+                AND EXISTS ( SELECT abs.COD_ABONADO
+                                FROM CC_ABONADO_SERVICIO abs
+                                WHERE abs.COD_ABONADO = ab.COD_ABONADO
+                                AND abs.COD_SEC = ( SELECT MAX (subabs.COD_SEC)
+                                                    FROM CC_ABONADO_SERVICIO subabs
+                                                    WHERE subabs.COD_ABONADO = abs.COD_ABONADO
+                                                    AND subabs.COD_SERVICIO = abs.COD_SERVICIO
+                                                    )
+                                <choose>
+                                    <when test="filtroFechaServicio != null and filtroFechaServicio == 3">
+                                        AND abs.FEC_HASTA is null
+                                    </when>
+                                    <when test="filtroFechaServicio != null and filtroFechaServicio == 4">
+                                        AND abs.FEC_HASTA is not null
+                                    </when>
+                                    <otherwise>
+                                        AND ( abs.FEC_DESDE between TO_DATE(TO_CHAR(#{fecAltaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                                and TO_DATE(TO_CHAR(#{fecHastaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') or #{fecAltaServicio, javaType=Date, jdbcType=TIMESTAMP} is null )
+                                        AND ( abs.FEC_HASTA between TO_DATE(TO_CHAR(#{fecBajaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                                and TO_DATE(TO_CHAR(#{fecHastaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') or #{fecBajaServicio, javaType=Date, jdbcType=TIMESTAMP} is null )
+                                    </otherwise>
+                                </choose>
+                                <if test="fservicios != null">
+                                    AND abs.COD_SERVICIO  IN 
+                                        <foreach item="item" index="index" collection="fservicios" open="(" separator="," close=")">
+                                            #{item}
+                                        </foreach>
+                                </if>
+                                <if test="codServicio != null">
+                                    AND ( abs.COD_SERVICIO = #{codServicio, javaType=long,jdbcType=NUMERIC})
+                                </if>
+                )
+            </if>
+
+            <!-- servicios obligatorios -->
+            <if test="tipoServicio != null and tipoServicio == 2">
+                <if test="codServicio != null">
+                    AND (
+                            EXISTS ( SELECT paqs.COD_SERVICIO
+                                    FROM MK_PAQUETE_SERVICIO paqs
+                                    WHERE ( paqs.COD_SERVICIO = #{codServicio, javaType=long,jdbcType=NUMERIC})
+                                            AND paqs.COD_PAQUETE = ab.COD_PAQUETE
+                                            AND paqs.IND_OPCIONAL = 0
+                                ) 
+                    )
+                </if>
+                <if test="fservicios != null">
+                    AND (
+                            EXISTS ( SELECT paqs.COD_SERVICIO
+                                    FROM MK_PAQUETE_SERVICIO paqs
+                                    WHERE  paqs.COD_PAQUETE = ab.COD_PAQUETE
+                                            AND paqs.IND_OPCIONAL = 0
+                                            AND ( paqs.COD_SERVICIO IN
+                                                        <foreach item="item" index="index" collection="fservicios" open="(" separator="," close=")">
+                                                            #{item}
+                                                        </foreach> 
+                                                 )
+                                ) 
+                    )
+                </if>
+                <choose>
+                    <when test="filtroFechaServicio != null and filtroFechaServicio == 3">
+                        AND ab.FEC_HASTA is null
+                    </when>
+                    <when test="filtroFechaServicio != null and filtroFechaServicio == 4">
+                        AND ab.FEC_HASTA is not null
+                    </when>
+                    <otherwise>
+                            AND ( 
+                                    ab.FEC_DESDE between TO_DATE(TO_CHAR(#{fecAltaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                        and TO_DATE(TO_CHAR(#{fecHastaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                            or #{fecAltaServicio, javaType=Date, jdbcType=TIMESTAMP} is null )
+                            AND ( ab.FEC_HASTA between TO_DATE(TO_CHAR(#{fecBajaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                    and TO_DATE(TO_CHAR(#{fecHastaServicio, javaType=Date,jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                        or #{fecBajaServicio, javaType=Date, jdbcType=TIMESTAMP} is null )
+                    </otherwise>
+                </choose>
+            </if>
+
+            <if
+                test="tipoServicio != null and tipoServicio == 0 and (fecAltaServicio!= null or fecBajaServicio != null or codServicio != null or fservicios != null)">
+                AND (   
+                        (
+                            EXISTS ( SELECT abs.COD_ABONADO
+                                        FROM CC_ABONADO_SERVICIO abs
+                                        WHERE abs.COD_ABONADO = ab.COD_ABONADO
+                                        AND abs.COD_SEC = ( SELECT MAX (subabs.COD_SEC)
+                                                            FROM CC_ABONADO_SERVICIO subabs
+                                                            WHERE subabs.COD_ABONADO = abs.COD_ABONADO
+                                                            AND subabs.COD_SERVICIO = abs.COD_SERVICIO
+                                                           )
+                                                           
+                                        <choose>
+                                            <when test="filtroFechaServicio != null and filtroFechaServicio == 3">
+                                                AND abs.FEC_HASTA is null
+                                            </when>
+                                            <when test="filtroFechaServicio != null and filtroFechaServicio == 4">
+                                                AND abs.FEC_HASTA is not null
+                                            </when>
+                                            <otherwise>
+                                                AND ( abs.FEC_DESDE between TO_DATE(TO_CHAR(#{fecAltaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                                      and TO_DATE(TO_CHAR(#{fecHastaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                                        or #{fecAltaServicio, javaType=Date, jdbcType=TIMESTAMP} is null )
+                                                        
+                                                AND ( abs.FEC_HASTA between TO_DATE(TO_CHAR(#{fecBajaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                                      and TO_DATE(TO_CHAR(#{fecHastaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                                        or #{fecBajaServicio, javaType=Date, jdbcType=TIMESTAMP} is null )
+                                            </otherwise>
+                                       </choose>
+                                       <if test="codServicio != null">
+                                            AND ( abs.COD_SERVICIO = #{codServicio, javaType=long,jdbcType=NUMERIC} )
+                                       </if>
+                                       
+                                       <if test="fservicios != null">
+                                            AND abs.COD_SERVICIO IN
+                                                <foreach item="item" index="index" collection="fservicios" open="(" separator="," close=")">
+                                                    #{item}
+                                                </foreach>
+                                       </if>
+                            )
+                    )
+                    OR
+                    (   
+                    
+                       <choose>
+                            <when test="filtroFechaServicio != null and filtroFechaServicio == 3">
+                                ab.FEC_HASTA is null
+                            </when>
+                            <when test="filtroFechaServicio != null and filtroFechaServicio == 4">
+                                ab.FEC_HASTA is not null
+                            </when>
+                            <otherwise>
+                                ( ab.FEC_DESDE between TO_DATE(TO_CHAR(#{fecAltaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                        and TO_DATE(TO_CHAR(#{fecHastaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                            or #{fecAltaServicio, javaType=Date, jdbcType=TIMESTAMP} is null )
+                                AND ( ab.FEC_HASTA between TO_DATE(TO_CHAR(#{fecBajaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                        and TO_DATE(TO_CHAR(#{fecHastaServicio, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                            or #{fecBajaServicio, javaType=Date, jdbcType=TIMESTAMP} is null )
+                              </otherwise>
+                       </choose>
+                       <if test="codServicio != null">
+                            AND ( EXISTS ( SELECT paqs.COD_SERVICIO
+                                        FROM MK_PAQUETE_SERVICIO paqs
+                                        WHERE ( paqs.COD_SERVICIO = #{codServicio, javaType=long,jdbcType=NUMERIC})
+                                                AND paqs.COD_PAQUETE = ab.COD_PAQUETE
+                                                 AND paqs.IND_OPCIONAL = 0
+                                    ) 
+                            )
+                        </if>
+                        <if test="fservicios != null">
+                            AND ( EXISTS ( SELECT paqs.COD_SERVICIO
+                                        FROM MK_PAQUETE_SERVICIO paqs
+                                        WHERE ( paqs.COD_PAQUETE = ab.COD_PAQUETE
+                                                 AND paqs.IND_OPCIONAL = 0
+                                                 AND ( paqs.COD_SERVICIO IN
+                                                        <foreach item="item" index="index" collection="fservicios" open="(" separator="," close=")">
+                                                            #{item}
+                                                        </foreach> 
+                                                     )
+                                               )
+                                   )   
+                            )
+                        </if>
+                    )
+                
+            )
+            </if>
+            <!-- filtrado de servicios -->
+
+            <!-- filtrado de articulos -->
+            <if
+                test="fecInstalacionArticuloDesde != null or fecInstalacionArticuloHasta != null or nreferencia != null or nserie != null or codArticulo != null">
+                AND EXISTS ( SELECT artic.COD_ARTICULO
+                                FROM CC_ABONADO_ARTICULO artic
+                                WHERE artic.COD_ABONADO = ab.COD_ABONADO
+                                
+                                <if test="filtroFechaArticulo == 1">
+                                AND ( artic.FEC_INST between TO_DATE(TO_CHAR(#{fecInstalacionArticuloDesde, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                        and TO_DATE(TO_CHAR(#{fecInstalacionArticuloHasta, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') )
+                                </if>
+                                <if test="filtroFechaArticulo == 2">
+                                AND ( artic.FEC_DESINST between TO_DATE(TO_CHAR(#{fecInstalacionArticuloDesde, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+                                        and TO_DATE(TO_CHAR(#{fecInstalacionArticuloHasta, javaType=Date, jdbcType=TIMESTAMP}, 'DD/MM/YYYY'), 'DD/MM/YYYY')  )
+                                </if>
+                                
+                                
+                                AND ( artic.REF_ARTICULO like #{nreferencia, javaType=String,jdbcType=VARCHAR} OR #{nreferencia, javaType=String,jdbcType=VARCHAR} is null)
+                                AND ( artic.NUM_SERIE like #{nserie, javaType=String,jdbcType=VARCHAR} OR #{nserie, javaType=String,jdbcType=VARCHAR} is null)
+                                AND ( artic.COD_ARTICULO = #{codArticulo, javaType=long,jdbcType=NUMERIC} or #{codArticulo, javaType=long,jdbcType=NUMERIC} is null)
+                )
+            </if>
+            <!-- fin filtrado de articulos -->
+
+            <!-- filtro atributo -->
+            <if test="codAtributo != null">
+                AND EXISTS (SELECT catrib.COD_ABONADO 
+                              FROM CC_ABONADO_ATRIBUTO catrib 
+                             WHERE catrib.COD_ABONADO = ab.COD_ABONADO
+                               AND catrib.COD_ATRIBUTO = #{codAtributo}
+                               <if test="txtAtributo != null">
+                                   AND catrib.COD_SEC = (SELECT MAX (catrib_.COD_SEC)
+                                                           FROM CC_ABONADO_ATRIBUTO catrib_
+                                                          WHERE catrib_.COD_ABONADO = catrib.COD_ABONADO
+                                                            AND catrib_.COD_ATRIBUTO = catrib.COD_ATRIBUTO)
+                                   AND UPPER(catrib.txt_valor) like UPPER(#{txtAtributo})
+                               </if>
+                           )
+            </if>
+            <!-- fin filtro atributo -->
+        </where>
+        ORDER BY COD_CLIENTE, COD_ABONADO
+    </select>
+        
+    <select id="consultaSecEnBIAbonado" parameterType="AbonadosCCDTO" resultType="long">
+        select max(cod_sec)
+        from bi_abonados
+        where cod_abonado = #{id}
+    </select>
+    
+    <select id="nextId" resultType="long">
+        select CC_SEQ_ABONADO.nextval as id from dual
+    </select>
+    
+    <select id="existeTxtTerminal" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT count (1) as total
+        FROM CC_ABONADOS ab
+        <where>
+            ab.TXT_TERMINAL = #{txtTerminal}
+            AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                               FROM CC_ABONADOS subAB
+                               WHERE subAB.COD_ABONADO = ab.COD_ABONADO )
+            <if test="id != null">
+                <![CDATA[
+                    AND ab.cod_abonado <> #{id}
+                ]]>
+            </if>
+            <![CDATA[
+             AND ( ab.FEC_BAJA IS NULL or TRUNC(#{fecDesde}) < TRUNC(ab.fec_baja) )
+             ]]>
+        </where>
+    </select>
+    
+    <select id="existeTxtTerminalMismocliente" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT count (1) as total
+        FROM CC_ABONADOS ab
+        <where>
+            TRIM(ab.TXT_TERMINAL) = TRIM(#{txtTerminal})
+            AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                               FROM CC_ABONADOS subAB
+                               WHERE subAB.COD_ABONADO = ab.COD_ABONADO )
+            AND ab.cod_cliente = #{cliente.id}
+            <if test="id != null">
+                <![CDATA[
+                    AND ab.cod_abonado <> #{id}
+                ]]>
+            </if>
+        </where>
+    </select>
+    
+    <select id="obtenerAbonadosCombo" parameterType="AbonadosCCDTO" resultMap="basicAbonado">
+        SELECT 
+            ab.COD_ABONADO,
+            ab.COD_SEC,
+            ab.COD_CLIENTE,
+            ab.TXT_TERMINAL,
+            ab.TXT_ALIAS
+        FROM CC_ABONADOS ab
+        WHERE  ab.cod_cliente = #{cliente.id}
+            AND ab.COD_SEC=(
+                        SELECT MAX(sub.COD_SEC)
+                        FROM CC_ABONADOS sub
+                        WHERE sub.COD_ABONADO=ab.cod_abonado
+                )
+            <if test="txtTerminal != null">
+                AND ab.TXT_TERMINAL like #{txtTerminal}
+            </if>
+    </select>
+    
+    <select id="consultaDireccionAbonado" parameterType="AbonadosCCDTO" resultType="long">
+        SELECT count(*) as total
+        FROM
+        CC_DIRECCION_CLIENTE A,
+        CC_ABONADOS B
+        WHERE A.COD_DIRECCION=B.COD_DIRECCION
+        AND B.COD_ABONADO=#{id}
+        AND B.COD_SEC=(
+        SELECT MAX(COD_SEC)
+        FROM CC_ABONADOS
+        WHERE COD_ABONADO=#{id}
+        )
+    </select>
+
+    <select id="obtenerHistoricoAbonado" resultMap="historicoAbonadoMap">
+        SELECT 
+            ab.TXT_TERMINAL,
+            ab.COD_ABONADO, 
+            ab.COD_SEC, 
+            ab.FEC_DESDE, 
+            ab.FEC_HASTA, 
+            ab.FEC_BAJA,
+            ab.COD_CLIENTE,
+            ab.COD_PAQUETE PA_COD_PAQUETE,
+            paq.IND_TELEFONIA PA_IND_TELEFONIA,
+            paq.TXT_PAQUETE PA_TXT_PAQUETE
+        FROM CC_ABONADOS ab 
+                LEFT JOIN MK_PAQUETES paq ON (ab.COD_PAQUETE = paq.COD_PAQUETE)
+        WHERE COD_ABONADO = #{id}
+        ORDER BY FEC_DESDE DESC, COD_SEC DESC
+    </select>
+    
+    <select id="costeTotalPaqueteActual" parameterType="AbonadosCCDTO" resultMap="costetotalAbonPaq">
+		  <![CDATA[
+		  SELECT SUM (IMP_PRECIO * NUM_UNIDADES) AS TOTAL,
+		         IVA,
+		         COD_SERVICIO,
+		         DEBE,
+		         T
+		    FROM (SELECT PS.IMP_PRECIO,
+		                 1                        NUM_UNIDADES,
+		                 NVL (I.NUM_PRCIMPUESTO, 0) IVA,
+		                 PS.COD_SERVICIO,
+		                 C.IND_DEBE               DEBE,
+		                 'OBLIGATORIO'            T
+		            FROM MK_PAQUETE_SERVICIO PS
+		                 INNER JOIN CC_ABONADOS A ON PS.COD_PAQUETE = A.COD_PAQUETE
+		                 INNER JOIN MK_PAQUETES P ON A.COD_PAQUETE = P.COD_PAQUETE
+		                 INNER JOIN MK_SERVICIOS S ON PS.COD_SERVICIO = S.COD_SERVICIO
+		                 INNER JOIN BI_CONCEPTOS C
+		                     ON S.COD_CONCEPTO_CARGO = C.COD_CONCEPTO
+		                 INNER JOIN BI_GRPSERVICIO_CONCEPTO GRPS
+		                     ON GRPS.COD_CONCEPTO = C.COD_CONCEPTO
+		                 INNER JOIN CC_CLIENTES CL ON A.COD_CLIENTE = CL.COD_CLIENTE
+		                 INNER JOIN CC_DIRECCION_CLIENTE DC
+		                     ON DC.COD_CLIENTE = CL.COD_CLIENTE
+		                 INNER JOIN CC_DIRECCION D
+		                     ON     DC.COD_DIRECCION = D.COD_DIRECCION
+		                        AND D.COD_TIPO_DIRECCION = 2
+		                 INNER JOIN BI_ZONAIMPOSITIVA_PROVINCIA ZIP
+		                     ON ZIP.COD_PROVINCIA = D.COD_PROVINCIA
+		                 LEFT JOIN BI_IMPUESTO I
+		                     ON     I.COD_GRPSERVICIO = GRPS.COD_GRPSERVICIO
+		                        AND I.COD_CATIMPOSITIVA = CL.COD_CATIMPOSITIVA
+		                        AND I.COD_ZONAIMPOSITIVA = ZIP.COD_ZONAIMPOSITIVA
+		           WHERE                                                    -- ABONADO
+		                     TO_DATE (TO_CHAR (A.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                 AND (   A.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (A.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY'))
+		                 -- CLIENTE
+		                 AND TO_DATE (TO_CHAR (CL.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                 AND (   CL.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (CL.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+                                  'DD/MM/YYYY'))
+		                 -- PAQUETE SERVICIO
+		                 AND TO_DATE (TO_CHAR (PS.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                 AND (   PS.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (PS.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY'))
+		                 -- GRPS
+		                 AND TO_DATE (TO_CHAR (GRPS.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                 AND (   GRPS.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (GRPS.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY'))
+		                 -- ZONA IMPOSITIVA
+		                 AND TO_DATE (TO_CHAR (ZIP.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                 AND (   ZIP.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (ZIP.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY'))
+		                 -- IMPUESTO, SE TIENE EN CUENTA QUE EL IMPUESTO NO ES OBLIGATORIO
+		                 AND (   I.COD_IMPUESTO IS NULL
+		                      OR (    TO_DATE (TO_CHAR (I.FEC_DESDE, 'DD/MM/YYYY'),
+		                                       'DD/MM/YYYY') <=
+		                              TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                          AND (   I.FEC_HASTA IS NULL
+		                               OR TO_DATE (TO_CHAR (I.FEC_HASTA, 'DD/MM/YYYY'),
+		                                           'DD/MM/YYYY') >
+		                                  TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+		                                           'DD/MM/YYYY'))))
+		                 AND S.IND_FACTURACION = 1
+		                 AND PS.IND_FACTURABLE = 1
+		                 AND PS.IND_OPCIONAL = 0
+		                 AND A.COD_ABONADO = #{id}
+		          UNION ALL
+		          SELECT ASE.IMP_PRECIO,
+		                 NVL (ASE.NUM_UNIDADES, 1) NUM_UNIDADES,
+		                 NVL (I.NUM_PRCIMPUESTO, 0) IVA,
+		                 ASE.COD_SERVICIO,
+		                 C.IND_DEBE               DEBE,
+		                 'OPCIONAL'               T
+		            FROM CC_ABONADO_SERVICIO ASE
+		                 INNER JOIN CC_ABONADOS A ON ASE.COD_ABONADO = A.COD_ABONADO
+		                 INNER JOIN MK_SERVICIOS S ON ASE.COD_SERVICIO = S.COD_SERVICIO
+		                 INNER JOIN MK_PAQUETE_SERVICIO PS
+		                     ON     PS.COD_SERVICIO = ASE.COD_SERVICIO
+		                        AND PS.COD_PAQUETE = A.COD_PAQUETE
+		                 INNER JOIN BI_CONCEPTOS C
+		                     ON S.COD_CONCEPTO_CARGO = C.COD_CONCEPTO
+		                 INNER JOIN BI_GRPSERVICIO_CONCEPTO GRPS
+		                     ON GRPS.COD_CONCEPTO = C.COD_CONCEPTO
+		                 INNER JOIN CC_CLIENTES CL ON A.COD_CLIENTE = CL.COD_CLIENTE
+		                 INNER JOIN CC_DIRECCION_CLIENTE DC
+		                     ON DC.COD_CLIENTE = CL.COD_CLIENTE
+		                 INNER JOIN CC_DIRECCION D
+		                     ON     DC.COD_DIRECCION = D.COD_DIRECCION
+		                        AND D.COD_TIPO_DIRECCION = 2
+		                 INNER JOIN BI_ZONAIMPOSITIVA_PROVINCIA ZIP
+		                     ON ZIP.COD_PROVINCIA = D.COD_PROVINCIA
+		                 LEFT JOIN BI_IMPUESTO I
+		                     ON     I.COD_GRPSERVICIO = GRPS.COD_GRPSERVICIO
+		                        AND I.COD_CATIMPOSITIVA = CL.COD_CATIMPOSITIVA
+		                        AND I.COD_ZONAIMPOSITIVA = ZIP.COD_ZONAIMPOSITIVA
+		           WHERE                                                    -- ABONADO
+		                     TO_DATE (TO_CHAR (A.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                 AND (   A.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (A.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY'))
+		                 -- CLIENTE
+		                 AND TO_DATE (TO_CHAR (CL.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                 AND (   CL.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (CL.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+                                  'DD/MM/YYYY'))
+		                 -- ABONADO SERVICIO
+		                 AND TO_DATE (TO_CHAR (ASE.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                 AND (   ASE.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (ASE.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY'))
+		                 -- PAQUETE SERVICIO
+		                 AND TO_DATE (TO_CHAR (PS.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                 AND (   PS.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (PS.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY'))
+		                 -- GRPS
+		                 AND TO_DATE (TO_CHAR (GRPS.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                 AND (   GRPS.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (GRPS.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY'))
+		                 -- ZONA IMPOSITIVA
+		                 AND TO_DATE (TO_CHAR (ZIP.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                 AND (   ZIP.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (ZIP.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY'))
+		                 -- IMPUESTO, SE TIENE EN CUENTA QUE EL IMPUESTO NO ES OBLIGATORIO
+		                 AND (   I.COD_IMPUESTO IS NULL
+		                      OR (    TO_DATE (TO_CHAR (I.FEC_DESDE, 'DD/MM/YYYY'),
+		                                       'DD/MM/YYYY') <=
+		                              TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+		                          AND (   I.FEC_HASTA IS NULL
+		                               OR TO_DATE (TO_CHAR (I.FEC_HASTA, 'DD/MM/YYYY'),
+		                                           'DD/MM/YYYY') >
+		                                  TO_DATE (TO_CHAR (SYSDATE, 'DD/MM/YYYY'),
+		                                           'DD/MM/YYYY'))))
+		                 AND S.IND_FACTURACION = 1
+		                 AND ASE.IND_FACTURABLE = 1
+		                 AND A.COD_ABONADO = #{id})
+		GROUP BY DEBE,
+		         COD_SERVICIO,
+		         IVA,
+		         T
+		]]> 
+    </select>
+    
+    <select id="costeTotalPaqueteUltimoCodSec" parameterType="AbonadosCCDTO" resultMap="costetotalAbonPaq">
+		  <![CDATA[
+		  SELECT SUM (IMP_PRECIO * NUM_UNIDADES) AS TOTAL,
+		         IVA,
+		         COD_SERVICIO,
+		         DEBE,
+		         T
+		    FROM (SELECT PS.IMP_PRECIO,
+		                 1                        NUM_UNIDADES,
+		                 NVL (I.NUM_PRCIMPUESTO, 0) IVA,
+		                 PS.COD_SERVICIO,
+		                 C.IND_DEBE               DEBE,
+		                 'OBLIGATORIO'            T
+		            FROM MK_PAQUETE_SERVICIO PS
+		                 INNER JOIN CC_ABONADOS A ON PS.COD_PAQUETE = A.COD_PAQUETE
+		                 INNER JOIN MK_PAQUETES P ON A.COD_PAQUETE = P.COD_PAQUETE
+		                 INNER JOIN MK_SERVICIOS S ON PS.COD_SERVICIO = S.COD_SERVICIO
+		                 INNER JOIN BI_CONCEPTOS C
+		                     ON S.COD_CONCEPTO_CARGO = C.COD_CONCEPTO
+		                 INNER JOIN BI_GRPSERVICIO_CONCEPTO GRPS
+		                     ON GRPS.COD_CONCEPTO = C.COD_CONCEPTO
+		                 INNER JOIN CC_CLIENTES CL ON A.COD_CLIENTE = CL.COD_CLIENTE
+		                 INNER JOIN CC_DIRECCION_CLIENTE DC
+		                     ON DC.COD_CLIENTE = CL.COD_CLIENTE
+		                 INNER JOIN CC_DIRECCION D
+		                     ON     DC.COD_DIRECCION = D.COD_DIRECCION
+		                        AND D.COD_TIPO_DIRECCION = 2
+		                 INNER JOIN BI_ZONAIMPOSITIVA_PROVINCIA ZIP
+		                     ON ZIP.COD_PROVINCIA = D.COD_PROVINCIA
+		                 LEFT JOIN BI_IMPUESTO I
+		                     ON     I.COD_GRPSERVICIO = GRPS.COD_GRPSERVICIO
+		                        AND I.COD_CATIMPOSITIVA = CL.COD_CATIMPOSITIVA
+		                        AND I.COD_ZONAIMPOSITIVA = ZIP.COD_ZONAIMPOSITIVA
+		           WHERE                                                    -- ABONADO
+		                     A.COD_SEC = (SELECT MAX (A_.COD_SEC)
+		                                    FROM CC_ABONADOS A_
+		                                   WHERE A_.COD_ABONADO = A.COD_ABONADO)
+		                 -- CLIENTE
+		                 AND CL.COD_SEC = (SELECT MAX (CL_.COD_SEC)
+		                                     FROM CC_CLIENTES CL_
+		                                    WHERE CL_.COD_CLIENTE = CL.COD_CLIENTE)
+		                 -- PAQUETE SERVICIO
+		                 AND PS.COD_SEC =
+		                     (SELECT MAX (PS_.COD_SEC)
+		                        FROM MK_PAQUETE_SERVICIO PS_
+		                       WHERE     PS_.COD_PAQUETE = PS.COD_PAQUETE
+		                             AND PS_.COD_SERVICIO = PS.COD_SERVICIO)
+		                 AND (PS.FEC_HASTA IS NULL OR SYSDATE < PS.FEC_HASTA)
+		                 -- GRPS
+		                 AND TO_DATE (TO_CHAR (GRPS.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (
+		                         TO_CHAR (
+		                             CASE
+		                                 WHEN A.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                 ELSE A.FEC_DESDE
+		                             END,
+		                             'DD/MM/YYYY'),
+		                         'DD/MM/YYYY')
+		                 AND (   GRPS.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (GRPS.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (
+		                             TO_CHAR (
+		                                 CASE
+		                                     WHEN A.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                     ELSE A.FEC_DESDE
+		                                 END,
+		                                 'DD/MM/YYYY'),
+		                             'DD/MM/YYYY'))
+		                 -- ZONA IMPOSITIVA
+		                 AND TO_DATE (TO_CHAR (ZIP.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (
+		                         TO_CHAR (
+		                             CASE
+		                                 WHEN A.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                 ELSE A.FEC_DESDE
+		                             END,
+		                             'DD/MM/YYYY'),
+		                         'DD/MM/YYYY')
+		                 AND (   ZIP.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (ZIP.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (
+		                             TO_CHAR (
+		                                 CASE
+		                                     WHEN A.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                     ELSE A.FEC_DESDE
+		                                 END,
+		                                 'DD/MM/YYYY'),
+		                             'DD/MM/YYYY'))
+		                 -- IMPUESTO, SE TIENE EN CUENTA QUE EL IMPUESTO NO ES OBLIGATORIO
+		                 AND (   I.COD_IMPUESTO IS NULL
+		                      OR (    TO_DATE (TO_CHAR (I.FEC_DESDE, 'DD/MM/YYYY'),
+		                                       'DD/MM/YYYY') <=
+		                              TO_DATE (
+		                                  TO_CHAR (
+		                                      CASE
+		                                          WHEN A.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                          ELSE A.FEC_DESDE
+		                                      END,
+		                                      'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY')
+		                          AND (   I.FEC_HASTA IS NULL
+		                               OR TO_DATE (TO_CHAR (I.FEC_HASTA, 'DD/MM/YYYY'),
+		                                           'DD/MM/YYYY') >
+		                                  TO_DATE (
+		                                      TO_CHAR (
+		                                          CASE
+		                                              WHEN A.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                              ELSE A.FEC_DESDE
+		                                          END,
+		                                          'DD/MM/YYYY'),
+		                                      'DD/MM/YYYY'))))
+		                 AND S.IND_FACTURACION = 1
+		                 AND PS.IND_FACTURABLE = 1
+		                 AND PS.IND_OPCIONAL = 0
+		                 AND A.COD_ABONADO = #{id}
+		          UNION ALL
+		          SELECT ASE.IMP_PRECIO,
+		                 NVL (ASE.NUM_UNIDADES, 1) NUM_UNIDADES,
+		                 NVL (I.NUM_PRCIMPUESTO, 0) IVA,
+		                 ASE.COD_SERVICIO,
+		                 C.IND_DEBE               DEBE,
+		                 'OPCIONAL'               T
+		            FROM CC_ABONADO_SERVICIO ASE
+		                 INNER JOIN CC_ABONADOS A ON ASE.COD_ABONADO = A.COD_ABONADO
+		                 INNER JOIN MK_SERVICIOS S ON ASE.COD_SERVICIO = S.COD_SERVICIO
+		                 INNER JOIN MK_PAQUETE_SERVICIO PS
+		                     ON     PS.COD_SERVICIO = ASE.COD_SERVICIO
+		                        AND PS.COD_PAQUETE = A.COD_PAQUETE
+		                 INNER JOIN BI_CONCEPTOS C
+		                     ON S.COD_CONCEPTO_CARGO = C.COD_CONCEPTO
+		                 INNER JOIN BI_GRPSERVICIO_CONCEPTO GRPS
+		                     ON GRPS.COD_CONCEPTO = C.COD_CONCEPTO
+		                 INNER JOIN CC_CLIENTES CL ON A.COD_CLIENTE = CL.COD_CLIENTE
+		                 INNER JOIN CC_DIRECCION_CLIENTE DC
+		                     ON DC.COD_CLIENTE = CL.COD_CLIENTE
+		                 INNER JOIN CC_DIRECCION D
+		                     ON     DC.COD_DIRECCION = D.COD_DIRECCION
+		                        AND D.COD_TIPO_DIRECCION = 2
+		                 INNER JOIN BI_ZONAIMPOSITIVA_PROVINCIA ZIP
+		                     ON ZIP.COD_PROVINCIA = D.COD_PROVINCIA
+		                 LEFT JOIN BI_IMPUESTO I
+		                     ON     I.COD_GRPSERVICIO = GRPS.COD_GRPSERVICIO
+		                        AND I.COD_CATIMPOSITIVA = CL.COD_CATIMPOSITIVA
+		                        AND I.COD_ZONAIMPOSITIVA = ZIP.COD_ZONAIMPOSITIVA
+		           WHERE                                                    -- ABONADO
+		                     A.COD_SEC = (SELECT MAX (A_.COD_SEC)
+		                                    FROM CC_ABONADOS A_
+		                                   WHERE A_.COD_ABONADO = A.COD_ABONADO)
+		                 -- CLIENTE
+		                 AND CL.COD_SEC = (SELECT MAX (CL_.COD_SEC)
+		                                     FROM CC_CLIENTES CL_
+		                                    WHERE CL_.COD_CLIENTE = CL.COD_CLIENTE)
+		                 -- ABONADO SERVICIO
+		                 AND ASE.COD_SEC =
+		                     (SELECT MAX (ASE_.COD_SEC)
+		                        FROM CC_ABONADO_SERVICIO ASE_
+		                       WHERE     ASE_.COD_ABONADO = ASE.COD_ABONADO
+		                             AND ASE_.COD_SERVICIO = ASE.COD_SERVICIO)
+		                 AND (ASE.FEC_HASTA IS NULL OR SYSDATE < ASE.FEC_HASTA)
+		                 -- PAQUETE SERVICIO
+		                 AND PS.COD_SEC =
+		                     (SELECT MAX (PS_.COD_SEC)
+		                        FROM MK_PAQUETE_SERVICIO PS_
+		                       WHERE     PS_.COD_PAQUETE = PS.COD_PAQUETE
+		                             AND PS_.COD_SERVICIO = PS.COD_SERVICIO)
+		                 AND (PS.FEC_HASTA IS NULL OR SYSDATE < PS.FEC_HASTA)
+		                 -- GRPS
+		                 AND TO_DATE (TO_CHAR (GRPS.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (
+		                         TO_CHAR (
+		                             CASE
+		                                 WHEN ASE.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                 ELSE ASE.FEC_DESDE
+		                             END,
+		                             'DD/MM/YYYY'),
+		                         'DD/MM/YYYY')
+		                 AND (   GRPS.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (GRPS.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (
+		                             TO_CHAR (
+		                                 CASE
+		                                     WHEN ASE.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                     ELSE ASE.FEC_DESDE
+		                                 END,
+		                                 'DD/MM/YYYY'),
+		                             'DD/MM/YYYY'))
+		                 -- ZONA IMPOSITIVA
+		                 AND TO_DATE (TO_CHAR (ZIP.FEC_DESDE, 'DD/MM/YYYY'),
+		                              'DD/MM/YYYY') <=
+		                     TO_DATE (
+		                         TO_CHAR (
+		                             CASE
+		                                 WHEN ASE.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                 ELSE ASE.FEC_DESDE
+		                             END,
+		                             'DD/MM/YYYY'),
+		                         'DD/MM/YYYY')
+		                 AND (   ZIP.FEC_HASTA IS NULL
+		                      OR TO_DATE (TO_CHAR (ZIP.FEC_HASTA, 'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY') >
+		                         TO_DATE (
+		                             TO_CHAR (
+		                                 CASE
+		                                     WHEN ASE.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                     ELSE ASE.FEC_DESDE
+		                                 END,
+		                                 'DD/MM/YYYY'),
+		                             'DD/MM/YYYY'))
+		                 -- IMPUESTO, SE TIENE EN CUENTA QUE EL IMPUESTO NO ES OBLIGATORIO
+		                 AND (   I.COD_IMPUESTO IS NULL
+		                      OR (    TO_DATE (TO_CHAR (I.FEC_DESDE, 'DD/MM/YYYY'),
+		                                       'DD/MM/YYYY') <=
+		                              TO_DATE (
+		                                  TO_CHAR (
+		                                      CASE
+		                                          WHEN ASE.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                          ELSE ASE.FEC_DESDE
+		                                      END,
+		                                      'DD/MM/YYYY'),
+		                                  'DD/MM/YYYY')
+		                          AND (   I.FEC_HASTA IS NULL
+		                               OR TO_DATE (TO_CHAR (I.FEC_HASTA, 'DD/MM/YYYY'),
+		                                           'DD/MM/YYYY') >
+		                                  TO_DATE (
+		                                      TO_CHAR (
+		                                          CASE
+		                                              WHEN ASE.FEC_DESDE < SYSDATE THEN SYSDATE
+		                                              ELSE ASE.FEC_DESDE
+		                                          END,
+		                                          'DD/MM/YYYY'),
+		                                      'DD/MM/YYYY'))))
+		                 AND S.IND_FACTURACION = 1
+		                 AND ASE.IND_FACTURABLE = 1
+		                 AND A.COD_ABONADO = #{id})
+		GROUP BY DEBE,
+		         COD_SERVICIO,
+		         IVA,
+		         T
+		]]> 
+    </select>
+        
+    <select id="obtenerAbonadosPlantarifario" parameterType="AbonadosCCDTO" resultMap="basicAbonado">
+        SELECT 
+            ab.COD_ABONADO,
+            ab.COD_SEC,
+            ab.COD_CLIENTE,
+            ab.TXT_TERMINAL
+        FROM CC_ABONADOS ab
+        WHERE  ab.cod_cliente = #{cliente.id}
+            AND ab.COD_SEC=(
+                        SELECT MAX(sub.COD_SEC)
+                        FROM CC_ABONADOS sub
+                        WHERE sub.COD_ABONADO=ab.cod_abonado
+                )
+            AND COD_PLANTARIFARIO is not null
+            AND FEC_BAJA is null
+    </select>
+        
+    <select id="obtenerTodoServiciosOpcionales" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT distinct (s.cod_servicio)
+        FROM CC_ABONADO_SERVICIO S
+        WHERE COD_ABONADO = #{id}
+              AND (FEC_HASTA IS NULL OR FEC_HASTA >= TO_DATE(TO_CHAR(SYSDATE,'DD/MM/YYYY'),'DD/MM/YYYY'))
+              <![CDATA[
+              AND cod_servicio <>-999
+              ]]>
+    </select>
+    
+    <select id="comprobarLlamadasAntesDeBorrar" parameterType="AbonadosCCDTO" resultType="Long">
+        select sum (total)
+        from (
+            select count(1) total
+            from ra_acumulado
+            where COD_ABONADO = #{id}
+          Union
+            select count(1) total
+            from ra_llamada
+            where COD_ABONADO = #{id}
+        )
+    </select>
+    
+    <select id="descuentosAbonado" parameterType="AbonadosCCDTO" resultType="String">
+        select d.TXT_PATRON_DESCUENTO
+        from CC_ABONADOS_DESC_TARIF ad inner join RA_MK_PATDESCULLAM d on (ad.COD_DESCULLAM =  d.COD_PATRON_DESCUENTO)
+        where ad.COD_ABONADO = #{id} and d.COD_PLANTARIF=#{planTarifario.codPlantarif}
+            and ad.cod_sec  = (select MAX (s.cod_sec) from CC_ABONADOS_DESC_TARIF s where s.cod_abonado = ad.cod_abonado)
+    </select>
+    
+    <select id="descuentosAbonadoCompatible" parameterType="AbonadosCCDTO" resultType="String">
+        select d.TXT_PATRON_DESCUENTO
+        from CC_ABONADOS ad inner join RA_MK_PATDESCULLAM d on (ad.COD_DESCUENTOTARIFARIO =  d.COD_PATRON_DESCUENTO)
+        where ad.COD_ABONADO = #{id} and d.COD_PLANTARIF=ad.COD_PLANTARIFARIO
+        and ad.cod_sec = (select MAX (s.cod_sec) from cc_abonados s where s.cod_abonado = ad.cod_abonado)
+    </select>
+    
+    <select id="obtenerAbonadosTelefonos" parameterType="AbonadosCCDTO" resultType="String">
+        select b.TXT_TERMINAL
+        from cc_abonados b 
+        where b.cod_cliente = #{cliente.id}
+          and b.cod_sec = ( select max (sb.cod_sec) from cc_abonados sb where sb.cod_abonado = b.cod_abonado )
+          and b.fec_baja is null 
+          and ( b.TXT_TERMINAL like '6%' or  b.TXT_TERMINAL like '7%' or  b.TXT_TERMINAL like '8%')
+    </select>
+    
+    <select id="getMinimalById" parameterType="AbonadosCCDTO" resultMap="basicAbonadoDesc">
+        
+        SELECT
+            ab.COD_ABONADO,
+            ab.COD_SEC,
+            ab.COD_CLIENTE as "codCliente",
+            ab.TXT_TERMINAL,
+            ab.COD_DIRECCION,
+            ab.FEC_ALTA,
+            ab.FEC_BAJA,
+            ab.FEC_INSTALACION,
+            ab.FEC_DESDE,
+            ab.FEC_HASTA,
+            ab.COD_PAQUETE PA_COD_PAQUETE,
+            ab.COD_AGRUPACIONDESCUENTO,
+            ab.COD_PLANTARIFARIO,
+            ab.TXT_OBSERVACIONES,
+            ab.IND_SNMP,
+            ab.TXT_ALIAS,
+            ab.COD_CICLO,
+            ab.COD_CTAFACTURABLE,
+            ab.NUM_MINUTOSLIBRES,
+            ab.COD_TECNOLOGIA,
+            ab.COD_PREPAGO,
+            ab.COD_DESCUENTOTARIFARIO,
+            ab.COD_ABONADO_PADRE,
+            ab.PR_STATUS,
+            ab.LOCK_STATUS,
+            ab.COD_PROVISION
+        FROM CC_ABONADOS ab
+        WHERE ab.COD_ABONADO = #{id}
+        <choose>
+            <when test="codSec != null">
+                AND ab.COD_SEC = #{codSec}
+            </when>
+            <otherwise>
+                AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                FROM CC_ABONADOS subAB
+                WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                )
+            </otherwise>
+        </choose>
+        <if test="cliente != null and cliente.listadoDominio != null and cliente.listadoDominio.size()>0">
+                AND ab.cod_cliente in (
+                                    select cli.cod_cliente
+                                    from cc_clientes cli
+                                    where cli.cod_cliente = ab.cod_cliente
+                                        and cli.cod_empresa in 
+                                        <foreach item="item" collection="cliente.listadoDominio" open="(" separator="," close=")">
+                                                 #{item.id}
+                                        </foreach>
+                                        and cli.cod_sec = ( select max (scli.cod_sec)
+                                                            from cc_clientes scli
+                                                            where scli.cod_cliente = cli.cod_cliente)
+                                    )
+        </if>
+    </select>
+    
+    <select id="getChilds" parameterType="AbonadosCCDTO" resultMap="basicAbonadoDesc">
+        
+        SELECT
+            ab.COD_ABONADO,
+            ab.COD_SEC,
+            ab.COD_CLIENTE as "codCliente",
+            ab.TXT_TERMINAL,
+            ab.COD_DIRECCION,
+            ab.FEC_ALTA,
+            ab.FEC_BAJA,
+            ab.FEC_INSTALACION,
+            ab.FEC_DESDE,
+            ab.FEC_HASTA,
+            ab.COD_PAQUETE PA_COD_PAQUETE,
+            ab.COD_AGRUPACIONDESCUENTO,
+            ab.COD_PLANTARIFARIO,
+            ab.TXT_OBSERVACIONES,
+            ab.IND_SNMP,
+            ab.TXT_ALIAS,
+            ab.COD_CICLO,
+            ab.COD_CTAFACTURABLE,
+            ab.NUM_MINUTOSLIBRES,
+            ab.COD_TECNOLOGIA,
+            ab.COD_PREPAGO,
+            ab.COD_DESCUENTOTARIFARIO,
+            ab.COD_PROVISION,
+            ab.COD_ABONADO_PADRE,
+            ab.PR_STATUS,
+            ab.LOCK_STATUS
+        FROM CC_ABONADOS ab
+        <where>
+                ab.COD_ABONADO_PADRE = #{id}
+                AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                    FROM CC_ABONADOS subAB
+                    WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                )
+            <if test="cliente != null and cliente.listadoDominio != null and cliente.listadoDominio.size()>0">
+                    AND ab.cod_cliente in (
+                                        select cli.cod_cliente
+                                        from cc_clientes cli
+                                        where cli.cod_cliente = ab.cod_cliente
+                                            and cli.cod_empresa in 
+                                            <foreach item="item" collection="cliente.listadoDominio" open="(" separator="," close=")">
+                                                     #{item.id}
+                                            </foreach>
+                                            and cli.cod_sec = ( select max (scli.cod_sec)
+                                                                from cc_clientes scli
+                                                                where scli.cod_cliente = cli.cod_cliente)
+                                        )
+            </if>
+        </where> 
+    </select>
+    
+    <select id="obtenerCodSec" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT ab.COD_SEC
+        FROM CC_ABONADOS ab
+        WHERE ab.COD_ABONADO = #{id}
+                AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                FROM CC_ABONADOS subAB
+                WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                )
+    </select>
+    
+    <select id="obtenerCodCliente" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT ab.COD_CLIENTE
+        FROM CC_ABONADOS ab
+        WHERE ab.COD_ABONADO = #{id}
+                AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                FROM CC_ABONADOS subAB
+                WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                )
+    </select>
+    
+    <select id="abonadosConPaquetesRelacinados" parameterType="AbonadosCCDTO" resultMap="abonadosPaqueteRelMap">
+     select cod_abonado, txt_terminal, a.cod_paquete, mkr.cod_paquete_relacionado, mk.cod_producto
+        from cc_abonados a inner join MK_PAQUETE_RELACION mkr on (a.cod_paquete = mkr.cod_paquete)
+                inner join MK_PAQUETES mk on (mk.cod_paquete = a.cod_paquete)
+        where 
+            a.cod_cliente = #{cliente.id}
+            and a.cod_sec = (select max(b.cod_sec) from cc_abonados b where a.cod_abonado = b.cod_abonado)
+            and a.fec_baja is null
+            -- and a.FEC_INSTALACION is not null
+            <if test="id != null" >
+                 <![CDATA[
+                 and a.cod_abonado <> #{id}
+                 ]]>
+             </if>
+            and mkr.NUM_MAX_REL>
+                (select count(1) from cc_abonados chab 
+                        where chab.cod_cliente = a.cod_cliente 
+                        and chab.cod_sec = (select max (s.cod_sec) from cc_abonados s where s.cod_abonado = chab.cod_abonado)
+                        and chab.cod_abonado_padre = a.cod_abonado
+                        and chab.cod_paquete = mkr.cod_paquete_relacionado
+                        and chab.fec_baja is null)
+    </select>
+    
+    <select id="obtenerDominio" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT c.cod_empresa
+        FROM CC_CLIENTES c inner join CC_ABONADOS ab on c.cod_cliente = ab.cod_cliente
+        WHERE ab.COD_ABONADO = #{id}
+                AND c.cod_sec = (SELECT MAX (subC.COD_SEC) from CC_CLIENTES subC WHERE subC.cod_cliente = c.cod_cliente)
+                AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC) FROM CC_ABONADOS subAB WHERE subAB.COD_ABONADO = ab.COD_ABONADO )
+    </select>
+
+    <select id="countSubscriberByCustomer" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT count(1)
+        FROM CC_ABONADOS ab
+        WHERE ab.COD_CLIENTE = #{cliente.id}
+                AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                FROM CC_ABONADOS subAB
+                WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                )
+    </select>
+    
+    <select id="countSearchByCustomerAndTxtTerminal" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT count(1)
+        FROM CC_ABONADOS ab
+        <where>
+            ab.COD_CLIENTE = #{cliente.id}
+            
+            AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                    FROM CC_ABONADOS subAB
+                    WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                    )
+            AND (
+                ab.TXT_TERMINAL like #{txtTerminal}
+                OR ab.TXT_ALIAS like #{txtAlias}
+                OR ab.TXT_OBSERVACIONES like #{txtObservaciones}
+            ) 
+            
+        </where>
+        ORDER BY ab.TXT_TERMINAL 
+    </select>
+
+    <select id="searchByCustomerAndTxtTerminal" parameterType="AbonadosCCDTO" resultMap="basicAbonado">
+        SELECT
+        ab.COD_ABONADO,
+        ab.COD_SEC,
+        ab.COD_CLIENTE as "codCliente",
+        ab.TXT_TERMINAL,
+        ab.COD_DIRECCION,
+        ab.FEC_ALTA,
+        ab.FEC_BAJA,
+        ab.FEC_INSTALACION,
+        ab.FEC_DESDE,
+        ab.FEC_HASTA,
+        ab.COD_PAQUETE PA_COD_PAQUETE,
+        ab.COD_AGRUPACIONDESCUENTO,
+        ab.COD_PLANTARIFARIO,
+        ab.TXT_OBSERVACIONES,
+        ab.IND_SNMP,
+        ab.TXT_ALIAS,
+        ab.COD_CICLO,
+        ab.COD_CTAFACTURABLE,
+        ab.NUM_MINUTOSLIBRES,
+        ab.COD_TECNOLOGIA,
+        ab.COD_PREPAGO,
+        ab.COD_PROVISION,
+        ab.COD_COMERCIAL,
+        ab.COD_ABONADO_PADRE,
+        ab.PR_STATUS,
+        ab.LOCK_STATUS,
+        pt.des_plantarif,
+        ciclo.DES_CICLO,
+        tec.DES_TECNOLOGIA,
+        paq.TXT_PAQUETE PA_TXT_PAQUETE,
+        paq.IND_TELEFONIA PA_IND_TELEFONIA,
+        dir.COD_TIPO_DIRECCION,
+        dir.COD_TIPO_CALLE,
+        dir.TXT_SOLO_CALLE,
+        dir.COD_LOCALIDAD,
+        dir.COD_PROVINCIA,
+        dir.COD_PAIS,
+        dir.COD_POSTAL,
+        dir.TXT_OBSERVACIONES as "TXT_OBSERVACIONES_DIR",
+        dir.COD_EMPRESA,
+        dir.COD_UNIDAD,
+        dir.COD_NODO,
+        dir.TXT_ESCALERA,
+        dir.TXT_PLANTA,
+        dir.TXT_PUERTA,
+        dir.TXT_NUMERO,
+        dir.TXT_BLOQUE,
+        dir.TXT_LETRA,
+        dir.COD_CALLEJERO,
+        dir.TXT_COORDENADAS_X,
+        dir.TXT_COORDENADAS_Y,
+        tdir.TXT_TIPO_DIRECCION,
+        tcall.TXT_TIPO_CALLE,
+        pais.TXT_PAIS,
+        prov.TXT_PROVINCIA,
+        loc.TXT_LOCALIDAD
+        FROM CC_ABONADOS ab
+        LEFT JOIN RA_PLANTARIF pt ON (ab.COD_PLANTARIFARIO = pt.COD_PLANTARIF)
+        LEFT JOIN BI_CICLOS ciclo ON (ab.COD_CICLO = ciclo.COD_CICLO)
+        LEFT JOIN GE_TECNOLOGIA tec ON (ab.COD_TECNOLOGIA = tec.COD_TECNOLOGIA)
+        LEFT JOIN MK_PAQUETES paq ON (ab.COD_PAQUETE = paq.COD_PAQUETE)
+        INNER JOIN CC_DIRECCION dir ON (ab.COD_DIRECCION = dir.COD_DIRECCION)
+        INNER JOIN CC_TIPO_DIRECCION tdir ON (dir.cod_tipo_direccion = tdir.cod_tipo_direccion)
+        INNER JOIN CC_TIPO_CALLE tcall ON (dir.cod_tipo_calle = tcall.cod_tipo_calle)
+        INNER JOIN GE_PAIS pais ON (dir.cod_pais = pais.cod_pais)
+        INNER JOIN GE_PROVINCIA prov ON (dir.cod_provincia = prov.cod_provincia)
+        INNER JOIN GE_LOCALIDAD loc ON (dir.cod_localidad = loc.cod_localidad)
+        <where>
+            ab.COD_CLIENTE = #{cliente.id}
+            
+            AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                    FROM CC_ABONADOS subAB
+                    WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                    )
+            AND (
+                ab.TXT_TERMINAL like #{txtTerminal}
+                OR ab.TXT_ALIAS like #{txtAlias}
+                OR ab.TXT_OBSERVACIONES like #{txtObservaciones}
+            ) 
+            <![CDATA[
+                AND rownum < #{limiteQuery}
+            ]]>
+        </where>
+        ORDER BY ab.TXT_TERMINAL 
+    </select>
+    
+    <select id="findBasic" parameterType="AbonadosCCDTO" resultMap="basicAbonado">
+        SELECT
+        ab.COD_ABONADO,
+        ab.COD_SEC,
+        ab.COD_CLIENTE as "codCliente",
+        ab.TXT_TERMINAL,
+        ab.COD_DIRECCION,
+        ab.FEC_ALTA,
+        ab.FEC_BAJA,
+        ab.FEC_INSTALACION,
+        ab.FEC_DESDE,
+        ab.FEC_HASTA,
+        ab.COD_PAQUETE PA_COD_PAQUETE,
+        ab.COD_AGRUPACIONDESCUENTO,
+        ab.COD_PLANTARIFARIO,
+        ab.TXT_OBSERVACIONES,
+        ab.IND_SNMP,
+        ab.TXT_ALIAS,
+        ab.COD_CICLO,
+        ab.COD_CTAFACTURABLE,
+        ab.NUM_MINUTOSLIBRES,
+        ab.COD_TECNOLOGIA,
+        ab.COD_PREPAGO,
+        ab.COD_PROVISION,
+        ab.COD_COMERCIAL,
+            ab.COD_ABONADO_PADRE,
+            ab.PR_STATUS,
+            ab.LOCK_STATUS,
+        pt.des_plantarif,
+        ciclo.DES_CICLO,
+        tec.DES_TECNOLOGIA,
+        paq.TXT_PAQUETE PA_TXT_PAQUETE,
+        paq.IND_TELEFONIA PA_IND_TELEFONIA
+        FROM CC_ABONADOS ab
+        LEFT JOIN RA_PLANTARIF pt ON (ab.COD_PLANTARIFARIO = pt.COD_PLANTARIF)
+        LEFT JOIN BI_CICLOS ciclo ON (ab.COD_CICLO = ciclo.COD_CICLO)
+        LEFT JOIN GE_TECNOLOGIA tec ON (ab.COD_TECNOLOGIA = tec.COD_TECNOLOGIA)
+        LEFT JOIN MK_PAQUETES paq ON (ab.COD_PAQUETE = paq.COD_PAQUETE)
+        <where>
+            <if test="limiteQuery != null">
+                <![CDATA[
+                   rownum < #{limiteQuery}
+                ]]>
+            </if>
+            <if test="cliente != null and  cliente.id != null">
+                AND ab.COD_CLIENTE = #{cliente.id}
+            </if>
+            <if test="id != null">
+                and ab.cod_abonado =  #{id}
+            </if>
+            <if test="fecBaja != null">
+                AND ab.FEC_BAJA = #{fecBaja}
+            </if>
+            <choose>
+                <when test="codSec != null">
+                    AND ab.COD_SEC = #{codSec}
+                </when>
+                <otherwise>
+                    AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                    FROM CC_ABONADOS subAB
+                    WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                    )
+                </otherwise>
+            </choose>
+            
+            <if test="txtTerminal != null">
+                AND ab.TXT_TERMINAL like #{txtTerminal}
+            </if>
+
+            <if test="txtAlias != null">
+                AND ab.TXT_ALIAS like #{txtAlias}
+            </if>
+
+            <if test="codProvision != null">
+                AND ab.COD_PROVISION = #{codProvision}
+            </if>
+
+            <if test="ciclo != null and ciclo.id != null">
+                AND ab.COD_CICLO = #{ciclo.id}
+            </if>
+            
+            <if test="paquete != null and paquete.id != null">
+                AND ab.COD_PAQUETE = #{paquete.id}
+            </if>
+            
+            <if test="fpaquetes != null">
+                AND ab.COD_PAQUETE IN 
+                <foreach item="item" index="index" collection="fpaquetes" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            
+            <if test="planTarifario != null and planTarifario.codPlantarif != null">
+                AND ab.COD_PLANTARIFARIO = #{planTarifario.codPlantarif}
+            </if>
+            
+            <if test="vigente != null and vigente">
+                <![CDATA[
+                    AND ( (ab.fec_desde>=ab.FEC_INSTALACION AND ab.fec_desde <= TRUNC(SYSDATE))
+                                 or (ab.fec_desde<ab.FEC_INSTALACION AND ab.FEC_INSTALACION <= TRUNC(SYSDATE))
+                                 )
+                    AND ( ab.fec_hasta is null  or ab.fec_hasta > TRUNC(SYSDATE) )
+                ]]>
+            </if>
+        </where>
+        ORDER BY COD_CLIENTE, ab.FEC_BAJA DESC, COD_ABONADO
+    </select>
+  
+    <select id="findByListId4OMV" parameterType="List" resultMap="basicAbonadoDesc">
+        SELECT
+            ab.COD_ABONADO,
+            ab.COD_SEC,
+            ab.COD_CLIENTE as "codCliente",
+            ab.TXT_TERMINAL,
+            ab.COD_DIRECCION,
+            ab.FEC_ALTA,
+            ab.FEC_BAJA,
+            ab.FEC_INSTALACION,
+            ab.FEC_DESDE,
+            ab.FEC_HASTA,
+            ab.COD_PAQUETE PA_COD_PAQUETE,
+            ab.COD_AGRUPACIONDESCUENTO,
+            ab.COD_PLANTARIFARIO,
+            ab.TXT_OBSERVACIONES,
+            ab.IND_SNMP,
+            ab.TXT_ALIAS,
+            ab.COD_CICLO,
+            ab.COD_CTAFACTURABLE,
+            ab.NUM_MINUTOSLIBRES,
+            ab.COD_TECNOLOGIA,
+            ab.COD_PREPAGO,
+            ab.COD_DESCUENTOTARIFARIO,
+            ab.COD_ABONADO_PADRE,
+            ab.PR_STATUS,
+            ab.LOCK_STATUS,
+            ab.COD_PROVISION
+        FROM CC_ABONADOS ab
+        <where>
+             ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
+                FROM CC_ABONADOS subAB
+                WHERE subAB.COD_ABONADO = ab.COD_ABONADO
+                )
+            and ab.cod_abonado in 
+                    <foreach item="item" collection="list" open="(" separator="," close=")">
+                            #{item}
+                    </foreach> 
+        </where> 
+    </select>
+    
+    <select id="existe" parameterType="AbonadosCCDTO" resultType="Long">
+        SELECT COUNT (*)
+          FROM CC_ABONADOS
+         WHERE COD_ABONADO = #{id}
+    </select>
+    
+     <resultMap type="AbonadosCCDTO" id="costetotalAbonPaq">
+        <id column="TOTAL" />
+        <id column="IVA" />
+        <id column="DEBE" />
+        <id column="COD_SERVICIO" />
+        
+        <result column="TOTAL" property="impPrecio" javaType="Double" />
+        <result column="IVA" property="impIVA" javaType="Double" />
+        <result column="DEBE" property="indFacturacion" javaType="int" />
+        <result column="COD_SERVICIO" property="codServicio" javaType="long" />
+     </resultMap>
+
+    <resultMap type="AbonadosCCDTO" id="historicoAbonadoMap">
+        <id column="COD_ABONADO" />
+        <id column="COD_SEC" />
+
+        <result column="COD_ABONADO" property="id" javaType="long" />
+        <result column="COD_ABONADO_PADRE" property="codAbonadoPadre" javaType="long" />
+        <result column="PR_STATUS" property="prStatus" javaType="int" />
+        <result column="LOCK_STATUS" property="lockStatus" javaType="int" />
+        
+        <result column="TXT_TERMINAL" property="txtTerminal" javaType="String" />
+        <result column="COD_SEC" property="codSec" javaType="long" />
+        <result column="FEC_DESDE" property="fecDesde" javaType="Date" />
+        <result column="FEC_HASTA" property="fecHasta" javaType="Date" />
+        <result column="FEC_BAJA" property="fecBaja" javaType="Date" />
+        
+        <association property="cliente" javaType="ClienteCCDTO">
+            <result column="COD_CLIENTE" property="id" javaType="long" />
+        </association>
+        
+        <association property="paquete" columnPrefix="PA_" resultMap="es.gossan.kernel.app.mk.mapper.PaquetesMKMapper.mapPaqueteMK" />
+    </resultMap>
+
+    <resultMap type="AbonadosCCDTO" id="basicAbonado">
+        <id column="COD_ABONADO" property="id" javaType="long" />
+
+        <result column="COD_SEC" property="codSec" javaType="long" />
+        <result column="COD_ABONADO_PADRE" property="codAbonadoPadre" javaType="long" />
+        <result column="PR_STATUS" property="prStatus" javaType="int" />
+        <result column="LOCK_STATUS" property="lockStatus" javaType="int" />
+        
+        <result column="TXT_TERMINAL" property="txtTerminal" javaType="String" />
+        <result column="FEC_ALTA" property="fecAlta" javaType="Date" />
+        <result column="FEC_BAJA" property="fecBaja" javaType="Date" />
+        <result column="FEC_INSTALACION" property="fecInstalacion" javaType="Date" />
+        <result column="FEC_DESDE" property="fecDesde" javaType="Date" />
+        <result column="FEC_HASTA" property="fecHasta" javaType="Date" />
+        <result column="TXT_OBSERVACIONES" property="txtObservaciones" javaType="String" />
+        <result column="IND_SNMP" property="indSnmp" javaType="int" />
+        <result column="TXT_ALIAS" property="txtAlias" javaType="String" />
+        <result column="COD_CTAFACTURABLE" property="indCtafacturable" javaType="int" />
+        <result column="NUM_MINUTOSLIBRES" property="numMinutoslibres" javaType="long" />
+        <result column="COD_PREPAGO" property="codPrepago" javaType="int" />
+        
+        <result column="COD_PROVISION" property="codProvision" javaType="int" />
+        
+        <result column="COD_COMERCIAL" property="codComercial" javaType="long" />
+        
+        <result column="COD_PASS_TOKEN" property="codPassToken" javaType="long" />
+        
+
+        <association property="cliente" resultMap="basicCliente">
+        </association>
+
+        <association property="direccion" javaType="DireccionCCDTO" resultMap="direccionMap" />
+
+        <association property="paquete" columnPrefix="PA_" resultMap="es.gossan.kernel.app.mk.mapper.PaquetesMKMapper.mapPaqueteMK" />
+
+        <association property="agrupaciones" javaType="AgrupacionesMKDTO">
+            <result column="COD_AGRUPACIONDESCUENTO" property="id" javaType="long" />
+            <result column="txt_agrupacion" property="name" javaType="String" />
+        </association>
+
+        <association property="planTarifario" javaType="PlanTarifRADTO">
+            <result column="COD_PLANTARIFARIO" property="codPlantarif" javaType="String" />
+            <result column="des_plantarif" property="name" javaType="String" />
+        </association>
+
+        <association property="ciclo" javaType="CiclosBIDTO">
+            <result column="COD_CICLO" property="id" javaType="long" />
+            <result column="DES_CICLO" property="name" javaType="String" />
+        </association>
+
+        <association property="tecnologia" javaType="TecnologiaGEDTO">
+            <result column="COD_TECNOLOGIA" property="id" javaType="long" />
+            <result column="DES_TECNOLOGIA" property="name" javaType="String" />
+        </association>
+    </resultMap>
+
+    <resultMap type="AbonadoPaqueteRelacionados" id="abonadosPaqueteRelMap">
+         <id column="COD_ABONADO"   property="codAbonado"       javaType="long" />
+         <id column="TXT_TERMINAL"  property="txtTerminal"      javaType="String" />
+         <id column="COD_PAQUETE"   property="packageId"        javaType="long" />
+         <result column="cod_producto"  property="productId"        javaType="long" />
+         
+         <collection property="relPackagesId" ofType="Long" javaType="ArrayList">
+            <result column="cod_paquete_relacionado"/>
+         </collection>
+         
+    </resultMap>
+
+    <resultMap type="AbonadosCCDTO" id="basicAbonadoDesc">
+        <id column="COD_ABONADO" property="id" javaType="long" />
+
+        <result column="COD_SEC" property="codSec" javaType="long" />
+        <result column="COD_ABONADO_PADRE" property="codAbonadoPadre" javaType="long" />
+        <result column="PR_STATUS" property="prStatus" javaType="int" />
+        <result column="LOCK_STATUS" property="lockStatus" javaType="int" />
+        
+        <result column="TXT_TERMINAL" property="txtTerminal" javaType="String" />
+        <result column="FEC_ALTA" property="fecAlta" javaType="Date" />
+        <result column="FEC_BAJA" property="fecBaja" javaType="Date" />
+        <result column="FEC_INSTALACION" property="fecInstalacion" javaType="Date" />
+        <result column="FEC_DESDE" property="fecDesde" javaType="Date" />
+        <result column="FEC_HASTA" property="fecHasta" javaType="Date" />
+        <result column="TXT_OBSERVACIONES" property="txtObservaciones" javaType="String" />
+        <result column="IND_SNMP" property="indSnmp" javaType="int" />
+        <result column="TXT_ALIAS" property="txtAlias" javaType="String" />
+        <result column="COD_CTAFACTURABLE" property="indCtafacturable" javaType="int" />
+        <result column="NUM_MINUTOSLIBRES" property="numMinutoslibres" javaType="long" />
+        <result column="COD_PREPAGO" property="codPrepago" javaType="int" />
+        <result column="COD_PROVISION" property="codProvision" javaType="int" />
+        
+        <result column="COD_COMERCIAL" property="codComercial" javaType="long" />
+        
+        <result column="COD_PASS_TOKEN" property="codPassToken" javaType="long" />
+        <result column="TXT_LOCALIDAD" property="localidad" javaType="String" />
+    
+        <association property="cliente" resultMap="basicCliente">
+        </association>
+
+        <association property="direccion" javaType="DireccionCCDTO" resultMap="direccionMap" />
+
+        <association property="paquete" columnPrefix="PA_" resultMap="es.gossan.kernel.app.mk.mapper.PaquetesMKMapper.mapPaqueteMK" />
+
+        <association property="agrupaciones" javaType="AgrupacionesMKDTO">
+            <result column="COD_AGRUPACIONDESCUENTO" property="id" javaType="long" />
+            <result column="txt_agrupacion" property="name" javaType="String" />
+        </association>
+
+        <association property="planTarifario" javaType="PlanTarifRADTO">
+            <result column="COD_PLANTARIFARIO" property="codPlantarif" javaType="String" />
+            <result column="des_plantarif" property="name" javaType="String" />
+        </association>
+
+        <association property="ciclo" javaType="CiclosBIDTO">
+            <result column="COD_CICLO" property="id" javaType="long" />
+            <result column="DES_CICLO" property="name" javaType="String" />
+        </association>
+
+        <association property="tecnologia" javaType="TecnologiaGEDTO">
+            <result column="COD_TECNOLOGIA" property="id" javaType="long" />
+            <result column="DES_TECNOLOGIA" property="name" javaType="String" />
+        </association>
+
+        <association property="descuentoTarifario" javaType="PatDescuLlamMKRADTO">
+                <result column="COD_DESCUENTOTARIFARIO" property="id" javaType="long" />
+        </association>
+        
+        <collection property="descuentosTarif" ofType="AbonadosDescTarifCCDTO" javaType="ArrayList">
+            <association property="descuento" javaType="PatDescuLlamMKRADTO">
+                <result column="COD_DESCULLAM" property="id" javaType="long" />
+                <result column="TXT_PATRON_DESCUENTO" property="name" javaType="String" />
+            </association>
+        </collection>
+    </resultMap>
+
+    <resultMap type="ClienteCCDTO" id="basicCliente">
+        <id column="codCliente" property="id" javaType="long" />
+
+        <result column="codCliente" property="id" javaType="long" />
+        <result column="txtIndfiscal" property="txtIndfiscal" javaType="String" />
+        <result column="txtNombre" property="txtNombre" javaType="String" />
+        <result column="txtApellido" property="txtApellido" javaType="String" />
+        <result column="txtLastApellido" property="txtLastApellido" javaType="String" />
+        <result column="TXT_EMAIL" property="txtEmail" javaType="String" />
+        <result column="TXT_NUMTELF1" property="txtNumtelf1" javaType="String" />
+        <result column="TXT_NUMTELF2" property="txtNumtelf2" javaType="String" />
+        
+        <association property="numSerie" javaType="NumSerieBIDTO">
+            <result column="COD_NUM_SERIE" property="id" javaType="long" />
+        </association>
+    </resultMap>
+
+    <!-- copiado de direcciones mapper -->
+    <resultMap type="DireccionCCDTO" id="direccionMap">
+        <id column="COD_DIRECCION" property="id" javaType="long" />
+        <result column="COD_DIRECCION" property="id" javaType="long" />
+
+        <result column="TXT_SOLO_CALLE" property="txtCalle" javaType="String" />
+        <result column="COD_POSTAL" property="codPostal" javaType="String" />
+        <result column="TXT_OBSERVACIONES_DIR" property="txtObservaciones" javaType="String" />
+        <result column="TXT_ESCALERA" property="txtEscalera" javaType="String" />
+        <result column="TXT_PLANTA" property="txtPlanta" javaType="String" />
+        <result column="TXT_PUERTA" property="txtPuerta" javaType="String" />
+        <result column="TXT_NUMERO" property="txtNumero" javaType="String" />
+        <result column="TXT_LETRA" property="txtLetra" javaType="String" />
+        <result column="TXT_BLOQUE" property="txtBloque" javaType="String" />
+        <result column="TXT_COORDENADAS_X" property="txtCoordenadasX" javaType="String" />
+        <result column="TXT_COORDENADAS_Y" property="txtCoordenadasY" javaType="String" />
+
+        <association property="tipoDireccion" javaType="TipoDireccionCCDTO">
+            <id property="id" column="COD_TIPO_DIRECCION" />
+            <result column="COD_TIPO_DIRECCION" property="id" javaType="long" />
+            <result column="TXT_TIPO_DIRECCION" property="name" javaType="String" />
+        </association>
+
+        <association property="tipoCalle" javaType="TipoCalleCCDTO">
+            <id property="id" column="COD_TIPO_CALLE" />
+            <result column="COD_TIPO_CALLE" property="id" javaType="long" />
+            <result column="TXT_TIPO_CALLE" property="name" javaType="String" />
+        </association>
+
+        <association property="localidad" javaType="LocalidadGEDTO">
+            <id property="id" column="COD_LOCALIDAD" />
+            <result column="COD_LOCALIDAD" property="id" javaType="long" />
+            <result column="TXT_LOCALIDAD" property="name" javaType="String" />
+
+            <association property="paisGEDTO" javaType="PaisGEDTO">
+                <id property="id" column="COD_PAIS" />
+                <result column="COD_PAIS" property="id" javaType="long" />
+                <result column="TXT_PAIS" property="name" javaType="String" />
+            </association>
+
+            <association property="provinciaGEDTO" javaType="ProvinciaGEDTO">
+                <id property="id" column="COD_PROVINCIA" />
+                <result column="COD_PROVINCIA" property="id" javaType="long" />
+                <result column="TXT_PROVINCIA" property="name" javaType="String" />
+            </association>
+        </association>
+
+        <association property="callejero" javaType="CallejeroCCDTO">
+            <result column="COD_CALLEJERO" property="codCallejero" javaType="String" />
+        </association>
+    </resultMap>
+</mapper>

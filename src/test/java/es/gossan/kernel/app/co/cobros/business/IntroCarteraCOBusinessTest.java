@@ -36,11 +36,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void beforeFindByIdThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.beforeFindById(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -48,11 +47,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void beforeFindByIdThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.beforeFindById(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -62,11 +61,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void beforeDeleteThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.beforeDelete(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -74,11 +72,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void beforeDeleteThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.beforeDelete(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -87,11 +85,11 @@ public class IntroCarteraCOBusinessTest {
     public void beforeDeleteThrowApiExceptionWhenFacturaIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
         dto.setCodIntroCartera(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FACTURA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.beforeDelete(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FACTURA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -102,11 +100,11 @@ public class IntroCarteraCOBusinessTest {
         final FacturaBIDTO factura = new FacturaBIDTO();
         dto.setCodIntroCartera(1L);
         dto.setFactura(factura);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FACTURA_ID);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.beforeDelete(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FACTURA_ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -116,11 +114,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.beforeModify(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -128,11 +125,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.beforeModify(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -142,11 +139,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void obtenerCodIncidenciasThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerCodIncidencias(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -155,11 +151,11 @@ public class IntroCarteraCOBusinessTest {
     public void obtenerCodIncidenciasThrowApiExceptionWhenFacturaIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
         dto.setCodIntroCartera(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FACTURA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerCodIncidencias(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FACTURA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -170,11 +166,11 @@ public class IntroCarteraCOBusinessTest {
         final FacturaBIDTO factura = new FacturaBIDTO();
         dto.setCodIntroCartera(1L);
         dto.setFactura(factura);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FACTURA_ID);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerCodIncidencias(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FACTURA_ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -184,11 +180,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void obtenerDatosPagoThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerDatosPago(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -197,11 +192,11 @@ public class IntroCarteraCOBusinessTest {
     public void obtenerDatosPagoThrowApiExceptionWhenFacturaIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
         dto.setCodIntroCartera(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FACTURA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerDatosPago(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FACTURA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -212,11 +207,11 @@ public class IntroCarteraCOBusinessTest {
         final FacturaBIDTO factura = new FacturaBIDTO();
         dto.setCodIntroCartera(1L);
         dto.setFactura(factura);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FACTURA_ID);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerDatosPago(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FACTURA_ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -226,11 +221,9 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void obtenerDatosDesaplicarPagoThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
-
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerDatosDesaplicarPago(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -239,11 +232,11 @@ public class IntroCarteraCOBusinessTest {
     public void obtenerDatosDesaplicarPagoThrowApiExceptionWhenFacturaIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
         dto.setCodIntroCartera(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FACTURA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerDatosDesaplicarPago(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FACTURA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -254,11 +247,11 @@ public class IntroCarteraCOBusinessTest {
         final FacturaBIDTO factura = new FacturaBIDTO();
         dto.setCodIntroCartera(1L);
         dto.setFactura(factura);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FACTURA_ID);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerDatosDesaplicarPago(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FACTURA_ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -268,11 +261,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void updateIncidenciaThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateIncidencia(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -280,11 +272,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void updateIncidenciaThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateIncidencia(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -294,11 +286,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void actualizarCajaThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.actualizarCaja(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -306,11 +297,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void actualizarCajaThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.actualizarCaja(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -320,11 +311,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void obtenerIndDesaplicadoThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerIndDesaplicado(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -332,11 +322,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void obtenerIndDesaplicadoThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerIndDesaplicado(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -346,11 +336,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void updateIntroCarteraDesplicarThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateIntroCarteraDesplicar(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -358,11 +347,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void updateIntroCarteraDesplicarThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateIntroCarteraDesplicar(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -372,11 +361,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void obtenerImporteIncidenciaThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerImporteIncidencia(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -384,11 +372,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void obtenerImporteIncidenciaThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INCIDENCIA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.obtenerImporteIncidencia(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INCIDENCIA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -398,11 +386,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void updateCambioFacturaThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
+        ;
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateCambioFactura(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -411,11 +399,11 @@ public class IntroCarteraCOBusinessTest {
     public void updateCambioFacturaThrowApiExceptionWhenFacturaIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
         dto.setCodIntroCartera(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FACTURA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateCambioFactura(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FACTURA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -426,11 +414,11 @@ public class IntroCarteraCOBusinessTest {
         final FacturaBIDTO factura = new FacturaBIDTO();
         dto.setCodIntroCartera(1L);
         dto.setFactura(factura);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FACTURA_ID);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateCambioFactura(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FACTURA_ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -442,11 +430,11 @@ public class IntroCarteraCOBusinessTest {
         dto.setCodIntroCartera(1L);
         dto.setFactura(factura);
         dto.getFactura().setId(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FACTURA_NUM_FACTURA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateCambioFactura(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FACTURA_NUM_FACTURA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -456,11 +444,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void updateRefinanciacionThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateRefinanciacion(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -468,11 +455,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void updateRefinanciacionThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateRefinanciacion(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -481,11 +468,11 @@ public class IntroCarteraCOBusinessTest {
     public void updateRefinanciacionThrowApiExceptionWhenIndRefinanciacionIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
         dto.setCodIntroCartera(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), IND_REFINANCIACION);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateRefinanciacion(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(IND_REFINANCIACION);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -495,11 +482,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void addCargoThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.addCargo(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -507,11 +493,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void addCargoThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.addCargo(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -520,11 +506,11 @@ public class IntroCarteraCOBusinessTest {
     public void addCargoThrowApiExceptionWhenImporteIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
         dto.setCodIntroCartera(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), IMP_IMPORTE);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.addCargo(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(IMP_IMPORTE);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -534,11 +520,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void fixTxtObsDesaplicadoThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.fixTxtObsDesaplicado(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -546,11 +531,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void fixTxtObsDesaplicadoApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.fixTxtObsDesaplicado(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -560,11 +545,10 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void findPagoRemesaThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.findPagoRemesa(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -572,11 +556,11 @@ public class IntroCarteraCOBusinessTest {
     @Test
     public void findPagoRemesaApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.findPagoRemesa(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }

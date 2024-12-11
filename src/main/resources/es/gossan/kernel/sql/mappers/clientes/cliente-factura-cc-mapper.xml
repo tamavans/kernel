@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.clientes.mapper.ClienteFacturasCCMapper">
+
+    <insert id="save" parameterType="ClienteFacturasCCDTO">
+        <selectKey keyProperty="contador" resultType="int" order="BEFORE">
+            select NVL(MAX(IND_CONT),1)+1 FROM CC_CLIENTE_FACTURAS WHERE cod_cliente = #{cliente.id}
+        </selectKey>
+        INSERT INTO
+            CC_CLIENTE_FACTURAS(
+                COD_CLIENTE,
+                IND_CONT,
+                TXT_DESCRIPCION,
+                TXT_NUMFORMATOPAGO,
+                IND_FORMAPAGO,
+                COD_NUM_SERIE
+            )
+        VALUES
+            (   #{cliente.id}, 
+                #{contador},
+                #{name}, 
+                #{txtNumformatopago, javaType=String,jdbcType=VARCHAR},
+                #{formapago.id},
+                #{numSerie.id, javaType=long,    jdbcType=NUMERIC}
+                )
+    </insert>
+    
+    <update id="update" parameterType="ClienteFacturasCCDTO">
+        update CC_CLIENTE_FACTURAS SET 
+            TXT_DESCRIPCION = #{name},
+            TXT_NUMFORMATOPAGO = #{txtNumformatopago, javaType=String,jdbcType=VARCHAR},
+            IND_FORMAPAGO = #{formapago.id},
+            COD_NUM_SERIE = #{numSerie.id, javaType=long,    jdbcType=NUMERIC}
+        WHERE COD_CLIENTE = #{cliente.id}
+                AND IND_CONT = #{contador}
+    </update>
+    
+    <select id="getById" parameterType="ClienteFacturasCCDTO" resultMap="mapClientesFacturasCC">
+    	SELECT 
+            COD_CLIENTE,
+            IND_CONT,
+            TXT_DESCRIPCION,
+            TXT_NUMFORMATOPAGO,
+            IND_FORMAPAGO
+        FROM CC_CLIENTE_FACTURAS
+        WHERE COD_CLIENTE = #{cliente.id}
+                AND IND_CONT = #{contador}
+    </select>
+    
+    <delete id="delete" parameterType="ClienteFacturasCCDTO">
+        DELETE FROM CC_CLIENTE_FACTURAS
+        WHERE COD_CLIENTE = #{cliente.id}
+                AND IND_CONT = #{contador}
+    </delete>
+    
+    <select id="validarDelete" parameterType="ClienteFacturasCCDTO" resultType="String">
+        SELECT A.TXT_TERMINAL
+        FROM CC_ABONADOS A
+        WHERE A.COD_CTAFACTURABLE = #{contador}
+             AND A.COD_CLIENTE =  #{cliente.id}
+             AND A.COD_SEC = (SELECT MAX (SA.COD_SEC) FROM CC_ABONADOS SA WHERE SA.COD_CLIENTE = A.COD_CLIENTE   and A.cOD_ABONADO = SA.COD_ABONADO)
+    </select>
+    
+    <select id="getAll" resultMap="mapClientesFacturasCC">
+        SELECT 
+            COD_CLIENTE,
+            IND_CONT,
+            TXT_DESCRIPCION,
+            TXT_NUMFORMATOPAGO,
+            IND_FORMAPAGO,
+            COD_NUM_SERIE
+        FROM CC_CLIENTE_FACTURAS
+    </select>
+
+    <select id="find"  parameterType="ClienteFacturasCCDTO" resultMap="mapClientesFacturasCC">
+        SELECT 
+            cf.COD_CLIENTE,
+            cf.IND_CONT,
+            cf.TXT_DESCRIPCION,
+            cf.TXT_NUMFORMATOPAGO,
+            cf.IND_FORMAPAGO,
+            cf.COD_NUM_SERIE,
+            fp.TXT_FORMAPAGO,
+            fp.COD_N19,
+            bc.TXT_NAME
+        FROM CC_CLIENTE_FACTURAS cf left join CO_FORMAPAGO fp on (fp.COD_FORMAPAGO = cf.IND_FORMAPAGO)
+            left join BI_NUM_SERIE bc on (bc.ID= cf.COD_NUM_SERIE)
+        <where>
+            <if test="name != null">
+               cf.TXT_DESCRIPCION like #{name}
+            </if>
+            <if test="cliente != null and cliente.id != null">
+               AND cf.COD_CLIENTE = #{cliente.id}
+            </if>
+        </where>
+    </select>
+    
+    <select id="seUsaEnOtrasFormasDePago"   parameterType="ClienteFacturasCCDTO" resultType="Long">
+        SELECT COUNT(1) 
+        FROM CC_CLIENTE_FACTURAS 
+        WHERE COD_CLIENTE = #{cliente.id}
+            <![CDATA[ AND IND_CONT <> #{contador} ]]> 
+            AND TXT_NUMFORMATOPAGO LIKE #{txtNumformatopago}
+    </select>
+    
+    <select id="validarExisteCoRefRemesa"  parameterType="ClienteFacturasCCDTO" resultType="Long">
+        SELECT COUNT (1)
+        FROM CO_REFERENCIAS_REMESA
+        WHERE TXT_CTA_ACT like #{txtNumformatopago}
+                AND COD_CLIENTE = #{cliente.id}
+    </select>
+    
+    <select id="validarExisteCliente"  parameterType="ClienteFacturasCCDTO" resultType="Long">
+        SELECT count(1)
+        FROM cc_clientes c
+              inner join CO_FORMAPAGO f on (C.IND_FORMAPAGO = f.COD_FORMAPAGO)
+        WHERE c.cod_cliente = #{cliente.id}
+            AND c.cod_sec = (select max (s.cod_sec) from cc_clientes s where s.cod_cliente = c.cod_cliente)
+            AND c.TXT_NUMFORMATOPAGO like #{txtNumformatopago}
+            AND F.COD_N19 >0 and F.COD_N19 is not null
+    </select>
+    
+    <resultMap id="mapClientesFacturasCC" type="ClienteFacturasCCDTO">
+        <result column="IND_CONT"               property="contador"             javaType="int" />
+        <result column="TXT_DESCRIPCION"        property="name"                 javaType="String" />
+        <result column="TXT_NUMFORMATOPAGO"     property="txtNumformatopago"    javaType="String" />
+        
+        <association property="cliente"         javaType="ClienteCCDTO">
+            <result column="COD_CLIENTE"        property="id"                   javaType="long" />
+        </association>
+        
+        <association property="formapago"       javaType="FormaPagoCODTO">
+            <result column="IND_FORMAPAGO"      property="id"                   javaType="long" />
+            <result column="TXT_FORMAPAGO"      property="name"                 javaType="String" />
+            <result column="COD_N19"            property="codN19"               javaType="int" />
+        </association>
+         
+        <association property="numSerie"        javaType="NumSerieBIDTO">
+            <result column="COD_NUM_SERIE"      property="id"                   javaType="long" />
+            <result column="TXT_NAME"           property="name"                 javaType="String" />
+        </association>
+            
+    </resultMap>
+    
+</mapper>

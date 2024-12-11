@@ -4,8 +4,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.sql.SQLException;
-import java.text.DecimalFormat;
-import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import org.assertj.core.api.Assertions;
@@ -19,7 +17,6 @@ import org.mockito.junit.MockitoJUnitRunner;
 import es.gossan.common.dto.app.mk.comercial.PaqueteServicioMKDTO;
 import es.gossan.common.dto.app.mk.comercial.PaquetesMKDTO;
 import es.gossan.common.dto.app.mk.comercial.ServiciosMKDTO;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.kernel.app.mk.business.PaqueteServicioMKBusiness.ClassErrorEnum;
 import es.gossan.kernel.app.mk.mapper.PaqueteServicioMKMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -54,12 +51,10 @@ public class PaqueteServicioMKBusinessTest {
     @Test
     public void beforeCreateThrowExceptionWhenDTOIsNull() {
         final PaqueteServicioMKDTO paqueteServicio = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
-        ;
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeCreate(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -68,11 +63,11 @@ public class PaqueteServicioMKBusinessTest {
     public void beforeCreateThrowExceptionWhenPaqueteDTOIsNull() {
         final PaqueteServicioMKDTO paqueteServicio = new PaqueteServicioMKDTO();
         paqueteServicio.setId(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PAQUETE);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeCreate(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(PAQUETE);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -82,11 +77,11 @@ public class PaqueteServicioMKBusinessTest {
         final PaqueteServicioMKDTO paqueteServicio = new PaqueteServicioMKDTO();
         paqueteServicio.setId(1L);
         paqueteServicio.setPaquete(new PaquetesMKDTO());
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PAQUETE_ID);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeCreate(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(PAQUETE_ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -97,11 +92,11 @@ public class PaqueteServicioMKBusinessTest {
         paqueteServicio.setId(1L);
         paqueteServicio.setPaquete(new PaquetesMKDTO());
         paqueteServicio.getPaquete().setId(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), SERVICIO);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeCreate(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(SERVICIO);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -113,11 +108,11 @@ public class PaqueteServicioMKBusinessTest {
         paqueteServicio.setPaquete(new PaquetesMKDTO());
         paqueteServicio.getPaquete().setId(1L);
         paqueteServicio.setServicio(new ServiciosMKDTO());
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), SERVICIO_ID);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeCreate(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(SERVICIO_ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -130,11 +125,11 @@ public class PaqueteServicioMKBusinessTest {
         paqueteServicio.getPaquete().setId(1L);
         paqueteServicio.setServicio(new ServiciosMKDTO());
         paqueteServicio.getServicio().setId(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), IMP_PRECIO);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeCreate(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(IMP_PRECIO);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -160,21 +155,13 @@ public class PaqueteServicioMKBusinessTest {
         paqueteServicioDB.setPaquete(paqueteServicio.getPaquete());
         paqueteServicioDB.setServicio(paqueteServicio.getServicio());
 
-        SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.DATE_FORMAT);
-        DecimalFormat df = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
-
-        final String expectedMessage = String.format( //
-                ClassErrorEnum.ERROR_1001.getMessage(), //
-                sdf.format(paqueteServicioDB.getFecDesde()), df.format(paqueteServicioDB.getImpPrecio()), paqueteServicio.getServicio().getName()//
-        );
-
         when(paqueteServicioServicioMKDAO.getById(paqueteServicioDB)).thenReturn(paqueteServicioDB);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeCreate(paqueteServicio));
 
         verify(paqueteServicioServicioMKBusiness).findById(paqueteServicioDB);
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(ClassErrorEnum.ERROR_1001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), ClassErrorEnum.ERROR_1001.getCode()));
     }
@@ -184,12 +171,10 @@ public class PaqueteServicioMKBusinessTest {
     @Test
     public void beforeModifyThrowExceptionWhenDTOIsNull() {
         final PaqueteServicioMKDTO paqueteServicio = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
-        ;
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeModify(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -197,11 +182,11 @@ public class PaqueteServicioMKBusinessTest {
     @Test
     public void beforeModifyThrowExceptionWhenIdIsNull() {
         final PaqueteServicioMKDTO paqueteServicio = new PaqueteServicioMKDTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeModify(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -210,11 +195,11 @@ public class PaqueteServicioMKBusinessTest {
     public void beforeModifyThrowExceptionWhenFecDesdeIsNull() {
         final PaqueteServicioMKDTO paqueteServicio = new PaqueteServicioMKDTO();
         paqueteServicio.setId(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), FEC_DESDE);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeModify(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FEC_DESDE);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -224,11 +209,11 @@ public class PaqueteServicioMKBusinessTest {
         final PaqueteServicioMKDTO paqueteServicio = new PaqueteServicioMKDTO();
         paqueteServicio.setId(1L);
         paqueteServicio.setFecDesde(new Date());
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PAQUETE);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeModify(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(PAQUETE);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -239,11 +224,11 @@ public class PaqueteServicioMKBusinessTest {
         paqueteServicio.setId(1L);
         paqueteServicio.setFecDesde(new Date());
         paqueteServicio.setPaquete(new PaquetesMKDTO());
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), PAQUETE_ID);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeModify(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(PAQUETE_ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -255,11 +240,11 @@ public class PaqueteServicioMKBusinessTest {
         paqueteServicio.setFecDesde(new Date());
         paqueteServicio.setPaquete(new PaquetesMKDTO());
         paqueteServicio.getPaquete().setId(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), SERVICIO);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeModify(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(SERVICIO);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -272,11 +257,11 @@ public class PaqueteServicioMKBusinessTest {
         paqueteServicio.setPaquete(new PaquetesMKDTO());
         paqueteServicio.getPaquete().setId(1L);
         paqueteServicio.setServicio(new ServiciosMKDTO());
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), SERVICIO_ID);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeModify(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(SERVICIO_ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -290,11 +275,11 @@ public class PaqueteServicioMKBusinessTest {
         paqueteServicio.setServicio(new ServiciosMKDTO());
         paqueteServicio.getServicio().setId(1L);
         paqueteServicio.setFecDesde(new Date());
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), IMP_PRECIO);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeCreate(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(IMP_PRECIO);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -304,11 +289,10 @@ public class PaqueteServicioMKBusinessTest {
     @Test
     public void beforeDeleteThrowExceptionWhenDTOIsNull() {
         final PaqueteServicioMKDTO paqueteServicio = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeDelete(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -316,11 +300,11 @@ public class PaqueteServicioMKBusinessTest {
     @Test
     public void beforeDeleteThrowExceptionWhenIdIsNull() {
         final PaqueteServicioMKDTO paqueteServicio = new PaqueteServicioMKDTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeDelete(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -329,11 +313,11 @@ public class PaqueteServicioMKBusinessTest {
     public void beforeDeleteThrowExceptionWhenIdIsInvalid() {
         final PaqueteServicioMKDTO paqueteServicio = new PaqueteServicioMKDTO();
         paqueteServicio.setId(0L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0005.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> paqueteServicioServicioMKBusiness.beforeDelete(paqueteServicio));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0005.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0024.getCode(), GenericErrorEnum.ERROR_0005.getCode()));
     }

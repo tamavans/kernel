@@ -39,11 +39,9 @@ public class IVOrdenListaCCBusinessTest {
     @Test
     public void beforeCreateThrowApiExceptionWhenDtoIsNull() {
         final IVOrdenListaCCDTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
-
         Throwable error = Assertions.catchThrowable(() -> iVOrdenListaCCBusiness.beforeCreate(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -52,11 +50,10 @@ public class IVOrdenListaCCBusinessTest {
     public void beforeCreateThrowApiExceptionWhenArticuloIsNull() {
         final IVOrdenListaCCDTO dto = new IVOrdenListaCCDTO();
 
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ARTICULO);
-
         Throwable error = Assertions.catchThrowable(() -> iVOrdenListaCCBusiness.beforeCreate(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ARTICULO);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0004.getCode(), GenericErrorEnum.ERROR_0002.getCode(), ARTICULO));
     }
@@ -66,11 +63,10 @@ public class IVOrdenListaCCBusinessTest {
         final IVOrdenListaCCDTO dto = new IVOrdenListaCCDTO();
         dto.setArticulo(articulo);
 
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ARTICULO_ID);
-
         Throwable error = Assertions.catchThrowable(() -> iVOrdenListaCCBusiness.beforeCreate(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ARTICULO_ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0004.getCode(), GenericErrorEnum.ERROR_0002.getCode(), ARTICULO_ID));
     }
@@ -81,11 +77,10 @@ public class IVOrdenListaCCBusinessTest {
         dto.setArticulo(articulo);
         dto.getArticulo().setId(1L);
 
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NUM_UNIDADES);
-
         Throwable error = Assertions.catchThrowable(() -> iVOrdenListaCCBusiness.beforeCreate(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(NUM_UNIDADES);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0004.getCode(), GenericErrorEnum.ERROR_0002.getCode(), NUM_UNIDADES));
     }
@@ -97,11 +92,10 @@ public class IVOrdenListaCCBusinessTest {
         dto.getArticulo().setId(1L);
         dto.setNumUnidades(0d);
 
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0005.getMessage(), NUM_UNIDADES);
-
         Throwable error = Assertions.catchThrowable(() -> iVOrdenListaCCBusiness.beforeCreate(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0005.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(NUM_UNIDADES);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0004.getCode(), GenericErrorEnum.ERROR_0005.getCode(), NUM_UNIDADES));
     }
@@ -114,11 +108,9 @@ public class IVOrdenListaCCBusinessTest {
         dto.getArticulo().setNumAtributos(1L);
         dto.setNumUnidades(1.2);
 
-        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
-
         Throwable error = Assertions.catchThrowable(() -> iVOrdenListaCCBusiness.beforeCreate(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(ClassErrorEnum.ERROR_1001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0004.getCode(), ClassErrorEnum.ERROR_1001.getCode()));
     }
@@ -131,11 +123,10 @@ public class IVOrdenListaCCBusinessTest {
         dto.setNumUnidades(1d);
         dto.setCodSeq(1L);
 
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_ORDEN);
-
         Throwable error = Assertions.catchThrowable(() -> iVOrdenListaCCBusiness.beforeCreate(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_ORDEN);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0004.getCode(), GenericErrorEnum.ERROR_0002.getCode(), COD_ORDEN));
     }
@@ -149,11 +140,10 @@ public class IVOrdenListaCCBusinessTest {
         dto.setCodSeq(1L);
         dto.setCodOrden(0L);
 
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0005.getMessage(), COD_ORDEN);
-
         Throwable error = Assertions.catchThrowable(() -> iVOrdenListaCCBusiness.beforeCreate(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0005.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_ORDEN);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0004.getCode(), GenericErrorEnum.ERROR_0005.getCode(), COD_ORDEN));
     }
@@ -162,11 +152,10 @@ public class IVOrdenListaCCBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenDtoIsNull() {
         final IVOrdenListaCCDTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> iVOrdenListaCCBusiness.beforeModify(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0004.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -175,11 +164,10 @@ public class IVOrdenListaCCBusinessTest {
     public void beforeModifyThrowApiExceptionWhenCodSeqIsNull() {
         final IVOrdenListaCCDTO dto = new IVOrdenListaCCDTO();
 
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_SEQ);
-
         Throwable error = Assertions.catchThrowable(() -> iVOrdenListaCCBusiness.beforeModify(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_SEQ);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0004.getCode(), GenericErrorEnum.ERROR_0002.getCode(), COD_SEQ));
     }

@@ -32,11 +32,10 @@ public class CanceladoCOBusinessTest {
     @Test
     public void totalDeudaCanceladaThrowApiExceptionWhenDtoIsNull() {
         final CanceladoCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.totalDeudaCancelada(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0017.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -44,11 +43,11 @@ public class CanceladoCOBusinessTest {
     @Test
     public void totalDeudaCanceladaThrowApiExceptionWhenCodClienteIsNull() {
         final CanceladoCODTO dto = new CanceladoCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_CLIENTE);
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.totalDeudaCancelada(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_CLIENTE);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0017.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -58,11 +57,10 @@ public class CanceladoCOBusinessTest {
     @Test
     public void obtenerDeudaCanceladaThrowApiExceptionWhenDtoIsNull() {
         final CanceladoCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.obtenerDeudaCancelada(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0017.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -70,11 +68,11 @@ public class CanceladoCOBusinessTest {
     @Test
     public void obtenerDeudaCanceladaThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final CanceladoCODTO dto = new CanceladoCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INTRO_CARTERA);
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.obtenerDeudaCancelada(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0017.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -84,11 +82,10 @@ public class CanceladoCOBusinessTest {
     @Test
     public void updateCambioFacturaThrowApiExceptionWhenDtoIsNull() {
         final CanceladoCODTO dto = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.updateCambioFactura(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0017.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -96,11 +93,11 @@ public class CanceladoCOBusinessTest {
     @Test
     public void updateCambioFacturaThrowApiExceptionWhenNumFacInternoIsNull() {
         final CanceladoCODTO dto = new CanceladoCODTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NUM_FAC_INTERNO);
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.updateCambioFactura(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(NUM_FAC_INTERNO);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0017.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -109,11 +106,11 @@ public class CanceladoCOBusinessTest {
     public void updateCambioFacturaThrowApiExceptionWhenNumFacturaIsNull() {
         final CanceladoCODTO dto = new CanceladoCODTO();
         dto.setNumFacInterno(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NUM_FACTURA);
 
         Throwable error = Assertions.catchThrowable(() -> canceladoCOBusiness.updateCambioFactura(dto));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(NUM_FACTURA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0017.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }

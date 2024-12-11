@@ -1,16 +1,23 @@
 package es.gossan.kernel.error.management;
 
+import es.gossan.kernel.app.bi.facturacion.business.FacturaBIBusiness;
+import es.gossan.kernel.app.cc.abonados.business.AbonadoArticuloCCBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadoAtributoCCBusiness;
+import es.gossan.kernel.app.cc.abonados.business.AbonadosCCBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadosDescTarifCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVAlmacenCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVArticulosCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVCATArticulosCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVCTOCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVOrdenListaCCBusiness;
+import es.gossan.kernel.app.cc.almacen.business.IVOrdenesCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVProveedorCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVStocksAtributosCCBusiness;
 import es.gossan.kernel.app.cc.clientes.business.ClienteAtributoCCBusiness;
+import es.gossan.kernel.app.cc.clientes.business.ClienteCCBusiness;
 import es.gossan.kernel.app.co.cobros.business.CanceladoCOBusiness;
+import es.gossan.kernel.app.co.cobros.business.CarteraCOBusiness;
+import es.gossan.kernel.app.co.cobros.business.CollectionCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IntroCarteraCOBusiness;
 import es.gossan.kernel.app.ge.direccion.business.DireccionCCBusiness;
 import es.gossan.kernel.app.mk.business.ComercialMKBusiness;
@@ -33,10 +40,10 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link AbonadosDescTarifCCBusiness}
      */
     CLASS_0001("0001", AbonadosDescTarifCCBusiness.class.getName()),
-    // /**
-    // * Class: {@link IVOrdenesCCBusiness}
-    // */
-    // CLASS_0002("0002", IVOrdenesCCBusiness.class.getName()),
+    /**
+     * Class: {@link IVOrdenesCCBusiness}
+     */
+    CLASS_0002("0002", IVOrdenesCCBusiness.class.getName()),
     /**
      * Class: {@link IVStocksAtributosCCBusiness}
      */
@@ -45,10 +52,10 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link IVOrdenListaCCBusiness}
      */
     CLASS_0004("0004", IVOrdenListaCCBusiness.class.getName()),
-    // /**
-    // * Class: {@link ClienteCCBusiness}
-    // */
-    // CLASS_0005("0005", ClienteCCBusiness.class.getName()),
+    /**
+     * Class: {@link ClienteCCBusiness}
+     */
+    CLASS_0005("0005", ClienteCCBusiness.class.getName()),
     /**
      * Class: {@link IVAlmacenCCBusiness}
      */
@@ -69,30 +76,30 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link IVCTOCCBusiness}
      */
     CLASS_0010("0010", IVCTOCCBusiness.class.getName()),
-    // /**
-    // * Class: {@link AbonadosCCBusiness}
-    // */
-    // CLASS_0011("0011", AbonadosCCBusiness.class.getName()),
-    // /**
-    // * Class: {@link CollectionCOBusiness}
-    // */
-    // CLASS_0012("0012", CollectionCOBusiness.class.getName()),
+    /**
+     * Class: {@link AbonadosCCBusiness}
+     */
+    CLASS_0011("0011", AbonadosCCBusiness.class.getName()),
+    /**
+     * Class: {@link CollectionCOBusiness}
+     */
+    CLASS_0012("0012", CollectionCOBusiness.class.getName()),
     // /**
     // * Class: {@link CollectionCOBusiness}
     // */
     // CLASS_0013("0013", GossanUserOracleDetailsManagerImpl.class.getName()),
-    // /**
-    // * Class: {@link FacturaBIBusiness}
-    // */
-    // CLASS_0014("0014", FacturaBIBusiness.class.getName()),
+    /**
+     * Class: {@link FacturaBIBusiness}
+     */
+    CLASS_0014("0014", FacturaBIBusiness.class.getName()),
     /**
      * Class: {@link IntroCarteraCOBusiness}
      */
     CLASS_0015("0015", IntroCarteraCOBusiness.class.getName()),
-    // /**
-    // * Class: {@link CarteraCOBusiness}
-    // */
-    // CLASS_0016("0016", CarteraCOBusiness.class.getName()),
+    /**
+     * Class: {@link CarteraCOBusiness}
+     */
+    CLASS_0016("0016", CarteraCOBusiness.class.getName()),
     /**
      * Class: {@link CanceladoCOBusiness}
      */
@@ -105,10 +112,10 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link AbonadoAtributoCCBusiness}
      */
     CLASS_0019("0019", AbonadoAtributoCCBusiness.class.getName()),
-    // /**
-    // * Class: {@link AbonadoArticuloCCBusiness}
-    // */
-    // CLASS_0020("0020", AbonadoArticuloCCBusiness.class.getName()),
+    /**
+     * Class: {@link AbonadoArticuloCCBusiness}
+     */
+    CLASS_0020("0020", AbonadoArticuloCCBusiness.class.getName()),
     /**
      * Class: {@link AsignacionesSPBusiness}
      */

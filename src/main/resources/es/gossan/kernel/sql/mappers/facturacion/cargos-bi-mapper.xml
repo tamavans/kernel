@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.CargosBIMapper">
+    
+    <insert id="save" parameterType="CargosBIDTO">
+     <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select BI_SEQ_NUM_EJECUCION.nextval as id from dual
+        </selectKey>
+            INSERT INTO
+            BI_CARGOS 
+                (
+                    COD_ABONADO,
+                    COD_CLIENTE,
+                    COD_CONCEPTO,
+                    COD_CONCEPTOREL,
+                    COD_CTODTO,
+                    COD_MODULO,
+                    COD_PERIODO,
+                    FEC_CARGOS,
+                    IMP_CARGO,
+                    IND_DEBE,
+                    IND_FACTURABLE,
+                    NOM_USUARORA,
+                    NUM_CARGO,
+                    NUM_EJECUCION,
+                    NUM_FACTINTERNO,
+                    NUM_UNIDADES,
+                    TIP_DTO,
+                    TXT_CONCEPTO,
+                    VAL_DTO,
+                    COD_ARTICULO,
+                    COD_ALMACEN,
+                    COD_INTRO_CARTERA
+                )
+                VALUES
+                (   #{codAbonado},
+                    #{codCliente},
+                    #{concepto.id, javaType=long,jdbcType=NUMERIC},
+                    #{codConceptorel, javaType=long,jdbcType=NUMERIC},
+                    #{codCtodto, javaType=long,jdbcType=NUMERIC},
+                    #{codModulo},
+                    #{periodo.id, javaType=long,jdbcType=NUMERIC},
+                    #{fecCargos},
+                    #{impCargo},
+                    #{indDebe},
+                    #{indFacturable, javaType=int,jdbcType=NUMERIC},
+                    #{nomUsuarora},
+                    #{numCargo},
+                    #{id},
+                    #{numFactinterno, javaType=long,jdbcType=NUMERIC},
+                    #{numUnidades, javaType=double,jdbcType=NUMERIC},
+                    #{tipDto, javaType=String,jdbcType=VARCHAR},
+                    #{txtConcepto, javaType=String,jdbcType=VARCHAR},
+                    #{valDto, javaType=Double,jdbcType=NUMERIC},
+                    #{codArticulo, javaType=Long,jdbcType=NUMERIC},
+                    #{codAlmacen, javaType=Long,jdbcType=NUMERIC},
+                    #{codIntroCartera, javaType=Long,jdbcType=NUMERIC}
+                )
+    </insert>
+    
+    <update id="update" parameterType="CargosBIDTO">
+        UPDATE BI_CARGOS
+        <set>
+            COD_ABONADO    = #{codAbonado},
+            COD_CLIENTE = #{codCliente},
+            COD_CONCEPTO = #{concepto.id},
+            COD_CONCEPTOREL = #{codConceptorel, javaType=long,jdbcType=NUMERIC},
+            COD_CTODTO = #{codCtodto, javaType=long,jdbcType=NUMERIC},
+            COD_MODULO = #{codModulo},
+            COD_PERIODO = #{periodo.id, javaType=long,jdbcType=NUMERIC},
+            FEC_CARGOS = #{fecCargos},
+            IMP_CARGO = #{impCargo},
+            IND_DEBE = #{indDebe},
+            IND_FACTURABLE = #{indFacturable},
+            NOM_USUARORA = #{nomUsuarora},
+            NUM_CARGO = #{numCargo},
+            NUM_EJECUCION = #{id},
+            NUM_FACTINTERNO = #{numFactinterno},
+            NUM_UNIDADES = #{numUnidades},
+            TIP_DTO = #{tipDto, javaType=String,jdbcType=VARCHAR},
+            TXT_CONCEPTO = #{txtConcepto, javaType=String,jdbcType=VARCHAR},
+            VAL_DTO = #{valDto, javaType=Double,jdbcType=NUMERIC},
+            COD_ARTICULO = #{codArticulo, javaType=Long,jdbcType=NUMERIC},
+            COD_ALMACEN = #{codAlmacen, javaType=Long,jdbcType=NUMERIC},
+            COD_INTRO_CARTERA = #{codIntroCartera, javaType=Long,jdbcType=NUMERIC}
+        </set>
+        WHERE NUM_EJECUCION =  #{id}
+    </update>
+    
+    <update id="cambiarAbonadoCliente" parameterType="CargosBIDTO">
+        UPDATE BI_CARGOS SET COD_CLIENTE=#{codCliente} WHERE COD_ABONADO=#{codAbonado} AND NUM_FACTINTERNO=0
+    </update>
+
+    <delete id="delete" parameterType="CargosBIDTO">
+        DELETE FROM BI_CARGOS
+        WHERE NUM_EJECUCION = #{id}
+    </delete>
+    
+    <delete id="rehabilitarAbonadoCargos" parameterType="CargosBIDTO">
+        DELETE FROM BI_CARGOS 
+        WHERE 
+            COD_MODULO=1 AND COD_ABONADO=#{codAbonado} AND (NUM_FACTINTERNO IS NULL OR NUM_FACTINTERNO=0)
+    </delete>
+
+    <select id="getById" parameterType="CargosBIDTO" resultMap="mapCargosBI">
+        SELECT
+            c.COD_ABONADO,
+            c.COD_CLIENTE,
+            c.COD_CONCEPTOREL,
+            c.COD_CTODTO,
+            c.COD_MODULO,
+            c.FEC_CARGOS,
+            c.IMP_CARGO,
+            c.IND_DEBE,
+            c.IND_FACTURABLE,
+            c.NOM_USUARORA,
+            c.NUM_CARGO,
+            c.NUM_EJECUCION,
+            c.NUM_FACTINTERNO,
+            c.NUM_UNIDADES,
+            c.TIP_DTO,
+            c.TXT_CONCEPTO,
+            c.VAL_DTO,
+            c.COD_CONCEPTO as "con_COD_CONCEPTO",
+            con.TXT_CONCEPTO as "con_TXT_CONCEPTO",
+            c.COD_PERIODO as "per_COD_PERIODO",
+            p.COD_CICLO as "per_COD_CICLO",
+            p.FEC_DESDE as "per_FEC_DESDE",
+            p.FEC_HASTA as "per_FEC_HASTA",
+            c.COD_ARTICULO,
+            c.COD_ALMACEN,
+            c.COD_INTRO_CARTERA
+        FROM BI_CARGOS c INNER JOIN BI_PERIODOS p ON (p.COD_PERIODO = c.COD_PERIODO)
+                INNER JOIN BI_CONCEPTOS con ON (c.COD_CONCEPTO = con.COD_CONCEPTO)
+        WHERE NUM_EJECUCION = #{id}  
+    </select>
+
+    <select id="getAll" resultMap="mapCargosBI">
+        SELECT
+            c.COD_ABONADO,
+            c.COD_CLIENTE,
+            c.COD_CONCEPTOREL,
+            c.COD_CTODTO,
+            c.COD_MODULO,
+            c.FEC_CARGOS,
+            c.IMP_CARGO,
+            c.IND_DEBE,
+            c.IND_FACTURABLE,
+            c.NOM_USUARORA,
+            c.NUM_CARGO,
+            c.NUM_EJECUCION,
+            c.NUM_FACTINTERNO,
+            c.NUM_UNIDADES,
+            c.TIP_DTO,
+            c.TXT_CONCEPTO,
+            c.VAL_DTO,
+            c.COD_CONCEPTO as "con_COD_CONCEPTO",
+            con.TXT_CONCEPTO as "con_TXT_CONCEPTO",
+            c.COD_PERIODO as "per_COD_PERIODO",
+            p.COD_CICLO as "per_COD_CICLO",
+            p.FEC_DESDE as "per_FEC_DESDE",
+            p.FEC_HASTA as "per_FEC_HASTA",
+            c.COD_INTRO_CARTERA
+        FROM BI_CARGOS c INNER JOIN BI_PERIODOS p ON (p.COD_PERIODO = c.COD_PERIODO)
+                INNER JOIN BI_CONCEPTOS con ON (c.COD_CONCEPTO = con.COD_CONCEPTO)
+        ORDER BY COD_CLIENTE, FEC_CARGOS
+    </select>
+    
+    <select id="find" parameterType="CargosBIDTO" resultMap="mapCargosBI">
+        SELECT
+            c.COD_ABONADO,
+            c.COD_CLIENTE,
+            c.COD_CONCEPTOREL,
+            c.COD_CTODTO,
+            c.COD_MODULO,
+            c.FEC_CARGOS,
+            c.IMP_CARGO,
+            c.IND_DEBE,
+            c.IND_FACTURABLE,
+            c.NOM_USUARORA,
+            c.NUM_CARGO,
+            c.NUM_EJECUCION,
+            c.NUM_FACTINTERNO,
+            c.NUM_UNIDADES,
+            c.TIP_DTO,
+            c.TXT_CONCEPTO,
+            c.VAL_DTO,
+            c.COD_CONCEPTO as "con_COD_CONCEPTO",
+            con.TXT_CONCEPTO as "con_TXT_CONCEPTO",
+            c.COD_PERIODO as "per_COD_PERIODO",
+            p.COD_CICLO as "per_COD_CICLO",
+            p.FEC_DESDE as "per_FEC_DESDE",
+            p.FEC_HASTA as "per_FEC_HASTA",
+            c.COD_ARTICULO,
+            c.COD_ALMACEN,
+            c.COD_INTRO_CARTERA
+        FROM BI_CARGOS c INNER JOIN BI_PERIODOS p ON (p.COD_PERIODO = c.COD_PERIODO)
+                INNER JOIN BI_CONCEPTOS con ON (c.COD_CONCEPTO = con.COD_CONCEPTO)
+        <where>
+            <if test="codCliente != null">
+                COD_CLIENTE = #{codCliente}
+            </if>
+            <if test="codAbonado != null">
+                AND COD_ABONADO = #{codAbonado}
+            </if>
+            <if test="codAbonado == null">
+            AND (
+                    COD_ABONADO is null
+                    <![CDATA[
+                    or cod_abonado <=0
+                    ]]> 
+                )
+            </if>
+            <if test="concepto != null and concepto.id != null">
+                AND c.COD_CONCEPTO = #{concepto.id}
+            </if>
+            <if test="periodo != null and periodo.id != null">
+                AND c.COD_PERIODO = #{periodo.id}
+            </if>
+            <if test="codIntroCartera != null">
+                AND c.COD_INTRO_CARTERA = #{codIntroCartera}
+            </if>
+        </where>
+        ORDER BY FEC_CARGOS DESC
+    </select>
+    
+    <resultMap id="mapCargosBI" type="CargosBIDTO">
+        <id column="NUM_EJECUCION" property="id" javaType="Long"/>
+        
+        <result  column="COD_ABONADO"       property="codAbonado"       javaType="Long"/>
+        <result  column="COD_CLIENTE"       property="codCliente"       javaType="Long"/>
+        <result  column="COD_CONCEPTOREL"   property="codConceptorel"   javaType="Long"/>
+        <result  column="COD_CTODTO"        property="codCtodto"        javaType="Long"/>
+        <result  column="COD_MODULO"        property="codModulo"        javaType="Long"/>
+        <result  column="FEC_CARGOS"        property="fecCargos"        javaType="Date"/>
+        <result  column="IMP_CARGO"         property="impCargo"         javaType="Double"/>
+        <result  column="IND_DEBE"          property="indDebe"          javaType="Integer"/>
+        <result  column="IND_FACTURABLE"    property="indFacturable"    javaType="Integer"/>
+        <result  column="NOM_USUARORA"      property="nomUsuarora"      javaType="String"/>
+        <result  column="NUM_CARGO"         property="numCargo"         javaType="Long"/>
+        <result  column="NUM_EJECUCION"     property="id"               javaType="Long"/>
+        <result  column="NUM_FACTINTERNO"   property="numFactinterno"   javaType="Long"/>
+        <result  column="NUM_UNIDADES"      property="numUnidades"      javaType="Double"/>
+        <result  column="TIP_DTO"           property="tipDto"           javaType="String"/>
+        <result  column="TXT_CONCEPTO"      property="txtConcepto"      javaType="String"/>
+        <result  column="VAL_DTO"           property="valDto"           javaType="Double"/>
+        <result  column="COD_ARTICULO"      property="codArticulo"      javaType="Long"/>
+        <result  column="COD_ALMACEN"       property="codAlmacen"       javaType="Long"/>
+        <result  column="COD_INTRO_CARTERA" property="codIntroCartera"  javaType="Long"/>
+
+        <association property="concepto" javaType="ConceptosBIDTO" columnPrefix="con_">
+            <result  column="COD_CONCEPTO"       property="id"         javaType="Long"/>
+            <result  column="TXT_CONCEPTO"       property="name"         javaType="String"/>
+        </association>
+        
+        <association property="periodo" javaType="PeriodosBIDTO" columnPrefix="per_">
+            <result  column="COD_PERIODO"     property="id"       javaType="Long"/>
+            <result  column="COD_CICLO"       property="codCiclo"       javaType="Long"/>
+            <result  column="FEC_DESDE"       property="fecDesde"       javaType="Date"/>
+            <result  column="FEC_HASTA"       property="fecHasta"       javaType="Date"/>
+        </association>
+        
+    </resultMap>
+</mapper>

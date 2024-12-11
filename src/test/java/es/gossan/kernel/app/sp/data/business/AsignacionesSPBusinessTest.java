@@ -39,11 +39,10 @@ public class AsignacionesSPBusinessTest {
     @Test
     public void beforeCreateThrowApiExceptionWhenDtoIsNull() {
         final AsignacionesSPDTO asignacion = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeCreate(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -52,11 +51,10 @@ public class AsignacionesSPBusinessTest {
     public void beforeCreateThrowApiExceptionWhenNameIsNull() {
         final AsignacionesSPDTO asignacion = new AsignacionesSPDTO();
 
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
-
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeCreate(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(NAME);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -68,11 +66,9 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.exists(any(AsignacionesSPDTO.class))).thenReturn(1);
 
-        final String expectedMessage = ClassErrorEnum.ERROR_1002.getMessage();
-
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeCreate(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(ClassErrorEnum.ERROR_1002.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), ClassErrorEnum.ERROR_1002.getCode()));
     }
@@ -82,11 +78,10 @@ public class AsignacionesSPBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenDtoIsNull() {
         final AsignacionesSPDTO asignacion = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeModify(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -94,11 +89,11 @@ public class AsignacionesSPBusinessTest {
     @Test
     public void beforeModifyThrowApiExceptionWhenIdIsNull() {
         final AsignacionesSPDTO asignacion = new AsignacionesSPDTO();
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), ID);
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeModify(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -107,11 +102,11 @@ public class AsignacionesSPBusinessTest {
     public void beforeModifyThrowApiExceptionWhenNameIsNull() {
         final AsignacionesSPDTO asignacion = new AsignacionesSPDTO();
         asignacion.setId(1L);
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), NAME);
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeModify(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(NAME);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -124,11 +119,9 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.exists(any(AsignacionesSPDTO.class))).thenReturn(1);
 
-        final String expectedMessage = ClassErrorEnum.ERROR_1002.getMessage();
-
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeModify(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(ClassErrorEnum.ERROR_1002.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), ClassErrorEnum.ERROR_1002.getCode()));
     }
@@ -143,11 +136,9 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoAccionAsistente(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
-
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(ClassErrorEnum.ERROR_1001.getMessage());
 
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), ClassErrorEnum.ERROR_1001.getCode()));
@@ -161,11 +152,9 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoIncidenciaAsistente(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
-
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(ClassErrorEnum.ERROR_1001.getMessage());
 
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), ClassErrorEnum.ERROR_1001.getCode()));
@@ -179,11 +168,9 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoIncidencia(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
-
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(ClassErrorEnum.ERROR_1001.getMessage());
 
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), ClassErrorEnum.ERROR_1001.getCode()));
@@ -197,11 +184,9 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoPlanIncidencia(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
-
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(ClassErrorEnum.ERROR_1001.getMessage());
 
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), ClassErrorEnum.ERROR_1001.getCode()));
@@ -215,11 +200,9 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoGeoPosition(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
-
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(ClassErrorEnum.ERROR_1001.getMessage());
 
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), ClassErrorEnum.ERROR_1001.getCode()));
@@ -233,12 +216,9 @@ public class AsignacionesSPBusinessTest {
 
         when(asignacionesSPMapper.asignadoPaqueteIncidencia(any(AsignacionesSPDTO.class))).thenReturn(1L);
 
-        final String expectedMessage = ClassErrorEnum.ERROR_1001.getMessage();
-
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.afterDelete(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
-
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(ClassErrorEnum.ERROR_1001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), ClassErrorEnum.ERROR_1001.getCode()));
     }
@@ -246,11 +226,10 @@ public class AsignacionesSPBusinessTest {
     @Test
     public void beforeDeleteThrowApiExceptionWhenDtoIsNull() {
         final AsignacionesSPDTO asignacion = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.beforeDelete(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -260,11 +239,10 @@ public class AsignacionesSPBusinessTest {
     @Test
     public void obtenerAsignacionesIncidenciasThrowApiExceptionWhenDtoIsNull() {
         final AsignacionesSPDTO asignacion = null;
-        final String expectedMessage = GenericErrorEnum.ERROR_0001.getMessage();
 
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.obtenerAsignacionesIncidencias(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
@@ -273,11 +251,10 @@ public class AsignacionesSPBusinessTest {
     public void obtenerAsignacionesIncidenciasThrowApiExceptionWhenCodIncidenciaIsNull() {
         final AsignacionesSPDTO asignacion = new AsignacionesSPDTO();
 
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_INCIDENCIA);
-
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.obtenerAsignacionesIncidencias(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INCIDENCIA);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
@@ -287,11 +264,10 @@ public class AsignacionesSPBusinessTest {
         final AsignacionesSPDTO asignacion = new AsignacionesSPDTO();
         asignacion.setCodIncidencia(1L);
 
-        final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), COD_SEQ);
-
         Throwable error = Assertions.catchThrowable(() -> asignacionesSPBusiness.obtenerAsignacionesIncidencias(asignacion));
 
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
+        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
+        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_SEQ);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0021.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }

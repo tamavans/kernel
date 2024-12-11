@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.abonados.mapper.PenalizacionAbonadoCCMapper">
+
+    <insert id="save" parameterType="PenalizacionAbonadoCCDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select CC_SEQ_PENALIZACIONES.nextval as id from dual
+        </selectKey>
+        INSERT INTO CC_ABONADOS_PENALIZACIONES (
+           	COD_PENALIZACION  
+			, COD_ABONADO  
+			, FEC_INTRO 
+			, FEC_DESDE  
+			, IND_TIPO
+        ) 
+        VALUES (
+            #{penalizacion.id},
+            #{codAbonado},
+            #{fecIntro},
+            #{fecDesde},
+            #{indTipo}
+        )
+    </insert>
+    
+    <delete id="delete" parameterType="PenalizacionAbonadoCCDTO">
+        DELETE FROM CC_ABONADOS_PENALIZACIONES 
+        WHERE COD_PENALIZACION = #{penalizacion.id} and COD_ABONADO = #{codAbonado}
+    </delete>
+    
+    <select id="getById" parameterType="PenalizacionAbonadoCCDTO" resultMap="mapBasic">
+        SELECT 
+            abp.COD_PENALIZACION  
+			, abp.COD_ABONADO  
+			, abp.FEC_INTRO 
+			, abp.FEC_DESDE  
+			, abp.IND_TIPO
+			, p.COD_PENALIZACION  as p_COD_PENALIZACION
+			, p.TXT_NOMBRE  as p_TXT_NOMBRE
+			, p.NUM_IMPORTE  as p_NUM_IMPORTE
+			, p.NUM_DURACION as p_NUM_DURACION
+			, p.COD_CONCEPTO as p_COD_CONCEPTO
+			, p.IND_TIPO as p_IND_TIPO
+        FROM CC_ABONADOS_PENALIZACIONES abp inner join CC_PENALIZACIONES p on (p.cod_penalizacion = abp.cod_penalizacion) 
+        WHERE abp.COD_PENALIZACION = #{penalizacion.id} and abp.COD_ABONADO = #{codAbonado}
+    </select>
+    
+    <select id="getAll" resultMap="mapBasic">
+        SELECT 
+            abp.COD_PENALIZACION  
+			, abp.COD_ABONADO  
+			, abp.FEC_INTRO 
+			, abp.FEC_DESDE  
+			, abp.IND_TIPO
+        FROM CC_ABONADOS_PENALIZACIONES abp 
+    </select>
+    
+    <select id="find"  parameterType="PenalizacionAbonadoCCDTO" resultMap="mapBasic">
+       SELECT 
+            abp.COD_PENALIZACION  
+			, abp.COD_ABONADO  
+			, abp.FEC_INTRO 
+			, abp.FEC_DESDE  
+			, abp.IND_TIPO
+			, p.COD_PENALIZACION  as p_COD_PENALIZACION
+			, p.TXT_NOMBRE  as p_TXT_NOMBRE
+			, p.NUM_IMPORTE  as p_NUM_IMPORTE
+			, p.NUM_DURACION as p_NUM_DURACION
+			, p.COD_CONCEPTO as p_COD_CONCEPTO
+			, p.IND_TIPO as p_IND_TIPO
+        FROM CC_ABONADOS_PENALIZACIONES abp inner join CC_PENALIZACIONES p on (p.cod_penalizacion = abp.cod_penalizacion) 
+        <where>
+            <if test="penalizacion != null and penalizacion.id != null">
+                abp.COD_PENALIZACION = #{penalizacion.id}
+            </if>
+            <if test="codAbonado != null">
+                AND abp.COD_ABONADO = #{codAbonado}
+            </if>
+        </where>
+        ORDER BY abp.COD_PENALIZACION, abp.COD_ABONADO
+    </select>
+    
+    <select id="exists"  parameterType="PenalizacionCCDTO" resultType="long">
+       SELECT count(1)
+        FROM CC_ABONADOS_PENALIZACIONES
+        WHERE COD_ABONADO = #{codAbonado}
+    </select>
+    
+    <!-- Result Maps -->
+    <resultMap id="mapBasic" type="PenalizacionAbonadoCCDTO">
+        <id column="COD_PENALIZACION" />
+        <id column="COD_ABONADO" />
+        
+        <result column="COD_ABONADO"   		property="codAbonado"   javaType="long" />
+        <result column="FEC_INTRO"   		property="fecIntro"     javaType="Date" />
+        <result column="FEC_DESDE"   		property="fecDesde"     javaType="Date" />
+        <result column="IND_TIPO"   		property="indTipo"   	javaType="Integer" />
+        
+        <association property="penalizacion" columnPrefix="p_" javaType="PenalizacionCCDTO" >
+        	<id column="COD_PENALIZACION" />
+	        <result column="COD_PENALIZACION"   property="id"         		javaType="long" />
+	        <result column="TXT_NOMBRE"   		property="name"         	javaType="String" />
+	        <result column="NUM_IMPORTE"   		property="numImporte"       javaType="Double" />
+	        <result column="NUM_DURACION"   	property="numDuracion"      javaType="long" />
+	        <result column="COD_CONCEPTO"   	property="codConcepto"      javaType="long" />
+	        <result column="IND_TIPO"   		property="indTipo"         	javaType="int" />
+	        <result column="IND_VISIBLE"        property="indVisible"       javaType="int" />
+        </association>
+    </resultMap>
+</mapper>

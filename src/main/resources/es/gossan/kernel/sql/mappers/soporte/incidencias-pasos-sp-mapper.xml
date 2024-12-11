@@ -1,0 +1,1076 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.sp.incidencias.mapper.IncidenciasPasosSPMapper">
+
+    <insert id="save" parameterType="IncidenciasPasosSPDTO">
+        INSERT INTO SP_INCIDENCIAS_PASOS (
+            COD_ASIGNACION,
+            COD_INCIDENCIA,
+            COD_PRIORIDAD,
+            COD_SEQ,
+            COD_TIPO,
+            COD_TRABAJO,
+            FEC_CITA,
+            FEC_INTRODUCCION,
+            HORA_CITA,
+            IND_ESTADO,
+            TXT_DESCRIPCION,
+            TXT_DURCITA,
+            TXT_FIN_CITA,
+            TXT_INICIO_CITA,
+            USUARIO,
+            COD_RESULTADO,
+            TXT_ACCION
+        )
+        VALUES (
+            #{codAsignacion , javaType=long, jdbcType=NUMERIC},
+            #{incidencia.id, javaType=long, jdbcType=NUMERIC},
+            #{prioridad.id, javaType=long, jdbcType=NUMERIC},
+            #{codSeq, javaType=long, jdbcType=NUMERIC},
+            #{tipo.id, javaType=long, jdbcType=NUMERIC},
+            #{trabajo.id, javaType=long, jdbcType=NUMERIC},
+            #{fecCita, javaType=Date, jdbcType=TIMESTAMP},
+            #{fecIntroduccion, javaType=Date, jdbcType=TIMESTAMP},
+            #{horaCita, javaType=String,jdbcType=VARCHAR},
+            #{estado.id, javaType=long, jdbcType=NUMERIC},
+            #{txtDescripcion, javaType=String,jdbcType=VARCHAR},
+            #{txtDurcita, javaType=String,jdbcType=VARCHAR},
+            #{txtFinCita, javaType=String,jdbcType=VARCHAR},
+            #{txtInicioCita, javaType=String,jdbcType=VARCHAR},
+            #{usuario, javaType=String,jdbcType=VARCHAR},
+            #{resultadoFinal.id, javaType=long,jdbcType=NUMERIC},
+            #{txtAccion, javaType=String,jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <insert id="avanzarIncidencia" parameterType="IncidenciasPasosSPDTO">
+        INSERT INTO SP_INCIDENCIAS_PASOS 
+                (COD_INCIDENCIA, COD_SEQ, TXT_DESCRIPCION,    IND_ESTADO, COD_ASIGNACION, COD_TRABAJO,    COD_PRIORIDAD, USUARIO, COD_TIPO,    FEC_INTRODUCCION, FEC_CITA, HORA_CITA,    TXT_DURCITA, TXT_FIN_CITA, TXT_INICIO_CITA, COD_RESULTADO, TXT_ACCION)
+                
+                SELECT  COD_INCIDENCIA, COD_SEQ+1, TXT_DESCRIPCION,    2, COD_ASIGNACION, COD_TRABAJO,    COD_PRIORIDAD, USUARIO, COD_TIPO,    sysdate, FEC_CITA, HORA_CITA,    TXT_DURCITA, TXT_FIN_CITA, TXT_INICIO_CITA, COD_RESULTADO, TXT_ACCION 
+                    from SP_INCIDENCIAS_PASOS g  
+                        where COD_INCIDENCIA=#{incidencia.id} and cod_seq = (select max(j.cod_seq) from SP_INCIDENCIAS_PASOS j where j.COD_INCIDENCIA=g.COD_INCIDENCIA)
+    </insert>
+    
+    <insert id="anvanzarIncidenciaTrabajo" parameterType="IncidenciasPasosSPDTO">
+        INSERT INTO SP_INCIDENCIAS_PASOS (
+            COD_INCIDENCIA, COD_SEQ, TXT_DESCRIPCION,    
+            IND_ESTADO, COD_ASIGNACION, COD_TRABAJO,    
+            COD_PRIORIDAD, USUARIO, COD_TIPO,    
+            FEC_INTRODUCCION, FEC_CITA, HORA_CITA,    
+            TXT_DURCITA, TXT_FIN_CITA, TXT_INICIO_CITA, TXT_ACCION) 
+        
+        SELECT  COD_INCIDENCIA, COD_SEQ+1, TXT_DESCRIPCION, 
+                IND_ESTADO, COD_ASIGNACION, #{trabajo.id, javaType=long, jdbcType=NUMERIC},    
+                COD_PRIORIDAD, USUARIO, COD_TIPO,    
+                sysdate, FEC_CITA, HORA_CITA,    
+                TXT_DURCITA, TXT_FIN_CITA, TXT_INICIO_CITA, TXT_ACCION 
+        from SP_INCIDENCIAS_PASOS a 
+        where 
+            COD_INCIDENCIA= #{incidencia.id, javaType=long, jdbcType=NUMERIC} 
+            and COD_SEQ=(
+                            select max(b.COD_SEQ) 
+                            from SP_INCIDENCIAS_PASOS b 
+                            where b.COD_INCIDENCIA=a.COD_INCIDENCIA)
+    </insert>
+
+    <update id="update" parameterType="IncidenciasPasosSPDTO">
+        UPDATE SP_INCIDENCIAS_PASOS spi
+        <set>
+            COD_ASIGNACION = #{codAsignacion , javaType=long, jdbcType=NUMERIC},
+            COD_PRIORIDAD = #{prioridad.id, javaType=long, jdbcType=NUMERIC},
+            COD_TIPO = #{tipo.id, javaType=long, jdbcType=NUMERIC},
+            COD_TRABAJO = #{trabajo.id, javaType=long, jdbcType=NUMERIC},
+            FEC_CITA = #{fecCita, javaType=Date, jdbcType=TIMESTAMP},
+            FEC_INTRODUCCION = #{fecIntroduccion, javaType=Date, jdbcType=TIMESTAMP},
+            HORA_CITA = #{horaCita, javaType=String,jdbcType=VARCHAR},
+            IND_ESTADO = #{estado.id, javaType=Integer, jdbcType=NUMERIC},
+            TXT_DESCRIPCION = #{txtDescripcion, javaType=String,jdbcType=VARCHAR},
+            TXT_DURCITA = #{txtDurcita, javaType=String,jdbcType=VARCHAR},
+            TXT_FIN_CITA = #{txtFinCita, javaType=String,jdbcType=VARCHAR},
+            TXT_INICIO_CITA = #{txtInicioCita, javaType=String,jdbcType=VARCHAR},
+            USUARIO = #{usuario, javaType=String,jdbcType=VARCHAR},
+            COD_RESULTADO = #{resultadoFinal.id, javaType=long,jdbcType=NUMERIC},
+            TXT_ACCION = #{txtAccion, javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE 
+                COD_INCIDENCIA = #{incidencia.id}
+                <if test="codSeq != null">
+                    AND COD_SEQ = #{codSeq}
+                </if>
+                <if test="codSeq == null">
+                    AND spi.COD_SEQ = ( SELECT MAX (sub.COD_SEQ)
+                                    FROM SP_INCIDENCIAS_PASOS sub
+                                    WHERE sub.COD_INCIDENCIA = spi.COD_INCIDENCIA )
+                </if>
+    </update>
+
+    <delete id="delete" parameterType="IncidenciasPasosSPDTO">
+        DELETE FROM SP_INCIDENCIAS_PASOS
+        WHERE COD_INCIDENCIA = #{incidencia.id}
+    </delete>
+
+    <select id="getById" parameterType="IncidenciasPasosSPDTO" resultMap="incidenciasPasosDetalleMap">
+       SELECT
+            spi.COD_ASIGNACION,
+            spi.COD_INCIDENCIA,
+            prio.COD_PRIORIDADES as "prio_COD_PRIORIDADES",
+            prio.TXT_DESCRIPCION as "prio_TXT_DESCRIPCION",
+            spi.COD_SEQ,
+            tipo.COD_TIPO as "tipo_COD_TIPO",
+            tipo.TXT_DESCRIPCION as "tipo_TXT_DESCRIPCION",
+            trab.COD_TRABAJOS as "trab_COD_TRABAJOS",
+            trab.TXT_DESCRIPCION as "trab_TXT_DESCRIPCION",
+            spi.FEC_CITA,
+            spi.FEC_INTRODUCCION,
+            spi.HORA_CITA,
+            est.COD_ESTADO as "est_COD_ESTADO",
+            est.TXT_DESCRIPCION as "est_TXT_DESCRIPCION",
+            SUBSTR(spi.TXT_DESCRIPCION, 1, 4000) as TXT_DESCRIPCION,
+            spi.TXT_DURCITA,
+            spi.TXT_FIN_CITA,
+            spi.TXT_INICIO_CITA,
+            spi.USUARIO,
+            i.NUM_FACTINTERNO,
+            i.COD_ABONADO,
+            i.COD_CLIENTE,
+            i.IND_VISIBLE_CLIENTE,
+            i.IND_BLOQUEO,
+            i.COD_PLANTILLA,
+            asig.COD_ASIGNACION as asig_COD_ASIGNACION,
+            asig.TXT_NOMBRE as asig_TXT_NOMBRE,
+            asig.TXT_EMAIL_AVISO as asig_TXT_EMAIL_AVISO,
+            asig.COD_RESPONSABLE as asig_COD_RESPONSABLE,
+            spi.COD_RESULTADO as RES_COD_RESULTADO,
+            res.TXT_DESCRIPCION as RES_TXT_DESCRIPCION,
+            SUBSTR(spi.TXT_ACCION, 1, 4000) as TXT_ACCION
+        FROM SP_INCIDENCIAS_PASOS spi
+            INNER JOIN SP_INCIDENCIAS i on (spi.COD_INCIDENCIA = i.COD_INCIDENCIA AND i.COD_INCIDENCIA= #{incidencia.id})
+            LEFT JOIN SP_ESTADOS est on (spi.IND_ESTADO = est.COD_ESTADO)
+            LEFT JOIN SP_TIPOS tipo on (spi.COD_TIPO = tipo.COD_TIPO)
+            LEFT JOIN SP_TRABAJOS trab on (spi.COD_TRABAJO = trab.COD_TRABAJOS)
+            LEFT JOIN SP_PRIORIDADES prio on (spi.COD_PRIORIDAD = prio.COD_PRIORIDADES)
+            LEFT JOIN SP_INCIDENCIAS_ASIGNACIONES ia on (ia.COD_INCIDENCIA = spi.COD_INCIDENCIA AND ia.COD_SEQ = spi.COD_SEQ)
+            LEFT JOIN SP_ASIGNACIONES asig on (ia.cod_asignacion = asig.cod_asignacion) 
+            LEFT JOIN SP_RESULTADO_FINAL res on (spi.COD_RESULTADO = res.COD_RESULTADO)
+        WHERE 
+              <if test="codSeq != null">
+                    spi.COD_SEQ = #{codSeq}
+              </if>
+              <if test="codSeq == null">
+                    spi.COD_SEQ = ( SELECT MAX (sub.COD_SEQ)
+                                    FROM SP_INCIDENCIAS_PASOS sub
+                                    WHERE sub.COD_INCIDENCIA = spi.COD_INCIDENCIA )
+              </if>
+    </select>
+
+    <select id="getAll"  resultMap="incidenciasPasosMap">
+         SELECT
+            spi.COD_ASIGNACION,
+            spi.COD_INCIDENCIA,
+            prio.COD_PRIORIDADES as "prio_COD_PRIORIDADES",
+            prio.TXT_DESCRIPCION as "prio_TXT_DESCRIPCION",
+            spi.COD_SEQ,
+            tipo.COD_TIPO as "tipo_COD_TIPO",
+            tipo.TXT_DESCRIPCION as "tipo_TXT_DESCRIPCION",
+            trab.COD_TRABAJOS as "trab_COD_TRABAJOS",
+            trab.TXT_DESCRIPCION  as "trab_TXT_DESCRIPCION",
+            spi.FEC_CITA,
+            spi.FEC_INTRODUCCION,
+            spi.HORA_CITA,
+            est.COD_ESTADO as "est_COD_ESTADO",
+            est.TXT_DESCRIPCION as "est_TXT_DESCRIPCION",
+            SUBSTR(spi.TXT_DESCRIPCION, 1, 1333) as TXT_DESCRIPCION,
+            spi.TXT_DURCITA,
+            spi.TXT_FIN_CITA,
+            spi.TXT_INICIO_CITA,
+            spi.USUARIO,
+            i.NUM_FACTINTERNO,
+            i.COD_ABONADO,
+            i.COD_CLIENTE,
+            i.IND_VISIBLE_CLIENTE,
+            i.IND_BLOQUEO,
+            spi.COD_RESULTADO as RES_COD_RESULTADO,
+            res.TXT_DESCRIPCION as RES_TXT_DESCRIPCION,
+            SUBSTR(spi.TXT_ACCION, 1, 1333) as TXT_ACCION
+        FROM SP_INCIDENCIAS_PASOS spi
+            INNER JOIN SP_INCIDENCIAS i on (spi.COD_INCIDENCIA = i.COD_INCIDENCIA )
+            LEFT JOIN SP_ESTADOS est on (spi.IND_ESTADO = est.COD_ESTADO)
+            LEFT JOIN SP_TIPOS tipo on (spi.COD_TIPO = tipo.COD_TIPO)
+            LEFT JOIN SP_TRABAJOS trab on (spi.COD_TRABAJO = trab.COD_TRABAJOS)
+            LEFT JOIN SP_PRIORIDADES prio on (spi.COD_PRIORIDAD = prio.COD_PRIORIDADES)
+            LEFT JOIN SP_RESULTADO_FINAL res on (spi.COD_RESULTADO = res.COD_RESULTADO)
+        WHERE spi.COD_SEQ = ( SELECT MAX (sub.COD_SEQ)
+                             FROM SP_INCIDENCIAS_PASOS sub
+                             WHERE sub.COD_INCIDENCIA = spi.COD_INCIDENCIA )
+        ORDER BY spi.FEC_INTRODUCCION
+    </select>
+
+    <select id="find"  parameterType="IncidenciasPasosSPDTO" resultMap="incidenciasPasosMap">
+        SELECT
+            spi.COD_ASIGNACION,
+            spi.COD_INCIDENCIA,
+            spi.COD_RESULTADO as RES_COD_RESULTADO,
+            res.TXT_DESCRIPCION as RES_TXT_DESCRIPCION,
+            prio.COD_PRIORIDADES as "prio_COD_PRIORIDADES",
+            prio.TXT_DESCRIPCION as "prio_TXT_DESCRIPCION",
+            spi.COD_SEQ,
+            tipo.COD_TIPO as "tipo_COD_TIPO",
+            tipo.TXT_DESCRIPCION as "tipo_TXT_DESCRIPCION",
+            trab.COD_TRABAJOS as "trab_COD_TRABAJOS",
+            trab.TXT_DESCRIPCION  as "trab_TXT_DESCRIPCION",
+            spi.FEC_CITA,
+            spi.FEC_INTRODUCCION,
+            spi.HORA_CITA,
+            est.COD_ESTADO as "est_COD_ESTADO",
+            est.TXT_DESCRIPCION as "est_TXT_DESCRIPCION",
+            spi.TXT_DURCITA,
+            spi.TXT_FIN_CITA,
+            spi.TXT_INICIO_CITA,
+            spi.USUARIO,
+            i.NUM_FACTINTERNO,
+            i.COD_ABONADO,
+            i.COD_CLIENTE,
+            i.IND_VISIBLE_CLIENTE,
+            i.IND_BLOQUEO,
+            asig.COD_ASIGNACION as asig_COD_ASIGNACION,
+            asig.TXT_NOMBRE as asig_TXT_NOMBRE,
+            asig.TXT_EMAIL_AVISO as asig_TXT_EMAIL_AVISO,
+            est.COLOR as "est_COLOR"
+        FROM SP_INCIDENCIAS_PASOS spi
+            INNER JOIN SP_INCIDENCIAS i on (spi.COD_INCIDENCIA = i.COD_INCIDENCIA )
+            LEFT JOIN SP_RESULTADO_FINAL res on (spi.COD_RESULTADO = res.COD_RESULTADO)
+            LEFT JOIN SP_ESTADOS est on (spi.IND_ESTADO = est.COD_ESTADO)
+            LEFT JOIN SP_TIPOS tipo on (spi.COD_TIPO = tipo.COD_TIPO)
+            LEFT JOIN SP_TRABAJOS trab on (spi.COD_TRABAJO = trab.COD_TRABAJOS)
+            LEFT JOIN SP_PRIORIDADES prio on (spi.COD_PRIORIDAD = prio.COD_PRIORIDADES)
+            LEFT JOIN SP_INCIDENCIAS_ASIGNACIONES ia on (ia.COD_INCIDENCIA = spi.COD_INCIDENCIA AND ia.COD_SEQ = spi.COD_SEQ)
+            LEFT JOIN SP_ASIGNACIONES asig on (ia.cod_asignacion = asig.cod_asignacion) 
+        <where>
+        	<choose>
+	            <when test="codSeq != null">
+	                spi.COD_SEQ = #{codSeq}
+	            </when>
+	            <otherwise>
+	                spi.COD_SEQ = ( SELECT MAX (sub.COD_SEQ)
+                                    FROM SP_INCIDENCIAS_PASOS sub
+                                    WHERE sub.COD_INCIDENCIA = spi.COD_INCIDENCIA )
+	            </otherwise>
+	        </choose>
+    		
+    		<if test="incidencia != null and incidencia.id != null and (filtroSubIncidencias == null or not filtroSubIncidencias)">
+               AND spi.COD_INCIDENCIA = #{incidencia.id}
+            </if>
+            <if test="incidencia != null and incidencia.abonado != null and incidencia.abonado.id != null">
+               AND i.COD_ABONADO = #{incidencia.abonado.id}
+            </if>
+            <if test="incidencia != null and incidencia.cliente != null and incidencia.cliente.id != null">
+               AND i.COD_CLIENTE = #{incidencia.cliente.id}
+            </if>
+            <if test="incidencia != null and incidencia.factura != null and incidencia.factura.id != null ">
+                AND i.NUM_FACTINTERNO = #{incidencia.factura.id}
+            </if>
+            <if test="prioridad != null and prioridad.id != null">
+               AND spi.COD_PRIORIDAD = #{prioridad.id}
+            </if>
+            <if test="estado != null and estado.id != null">
+               AND spi.IND_ESTADO = #{estado.id}
+            </if>
+            <if test="filtroVariosEstados != null and filtroVariosEstados.size()>0">
+               AND spi.IND_ESTADO IN
+                <foreach item="item" collection="filtroVariosEstados" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="filtroNoEstado != null">
+	            <![CDATA[
+	               AND spi.IND_ESTADO <> #{filtroNoEstado}
+	            ]]>
+            </if>
+            <if test="trabajo != null and trabajo.id != null">
+               AND spi.COD_TRABAJO = #{trabajo.id}
+            </if>
+            <if test="tipo != null and tipo.id!= null">
+               AND spi.COD_TIPO = #{tipo.id}
+            </if>
+            
+             <if test="incidencia != null and incidencia.cliente != null and ( (incidencia.cliente.listadoDominio != null and incidencia.cliente.listadoDominio.size()>0)  )">
+                AND (
+                    SELECT count(1)
+                    FROM cc_clientes cli
+                    WHERE
+                    cli.cod_cliente = i.cod_cliente
+                    AND cli.cod_sec = (select max (sc.cod_sec) from cc_clientes sc where sc.cod_cliente = cli.cod_cliente)
+                    
+                    
+                    <if test="incidencia.cliente.listadoDominio != null and incidencia.cliente.listadoDominio.size()>0">
+	                    AND cli.COD_EMPRESA IN
+	                        <foreach item="item" collection="incidencia.cliente.listadoDominio" open="(" separator="," close=")">
+	                                 #{item.id}
+	                        </foreach>
+                    </if>
+                ) >0
+             </if>
+            
+            <if test="filtrarTipos != null and filtrarTipos.size()>0">
+                and spi.COD_TIPO in 
+                <foreach item="item" collection="filtrarTipos" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            
+            <if test="fecIntroduccion != null and fecHasta != null">
+                AND TO_DATE(TO_CHAR(spi.FEC_INTRODUCCION, 'DD/MM/YYYY'), 'DD/MM/YYYY') between TO_DATE(TO_CHAR(#{fecIntroduccion}, 'DD/MM/YYYY')) and TO_DATE(TO_CHAR(#{fecHasta}, 'DD/MM/YYYY'))
+            </if>
+            
+            <if test="fecIntroduccion != null and fecHasta == null">
+                AND spi.FEC_INTRODUCCION >= TO_DATE(TO_CHAR(#{fecIntroduccion}, 'DD/MM/YYYY'), 'DD/MM/YYYY') 
+            </if>
+            
+            <if test="fecIntroduccion == null and fecHasta != null">
+                <![CDATA[
+                    AND spi.FEC_INTRODUCCION <=  TO_DATE(TO_CHAR(#{fecHasta}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+                ]]>
+            </if>
+            
+            <if test="fecCreacionDesde != null or fecCreacionHasta != null">
+                 AND  spi.COD_INCIDENCIA IN (
+                            select distinct (COD_INCIDENCIA)
+                            from SP_INCIDENCIAS_PASOS
+                            <where>
+                                COD_SEQ = 1
+                                <if test="fecCreacionDesde != null and fecCreacionHasta != null">
+                                    AND TO_DATE(TO_CHAR(FEC_INTRODUCCION, 'DD/MM/YYYY'), 'DD/MM/YYYY') between TO_CHAR(#{fecCreacionDesde}, 'DD/MM/YYYY') and  TO_CHAR(#{fecCreacionHasta}, 'DD/MM/YYYY')
+                                </if>
+                                <if test="fecCreacionDesde != null and fecCreacionHasta == null">
+                                    AND FEC_INTRODUCCION >= TO_DATE(TO_CHAR(#{fecCreacionDesde}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+                                </if>
+                                <if test="fecCreacionDesde == null and fecCreacionHasta != null">
+                                    <![CDATA[
+                                        AND FEC_INTRODUCCION <=  TO_DATE(TO_CHAR(#{fecCreacionHasta}, 'DD/MM/YYYY'), 'DD/MM/YYYY')
+                                    ]]>
+                                </if>
+                            </where>
+                )           
+            </if>
+            <if test="fecCitaDesde != null and fecCitaHasta != null">
+                    AND spi.FEC_CITA is not null
+                    AND TO_DATE(TO_CHAR(spi.FEC_CITA, 'DD/MM/YYYY'), 'DD/MM/YYYY') between TO_CHAR(#{fecCitaDesde}, 'DD/MM/YYYY') and  TO_CHAR(#{fecCitaHasta}, 'DD/MM/YYYY')
+            </if>
+            <if test="asignaciones != null and asignaciones.size()>0">
+                 AND  (  SELECT NVL(count(asig.cod_incidencia),0)
+                    FROM SP_INCIDENCIAS_ASIGNACIONES asig
+                    WHERE spi.cod_incidencia = asig.cod_incidencia
+                        AND spi.cod_seq = asig.cod_seq
+                        AND asig.cod_asignacion in 
+                            <foreach item="item" collection="asignaciones" open="(" separator="," close=")">
+                                #{item.id}
+                            </foreach>
+                  ) > 0
+            </if>
+            <if test="codlocalidad != null">
+                AND (
+                        ( i.COD_ABONADO is null
+                             AND i.COD_CLIENTE IN (  
+                                SELECT dc.COD_CLIENTE
+                                    FROM CC_DIRECCION_CLIENTE dc INNER JOIN CC_DIRECCION dd ON (dd.COD_DIRECCION = dc.COD_DIRECCION)
+                                    WHERE dd.COD_LOCALIDAD = #{codlocalidad}
+                              )
+                        ) OR (
+                            i.COD_ABONADO is not null
+                            AND (
+                                SELECT COUNT(1)
+                                  FROM CC_ABONADOS AB INNER JOIN CC_DIRECCION DIR ON (DIR.COD_DIRECCION = AB.COD_DIRECCION)
+                                  WHERE AB.COD_ABONADO = I.COD_ABONADO
+                                  AND AB.COD_SEC       =   (SELECT MAX (SAB.COD_SEC)
+                                                            FROM CC_ABONADOS SAB
+                                                            WHERE SAB.COD_ABONADO = AB.COD_ABONADO
+                                                            )
+                                  AND DIR.cod_localidad = #{codlocalidad}
+                                ) >0
+                        ) 
+                    )
+            </if>
+             <if test="filtroSubIncidencias != null and filtroSubIncidencias">
+                  AND spi.COD_INCIDENCIA IN (SELECT COD_SUBINCIDENCIA
+                                                FROM SP_SUBINCIDENCIAS
+                                                WHERE COD_INCIDENCIA = #{incidencia.id})
+             </if>
+             <if test="filtroAtributos != null and filtroAtributos.atributo != null and filtroAtributos.atributo.id != null">
+	              AND spi.COD_INCIDENCIA IN (
+				             SELECT distinct (cod_incidencia) 
+								FROM sp_incidencias_atributos
+								WHERE COD_ATRIBUTO_INCIDENCIA = #{filtroAtributos.atributo.id}
+								<if test="filtroAtributos.txtValor != null">
+								    AND TXT_VALOR like #{filtroAtributos.txtValor}
+								</if>
+								    ) 
+             </if>
+        </where>
+		<choose>
+            <when test="filtroSubIncidencias != null and filtroSubIncidencias">
+                ORDER BY spi.COD_INCIDENCIA
+            </when>
+            <otherwise>
+                ORDER BY spi.FEC_INTRODUCCION DESC
+            </otherwise>
+        </choose>
+    </select>
+    
+    <select id="obtenerFechaUsuarioCreacion"  parameterType="IncidenciasPasosSPDTO" resultMap="incidenciasPasosMap">
+         SELECT SPISELECT.FEC_INTRODUCCION, SPISELECT.USUARIO 
+            FROM SP_INCIDENCIAS_PASOS SPISELECT 
+            WHERE 
+              SPISELECT.COD_INCIDENCIA    =  #{incidencia.id}
+              AND SPISELECT.COD_SEQ =(SELECT MIN (SUBSPISELECT.COD_SEQ)
+                                        FROM SP_INCIDENCIAS_PASOS SUBSPISELECT WHERE SUBSPISELECT.COD_INCIDENCIA = SPISELECT.COD_INCIDENCIA  )  
+    </select>
+    
+    <select id="find4Home"  parameterType="IncidenciasPasosSPDTO" resultMap="incidenciaHomeMap">
+        SELECT
+            spi.COD_INCIDENCIA,
+            spi.COD_SEQ,
+            spi.FEC_INTRODUCCION,
+            spi.TXT_ACCION,
+            spi.COD_RESULTADO as RES_COD_RESULTADO,
+            spi.USUARIO, 
+            res.TXT_DESCRIPCION as RES_TXT_DESCRIPCION,
+            prio.COD_PRIORIDADES as "prio_COD_PRIORIDADES",
+            prio.TXT_DESCRIPCION as "prio_TXT_DESCRIPCION",
+            tipo.COD_TIPO as "tipo_COD_TIPO",
+            tipo.TXT_DESCRIPCION as "tipo_TXT_DESCRIPCION",
+            trab.COD_TRABAJOS as "trab_COD_TRABAJOS",
+            trab.TXT_DESCRIPCION  as "trab_TXT_DESCRIPCION",
+            est.COD_ESTADO as "est_COD_ESTADO",
+            est.TXT_DESCRIPCION as "est_TXT_DESCRIPCION",
+            i.NUM_FACTINTERNO,
+            i.COD_ABONADO,
+            i.COD_CLIENTE,
+            i.IND_VISIBLE_CLIENTE,
+            i.IND_BLOQUEO,
+            ab.txt_terminal,
+            (select pasos.FEC_INTRODUCCION
+             from SP_INCIDENCIAS_PASOS pasos where pasos.cod_incidencia = spi.cod_incidencia and pasos.cod_seq=1) as FEC_CREACION,
+            est.COLOR as "est_COLOR",
+            C.TXT_NOMBRE, 
+            C.TXT_APELLIDO, 
+            C.TXT_LAST_APELLIDO
+        FROM SP_INCIDENCIAS_PASOS spi
+            INNER JOIN SP_INCIDENCIAS i on (spi.COD_INCIDENCIA = i.COD_INCIDENCIA )
+            INNER JOIN CC_CLIENTES C ON i.COD_CLIENTE = C.COD_CLIENTE
+            LEFT JOIN SP_RESULTADO_FINAL res on (spi.COD_RESULTADO = res.COD_RESULTADO)
+            LEFT JOIN SP_ESTADOS est on (spi.IND_ESTADO = est.COD_ESTADO)
+            LEFT JOIN SP_TIPOS tipo on (spi.COD_TIPO = tipo.COD_TIPO)
+            LEFT JOIN SP_TRABAJOS trab on (spi.COD_TRABAJO = trab.COD_TRABAJOS)
+            LEFT JOIN SP_PRIORIDADES prio on (spi.COD_PRIORIDAD = prio.COD_PRIORIDADES)
+            LEFT JOIN CC_ABONADOS ab on (ab.cod_abonado = i.cod_abonado)
+        <where>
+            spi.cod_seq = (SELECT MAX(sub.cod_seq) FROM SP_INCIDENCIAS_PASOS sub WHERE sub.cod_incidencia = spi.cod_incidencia)
+            
+            <choose>
+                <when test="estado != null and estado.id !=null">
+                    <![CDATA[
+                        AND est.cod_estado <> #{estado.id}
+                        ]]>
+                </when>
+                <otherwise>
+                    <![CDATA[
+                        AND est.cod_estado <>2
+                        ]]>
+                </otherwise>
+            </choose>
+            <if test="asignaciones != null">
+            	AND (select count (1) from SP_INCIDENCIAS_ASIGNACIONES ia where ia.cod_incidencia = spi.cod_incidencia and ia.cod_seq = spi.cod_seq 
+		                AND ia.COD_ASIGNACION IN 
+		                <foreach item="item" index="index" collection="asignaciones" open="(" separator="," close=")">
+		                    #{item.id}
+		                </foreach>
+		              )>0
+            </if>
+            AND (ab.cod_sec is null 
+                  or ab.cod_sec = (SELECT MAX(sss.cod_sec) from cc_abonados sss where sss.cod_abonado = ab.cod_abonado)
+                  )
+            AND (   C.COD_SEC IS NULL
+                 OR C.COD_SEC = (SELECT MAX(C_.COD_SEC) FROM CC_CLIENTES C_ WHERE C_.COD_CLIENTE = C.COD_CLIENTE))
+        </where>
+        ORDER BY spi.FEC_INTRODUCCION DESC
+    </select>
+    
+    <select id="obtenerIncidenciasPorTrabajo" parameterType="IncidenciasPasosSPDTO" resultMap="incidenciaHomeMap">
+        SELECT COD_INCIDENCIA, COD_SEQ
+        FROM SP_INCIDENCIAS_PASOS SPIP
+        WHERE COD_SEQ = (SELECT MAX (SUB.COD_SEQ)
+                          FROM SP_INCIDENCIAS_PASOS SUB
+                          WHERE SUB.COD_INCIDENCIA = SPIP.COD_INCIDENCIA)
+              AND COD_TRABAJO = #{trabajo.id}
+              <![CDATA[
+                 AND FEC_INTRODUCCION + #{numdias} < SYSDATE
+                 AND IND_ESTADO <> 2
+              ]]>
+    </select>
+    
+    <!--  obtener historico -->
+    <select id="obtenerHistorico"  parameterType="IncidenciasPasosSPDTO" resultMap="incidenciasPasosDetalleMap">
+         SELECT
+            spi.COD_ASIGNACION,
+            spi.COD_INCIDENCIA,
+            prio.COD_PRIORIDADES as "prio_COD_PRIORIDADES",
+            prio.TXT_DESCRIPCION as "prio_TXT_DESCRIPCION",
+            spi.COD_SEQ,
+            tipo.COD_TIPO as "tipo_COD_TIPO",
+            tipo.TXT_DESCRIPCION as "tipo_TXT_DESCRIPCION",
+            trab.COD_TRABAJOS as "trab_COD_TRABAJOS",
+            trab.TXT_DESCRIPCION  as "trab_TXT_DESCRIPCION",
+            spi.FEC_CITA,
+            spi.FEC_INTRODUCCION,
+            spi.HORA_CITA,
+            est.COD_ESTADO as "est_COD_ESTADO",
+            est.TXT_DESCRIPCION as "est_TXT_DESCRIPCION",
+            SUBSTR(spi.TXT_DESCRIPCION, 1, 4000) as TXT_DESCRIPCION,
+            spi.TXT_DURCITA,
+            spi.TXT_FIN_CITA,
+            spi.TXT_INICIO_CITA,
+            spi.USUARIO,
+            i.NUM_FACTINTERNO,
+            i.COD_ABONADO,
+            i.COD_CLIENTE,
+            i.IND_VISIBLE_CLIENTE,
+            i.IND_BLOQUEO,
+            asig.COD_ASIGNACION as asig_COD_ASIGNACION,
+            asig.TXT_NOMBRE as asig_TXT_NOMBRE,
+            asig.TXT_EMAIL_AVISO as asig_TXT_EMAIL_AVISO,
+            asig.COD_RESPONSABLE as asig_COD_RESPONSABLE,
+            spi.COD_RESULTADO as RES_COD_RESULTADO,
+            res.TXT_DESCRIPCION as RES_TXT_DESCRIPCION
+        FROM SP_INCIDENCIAS_PASOS spi
+            INNER JOIN SP_INCIDENCIAS i on (spi.COD_INCIDENCIA = i.COD_INCIDENCIA )
+            LEFT JOIN SP_ESTADOS est on (spi.IND_ESTADO = est.COD_ESTADO)
+            LEFT JOIN SP_TIPOS tipo on (spi.COD_TIPO = tipo.COD_TIPO)
+            LEFT JOIN SP_TRABAJOS trab on (spi.COD_TRABAJO = trab.COD_TRABAJOS)
+            LEFT JOIN SP_PRIORIDADES prio on (spi.COD_PRIORIDAD = prio.COD_PRIORIDADES)
+            LEFT JOIN SP_INCIDENCIAS_ASIGNACIONES ia on (ia.COD_INCIDENCIA = spi.COD_INCIDENCIA AND ia.COD_SEQ = spi.COD_SEQ)
+            LEFT JOIN SP_ASIGNACIONES asig on (ia.cod_asignacion = asig.cod_asignacion) 
+            LEFT JOIN SP_RESULTADO_FINAL res on (spi.COD_RESULTADO = res.COD_RESULTADO)
+        WHERE 
+            spi.COD_INCIDENCIA = #{incidencia.id}
+        ORDER BY spi.COD_SEQ DESC
+    </select>
+    
+     <!--  calendarioIncidencias  -->
+    <select id="calendarioIncidencias"  parameterType="IncidenciasPasosSPDTO" resultMap="incidenciasPasosMap">
+         SELECT
+            spi.COD_ASIGNACION,
+            spi.COD_INCIDENCIA,
+            prio.COD_PRIORIDADES as "prio_COD_PRIORIDADES",
+            prio.TXT_DESCRIPCION as "prio_TXT_DESCRIPCION",
+            spi.COD_SEQ,
+            tipo.COD_TIPO as "tipo_COD_TIPO",
+            tipo.TXT_DESCRIPCION as "tipo_TXT_DESCRIPCION",
+            trab.COD_TRABAJOS as "trab_COD_TRABAJOS",
+            trab.TXT_DESCRIPCION  as "trab_TXT_DESCRIPCION",
+            spi.FEC_CITA,
+            spi.FEC_INTRODUCCION,
+            spi.HORA_CITA,
+            est.COD_ESTADO as "est_COD_ESTADO",
+            est.TXT_DESCRIPCION as "est_TXT_DESCRIPCION",
+            spi.TXT_DESCRIPCION,
+            spi.TXT_DURCITA,
+            spi.TXT_FIN_CITA,
+            spi.TXT_INICIO_CITA,
+            spi.USUARIO,
+            i.NUM_FACTINTERNO,
+            i.COD_ABONADO,
+            i.COD_CLIENTE,
+            i.IND_VISIBLE_CLIENTE,
+            i.IND_BLOQUEO
+        FROM SP_INCIDENCIAS_PASOS spi
+            INNER JOIN SP_INCIDENCIAS i on (spi.COD_INCIDENCIA = i.COD_INCIDENCIA )
+            LEFT JOIN SP_ESTADOS est on (spi.IND_ESTADO = est.COD_ESTADO)
+            LEFT JOIN SP_TIPOS tipo on (spi.COD_TIPO = tipo.COD_TIPO)
+            LEFT JOIN SP_TRABAJOS trab on (spi.COD_TRABAJO = trab.COD_TRABAJOS)
+            LEFT JOIN SP_PRIORIDADES prio on (spi.COD_PRIORIDAD = prio.COD_PRIORIDADES)
+        WHERE spi.fec_cita IS NOT NULL
+                AND spi.fec_cita BETWEEN TO_CHAR(#{iniCal}, 'DD/MM/YYYY') AND  TO_CHAR(#{finCal}, 'DD/MM/YYYY')
+                
+                <if test="asignaciones != null">
+                AND EXISTS (  SELECT asig.cod_incidencia
+                    FROM SP_INCIDENCIAS_ASIGNACIONES asig
+                    WHERE spi.cod_incidencia = asig.cod_incidencia
+                        AND asig.cod_asignacion IN 
+                        <foreach item="item" index="index" collection="asignaciones"
+                                open="(" separator="," close=")">
+                                #{item.id}
+                        </foreach> 
+                  )
+                </if>
+                AND 
+                 spi.COD_SEQ = ( SELECT MAX (sub.COD_SEQ)
+                                    FROM SP_INCIDENCIAS_PASOS sub
+                                    WHERE sub.COD_INCIDENCIA = spi.COD_INCIDENCIA )
+            <if test="incidencia != null and incidencia.id != null">
+                <![CDATA[
+                   AND spi.COD_INCIDENCIA <> #{incidencia.id}
+                ]]>
+            </if>
+    </select>
+    
+    
+    <select id="obtenerIncidenciasDevolucionesComunicacion" parameterType="IncidenciasPasosSPDTO" resultMap="incidenciasDevoCom">
+		SELECT c.txt_numtelf1,
+		       a.ROWID,
+		       c.cod_cliente,
+		       a.cod_incidencia,
+		       c.txt_numtelf2,
+		       a.cod_Seq,
+		       b.NUM_FACTINTERNO,
+		       f.NUM_FACTURA
+		  FROM cc_clientes  c
+		       INNER JOIN sp_incidencias b ON c.cod_cliente = b.cod_cliente
+		       INNER JOIN sp_incidencias_pasos a
+		           ON b.cod_incidencia = a.cod_incidencia
+		       INNER JOIN sp_incidencias_asignaciones d
+		           ON a.cod_incidencia = d.cod_incidencia
+		       LEFT JOIN bi_factura f ON b.NUM_FACTINTERNO = f.NUM_FACTINTERNO
+		 WHERE     c.cod_sec = (SELECT MAX (h.cod_Sec)
+		                          FROM cc_clientes h
+		                         WHERE h.cod_cliente = c.cod_cliente)
+		       AND a.cod_Seq = (SELECT MAX (i.cod_Seq)
+		                          FROM sp_incidencias_pasos i
+		                         WHERE i.cod_incidencia = a.cod_incidencia)
+		       AND a.cod_Seq = d.cod_Seq
+		       AND (LENGTH (c.txt_numtelf1) >= 9 OR LENGTH (c.txt_numtelf2) >= 9)
+		       AND (   c.txt_numtelf1 LIKE '6%'
+		            OR c.txt_numtelf2 LIKE '6%'
+		            OR c.txt_numtelf1 LIKE '71%'
+		            OR c.txt_numtelf2 LIKE '71%'
+		            OR c.txt_numtelf1 LIKE '72%'
+		            OR c.txt_numtelf2 LIKE '72%'
+		            OR c.txt_numtelf1 LIKE '73%'
+		            OR c.txt_numtelf2 LIKE '73%'
+		            OR c.txt_numtelf1 LIKE '74%'
+		            OR c.txt_numtelf2 LIKE '74%')
+		       AND a.cod_tipo=#{tipo.id}
+		       AND a.IND_ESTADO=#{estado.id}
+		       AND a.cod_trabajo=#{trabajo.id}
+		       AND d.cod_asignacion=#{codAsignacion}
+    </select>
+    
+    <select id="obtenerCodSecMax" parameterType="IncidenciasPasosSPDTO" resultType="Long">
+        select MAX (cod_seq)
+        from sp_incidencias_pasos
+        where cod_incidencia = #{incidencia.id}
+    </select>
+    
+    <select id="obtenerCliente" parameterType="IncidenciasPasosSPDTO"  resultMap="clienteCCMap">
+        SELECT
+            cc.COD_CLIENTE,
+            cc.TXT_NOMBRE, 
+            cc.TXT_APELLIDO, 
+            cc.TXT_LAST_APELLIDO,
+            cc.COD_EMPRESA,
+            dir.COD_DIRECCION,
+            dir.COD_TIPO_DIRECCION,
+            dir.COD_TIPO_CALLE,
+            dir.TXT_SOLO_CALLE,
+            dir.TXT_CALLE,
+            dir.COD_LOCALIDAD,
+            dir.COD_PROVINCIA,
+            dir.COD_PAIS,
+            dir.COD_POSTAL,
+            dir.TXT_OBSERVACIONES,
+            dir.COD_UNIDAD,
+            dir.COD_NODO,
+            dir.TXT_ESCALERA,
+            dir.TXT_PLANTA,
+            dir.TXT_PUERTA,
+            dir.TXT_NUMERO,
+            dir.TXT_BLOQUE,
+            dir.COD_CALLEJERO,
+            dir.TXT_COORDENADAS_X,
+            dir.TXT_COORDENADAS_Y,
+            dir.TXT_LETRA,
+            tdir.TXT_TIPO_DIRECCION,
+            tcall.TXT_TIPO_CALLE,
+            pais.TXT_PAIS,
+            prov.TXT_PROVINCIA,
+            loc.TXT_LOCALIDAD
+        FROM CC_CLIENTES cc
+          INNER JOIN CC_DIRECCION_CLIENTE cdir ON (cdir.COD_CLIENTE = cc.cod_cliente)
+          INNER JOIN CC_DIRECCION dir ON (dir.cod_direccion = cdir.cod_direccion and dir.cod_tipo_direccion= 4) 
+          INNER JOIN CC_TIPO_DIRECCION tdir ON (dir.cod_tipo_direccion = tdir.cod_tipo_direccion)
+          INNER JOIN CC_TIPO_CALLE tcall ON (dir.cod_tipo_calle = tcall.cod_tipo_calle)
+          INNER JOIN GE_PAIS pais ON (dir.cod_pais = pais.cod_pais)
+          INNER JOIN GE_PROVINCIA prov ON (dir.cod_provincia = prov.cod_provincia)
+          INNER JOIN GE_LOCALIDAD loc ON (dir.cod_localidad = loc.cod_localidad)
+        WHERE
+            cc.cod_cliente = #{incidencia.cliente.id} 
+            AND    (cc.cod_SEC = (SELECT MAX (subcc.COD_SEC)
+                              FROM CC_CLIENTES subcc
+                              WHERE subcc.cod_cliente  = cc.cod_cliente)
+                    )
+    </select>
+    
+    <select id="obtenerAbonado" parameterType="IncidenciasPasosSPDTO"  resultMap="abonadoCCMap">
+        SELECT
+            ab.COD_ABONADO,
+            ab.txt_terminal,
+            ab.cod_direccion,
+            dir.COD_DIRECCION,
+            dir.COD_TIPO_DIRECCION,
+            dir.COD_TIPO_CALLE,
+            dir.TXT_SOLO_CALLE,
+            dir.TXT_CALLE,
+            dir.COD_LOCALIDAD,
+            dir.COD_PROVINCIA,
+            dir.COD_PAIS,
+            dir.COD_POSTAL,
+            dir.TXT_OBSERVACIONES,
+            dir.COD_UNIDAD,
+            dir.COD_NODO,
+            dir.TXT_ESCALERA,
+            dir.TXT_PLANTA,
+            dir.TXT_PUERTA,
+            dir.TXT_NUMERO,
+            dir.TXT_BLOQUE,
+            dir.COD_CALLEJERO,
+            dir.TXT_COORDENADAS_X,
+            dir.TXT_COORDENADAS_Y,
+            dir.TXT_LETRA,
+            tdir.TXT_TIPO_DIRECCION,
+            tcall.TXT_TIPO_CALLE,
+            pais.TXT_PAIS,
+            prov.TXT_PROVINCIA,
+            loc.TXT_LOCALIDAD
+        FROM CC_ABONADOS ab
+              INNER JOIN CC_DIRECCION dir ON (dir.cod_direccion = ab.cod_direccion) 
+              INNER JOIN CC_TIPO_DIRECCION tdir ON (dir.cod_tipo_direccion = tdir.cod_tipo_direccion)
+              INNER JOIN CC_TIPO_CALLE tcall ON (dir.cod_tipo_calle = tcall.cod_tipo_calle)
+              INNER JOIN GE_PAIS pais ON (dir.cod_pais = pais.cod_pais)
+              INNER JOIN GE_PROVINCIA prov ON (dir.cod_provincia = prov.cod_provincia)
+              INNER JOIN GE_LOCALIDAD loc ON (dir.cod_localidad = loc.cod_localidad)
+       WHERE
+            ab.COD_ABONADO = #{incidencia.abonado.id} 
+            AND   ab.cod_SEC = (SELECT MAX (subab.COD_SEC)
+                                  FROM CC_ABONADOS subab
+                                  WHERE subab.COD_ABONADO  = ab.COD_ABONADO)
+    </select>
+    
+    <select id="incidenciasAbiertasImpagados" parameterType="IncidenciasPasosSPDTO"  resultType="Long">
+        SELECT count(1)
+        FROM SP_INCIDENCIAS_PASOS p 
+            inner join SP_INCIDENCIAS i on (p.COD_INCIDENCIA = i.COD_INCIDENCIA and i.cod_cliente = #{incidencia.cliente.id})
+        WHERE  (Select count (1)
+                   from SP_INCIDENCIAS_PASOS ipasos
+                   where ipasos.cod_incidencia = p.cod_incidencia
+                         and ipasos.cod_seq=1
+                         and to_date(to_char(ipasos.FEC_INTRODUCCION,'DD/MM/YYYY'),'DD/MM/YYYY') > to_date(to_char(#{fecIntroduccion},'DD/MM/YYYY'),'DD/MM/YYYY')
+                         ) > 0
+            and p.cod_seq = (select max (ipasos.cod_seq)
+                             from SP_INCIDENCIAS_PASOS ipasos
+                             where ipasos.cod_incidencia = p.cod_incidencia )
+            and p.COD_TIPO in 
+                <foreach item="item" collection="filtrarTipos" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            
+    </select>
+    
+    
+    <select id="getHeavyTextField" parameterType="IncidenciasPasosSPDTO" resultMap="incidenciasPasosDetalleMap">
+       SELECT
+            TXT_DESCRIPCION,
+            TXT_ACCION
+        FROM SP_INCIDENCIAS_PASOS 
+        WHERE 
+        	COD_INCIDENCIA= #{incidencia.id}
+            AND COD_SEQ = #{codSeq}
+    </select>
+    
+	<select id="erasable" parameterType="IncidenciasPasosSPDTO" resultType="long">
+		SELECT COUNT (*)
+		  FROM (
+		        SELECT COD_INCIDENCIA FROM SP_SUBINCIDENCIAS WHERE COD_INCIDENCIA = #{incidencia.id}
+		)
+	</select>
+
+	<select id="maxFecIntroduccion" resultType="Date">
+		SELECT MAX(FEC_INTRODUCCION) FROM SP_INCIDENCIAS_PASOS
+	</select>
+	
+	<select id="minFecIntroduccion" resultType="Date">
+		SELECT MIN(FEC_INTRODUCCION) FROM SP_INCIDENCIAS_PASOS
+	</select>
+    
+        <!-- Result Maps -->
+    <resultMap id="incidenciasPasosMap" type="IncidenciasPasosSPDTO">
+         <id column="COD_SEQ" />
+         <id column="COD_INCIDENCIA" />
+         
+         <result column="COD_ASIGNACION"          property="codAsignacion"         javaType="Long" />
+         <result column="COD_SEQ"                 property="codSeq"                javaType="Long" />
+         <result column="FEC_CITA"                property="fecCita"               javaType="Date" />
+         <result column="FEC_INTRODUCCION"        property="fecIntroduccion"       javaType="Date" />
+         <result column="HORA_CITA"               property="horaCita"              javaType="String" />
+         <result column="TXT_DESCRIPCION"         property="txtDescripcion"        javaType="String" />
+         <result column="TXT_ACCION"              property="txtAccion"             javaType="String" />
+         <result column="TXT_DURCITA"             property="txtDurcita"            javaType="String" />
+         <result column="TXT_FIN_CITA"            property="txtFinCita"            javaType="String" />
+         <result column="TXT_INICIO_CITA"         property="txtInicioCita"         javaType="String" />
+         <result column="USUARIO"                 property="usuario"               javaType="String" />
+         <result column="FEC_CREACION"            property="fecCreacion"           javaType="Date" />
+         <result column="USU_CREACION"            property="usuCreacion"           javaType="String" />
+         <result column="TODAS_ASIGNACIONES"      property="txtAsignaciones"       javaType="String" />
+         <result column="TXT_LOCALIDAD_CLIENTE"   property="txtLocalidadCliente"   javaType="String" />
+         <result column="TXT_FOCALIDAD_ABONADO"   property="txtLocalidadAbonado"   javaType="String" />
+         
+         <association property="prioridad" javaType="PrioridadesSPDTO" columnPrefix="prio_">
+            <result column="COD_PRIORIDADES"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="tipo" javaType="TiposSPDTO" columnPrefix="tipo_">
+            <result column="COD_TIPO"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="trabajo" javaType="TrabajosSPDTO" columnPrefix="trab_">
+            <result column="COD_TRABAJOS"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="estado" javaType="EstadosSPDTO" columnPrefix="est_" >
+            <result column="COD_ESTADO"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+            <result column="COLOR"       	property="color"          javaType="String" />
+         </association>
+         
+         <association property="resultadoFinal" javaType="ResultadoFinalSPDTO" columnPrefix="RES_" >
+            <result column="COD_RESULTADO"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+
+         
+         <association property="incidencia" javaType="IncidenciasSPDTO"  resultMap="incidenciasMap"></association>
+         
+         <collection property="asignaciones" ofType="AsignacionesSPDTO" resultMap="asingacionesMap"  columnPrefix="asig_">
+         </collection>
+    </resultMap>
+    
+    <resultMap id="incidenciaHomeMap" type="IncidenciasPasosSPDTO">
+         <id column="COD_SEQ" />
+         <id column="COD_INCIDENCIA" />
+         
+         <result column="COD_ASIGNACION"      property="codAsignacion"      javaType="Long" />
+         <result column="COD_SEQ"             property="codSeq"             javaType="Long" />
+         <result column="FEC_INTRODUCCION"    property="fecIntroduccion"    javaType="Date" />
+         <result column="FEC_CREACION"        property="fecCreacion"    javaType="Date" />
+         <result column="TXT_DESCRIPCION"     property="txtDescripcion"     javaType="String" />
+         <result column="TXT_ACCION"          property="txtAccion"          javaType="String" />
+         <result column="USUARIO"			  property="usuario"            javaType="String" />
+         
+         
+         <association property="prioridad" javaType="PrioridadesSPDTO" columnPrefix="prio_">
+            <result column="COD_PRIORIDADES"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="tipo" javaType="TiposSPDTO" columnPrefix="tipo_">
+            <result column="COD_TIPO"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="trabajo" javaType="TrabajosSPDTO" columnPrefix="trab_">
+            <result column="COD_TRABAJOS"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="estado" javaType="EstadosSPDTO" columnPrefix="est_">
+            <result column="COD_ESTADO"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+            <result column="COLOR"       	property="color"          javaType="String" />
+         </association>
+         
+         <association property="resultadoFinal" javaType="ResultadoFinalSPDTO" columnPrefix="RES_" >
+            <result column="COD_RESULTADO"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="incidencia" javaType="IncidenciasSPDTO"  resultMap="incidenciasMap"></association>
+    </resultMap>
+    
+    <resultMap id="incidenciasPasosDetalleMap" type="IncidenciasPasosSPDTO">
+         <id column="COD_SEQ" />
+         <id column="COD_INCIDENCIA" />
+         
+         <result column="COD_ASIGNACION"      property="codAsignacion"      javaType="Long" />
+         <result column="COD_SEQ"             property="codSeq"             javaType="Long" />
+         <result column="FEC_CITA"            property="fecCita"            javaType="Date" />
+         <result column="FEC_INTRODUCCION"    property="fecIntroduccion"    javaType="Date" />
+         <result column="HORA_CITA"           property="horaCita"           javaType="String" />
+         <result column="TXT_DESCRIPCION"     property="txtDescripcion"     javaType="String" />
+         <result column="TXT_ACCION"          property="txtAccion"          javaType="String" />
+         <result column="TXT_DURCITA"         property="txtDurcita"         javaType="String" />
+         <result column="TXT_FIN_CITA"        property="txtFinCita"         javaType="String" />
+         <result column="TXT_INICIO_CITA"     property="txtInicioCita"      javaType="String" />
+         <result column="USUARIO"             property="usuario"            javaType="String" />
+         
+         
+         <association property="prioridad" javaType="PrioridadesSPDTO" columnPrefix="prio_">
+            <result column="COD_PRIORIDADES"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="tipo" javaType="TiposSPDTO" columnPrefix="tipo_">
+            <result column="COD_TIPO"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="trabajo" javaType="TrabajosSPDTO" columnPrefix="trab_">
+            <result column="COD_TRABAJOS"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="estado" javaType="EstadosSPDTO" columnPrefix="est_">
+            <result column="COD_ESTADO"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="resultadoFinal" javaType="ResultadoFinalSPDTO" columnPrefix="RES_" >
+            <result column="COD_RESULTADO"       property="id"          javaType="Long" />
+            <result column="TXT_DESCRIPCION"       property="name"          javaType="String" />
+         </association>
+         
+         <association property="incidencia" javaType="IncidenciasSPDTO"  resultMap="incidenciasMap"></association>
+         
+         <collection property="asignaciones" ofType="AsignacionesSPDTO" resultMap="asingacionesMap"  columnPrefix="asig_">
+         </collection>
+    </resultMap>
+    
+    <resultMap type="AsignacionesSPDTO" id="asingacionesMap" >
+        <id property="id" column="COD_ASIGNACION" />
+        <result column="COD_ASIGNACION" property="id" javaType="long" />
+        <result column="TXT_NOMBRE" property="name" javaType="String" />
+        <result column="TXT_EMAIL_AVISO" property="email" javaType="String" />
+        <association property="manager" javaType="AsignacionesSPDTO">
+            <result column="COD_RESPONSABLE" property="id" javaType="Long" />
+        </association>
+    </resultMap>
+    
+    <resultMap id="incidenciasMap" type="IncidenciasSPDTO">
+        <id property="id" column="COD_INCIDENCIA" />
+        <result column="COD_INCIDENCIA"      property="id" javaType="Long" />
+        <result column="IND_BLOQUEO"      property="indBloqueo" javaType="Integer" />
+        <result column="IND_VISIBLE_CLIENTE"      property="indVisibleCliente" javaType="Integer" />
+        <result column="COD_PLANTILLA"              property="codPlantilla" javaType="Long" />
+        
+        <association property="factura" javaType="FacturaBIDTO">
+	        <result column="NUM_FACTINTERNO"      property="id" javaType="Long" />
+        </association>
+        
+        <association property="cliente" javaType="ClienteCCDTO">
+             <result column="COD_CLIENTE"      property="id" javaType="Long" />
+             <result column="TXT_NOMBRE"      property="txtNombre" javaType="String" />
+             <result column="TXT_APELLIDO"      property="txtApellido" javaType="String" />
+             <result column="TXT_LAST_APELLIDO"      property="txtLastApellido" javaType="String" />
+        </association>
+        
+        <association property="abonado" javaType="AbonadosCCDTO" >
+            <result column="COD_ABONADO"      property="id" javaType="Long" />
+            <result column="txt_terminal"      property="txtTerminal" javaType="String" />
+            <association property="direccion" javaType="DireccionCCDTO" resultMap="direccionMap" />
+        </association>
+    </resultMap>
+    
+    <resultMap id="abonadoCCMap" type="AbonadosCCDTO" >
+            <result column="COD_ABONADO"        property="id"               javaType="Long" />
+            <result column="txt_terminal"       property="txtTerminal"      javaType="String" />
+            <association property="direccion"   javaType="DireccionCCDTO"   resultMap="direccionMap" />
+    </resultMap>
+    
+    <resultMap id="clienteCCMap" type="ClienteCCDTO">
+             <result column="COD_CLIENTE"           property="id"               javaType="Long" />
+             <result column="TXT_NOMBRE"            property="txtNombre"        javaType="String" />
+             <result column="TXT_APELLIDO"          property="txtApellido"      javaType="String" />
+             <result column="TXT_LAST_APELLIDO"     property="txtLastApellido"  javaType="String" />
+             <result column="COD_EMPRESA"           property="domain"           javaType="Long" />
+             <association property="direccion"      javaType="DireccionCCDTO"   resultMap="direccionMap" />
+    </resultMap>
+    
+    <!-- copiado de direcciones mapper -->
+    <resultMap type="DireccionCCDTO" id="direccionMap">
+        <id column="COD_DIRECCION" property="id" javaType="long" />
+        <result column="COD_DIRECCION" property="id" javaType="long" />
+        
+        <result  column="TXT_CALLE" property="txtFormatoCalle" javaType="String"/>
+        <result  column="TXT_SOLO_CALLE" property="txtCalle" javaType="String"/>
+        <result  column="COD_POSTAL" property="codPostal" javaType="String"/>
+        <result  column="TXT_OBSERVACIONES" property="txtObservaciones" javaType="String"/>
+        <result  column="TXT_ESCALERA" property="txtEscalera" javaType="String"/>
+        <result  column="TXT_PLANTA" property="txtPlanta" javaType="String"/>
+        <result  column="TXT_PUERTA" property="txtPuerta" javaType="String"/>
+        <result  column="TXT_NUMERO" property="txtNumero" javaType="String"/>
+        <result  column="TXT_LETRA" property="txtLetra" javaType="String"/>
+        <result  column="TXT_BLOQUE" property="txtBloque" javaType="String"/>
+        <result  column="TXT_COORDENADAS_X" property="txtCoordenadasX" javaType="String"/>
+        <result  column="TXT_COORDENADAS_Y" property="txtCoordenadasY" javaType="String"/>
+        
+        <association property="tipoDireccion" javaType="TipoDireccionCCDTO">
+            <id property="id" column="COD_TIPO_DIRECCION" />
+            <result column="COD_TIPO_DIRECCION" property="id" javaType="long" />
+            <result  column="TXT_TIPO_DIRECCION" property="name" javaType="String"/>
+        </association>
+        
+        <association property="tipoCalle" javaType="TipoCalleCCDTO">
+            <id property="id" column="COD_TIPO_CALLE" />
+            <result column="COD_TIPO_CALLE" property="id" javaType="long" />
+            <result  column="TXT_TIPO_CALLE" property="name" javaType="String"/>
+        </association>
+        
+        <association property="localidad" javaType="LocalidadGEDTO">
+            
+            <id property="id" column="COD_LOCALIDAD" />
+            <result column="COD_LOCALIDAD" property="id" javaType="long" />
+            <result  column="TXT_LOCALIDAD" property="name" javaType="String"/>
+            
+            <association property="paisGEDTO" javaType="PaisGEDTO">
+                <id property="id" column="COD_PAIS" />
+                <result column="COD_PAIS" property="id" javaType="long" />
+                <result  column="TXT_PAIS" property="name" javaType="String"/>
+            </association>
+            
+            <association property="provinciaGEDTO" javaType="ProvinciaGEDTO">
+                <id property="id" column="COD_PROVINCIA" />
+                <result column="COD_PROVINCIA" property="id" javaType="long" />
+                <result  column="TXT_PROVINCIA" property="name" javaType="String"/>
+            </association>
+            
+        </association>
+        
+        <association property="callejero" javaType="CallejeroCCDTO">
+            <result  column="COD_CALLEJERO" property="codCallejero" javaType="String"/>
+        </association>
+    </resultMap>
+    
+    <resultMap id="incidenciasDevoCom" type="IncidenciasPasosSPDTO">
+        <id column="rowid"/>
+        <result column="COD_SEQ"             property="codSeq"             javaType="Long" />
+        <association property="incidencia" javaType="IncidenciasSPDTO">
+            <result column="COD_INCIDENCIA"      property="id" javaType="Long" />
+            
+            <association property="cliente" javaType="ClienteCCDTO">
+                 <result column="cod_cliente"      property="id" javaType="Long" />
+                 <result column="txt_numtelf1"      property="txtNumtelf1" javaType="String" />
+                 <result column="txt_numtelf2"      property="txtNumtelf2" javaType="String" />
+            </association>
+            
+            <association property="factura" javaType="FacturaBIDTO">
+                 <result column="NUM_FACTINTERNO"	property="id"			javaType="Long" />
+                 <result column="NUM_FACTURA"		property="numFactura"	javaType="String" />
+            </association>
+        </association>
+    </resultMap>
+    
+</mapper>

@@ -1,0 +1,1907 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.clientes.mapper.ClienteCCMapper">
+
+    <insert id="save" parameterType="ClienteCCDTO">
+        INSERT INTO
+        CC_CLIENTES
+        (COD_CLIENTE, COD_SEC, COD_CLIENTE_P, FEC_ALTA, FEC_BAJA, FEC_DESDE, FEC_HASTA, IND_ALTA,
+        IND_ACTUACION,
+        IND_IMPRESION, IND_FACTURABLE, COD_CATIMPOSITIVA, COD_CDESCUENTO, NUM_DIASVENC, TXT_NOMBRE, TXT_APELLIDO,
+        TXT_LAST_APELLIDO, IND_FORMAPAGO, TXT_NUMFORMATOPAGO, FEC_HASTA_NUMFORMATOPAGO, COD_TIPINDFISCAL, TXT_INDFISCAL, COD_CATCLIENTE,
+        COD_GRPIMPRESION, COD_CICLO, COD_TIPCLIENTE, TXT_NUMTELF1, TXT_NUMTELF2, TXT_DESCTELEF1, TXT_DESCTELEF2, TXT_NUMFAX, TXT_EMAIL,
+        TXT_OBSERVACIONES, TXT_TITULAR, TXT_OBS_FACTURA, TXT_USUARIO_WEB, TXT_PASSWORD_WEB, COD_EMPRESA, 
+        IND_NUM_INTENTOS_WEB, FEC_NACIMIENTO, IND_GENERO, IND_CENSADO, COD_NACIONALIDAD, COD_NUM_SERIE
+        ,COD_PASS_TOKEN)
+        VALUES
+        ( #{id, javaType=long,jdbcType=NUMERIC},
+        (SELECT NVL(MAX (COD_SEC),0)+1 FROM CC_CLIENTES WHERE COD_CLIENTE = #{id, javaType=long,jdbcType=NUMERIC}) ,
+        #{codClienteP, javaType=long,jdbcType=NUMERIC},
+        #{fecAlta, javaType=Date, jdbcType=TIMESTAMP},
+        #{fecBaja, javaType=Date, jdbcType=TIMESTAMP},
+        #{fecDesde, javaType=Date, jdbcType=TIMESTAMP},
+        #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+        #{indAlta, javaType=int,jdbcType=NUMERIC},
+        #{indActuacion, javaType=int,jdbcType=NUMERIC},
+        #{tipoImpresion.id, javaType=long,jdbcType=NUMERIC},
+        #{indFacturable, javaType=int,jdbcType=NUMERIC},
+        #{catImpositiva.id, javaType=long,jdbcType=NUMERIC},
+        #{agrupacion.id, javaType=long,jdbcType=NUMERIC},
+        #{numDiasvenc, javaType=String,jdbcType=VARCHAR},
+        #{txtNombre, javaType=String,jdbcType=VARCHAR},
+        #{txtApellido, javaType=String,jdbcType=VARCHAR},
+        #{txtLastApellido, javaType=String,jdbcType=VARCHAR},
+        #{formapago.id, javaType=long,jdbcType=NUMERIC},
+        #{txtNumformatopago, javaType=String,jdbcType=VARCHAR},
+        #{fecHastaNumFormatoPago, javaType=Date, jdbcType=TIMESTAMP},
+        #{tipoIdentificador.id, javaType=long,jdbcType=NUMERIC},
+        #{txtIndfiscal, javaType=String,jdbcType=VARCHAR},
+        #{catCliente.id, javaType=long,jdbcType=NUMERIC},
+        #{grpImpresion.id, javaType=long,jdbcType=NUMERIC},
+        #{ciclo.id, javaType=long,jdbcType=NUMERIC},
+        #{codTipcliente, javaType=long,jdbcType=NUMERIC},
+        #{txtNumtelf1, javaType=String,jdbcType=VARCHAR},
+        #{txtNumtelf2, javaType=String,jdbcType=VARCHAR},
+        #{txtDesctelf1, javaType=String,jdbcType=VARCHAR},
+        #{txtDesctelf2, javaType=String,jdbcType=VARCHAR},
+        #{txtNumfax, javaType=String,jdbcType=VARCHAR},
+        #{txtEmail, javaType=String,jdbcType=VARCHAR},
+        #{txtObservaciones, javaType=String,jdbcType=VARCHAR},
+        #{txtTitular, javaType=String,jdbcType=VARCHAR},
+        #{txtObsFactura, javaType=String,jdbcType=VARCHAR},
+        #{txtUsuarioWeb, javaType=String,jdbcType=VARCHAR},
+        #{txtPasswordWeb, javaType=String,jdbcType=VARCHAR},
+        #{domain, javaType=long,jdbcType=NUMERIC},
+        #{indNumIntentosWeb, javaType=int,jdbcType=NUMERIC},
+        #{fecNacimiento, javaType=Date,jdbcType=TIMESTAMP},
+        #{indGenero, javaType=int,jdbcType=NUMERIC},
+        #{indCensado, javaType=int,jdbcType=NUMERIC},
+        #{nacionalidad.id, javaType=long,jdbcType=NUMERIC},
+        #{numSerie.id, javaType=long,jdbcType=NUMERIC},
+        #{codPassTokenSave, javaType=long,jdbcType=NUMERIC})
+    </insert>
+
+
+    <update id="update" parameterType="ClienteCCDTO">
+        UPDATE CC_CLIENTES
+        <set>
+            COD_CLIENTE_P = #{codClienteP, javaType=long,jdbcType=NUMERIC},
+            FEC_BAJA = #{fecBaja, javaType=Date, jdbcType=TIMESTAMP},
+            FEC_DESDE = #{fecDesde},
+            FEC_HASTA = #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
+            IND_ALTA = #{indAlta},
+            IND_ACTUACION = #{indActuacion},
+            IND_IMPRESION = #{tipoImpresion.id},
+            IND_FACTURABLE = #{indFacturable},
+            COD_CATIMPOSITIVA = #{catImpositiva.id},
+            COD_CDESCUENTO = #{agrupacion.id, javaType=long,jdbcType=NUMERIC},
+            NUM_DIASVENC = #{numDiasvenc},
+            TXT_NOMBRE = #{txtNombre},
+            TXT_APELLIDO = #{txtApellido, javaType=String,jdbcType=VARCHAR},
+            TXT_LAST_APELLIDO = #{txtLastApellido, javaType=String,jdbcType=VARCHAR},
+            IND_FORMAPAGO = #{formapago.id},
+            TXT_NUMFORMATOPAGO = #{txtNumformatopago, javaType=String,jdbcType=VARCHAR},
+            FEC_HASTA_NUMFORMATOPAGO = #{fecHastaNumFormatoPago, javaType=Date, jdbcType=TIMESTAMP},
+            COD_TIPINDFISCAL = #{tipoIdentificador.id},
+            TXT_INDFISCAL = #{txtIndfiscal},
+            COD_CATCLIENTE = #{catCliente.id},
+            COD_GRPIMPRESION = #{grpImpresion.id},
+            COD_CICLO = #{ciclo.id},
+            COD_TIPCLIENTE = #{codTipcliente},
+            TXT_NUMTELF1 = #{txtNumtelf1, javaType=String,jdbcType=VARCHAR},
+            TXT_NUMTELF2 = #{txtNumtelf2, javaType=String,jdbcType=VARCHAR},
+            TXT_DESCTELEF1 = #{txtDesctelf1, javaType=String,jdbcType=VARCHAR},
+            TXT_DESCTELEF2 = #{txtDesctelf2, javaType=String,jdbcType=VARCHAR},
+            TXT_NUMFAX = #{txtNumfax, javaType=String,jdbcType=VARCHAR},
+            TXT_EMAIL = #{txtEmail, javaType=String,jdbcType=VARCHAR},
+            TXT_OBSERVACIONES = #{txtObservaciones, javaType=String,jdbcType=VARCHAR},
+            TXT_TITULAR = #{txtTitular, javaType=String,jdbcType=VARCHAR},
+            TXT_OBS_FACTURA = #{txtObsFactura, javaType=String,jdbcType=VARCHAR},
+            TXT_USUARIO_WEB = #{txtUsuarioWeb, javaType=String,jdbcType=VARCHAR},
+            TXT_PASSWORD_WEB = #{txtPasswordWeb, javaType=String,jdbcType=VARCHAR},
+            IND_NUM_INTENTOS_WEB = #{indNumIntentosWeb, javaType=int,jdbcType=NUMERIC},
+            FEC_NACIMIENTO = #{fecNacimiento, javaType=Date,jdbcType=TIMESTAMP},
+            IND_GENERO = #{indGenero, javaType=int,jdbcType=NUMERIC},
+            IND_CENSADO = #{indCensado, javaType=int,jdbcType=NUMERIC},
+            COD_NACIONALIDAD = #{nacionalidad.id, javaType=long,jdbcType=NUMERIC},
+            COD_NUM_SERIE = #{numSerie.id, javaType=long, jdbcType=NUMERIC},
+            COD_PASS_TOKEN = #{codPassTokenSave, javaType=long,jdbcType=NUMERIC},
+            COD_EMPRESA = #{domain, javaType=long,jdbcType=NUMERIC}
+        </set>
+        WHERE COD_CLIENTE = #{codCliente} and COD_SEC = #{codSec}
+    </update>
+
+    <update id="updateSubnivel" parameterType="ClienteCCDTO">
+        UPDATE CC_CLIENTES c
+        <set>
+            COD_TIPCLIENTE = #{codTipcliente}
+        </set>
+        WHERE COD_CLIENTE = #{codClienteP}
+        AND c.COD_SEC = ( SELECT MAX (subC.COD_SEC)
+        FROM CC_CLIENTES subC
+        WHERE subC.COD_CLIENTE = c.COD_CLIENTE
+        )
+    </update>
+
+    <update id="updateStocksAtributos4Del" parameterType="ClienteCCDTO">
+        UPDATE CC_IV_STOCKS_ATRIBUTOS
+        SET COD_ABONADO = NULL
+        WHERE cod_abonado IN (SELECT cod_abonado FROM BI_ABONADOS WHERE cod_cliente = #{id})
+    </update>
+
+    <update id="updatePadreBajaLogica" parameterType="ClienteCCDTO">
+        UPDATE cc_clientes c
+        SET c.cod_tipcliente = 0,
+        c.COD_PASS_TOKEN = #{codPassTokenSave, javaType=long,jdbcType=NUMERIC}
+        WHERE c.cod_cliente = #{codClienteP}
+        AND c.COD_SEC = (
+        SELECT MAX (cc.COD_SEC)
+        FROM CC_CLIENTES cc
+        WHERE cc.COD_CLIENTE = c.COD_CLIENTE
+        )
+        AND NOT EXISTS (
+        SELECT subc.cod_cliente
+        FROM cc_clientes subc
+        WHERE subc.cod_cliente_p = c.cod_cliente
+                              <![CDATA[
+                                    AND subc.cod_cliente <> #{id}
+                                    ]]>
+        AND subc.FEC_BAJA IS NULL
+        AND subc.COD_SEC = (
+        SELECT MAX (subcc.COD_SEC)
+        FROM CC_CLIENTES subcc
+        WHERE subcc.COD_CLIENTE = subc.COD_CLIENTE
+        )
+        )
+    </update>
+
+    <update id="updateBajaLogica" parameterType="ClienteCCDTO">
+        UPDATE CC_CLIENTES c
+        SET c.FEC_HASTA = #{fecHasta},
+        c.FEC_BAJA = #{fecBaja},
+        c.COD_PASS_TOKEN = #{codPassTokenSave, javaType=long,jdbcType=NUMERIC}
+        WHERE c.COD_CLIENTE = #{id}
+        AND c.COD_SEC = (
+        SELECT MAX (cc.COD_SEC)
+        FROM CC_CLIENTES cc
+        WHERE cc.COD_CLIENTE = c.COD_CLIENTE
+        )
+    </update>
+
+    <update id="updatePadreRehabilitar" parameterType="ClienteCCDTO">
+        UPDATE cc_clientes c
+        SET c.cod_tipcliente = 1
+        WHERE
+        c.cod_cliente = #{codClienteP}
+        AND c.COD_SEC = (
+        SELECT MAX (cc.COD_SEC)
+        FROM CC_CLIENTES cc
+        WHERE cc.COD_CLIENTE = c.COD_CLIENTE
+        )
+    </update>
+
+
+
+    <update id="updateCambioCicloCCAbonado" parameterType="ClienteCCDTO">
+        update cc_abonados
+        set cod_ciclo=#{ciclo.id}
+        where cod_cliente= #{id}
+    </update>
+
+
+
+    <update id="updateCambioCicloBIAbonado" parameterType="ClienteCCDTO">
+        update bi_abonados
+        set cod_ciclo=#{ciclo.id}
+        where cod_cliente= #{id}
+    </update>
+
+
+    <update id="updateCambioCicloRAAcumulado" parameterType="ClienteCCDTO">
+        update ra_acumulado
+        set cod_periodo=TO_CHAR(#{ciclo.id}) || substr(cod_periodo,2)
+        where cod_cliente=#{id}
+        AND cod_periodo in (select cod_periodo
+        from bi_clientes
+        where cod_cliente=#{id} and ind_Facturado=0)
+    </update>
+
+
+    <update id="updateCambioCicloRALlamada" parameterType="ClienteCCDTO">
+        update ra_llamada
+        set cod_periodo=TO_CHAR(#{ciclo.id}) || substr(cod_periodo,2)
+        where cod_cliente=#{id}
+        AND cod_periodo in (select cod_periodo
+        from bi_clientes
+        where cod_cliente=#{id} and ind_Facturado=0)
+    </update>
+
+    <update id="updateCambioCicloBICargos" parameterType="ClienteCCDTO">
+        update bi_cargos
+        set cod_periodo=TO_CHAR(#{ciclo.id}) || substr(cod_periodo,2)
+        where cod_cliente=#{id}
+        AND cod_periodo in (
+        select cod_periodo
+        from bi_clientes
+        where cod_cliente= #{id}
+        and ind_Facturado=0)
+    </update>
+
+    <update id="updateCambioCicloCCCliente" parameterType="ClienteCCDTO">
+        update cc_clientes c
+        set cod_ciclo= #{ciclo.id}
+        where c.cod_cliente=#{id}
+        and c.cod_sec = (SELECT MAX(s.cod_sec) from cc_clientes s where s.cod_cliente = c.cod_cliente)
+    </update>
+
+
+    <update id="updateCambioCicloBICliente" parameterType="ClienteCCDTO">
+        update bi_clientes b
+        set cod_ciclo= #{ciclo.id},
+        cod_periodo=TO_CHAR(#{ciclo.id}) || substr(cod_periodo,2)
+        where cod_cliente=#{id} and ind_facturado=0
+        and not exists (select cod_cliente from bi_clientes s
+        where s.cod_periodo=TO_CHAR(#{ciclo.id}) || substr(b.cod_periodo,2)
+        and s.cod_cliente=b.cod_cliente)
+    </update>
+
+    <update id="updateCambioCicloRAAlarmas" parameterType="ClienteCCDTO">
+        update ra_alarmas
+        set cod_periodo=TO_CHAR(#{ciclo.id}) || substr(cod_periodo,2)
+        where cod_cliente=#{id} and cod_periodo>10000
+    </update>
+
+    <update id="deshacerJerarquiaNodo" parameterType="ClienteCCDTO">
+        update cc_clientes c
+        set COD_CLIENTE_P= null
+        where cod_cliente=#{id}
+    </update>
+
+    <update id="deshacerJerarquiaHijos" parameterType="ClienteCCDTO">
+        update cc_clientes c
+        set COD_CLIENTE_P= null
+        where COD_CLIENTE_P=#{id}
+    </update>
+
+    <delete id="delete" parameterType="ClienteCCDTO">
+        DELETE FROM CC_CLIENTES
+        WHERE COD_CLIENTE = #{id}
+    </delete>
+
+    <!-- Sentencias para borrar el rastro de un cliente en el sistema -->
+
+    <delete id="deleteIncidenciasPasos" parameterType="ClienteCCDTO">
+        DELETE SP_INCIDENCIAS_PASOS WHERE cod_incidencia IN (SELECT
+        cod_incidencia FROM SP_INCIDENCIAS WHERE cod_cliente =#{id})
+    </delete>
+
+    <delete id="deleteIncidencias" parameterType="ClienteCCDTO">
+        DELETE SP_INCIDENCIAS WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteBIAbonadoServicio" parameterType="ClienteCCDTO">
+        DELETE BI_ABONADOSERVICIO WHERE cod_abonado IN (SELECT
+        cod_abonado FROM BI_ABONADOS WHERE cod_cliente = #{id})
+    </delete>
+
+    <delete id="deleteBIAbonado" parameterType="ClienteCCDTO">
+        DELETE BI_ABONADOS WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteCargos" parameterType="ClienteCCDTO">
+        DELETE BI_CARGOS WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteAbonos" parameterType="ClienteCCDTO">
+        DELETE BI_ABONOS WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteClientesDelegados" parameterType="ClienteCCDTO">
+        DELETE BI_CLIENTES_DELEGADOS WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteClientesDescuentos" parameterType="ClienteCCDTO">
+        DELETE BI_CLIENTES_DESCUENTOS WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteFactura" parameterType="ClienteCCDTO">
+        DELETE BI_FACTURA WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteFacturaSimulacion" parameterType="ClienteCCDTO">
+        DELETE BI_FACTURA_SIMULACION WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteBIClientes" parameterType="ClienteCCDTO">
+        DELETE BI_CLIENTES WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteOperaciones" parameterType="ClienteCCDTO">
+        DELETE QE_OPERACIONES WHERE cod_tabla IN (2,3) AND cod_codigo IN
+        (SELECT cod_abonado FROM CC_ABONADOS WHERE cod_cliente =#{id})
+    </delete>
+
+    <delete id="deleteAbonadoArticulo" parameterType="ClienteCCDTO">
+        DELETE CC_ABONADO_ARTICULO WHERE cod_abonado IN (SELECT
+        cod_abonado FROM CC_ABONADOS WHERE cod_cliente = #{id})
+    </delete>
+
+    <delete id="deleteAbonadoOBS" parameterType="ClienteCCDTO">
+        DELETE CC_ABONADO_OBS WHERE cod_abonado IN (SELECT cod_abonado
+        FROM CC_ABONADOS WHERE cod_cliente = #{id})
+    </delete>
+
+    <delete id="deleteAbonadoServicio" parameterType="ClienteCCDTO">
+        DELETE CC_ABONADO_SERVICIO WHERE cod_abonado IN (SELECT
+        cod_abonado FROM CC_ABONADOS WHERE cod_cliente = #{id})
+    </delete>
+
+    <delete id="deleteAbonadoDescTarif" parameterType="ClienteCCDTO">
+        DELETE CC_ABONADOS_DESC_TARIF WHERE cod_abonado IN (SELECT
+        cod_abonado FROM CC_ABONADOS WHERE cod_cliente = #{id})
+    </delete>
+
+    <delete id="deleteAbonadoConsumoMinimo" parameterType="ClienteCCDTO">
+        DELETE CC_ABONADO_CONSUMO_MINIMO WHERE cod_abonado IN
+        (SELECT cod_abonado FROM CC_ABONADOS WHERE cod_cliente = #{id})
+    </delete>
+
+    <delete id="deleteAbonado" parameterType="ClienteCCDTO">
+        DELETE CC_ABONADOS WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteDireccion" parameterType="ClienteCCDTO">
+        DELETE CC_DIRECCION WHERE cod_direccion IN (SELECT cod_direccion
+        FROM CC_DIRECCION_CLIENTE WHERE cod_cliente = #{id})
+    </delete>
+
+    <delete id="deleteDireccionCliente" parameterType="ClienteCCDTO">
+        DELETE CC_DIRECCION_CLIENTE WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteClienteAtributo" parameterType="ClienteCCDTO">
+        DELETE CC_CLIENTE_ATRIBUTO WHERE cod_cliente =#{id}
+    </delete>
+
+    <delete id="deleteCartera" parameterType="ClienteCCDTO">
+        DELETE CO_CARTERA WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteCancelado" parameterType="ClienteCCDTO">
+        DELETE CO_CANCELADO WHERE cod_cliente = #{id}
+    </delete>
+
+    <delete id="deleteIntroCartera" parameterType="ClienteCCDTO">
+        DELETE CO_INTRO_CARTERA WHERE cod_cliente =#{id}
+    </delete>
+
+    <delete id="deleteQEOperaciones" parameterType="ClienteCCDTO">
+        DELETE QE_OPERACIONES WHERE cod_tabla=1 AND cod_codigo =#{id}
+    </delete>
+
+    <delete id="deleteOrdenLista" parameterType="ClienteCCDTO">
+        DELETE FROM CC_IV_ORDEN_LISTA
+        WHERE COD_ORDEN IN (SELECT COD_ORDEN
+        FROM CC_IV_ORDENES
+        WHERE ( IND_ORDEN = 2 AND COD_DESTINO = #{id} )
+        OR (IND_ORDEN = 5 AND COD_ORIGEN = #{id} )
+        )
+    </delete>
+
+    <delete id="deleteOrdenes" parameterType="ClienteCCDTO">
+        DELETE FROM CC_IV_ORDENES
+        WHERE ( IND_ORDEN = 2 AND COD_DESTINO =
+        #{id} )
+        OR (IND_ORDEN = 5 AND COD_ORIGEN = #{id} )
+    </delete>
+
+
+    <delete id="eliminarReferenciasSEPA" parameterType="ClienteCCDTO">
+        DELETE FROM CO_REFERENCIAS_REMESA
+        WHERE COD_CLIENTE = #{id}
+    </delete>
+    
+    
+    <delete id="deleteRefRemesa" parameterType="ClienteCCDTO">
+        DELETE CO_REFERENCIAS_REMESA WHERE cod_cliente =#{id}
+    </delete>
+    <!-- fin sentencias borrar el rastro del cliente -->
+
+    <select id="nextId" resultType="long">
+        select NVL(MAX(COD_CLIENTE),0)+1 FROM CC_CLIENTES
+    </select>
+
+    <select id="secuenceId" resultType="long">
+        select CC_SEQ_CLIENTE.nextval as id from dual
+    </select>
+    
+    <select id="tieneAbonadosAtenea" resultType="long">
+        select count(1) 
+        from cc_abonados ab 
+        where ab.cod_cliente = #{id} 
+            and ab.cod_sec= (select max(sab.cod_sec) from cc_abonados sab where sab.cod_abonado = ab.cod_abonado) 
+            and cod_provision=8
+            and fec_baja is null
+    </select>
+    
+    
+    <select id="tieneAbonadosAteneaSinInstalar" resultType="String">
+        select txt_terminal 
+        from cc_abonados ab 
+        where ab.cod_cliente = #{id} 
+            and ab.cod_sec= (select max(sab.cod_sec) from cc_abonados sab where sab.cod_abonado = ab.cod_abonado) 
+            and cod_provision=8
+            and fec_baja is null
+            and fec_instalacion is null
+    </select>
+    
+    
+    <select id="siguienteCliente" parameterType="ClienteCCDTO" resultType="long">
+        SELECT MIN(c.cod_cliente)
+        FROM cc_clientes c
+        WHERE 
+        <![CDATA[
+            cod_cliente > #{id}
+        ]]>
+        <if test="listadoDominio != null and listadoDominio.size()>0">
+            AND c.cod_sec = (select max (sc.cod_sec) from cc_clientes sc where sc.cod_cliente = c.cod_cliente)
+            AND c.COD_EMPRESA IN
+            <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
+                #{item.id}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="anteriorCliente" parameterType="ClienteCCDTO" resultType="long">
+        SELECT MAX( cod_cliente)
+        FROM cc_clientes c
+        WHERE 
+        <![CDATA[
+            c.cod_cliente < #{id}
+            ]]>
+        <if test="listadoDominio != null and listadoDominio.size()>0">
+            AND C.cod_sec = (select max (sc.cod_sec) from cc_clientes sc where sc.cod_cliente = c.cod_cliente)
+            AND c.COD_EMPRESA IN
+            <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
+                #{item.id}
+            </foreach>
+        </if>
+    </select>
+
+
+    <select id="buscarWebUserUnico" parameterType="ClienteCCDTO" resultType="long">
+        SELECT count(cod_cliente)
+        FROM cc_clientes c
+        WHERE TXT_USUARIO_WEB like #{txtUsuarioWeb}
+        AND c.cod_sec = (SELECT MAX(s.cod_sec) FROM cc_Clientes s WHERE s.cod_cliente = c.cod_cliente)
+        <if test="id != null">
+                <![CDATA[
+                  AND c.cod_cliente <> #{id}
+                ]]>
+        </if>
+    </select>
+
+    <select id="buscarNombreUnico" parameterType="ClienteCCDTO" resultType="long">
+        SELECT distinct (cod_cliente)
+        FROM CC_CLIENTES C
+        WHERE c.cod_sec = (SELECT MAX(s.cod_sec) FROM cc_Clientes s WHERE
+        s.cod_cliente = c.cod_cliente)
+        <if test="id != null">
+                <![CDATA[
+                  AND c.cod_cliente <> #{id}
+                ]]>
+        </if>
+        AND TRIM ( TRIM ( C.TXT_NOMBRE) || ' ' || TRIM ( C.TXT_APELLIDO) ||' ' || TRIM ( C.TXT_LAST_APELLIDO)) LIKE
+        #{txtNombre}
+    </select>
+
+    <select id="buscarTelefono1Unico" parameterType="ClienteCCDTO" resultType="long">
+        SELECT distinct (cod_cliente)
+        FROM CC_CLIENTES C
+        WHERE c.cod_sec = (SELECT MAX(s.cod_sec) FROM cc_Clientes s WHERE
+        s.cod_cliente = c.cod_cliente)
+        <if test="id != null">
+                <![CDATA[
+                  AND c.cod_cliente <> #{id}
+                ]]>
+        </if>
+        AND (TRIM ( TXT_NUMTELF1) LIKE #{txtNumtelf1} OR TRIM ( TXT_NUMTELF2) LIKE #{txtNumtelf1})
+    </select>
+
+    <select id="buscarTelefono2Unico" parameterType="ClienteCCDTO" resultType="long">
+        SELECT distinct (cod_cliente)
+        FROM CC_CLIENTES C
+        WHERE c.cod_sec = (SELECT MAX(s.cod_sec) FROM cc_Clientes s WHERE
+        s.cod_cliente = c.cod_cliente)
+        <if test="id != null">
+                <![CDATA[
+                  AND c.cod_cliente <> #{id}
+                ]]>
+        </if>
+        AND (TRIM ( TXT_NUMTELF2) LIKE #{txtNumtelf2} OR TRIM ( TXT_NUMTELF1) LIKE #{txtNumtelf2})
+    </select>
+
+    <select id="buscarDNIUnico" parameterType="ClienteCCDTO" resultType="long">
+        SELECT distinct (cod_cliente)
+        FROM cc_clientes c
+        WHERE TXT_INDFISCAL like #{txtIndfiscal}
+        AND c.cod_sec = (SELECT MAX(s.cod_sec) FROM cc_Clientes s WHERE s.cod_cliente = c.cod_cliente)
+        <if test="id != null">
+                <![CDATA[
+                  AND c.cod_cliente <> #{id}
+                ]]>
+        </if>
+    </select>
+
+    <select id="buscarCCCUnico" parameterType="ClienteCCDTO" resultType="long">
+        SELECT distinct (cod_cliente)
+        FROM cc_clientes c
+        WHERE TXT_NUMFORMATOPAGO like #{txtNumformatopago}
+        AND c.cod_sec = (SELECT MAX(s.cod_sec) FROM cc_Clientes s WHERE s.cod_cliente = c.cod_cliente)
+        <if test="id != null">
+                <![CDATA[
+                  AND c.cod_cliente <> #{id}
+                ]]>
+        </if>
+    </select>
+
+    <select id="buscarMAILUnico" parameterType="ClienteCCDTO" resultType="long">
+        SELECT distinct (cod_cliente)
+        FROM cc_clientes c
+        WHERE TXT_EMAIL like #{txtEmail}
+        AND c.cod_sec = (SELECT MAX(s.cod_sec) FROM cc_Clientes s WHERE s.cod_cliente = c.cod_cliente)
+        <if test="id != null">
+                <![CDATA[
+                  AND c.cod_cliente <> #{id}
+                ]]>
+        </if>
+    </select>
+
+
+    <select id="getById" parameterType="ClienteCCDTO" resultMap="basicCliente">
+        SELECT
+        c.COD_CLIENTE as "codCliente",
+        c.COD_SEC as "codSec",
+        c.COD_CLIENTE_P as "codClienteP",
+        c.FEC_ALTA as "fecAlta",
+        c.FEC_BAJA as "fecBaja",
+        c.FEC_DESDE as "fecDesde",
+        c.FEC_HASTA as "fecHasta",
+        c.IND_ALTA as "indAlta",
+        c.IND_ACTUACION as "indActuacion",
+        c.IND_IMPRESION as "indImpresion",
+        c.IND_FACTURABLE as "indFacturable",
+        c.COD_CATIMPOSITIVA as "codCatimpositiva",
+        c.COD_CDESCUENTO,
+        c.NUM_DIASVENC as "numDiasvenc",
+        c.TXT_NOMBRE as "txtNombre",
+        c.TXT_APELLIDO as "txtApellido",
+        c.TXT_LAST_APELLIDO as "txtLastApellido",
+        c.IND_FORMAPAGO as "indFormapago",
+        c.TXT_NUMFORMATOPAGO as "txtNumformatopago",
+        c.FEC_HASTA_NUMFORMATOPAGO,
+        c.COD_TIPINDFISCAL as "codTipindfiscal",
+        c.TXT_INDFISCAL as "txtIndfiscal",
+        c.COD_CATCLIENTE as "codCatcliente",
+        c.COD_GRPIMPRESION as "codGrpimpresion",
+        c.COD_CICLO,
+        c.COD_TIPCLIENTE as "codTipcliente",
+        c.TXT_NUMTELF1 as "txtNumtelf1",
+        c.TXT_NUMTELF2 as "txtNumtelf2",
+        c.TXT_DESCTELEF1,
+        c.TXT_DESCTELEF2,
+        c.TXT_NUMFAX as "txtNumfax",
+        c.TXT_EMAIL as "txtEmail",
+        c.TXT_OBSERVACIONES as "txtObservaciones",
+        c.TXT_TITULAR as "txtTitular",
+        c.TXT_OBS_FACTURA as "txtObsFactura",
+        c.TXT_USUARIO_WEB as "txtUsuarioWeb",
+        c.TXT_PASSWORD_WEB as "txtPasswordWeb",
+        c.IND_NUM_INTENTOS_WEB, 
+        c.FEC_NACIMIENTO, 
+        c.IND_GENERO,
+        c.COD_PASS_TOKEN,
+        c.COD_EMPRESA,
+        c.IND_CENSADO,
+        c.COD_NACIONALIDAD,
+        c.COD_NUM_SERIE,
+        c.IND_VISIBLE,
+        tipo.TXT_TIPO_IDENT,
+        bimp.TXT_CATIMPOSITIVA,
+        f.TXT_FORMAPAGO,
+        f.IND_TIPO,
+        f.COD_N19,
+        cat.TXT_CAT_CLIENTE,
+        impr.TXT_GRP_IMPRESION,
+        ciclos.DES_CICLO,
+        agrupaciones.TXT_AGRUPACION,
+        tpImp.DES_TIPO_IMPRESION,
+        s.TXT_NAME S_TXT_NAME
+        FROM CC_CLIENTES c LEFT JOIN CC_TIPO_IDENTIFICADOR tipo ON (c.cod_tipindfiscal = tipo.cod_tipo_ident)
+        LEFT JOIN BI_CATIMPOSITIVA bimp ON (c.COD_CATIMPOSITIVA = bimp.COD_CATIMPOSITIVA)
+        LEFT JOIN CO_FORMAPAGO f ON (c.IND_FORMAPAGO = f.COD_FORMAPAGO)
+        LEFT JOIN CC_CAT_CLIENTE cat ON (c.COD_CATCLIENTE = cat.COD_CAT_CLIENTE)
+        LEFT JOIN CC_GRP_IMPRESION impr ON (c.COD_GRPIMPRESION = impr.COD_GRP_IMPRESION)
+        LEFT JOIN BI_CICLOS ciclos ON (c.COD_CICLO = ciclos.COD_CICLO)
+        LEFT JOIN MK_AGRUPACIONES agrupaciones ON (c.COD_CDESCUENTO = agrupaciones.COD_AGRUPACION)
+        LEFT JOIN GE_TIPO_IMPRESION tpImp ON (c.IND_IMPRESION = tpImp.COD_TIPO_IMPRESION)
+        LEFT JOIN BI_NUM_SERIE s ON (c.COD_NUM_SERIE = s.ID)
+        <where>
+            c.COD_CLIENTE = #{id}
+                <choose>
+                    <when test="codSec != null">
+                        AND c.COD_SEC = #{codSec}
+                    </when>
+                    <otherwise>
+                        AND c.COD_SEC = ( SELECT MAX (subC.COD_SEC)
+                        FROM CC_CLIENTES subC
+                        WHERE subC.COD_CLIENTE = c.COD_CLIENTE
+                        )
+                    </otherwise>
+                </choose>
+        </where>
+    </select>
+
+
+    <select id="getAll" resultMap="basicCliente">
+        SELECT
+        c.COD_CLIENTE as "codCliente",
+        c.COD_SEC as "codSec",
+        c.COD_CLIENTE_P as "codClienteP",
+        c.FEC_ALTA as "fecAlta",
+        c.FEC_BAJA as "fecBaja",
+        c.FEC_DESDE as "fecDesde",
+        c.FEC_HASTA as "fecHasta",
+        c.IND_ALTA as "indAlta",
+        c.IND_ACTUACION as "indActuacion",
+        c.IND_IMPRESION as "indImpresion",
+        c.IND_FACTURABLE as "indFacturable",
+        c.COD_CATIMPOSITIVA as "codCatimpositiva",
+        c.COD_CDESCUENTO,
+        c.NUM_DIASVENC as "numDiasvenc",
+        c.TXT_NOMBRE as "txtNombre",
+        c.TXT_APELLIDO as "txtApellido",
+        c.TXT_LAST_APELLIDO as "txtLastApellido",
+        c.IND_FORMAPAGO as "indFormapago",
+        c.TXT_NUMFORMATOPAGO as "txtNumformatopago",
+        c.FEC_HASTA_NUMFORMATOPAGO,
+        c.COD_TIPINDFISCAL as "codTipindfiscal",
+        c.TXT_INDFISCAL as "txtIndfiscal",
+        c.COD_CATCLIENTE as "codCatcliente",
+        c.COD_GRPIMPRESION as "codGrpimpresion",
+        c.COD_CICLO,
+        c.COD_TIPCLIENTE as "codTipcliente",
+        c.TXT_NUMTELF1 as "txtNumtelf1",
+        c.TXT_NUMTELF2 as "txtNumtelf2",
+        c.TXT_DESCTELEF1,
+        c.TXT_DESCTELEF2,
+        c.TXT_NUMFAX as "txtNumfax",
+        c.TXT_EMAIL as "txtEmail",
+        c.TXT_OBSERVACIONES as "txtObservaciones",
+        c.TXT_TITULAR as "txtTitular",
+        c.TXT_OBS_FACTURA as "txtObsFactura",
+        c.TXT_USUARIO_WEB as "txtUsuarioWeb",
+        c.TXT_PASSWORD_WEB as "txtPasswordWeb",
+        c.IND_NUM_INTENTOS_WEB, 
+        c.FEC_NACIMIENTO, 
+        c.IND_GENERO,
+        c.COD_PASS_TOKEN,
+        c.IND_CENSADO,
+        c.COD_NACIONALIDAD,
+        c.COD_NUM_SERIE,
+        c.IND_VISIBLE,
+        tipo.TXT_TIPO_IDENT,
+        bimp.TXT_CATIMPOSITIVA,
+        f.TXT_FORMAPAGO,
+        cat.TXT_CAT_CLIENTE,
+        impr.TXT_GRP_IMPRESION,
+        ciclos.DES_CICLO,
+        agrupaciones.TXT_AGRUPACION,
+        tpImp.DES_TIPO_IMPRESION
+        FROM CC_CLIENTES c LEFT JOIN CC_TIPO_IDENTIFICADOR tipo ON (c.cod_tipindfiscal = tipo.cod_tipo_ident)
+            LEFT JOIN BI_CATIMPOSITIVA bimp ON (c.COD_CATIMPOSITIVA = bimp.COD_CATIMPOSITIVA)
+            LEFT JOIN CO_FORMAPAGO f ON (c.IND_FORMAPAGO = f.COD_FORMAPAGO)
+            LEFT JOIN CC_CAT_CLIENTE cat ON (c.COD_CATCLIENTE = cat.COD_CAT_CLIENTE)
+            LEFT JOIN CC_GRP_IMPRESION impr ON (c.COD_GRPIMPRESION = impr.COD_GRP_IMPRESION)
+            LEFT JOIN BI_CICLOS ciclos ON (c.COD_CICLO = ciclos.COD_CICLO)
+            LEFT JOIN MK_AGRUPACIONES agrupaciones ON (c.COD_CDESCUENTO = agrupaciones.COD_AGRUPACION)
+            LEFT JOIN GE_TIPO_IMPRESION tpImp ON (c.IND_IMPRESION = tpImp.COD_TIPO_IMPRESION)
+        WHERE c.COD_SEC = ( SELECT MAX
+                                (subC.COD_SEC)
+                                FROM CC_CLIENTES subC
+                                WHERE subC.COD_CLIENTE = c.COD_CLIENTE
+                          )
+        ORDER BY TXT_NOMBRE, TXT_APELLIDO, TXT_LAST_APELLIDO
+    </select>
+
+    <select id="find" parameterType="ClienteCCDTO" resultMap="basicClienteAV">
+        SELECT
+        c.COD_CLIENTE as "codCliente",
+        c.COD_SEC as "codSec",
+        c.COD_CLIENTE_P as "codClienteP",
+        c.FEC_ALTA as "fecAlta",
+        c.FEC_BAJA as "fecBaja",
+        c.FEC_DESDE as "fecDesde",
+        c.FEC_HASTA as "fecHasta",
+        c.IND_ALTA as "indAlta",
+        c.IND_ACTUACION as "indActuacion",
+        c.IND_IMPRESION as "indImpresion",
+        c.IND_FACTURABLE as "indFacturable",
+        c.COD_CATIMPOSITIVA as "codCatimpositiva",
+        c.COD_CDESCUENTO,
+        c.NUM_DIASVENC as "numDiasvenc",
+        c.TXT_NOMBRE as "txtNombre",
+        c.TXT_APELLIDO as "txtApellido",
+        c.TXT_LAST_APELLIDO as "txtLastApellido",
+        c.IND_FORMAPAGO as "indFormapago",
+        c.TXT_NUMFORMATOPAGO as "txtNumformatopago",
+        c.FEC_HASTA_NUMFORMATOPAGO,
+        c.COD_TIPINDFISCAL as "codTipindfiscal",
+        c.TXT_INDFISCAL as "txtIndfiscal",
+        c.COD_CATCLIENTE as "codCatcliente",
+        c.COD_GRPIMPRESION as "codGrpimpresion",
+        c.COD_CICLO,
+        c.COD_TIPCLIENTE as "codTipcliente",
+        c.TXT_NUMTELF1 as "txtNumtelf1",
+        c.TXT_NUMTELF2 as "txtNumtelf2",
+        c.TXT_DESCTELEF1,
+        c.TXT_DESCTELEF2,
+        c.TXT_NUMFAX as "txtNumfax",
+        c.TXT_EMAIL as "txtEmail",
+        c.TXT_OBSERVACIONES as "txtObservaciones",
+        c.TXT_TITULAR as "txtTitular",
+        c.TXT_OBS_FACTURA as "txtObsFactura",
+        c.TXT_USUARIO_WEB as "txtUsuarioWeb",
+        c.TXT_PASSWORD_WEB as "txtPasswordWeb",
+        c.IND_NUM_INTENTOS_WEB, 
+        c.FEC_NACIMIENTO, 
+        c.IND_GENERO,
+        c.COD_PASS_TOKEN,
+        c.IND_CENSADO,
+        c.COD_NACIONALIDAD,
+        c.COD_NUM_SERIE,
+        c.IND_VISIBLE,
+        tipo.TXT_TIPO_IDENT,
+        bimp.TXT_CATIMPOSITIVA,
+        f.TXT_FORMAPAGO,
+        cat.TXT_CAT_CLIENTE,
+        impr.TXT_GRP_IMPRESION,
+        ciclos.DES_CICLO,
+        agrupaciones.TXT_AGRUPACION,
+        tpImp.DES_TIPO_IMPRESION,
+        dir.COD_DIRECCION,
+        dir.COD_TIPO_DIRECCION,
+        dir.COD_TIPO_CALLE,
+        dir.TXT_SOLO_CALLE,
+        dir.COD_LOCALIDAD,
+        dir.COD_PROVINCIA,
+        dir.COD_PAIS,
+        dir.COD_POSTAL,
+        dir.TXT_OBSERVACIONES,
+        dir.TXT_ESCALERA,
+        dir.TXT_PLANTA,
+        dir.TXT_PUERTA,
+        dir.TXT_NUMERO,
+        dir.TXT_LETRA,
+        dir.TXT_BLOQUE,
+        dir.COD_CALLEJERO,
+        dir.TXT_COORDENADAS_X,
+        dir.TXT_COORDENADAS_Y,
+        tdir.TXT_TIPO_DIRECCION,
+        tcall.TXT_TIPO_CALLE,
+        pais.TXT_PAIS,
+        prov.TXT_PROVINCIA,
+        loc.TXT_LOCALIDAD
+        FROM CC_CLIENTES c LEFT JOIN CC_TIPO_IDENTIFICADOR tipo ON (c.cod_tipindfiscal = tipo.cod_tipo_ident)
+        LEFT JOIN BI_CATIMPOSITIVA bimp ON (c.COD_CATIMPOSITIVA = bimp.COD_CATIMPOSITIVA)
+        LEFT JOIN CO_FORMAPAGO f ON (c.IND_FORMAPAGO = f.COD_FORMAPAGO)
+        LEFT JOIN CC_CAT_CLIENTE cat ON (c.COD_CATCLIENTE = cat.COD_CAT_CLIENTE)
+        LEFT JOIN CC_GRP_IMPRESION impr ON (c.COD_GRPIMPRESION = impr.COD_GRP_IMPRESION)
+        LEFT JOIN BI_CICLOS ciclos ON (c.COD_CICLO = ciclos.COD_CICLO)
+        LEFT JOIN MK_AGRUPACIONES agrupaciones ON (c.COD_CDESCUENTO = agrupaciones.COD_AGRUPACION)
+        LEFT JOIN GE_TIPO_IMPRESION tpImp ON (c.IND_IMPRESION = tpImp.COD_TIPO_IMPRESION)
+        LEFT JOIN CC_DIRECCION_CLIENTE cliDir ON (cliDir.COD_CLIENTE = c.COD_CLIENTE)
+        INNER JOIN CC_DIRECCION dir ON (cliDir.COD_DIRECCION = dir.COD_DIRECCION)
+        INNER JOIN CC_TIPO_DIRECCION tdir
+        ON (dir.cod_tipo_direccion = tdir.cod_tipo_direccion)
+        INNER JOIN CC_TIPO_CALLE tcall
+        ON (dir.cod_tipo_calle = tcall.cod_tipo_calle)
+        INNER JOIN GE_PAIS pais
+        ON (dir.cod_pais = pais.cod_pais)
+        INNER JOIN GE_PROVINCIA prov
+        ON (dir.cod_provincia = prov.cod_provincia
+        and prov.cod_pais = dir.cod_pais )
+        INNER JOIN GE_LOCALIDAD loc
+        ON (dir.cod_localidad = loc.cod_localidad
+        and loc.COD_PAIS = dir.COD_PAIS and loc.COD_PROVINCIA = dir.COD_PROVINCIA)
+        <where>
+            <if test="limiteResultados != null">
+                <![CDATA[
+                    rownum < #{limiteResultados}
+                ]]>
+            </if>
+
+            <if test="codCliente != null">
+                AND c.COD_CLIENTE = #{codCliente}
+            </if>
+
+            <if test="historico == null or not historico">
+                <choose>
+                    <when test="codSec != null">
+                        AND c.COD_SEC = #{codSec}
+                    </when>
+                    <otherwise>
+                        AND c.COD_SEC = ( SELECT MAX (subC.COD_SEC)
+                        FROM CC_CLIENTES subC
+                        WHERE subC.COD_CLIENTE = c.COD_CLIENTE
+                        )
+                    </otherwise>
+                </choose>
+            </if>
+            
+            <if test="filtrarAltaBaja != null and filtrarAltaBaja == 3">
+                AND c.FEC_BAJA IS NULL
+            </if>
+
+            <if test="filtrarAltaBaja != null and filtrarAltaBaja == 4">
+                AND c.FEC_BAJA IS NOT NULL
+            </if>
+
+            <if test="codClienteP != null">
+                AND c.COD_CLIENTE_P = #{codClienteP}
+            </if>
+            
+            <if test="tipoDireccion != null">
+                AND dir.cod_tipo_direccion = #{tipoDireccion}
+            </if>
+            <if test="txtNombre != null">
+                AND c.txt_nombre like #{txtNombre}
+            </if>
+            <if test="txtApellido != null">
+                AND c.txt_apellido like #{txtApellido}
+            </if>
+            <if test="txtLastApellido != null">
+                AND c.txt_last_apellido like #{txtLastApellido}
+            </if>
+            <if test="txtIndfiscal != null">
+                AND c.txt_indfiscal like #{txtIndfiscal}
+            </if>
+            <if test="tipoIdentificador != null and tipoIdentificador.id != null">
+                AND c.COD_TIPINDFISCAL = #{tipoIdentificador.id}
+            </if>
+            <if test="catCliente != null and catCliente.id != null">
+                AND c.cod_catcliente = #{catCliente.id}
+            </if>
+            <if test="indFacturable != null">
+                <choose>
+                    <when test="indFacturable == 1">
+                        AND c.IND_FACTURABLE = 1
+                    </when>
+                    <otherwise>
+                        AND c.IND_FACTURABLE = 0
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="txtNumtelf1 != null">
+                AND ( c.txt_numtelf1 like #{txtNumtelf1} or c.txt_numtelf2 like #{txtNumtelf1})
+            </if>
+            <if test="txtEmail != null">
+                AND c.txt_email like #{txtEmail}
+            </if>
+            <if test="ciclo != null and ciclo.id != null">
+                AND c.cod_ciclo = #{ciclo.id}
+            </if>
+            <if test="formapago != null and formapago.id != null">
+                AND c.IND_FORMAPAGO = #{formapago.id}
+            </if>
+            <if test="txtNumformatopago != null ">
+                AND c.TXT_NUMFORMATOPAGO like #{txtNumformatopago}
+            </if>
+            <if test="numDiasvenc != null ">
+                AND c.NUM_DIASVENC like #{numDiasvenc}
+            </if>
+            <if test="txtObservaciones != null">
+                AND c.txt_observaciones like #{txtObservaciones}
+            </if>
+            <if test="txtObsFactura != null">
+                AND c.txt_obs_factura like #{txtObsFactura}
+            </if>
+            <if test="fecAlta != null and fecHasta != null">
+                AND c.fec_alta between TO_CHAR(#{fecAlta}, 'DD/MM/YYYY') and TO_CHAR(#{fecHasta}, 'DD/MM/YYYY')
+            </if>
+            <if test="fecBaja != null and fecHasta != null ">
+                AND c.fec_baja between TO_CHAR(#{fecBaja}, 'DD/MM/YYYY') and TO_CHAR(#{fecHasta}, 'DD/MM/YYYY')
+            </if>
+
+            <if test="grpImpresion != null and grpImpresion.id != null ">
+                AND COD_GRPIMPRESION = #{grpImpresion.id}
+            </if>
+
+            <if test="tipoImpresion != null and tipoImpresion.id != null ">
+                AND IND_IMPRESION = #{tipoImpresion.id}
+            </if>
+
+            <if test="txtCalle != null">
+                AND ( dir.TXT_CALLE like #{txtCalle, javaType=String, jdbcType=VARCHAR})
+            </if>
+            <if test="txtPostal != null">
+                AND ( dir.cod_postal = #{txtPostal, javaType=String, jdbcType=VARCHAR} )
+            </if>
+            <if test="codProv != null">
+                AND ( dir.cod_provincia = #{codProv, javaType=Long, jdbcType=NUMERIC} )
+            </if>
+            <if test="codLocalidad != null">
+                AND dir.COD_LOCALIDAD = #{codLocalidad}
+            </if>
+
+            <if test="codAtributo != null">
+                AND EXISTS (
+                SELECT catrib.cod_cliente
+                FROM CC_CLIENTE_ATRIBUTO catrib
+                WHERE catrib.cod_cliente = c.cod_cliente
+                AND catrib.COD_ATRIBUTO = #{codAtributo}
+                <if test="txtAtributo != null">
+                	AND catrib.cod_sec = (SELECT MAX(catrib_.cod_sec) FROM CC_CLIENTE_ATRIBUTO catrib_ where catrib_.cod_cliente = catrib.cod_cliente AND catrib_.cod_atributo = catrib.cod_atributo)
+                    AND UPPER(catrib.txt_valor) like UPPER(#{txtAtributo})
+                </if>
+                )
+            </if>
+            <if test="listadoDominio != null and listadoDominio.size()>0">
+                AND C.COD_EMPRESA IN
+                <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
+                    #{item.id}
+                </foreach>
+            </if>
+            <if test="txtUsuarioWeb != null">
+            	AND c.TXT_USUARIO_WEB like #{txtUsuarioWeb}
+            </if>
+            <if test="txtPasswordWeb != null">
+            	AND c.TXT_PASSWORD_WEB like #{txtPasswordWeb}
+            </if>
+        </where>
+        ORDER BY c.TXT_NOMBRE, c.TXT_APELLIDO, c.TXT_LAST_APELLIDO
+    </select>
+
+    <select id="obtenerClientesHijos" parameterType="ClienteCCDTO" resultMap="minCliente">
+        SELECT
+        DISTINCT (cod_cliente) as codCliente
+        FROM CC_CLIENTES
+        WHERE COD_CLIENTE_P = #{codClienteP}
+        ORDER BY COD_CLIENTE ASC
+    </select>
+
+    <select id="obtenerPeriodoCliente" parameterType="ClienteCCDTO" resultType="PeriodosBIDTO">
+        SELECT COD_PERIODO as "id",
+        FEC_HASTA as "fecHasta",
+        FEC_DESDE as "fecDesde"
+        FROM BI_PERIODOS
+        WHERE COD_CICLO= #{ciclo.id}
+        <![CDATA[
+            AND FEC_DESDE<= #{fecDesde} AND FEC_HASTA> #{fecDesde} 
+        ]]>
+    </select>
+
+
+    <select id="nombreUnico" parameterType="ClienteCCDTO" resultType="long">
+        SELECT COUNT(*) as total
+        FROM CC_CLIENTES A
+        WHERE 
+        <![CDATA[
+            COD_CLIENTE<> #{id}
+        ]]>
+        AND COD_SEC=( SELECT MAX(COD_SEC)
+        FROM CC_CLIENTES
+        WHERE COD_CLIENTE=A.COD_CLIENTE )
+        AND (
+
+        (trim(TXT_NOMBRE)=trim(#{txtNombre}) AND trim(TXT_APELLIDO)=trim(#{txtApellido, javaType=String,jdbcType=VARCHAR})
+        AND trim(TXT_LAST_APELLIDO)=trim(#{txtLastApellido, javaType=String,jdbcType=VARCHAR})) OR
+
+        (trim(TXT_NOMBRE)=trim(#{txtNombre}) AND trim(TXT_APELLIDO)=trim(#{txtApellido,
+        javaType=String,jdbcType=VARCHAR})
+        AND TXT_LAST_APELLIDO IS NULL AND #{txtLastApellido, javaType=String,jdbcType=VARCHAR} IS NULL) OR
+
+        (trim(TXT_NOMBRE)=trim(#{txtNombre}) AND TXT_APELLIDO IS NULL AND
+        #{txtApellido, javaType=String,jdbcType=VARCHAR} IS NULL AND TXT_LAST_APELLIDO IS NULL AND #{txtLastApellido,
+        javaType=String,jdbcType=VARCHAR} IS NULL) OR
+
+        (trim(TXT_NOMBRE)=trim(#{txtNombre} || ' ' || #{txtApellido, javaType=String,jdbcType=VARCHAR} || ' ' || #{txtLastApellido,
+        javaType=String,jdbcType=VARCHAR})
+        AND TXT_APELLIDO IS NULL AND TXT_LAST_APELLIDO IS NULL )
+        )
+    </select>
+
+    <select id="obtenerHistoricoCliente" parameterType="ClienteCCDTO" resultMap="minCliente">
+        SELECT
+        c.COD_CLIENTE as "codCliente",
+        c.COD_SEC as "codSec",
+        c.COD_CLIENTE_P as "codClienteP",
+        c.FEC_ALTA as "fecAlta",
+        c.FEC_BAJA as "fecBaja",
+        c.FEC_DESDE as "fecDesde",
+        c.FEC_HASTA as "fecHasta",
+        c.TXT_NOMBRE as "txtNombre",
+        c.TXT_APELLIDO as "txtApellido",
+        c.TXT_LAST_APELLIDO as "txtLastApellido"
+        FROM CC_CLIENTES c
+        WHERE
+        c.COD_CLIENTE = #{codCliente}
+        ORDER BY c.cod_sec DESC
+    </select>
+
+    <select id="obtenerPadres" parameterType="ClienteCCDTO" resultMap="jerarquiaMap">
+        SELECT LEVEL, cc.COD_CLIENTE,
+        cc.COD_CLIENTE_P, cc.TXT_NOMBRE, cc.TXT_APELLIDO, cc.TXT_LAST_APELLIDO
+        FROM CC_CLIENTES cc
+        WHERE cc.cod_sec = (
+        SELECT MAX (sub.COD_SEC) FROM CC_CLIENTES sub WHERE sub.COD_CLIENTE = cc.COD_CLIENTE)
+        START WITH COD_CLIENTE =
+        #{id} AND cc.cod_sec = ( SELECT MAX (sub.COD_SEC) FROM CC_CLIENTES sub WHERE sub.COD_CLIENTE = cc.COD_CLIENTE)
+        CONNECT BY NOCYCLE PRIOR COD_CLIENTE_P = COD_CLIENTE
+        ORDER BY LEVEL DESC
+    </select>
+
+    <select id="obtenerHijos" parameterType="ClienteCCDTO" resultMap="jerarquiaMap">
+        SELECT LEVEL, cc.COD_CLIENTE,
+        cc.COD_CLIENTE_P, cc.TXT_NOMBRE, cc.TXT_APELLIDO, cc.TXT_LAST_APELLIDO
+        FROM CC_CLIENTES cc
+        WHERE cc.cod_sec = (
+        SELECT MAX (sub.COD_SEC) FROM CC_CLIENTES sub WHERE sub.COD_CLIENTE = cc.COD_CLIENTE)
+        START WITH COD_CLIENTE =
+        #{id} AND cc.cod_sec = ( SELECT MAX (sub.COD_SEC) FROM CC_CLIENTES sub WHERE sub.COD_CLIENTE = cc.COD_CLIENTE)
+        CONNECT BY NOCYCLE PRIOR COD_CLIENTE = COD_CLIENTE_P
+        ORDER BY LEVEL
+    </select>
+
+    <select id="existe" parameterType="ClienteCCDTO" resultType="int">
+        SELECT count (*) as total
+        FROM cc_clientes
+        WHERE
+        cod_cliente = #{id}
+    </select>
+
+	<select id="clienteBasicoPorID" parameterType="ClienteCCDTO" resultMap="basicCliente">
+		SELECT C.COD_CLIENTE       AS "CODCLIENTE",
+		       C.COD_SEC           AS "CODSEC",
+		       C.COD_CLIENTE_P     AS "CODCLIENTEP",
+		       C.TXT_NOMBRE        AS "TXTNOMBRE",
+		       C.TXT_APELLIDO      AS "TXTAPELLIDO",
+		       C.TXT_LAST_APELLIDO AS "TXTLASTAPELLIDO",
+		       C.COD_TIPINDFISCAL  AS "CODTIPINDFISCAL",
+		       C.TXT_INDFISCAL     AS "TXTINDFISCAL",
+		       C.TXT_NUMTELF1      AS "TXTNUMTELF1",
+		       C.TXT_NUMTELF2      AS "TXTNUMTELF2",
+		       C.TXT_EMAIL         AS "TXTEMAIL",
+		       C.TXT_USUARIO_WEB   AS "TXTUSUARIOWEB",
+		       C.TXT_PASSWORD_WEB  AS "TXTPASSWORDWEB",
+		       C.IND_NUM_INTENTOS_WEB,
+		       C.FEC_NACIMIENTO,
+		       C.COD_NACIONALIDAD,
+		       C.COD_EMPRESA,
+		       C.IND_CENSADO,
+		       C.COD_NUM_SERIE,
+		       C.IND_GENERO,
+		       C.IND_FORMAPAGO,
+		       C.COD_CICLO
+		  FROM CC_CLIENTES C
+		 WHERE     COD_CLIENTE = #{id}
+		       AND COD_SEC = (SELECT MAX (B.COD_SEC)
+		                        FROM CC_CLIENTES B
+		                       WHERE B.COD_CLIENTE = C.COD_CLIENTE)
+	</select>
+
+    <select id="versionAnteriorCliente" parameterType="ClienteCCDTO" resultMap="basicCliente">
+        SELECT
+            c.COD_CLIENTE as "codCliente",
+            c.COD_SEC as "codSec",
+            c.COD_CLIENTE_P as "codClienteP",
+            c.TXT_NOMBRE as "txtNombre",
+            c.TXT_APELLIDO as "txtApellido",
+            c.TXT_LAST_APELLIDO as "txtLastApellido",
+            c.COD_TIPINDFISCAL as "codTipindfiscal",
+            c.TXT_INDFISCAL as "txtIndfiscal",
+            c.TXT_NUMTELF1 as "txtNumtelf1",
+            c.TXT_NUMTELF2 as "txtNumtelf2",
+            c.TXT_EMAIL as "txtEmail",
+            c.TXT_USUARIO_WEB as "txtUsuarioWeb",
+            c.TXT_PASSWORD_WEB as "txtPasswordWeb",
+            c.IND_NUM_INTENTOS_WEB, 
+            c.FEC_NACIMIENTO, 
+            c.COD_NACIONALIDAD,
+            c.COD_EMPRESA,
+            c.IND_CENSADO,
+            c.COD_NUM_SERIE,
+            c.IND_GENERO
+        FROM CC_CLIENTES c
+        WHERE cod_cliente = #{id}
+        and cod_sec=(select max(b.cod_sec) -1 from cc_clientes b where b.cod_cliente=c.cod_cliente)
+    </select>
+
+
+    <select id="clienteBasicoPorIDCodSec" parameterType="ClienteCCDTO" resultMap="basicCliente">
+        SELECT
+            c.COD_CLIENTE as "codCliente",
+            c.COD_SEC as "codSec",
+            c.COD_CLIENTE_P as "codClienteP",
+            c.TXT_NOMBRE as "txtNombre",
+            c.TXT_APELLIDO as "txtApellido",
+            c.TXT_LAST_APELLIDO as "txtLastApellido",
+            c.COD_TIPINDFISCAL as "codTipindfiscal",
+            c.TXT_INDFISCAL as "txtIndfiscal",
+            c.TXT_NUMTELF1 as "txtNumtelf1",
+            c.TXT_NUMTELF2 as "txtNumtelf2",
+            c.TXT_EMAIL as "txtEmail",
+            c.TXT_USUARIO_WEB as "txtUsuarioWeb",
+            c.TXT_PASSWORD_WEB as "txtPasswordWeb",
+            c.IND_NUM_INTENTOS_WEB, 
+            c.FEC_NACIMIENTO, 
+            c.COD_EMPRESA,
+            c.IND_CENSADO,
+            c.COD_NUM_SERIE,
+            c.COD_NACIONALIDAD,
+            c.IND_GENERO,
+            c.IND_FORMAPAGO,
+            c.COD_CICLO
+        FROM CC_CLIENTES c
+        WHERE cod_cliente = #{id}
+        and cod_sec= #{codSec}
+    </select>
+
+    <select id="comprobarDominio" parameterType="ClienteCCDTO" resultType="Long">
+        SELECT cod_empresa
+        FROM CC_CLIENTES C
+        WHERE C.COD_CLIENTE = #{id}
+        AND C.COD_SEC = ( SELECT MAX (S.COD_SEC) FROM CC_CLIENTES S WHERE S.COD_CLIENTE = C.COD_CLIENTE)
+    </select>
+
+    <select id="perteneceAUnaJerarquia" parameterType="ClienteCCDTO" resultType="Long">
+        SELECT SUM (TOTAL)
+        FROM(
+        ( SELECT COUNT(1) AS TOTAL FROM CC_CLIENTES C WHERE COD_CLIENTE_P= #{id} )
+        UNION
+        (SELECT COUNT(1) AS TOTAL FROM CC_CLIENTES WHERE COD_CLIENTE = #{id} AND COD_CLIENTE_P IS NOT NULL )
+        )
+    </select>
+
+    <select id="existeClientePotencial" parameterType="ClienteCCDTO" resultMap="basicClienteAV">
+        SELECT
+        c.COD_CLIENTE as "codCliente",
+        c.FEC_BAJA as "fecBaja",
+        c.TXT_NOMBRE as "txtNombre",
+        c.TXT_APELLIDO as "txtApellido",
+        c.TXT_LAST_APELLIDO as "txtLastApellido",
+        c.TXT_INDFISCAL as "txtIndfiscal",
+        c.TXT_NUMTELF1 as "txtNumtelf1",
+        c.TXT_NUMTELF2 as "txtNumtelf2",
+        c.TXT_EMAIL as "txtEmail"
+        FROM CC_CLIENTES c
+        <where>
+            c.COD_SEC = (SELECT MAX (subC.COD_SEC)
+                           FROM CC_CLIENTES subC
+                          WHERE subC.COD_CLIENTE = c.COD_CLIENTE)
+            AND (
+            <trim prefixOverrides="OR ">
+                <if test="txtNombre != null and txtApellido != null and txtLastApellido != null">
+                    (    c.txt_nombre like #{txtNombre}
+                     AND c.txt_apellido like #{txtApellido}
+                     AND c.txt_last_apellido like #{txtLastApellido} )
+                </if>
+                
+                <if test="txtNombre != null and txtApellido != null and txtLastApellido == null">
+                    (    c.txt_nombre like #{txtNombre}
+                     AND c.txt_apellido like #{txtApellido} )
+                </if>
+                
+                <if test="txtNombre != null and txtApellido == null and txtLastApellido != null">
+                    (    c.txt_nombre like #{txtNombre}
+                     AND c.txt_last_apellido like #{txtLastApellido} )
+                </if>
+                
+                <if test="txtNombre != null and txtApellido == null and txtLastApellido == null">
+                    c.txt_nombre like #{txtNombre}
+                </if>
+                
+                <if test="txtIndfiscal != null">
+                    OR c.txt_indfiscal like #{txtIndfiscal}
+                </if>
+                
+                <if test="txtNumtelf1 != null">
+                    OR (c.txt_numtelf1 like #{txtNumtelf1} OR c.txt_numtelf2 like #{txtNumtelf1})
+                </if>
+                
+                <if test="txtNumtelf2 != null">
+                    OR (c.txt_numtelf1 like #{txtNumtelf2} OR c.txt_numtelf2 like #{txtNumtelf2})
+                </if>
+                
+                <if test="txtEmail != null">
+                    OR c.txt_email like #{txtEmail}
+                </if>
+            </trim>
+            )
+        </where>
+        ORDER BY c.TXT_NOMBRE, c.TXT_APELLIDO, c.TXT_LAST_APELLIDO
+    </select>
+    
+    
+    <select id="existeDireccionClientePotencial" parameterType="ClienteCCDTO" resultMap="basicClienteAV">
+        SELECT
+            c.COD_CLIENTE as "codCliente",
+            c.FEC_BAJA as "fecBaja",
+            c.TXT_NOMBRE as "txtNombre",
+            c.TXT_APELLIDO as "txtApellido",
+            c.TXT_LAST_APELLIDO as "txtLastApellido",
+            c.TXT_INDFISCAL as "txtIndfiscal",
+            c.TXT_NUMTELF1 as "txtNumtelf1",
+            c.TXT_NUMTELF2 as "txtNumtelf2",
+            c.TXT_EMAIL as "txtEmail"
+        FROM CC_CLIENTES c 
+        <where>
+            c.cod_cliente in (
+                        SELECT distinct (cod_cliente)
+                    FROM 
+                      CC_DIRECCION_CLIENTE cliDir INNER JOIN CC_DIRECCION dir on (cliDir.cod_direccion = dir.cod_direccion)  
+                    <where>
+                        dir.COD_LOCALIDAD = #{direccion.localidad.id}
+                        AND dir.COD_PROVINCIA = #{direccion.localidad.provinciaGEDTO.id}
+                        AND dir.COD_PAIS = #{direccion.localidad.paisGEDTO.id}
+                        AND dir.COD_TIPO_CALLE = #{direccion.tipoCalle.id}
+                        
+                        <if test="direccion.txtCalle != null">
+                            AND dir.TXT_SOLO_CALLE like #{direccion.txtCalle}
+                        </if>
+                        <if test="direccion.txtCalle == null">
+                            AND ( dir.TXT_SOLO_CALLE is null or dir.TXT_SOLO_CALLE ='0') 
+                        </if>
+                        
+                        <if test="direccion.codPostal != null">
+                            AND dir.COD_POSTAL like #{direccion.codPostal}
+                        </if>
+                        <if test="direccion.codPostal == null">
+                            AND  ( dir.COD_POSTAL is null or dir.COD_POSTAL ='0')
+                        </if>
+                        
+                        <if test="direccion.txtBloque != null">
+                            AND dir.TXT_BLOQUE like #{direccion.txtBloque}
+                        </if>
+                        <if test="direccion.txtBloque == null">
+                            AND ( dir.TXT_BLOQUE is null or dir.TXT_BLOQUE = '0') 
+                        </if>
+                        
+                        <if test="direccion.txtEscalera != null">
+                            AND dir.TXT_ESCALERA like #{direccion.txtEscalera}  
+                        </if>
+                        <if test="direccion.txtEscalera == null">
+                            AND ( dir.TXT_ESCALERA is null or dir.TXT_ESCALERA  ='0')
+                        </if>
+                        
+                        <if test="direccion.txtPlanta != null">
+                            AND dir.TXT_PLANTA like #{direccion.txtPlanta}
+                        </if>
+                        <if test="direccion.txtPlanta == null">
+                            AND ( dir.TXT_PLANTA is null or dir.TXT_PLANTA = '0')
+                        </if>
+                        
+                        <if test="direccion.txtPuerta != null">
+                            AND dir.TXT_PUERTA like #{direccion.txtPuerta}
+                        </if>
+                        <if test="direccion.txtPuerta == null">
+                            AND (dir.TXT_PUERTA is null or dir.TXT_PUERTA = '0')
+                        </if>
+                        
+                        <if test="direccion.txtNumero != null">
+                            AND dir.TXT_NUMERO like #{direccion.txtNumero}
+                        </if>
+                        <if test="direccion.txtNumero == null">
+                            AND (dir.TXT_NUMERO is null or dir.TXT_NUMERO = '0')
+                        </if>
+                        
+                        <if test="direccion.txtLetra != null">
+                            AND dir.TXT_LETRA like #{direccion.txtLetra}
+                        </if>
+                        <if test="direccion.txtLetra == null">
+                            AND (dir.TXT_LETRA is null or dir.TXT_LETRA = '0')
+                        </if>
+                    </where>
+                    )
+        </where>
+        ORDER BY c.TXT_NOMBRE, c.TXT_APELLIDO, c.TXT_LAST_APELLIDO
+    </select>
+    
+    <select id="comprobarLlamadasAntesDeBorrar" parameterType="ClienteCCDTO" resultType="Long">
+        select sum (total)
+        from (
+            select count(1) total
+            from ra_acumulado
+            where cod_cliente = #{id}
+          Union
+            select count(1) total
+            from ra_llamada
+            where cod_cliente = #{id}
+        )
+    </select>
+    
+    <select id="clienteConPaqueteSeleccionado" parameterType="ClienteCCDTO" resultType="Long">
+        select count (1)
+        from cc_abonados a
+        where cod_cliente = #{id}
+            and a.cod_sec = (select max (b.cod_sec) from cc_abonados b where b.cod_abonado = a.cod_abonado and b.cod_sec = a.cod_sec)
+            and (A.COD_PAQUETE is not null or A.COD_PLANTARIFARIO is not null)
+    </select>
+    
+    <select id="contarAbonadosActivos" parameterType="ClienteCCDTO" resultType="Long">
+        select count(1)
+        from cc_abonados a
+        where cod_cliente = #{id}
+            and a.cod_sec = (select max (b.cod_sec) from cc_abonados b where b.cod_abonado = a.cod_abonado and b.cod_sec = a.cod_sec)
+            and a.fec_baja is null
+    </select>
+
+    <select id="obtenerAbonadosPaquetesBuscador" parameterType="ClienteCCDTO" resultType="String">
+        SELECT m.txt_paquete
+        FROM cc_abonados A INNER JOIN mk_paquetes m ON (A.cod_paquete = m.cod_paquete)
+        WHERE A.cod_cliente = #{id}
+          AND A.cod_sec = (SELECT MAX(s.cod_sec) FROM cc_abonados s WHERE s.cod_abonado = A.cod_abonado)
+          AND A.cod_paquete IS NOT NULL
+          AND A.fec_baja IS NULL
+    </select>
+    
+    <!-- la usamos para Stripe -->
+    <select id="obtenerClienteMail" parameterType="ClienteCCDTO" resultMap="basicCliente">
+        SELECT
+            c.COD_CLIENTE as "codCliente",
+            c.COD_SEC as "codSec",
+            c.TXT_NOMBRE as "txtNombre",
+            c.TXT_APELLIDO as "txtApellido",
+            c.TXT_LAST_APELLIDO as "txtLastApellido",
+            c.TXT_EMAIL as "txtEmail"
+        FROM CC_CLIENTES c 
+        <where>
+            c.COD_CLIENTE = #{id}
+            <choose>
+                <when test="codSec != null">
+                    AND c.COD_SEC = #{codSec}
+                </when>
+                <otherwise>
+                    AND c.COD_SEC = ( SELECT MAX (subC.COD_SEC)
+                    FROM CC_CLIENTES subC
+                    WHERE subC.COD_CLIENTE = c.COD_CLIENTE
+                    )
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+    
+    <select id="obtenerDominio" parameterType="ClienteCCDTO" resultType="Long">
+        SELECT
+            c.COD_EMPRESA
+        FROM CC_CLIENTES c 
+        <where>
+            c.COD_CLIENTE = #{id}
+                <choose>
+                    <when test="codSec != null">
+                        AND c.COD_SEC = #{codSec}
+                    </when>
+                    <otherwise>
+                        AND c.COD_SEC = ( SELECT MAX (subC.COD_SEC)
+                        FROM CC_CLIENTES subC
+                        WHERE subC.COD_CLIENTE = c.COD_CLIENTE
+                        )
+                    </otherwise>
+                </choose>
+        </where>
+    </select>
+    
+    <select id="obtenerCategoriaImpostiva" parameterType="ClienteCCDTO" resultType="Long">
+        select COD_CATIMPOSITIVA
+        from cc_clientes c
+        where c.cod_sec = ( select max(s.cod_sec) from cc_clientes s where s.cod_cliente = c.cod_cliente)
+            and c.cod_cliente = #{id}        
+    </select>
+    
+    <select id="obtenerZonaImpostiva" parameterType="ClienteCCDTO" resultType="Long">
+        SELECT D.COD_PROVINCIA 
+        FROM CC_DIRECCION D INNER JOIN CC_DIRECCION_CLIENTE DC ON (d.COD_DIRECCION = DC.COD_DIRECCION AND D.COD_TIPO_DIRECCION = 2)
+        WHERE DC.COD_CLIENTE  =  #{id}
+    </select>
+    
+
+    
+    <select id="buscarClienteIPD" parameterType="ClienteCCDTO" resultMap="basicCliente">
+        SELECT
+        c.COD_CLIENTE as "codCliente",
+        c.COD_SEC as "codSec",
+        c.COD_CLIENTE_P as "codClienteP",
+        c.TXT_NOMBRE as "txtNombre",
+        c.TXT_APELLIDO as "txtApellido",
+        c.TXT_LAST_APELLIDO as "txtLastApellido",
+        c.COD_TIPINDFISCAL as "codTipindfiscal",
+        c.TXT_INDFISCAL as "txtIndfiscal",
+        c.TXT_NUMTELF1 as "txtNumtelf1",
+        c.TXT_NUMTELF2 as "txtNumtelf2",
+        c.TXT_EMAIL as "txtEmail",
+        c.TXT_USUARIO_WEB as "txtUsuarioWeb",
+        c.TXT_PASSWORD_WEB as "txtPasswordWeb",
+        c.IND_NUM_INTENTOS_WEB, 
+        c.FEC_NACIMIENTO, 
+        c.IND_GENERO,
+        c.IND_FORMAPAGO,
+        c.COD_CICLO
+        FROM CC_CLIENTES c
+        <where>
+            cod_sec=(select max(b.cod_sec) from cc_clientes b where b.cod_cliente=c.cod_cliente)
+            <if test="txtIndfiscal != null">
+                AND UPPER(c.txt_indfiscal) like #{txtIndfiscal}
+            </if>
+             <if test="codCliente != null">
+                AND (
+                    c.COD_CLIENTE = #{codCliente}
+                    <if test="100000 > codCliente">
+                        OR c.COD_CLIENTE = #{codCliente} +100000
+                        OR c.COD_CLIENTE = #{codCliente} +200000
+                        OR c.COD_CLIENTE = #{codCliente} +300000
+                        OR c.COD_CLIENTE = #{codCliente} +400000 
+                    </if>
+                )
+            </if>
+        </where> 
+    </select>
+    
+    
+    
+    <select id="findBasic" parameterType="ClienteCCDTO" resultMap="basicClienteAV">
+        SELECT
+            c.COD_CLIENTE as "codCliente",
+            c.COD_SEC as "codSec",
+            c.COD_CLIENTE_P as "codClienteP",
+            c.FEC_ALTA as "fecAlta",
+            c.FEC_BAJA as "fecBaja",
+            c.FEC_DESDE as "fecDesde",
+            c.FEC_HASTA as "fecHasta",
+            c.IND_ALTA as "indAlta",
+            c.IND_ACTUACION as "indActuacion",
+            c.IND_IMPRESION as "indImpresion",
+            c.IND_FACTURABLE as "indFacturable",
+            c.COD_CATIMPOSITIVA as "codCatimpositiva",
+            c.COD_CDESCUENTO,
+            c.NUM_DIASVENC as "numDiasvenc",
+            c.TXT_NOMBRE as "txtNombre",
+            c.TXT_APELLIDO as "txtApellido",
+            c.TXT_LAST_APELLIDO as "txtLastApellido",
+            c.IND_FORMAPAGO as "indFormapago",
+            c.TXT_NUMFORMATOPAGO as "txtNumformatopago",
+            c.FEC_HASTA_NUMFORMATOPAGO,
+            c.COD_TIPINDFISCAL as "codTipindfiscal",
+            c.TXT_INDFISCAL as "txtIndfiscal",
+            c.COD_CATCLIENTE as "codCatcliente",
+            c.COD_GRPIMPRESION as "codGrpimpresion",
+            c.COD_CICLO,
+            c.COD_TIPCLIENTE as "codTipcliente",
+            c.TXT_NUMTELF1 as "txtNumtelf1",
+            c.TXT_NUMTELF2 as "txtNumtelf2",
+            c.TXT_DESCTELEF1,
+            c.TXT_DESCTELEF2,
+            c.TXT_NUMFAX as "txtNumfax",
+            c.TXT_EMAIL as "txtEmail",
+            c.TXT_OBSERVACIONES as "txtObservaciones",
+            c.TXT_TITULAR as "txtTitular",
+            c.TXT_OBS_FACTURA as "txtObsFactura",
+            c.TXT_USUARIO_WEB as "txtUsuarioWeb",
+            c.TXT_PASSWORD_WEB as "txtPasswordWeb",
+            c.IND_NUM_INTENTOS_WEB, 
+            c.FEC_NACIMIENTO, 
+            c.IND_GENERO,
+            c.COD_PASS_TOKEN,
+            c.COD_EMPRESA,
+            c.IND_CENSADO,
+            c.COD_NACIONALIDAD,
+            c.COD_NUM_SERIE,
+            c.IND_VISIBLE
+        FROM CC_CLIENTES c 
+        <where>
+            <if test="limiteResultados != null">
+                <![CDATA[
+                    rownum < #{limiteResultados}
+                ]]>
+            </if>
+            
+            <if test="codCliente != null">
+                AND c.COD_CLIENTE = #{codCliente}
+            </if>
+            <if test="codClienteP != null">
+                AND c.COD_CLIENTE_P = #{codClienteP}
+            </if>
+            <if test="historico == null or not historico">
+                <choose>
+                    <when test="codSec != null">
+                        AND c.COD_SEC = #{codSec}
+                    </when>
+                    <otherwise>
+                        AND c.COD_SEC = ( SELECT MAX (subC.COD_SEC)
+                        FROM CC_CLIENTES subC
+                        WHERE subC.COD_CLIENTE = c.COD_CLIENTE
+                        )
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="filtrarAltaBaja != null and filtrarAltaBaja == 3">
+                AND c.FEC_BAJA IS NULL
+            </if>
+            <if test="filtrarAltaBaja != null and filtrarAltaBaja == 4">
+                AND c.FEC_BAJA IS NOT NULL
+            </if>
+            <if test="txtNombre != null">
+                AND c.txt_nombre like #{txtNombre}
+            </if>
+            <if test="txtApellido != null">
+                AND c.txt_apellido like #{txtApellido}
+            </if>
+            <if test="txtLastApellido != null">
+                AND c.txt_last_apellido like #{txtLastApellido}
+            </if>
+            <if test="txtIndfiscal != null">
+                AND c.txt_indfiscal like #{txtIndfiscal}
+            </if>
+            <if test="tipoIdentificador != null and tipoIdentificador.id != null">
+                AND c.COD_TIPINDFISCAL = #{tipoIdentificador.id}
+            </if>
+            <if test="catCliente != null and catCliente.id != null">
+                AND c.cod_catcliente = #{catCliente.id}
+            </if>
+            <if test="indFacturable != null">
+                <choose>
+                    <when test="indFacturable == 1">
+                        AND c.IND_FACTURABLE = 1
+                    </when>
+                    <otherwise>
+                        AND c.IND_FACTURABLE = 0
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="txtNumtelf1 != null">
+                AND ( c.txt_numtelf1 like #{txtNumtelf1} or c.txt_numtelf2 like #{txtNumtelf1})
+            </if>
+            <if test="txtEmail != null">
+                AND c.txt_email like #{txtEmail}
+            </if>
+            <if test="ciclo != null and ciclo.id != null">
+                AND c.cod_ciclo = #{ciclo.id}
+            </if>
+            <if test="formapago != null and formapago.id != null">
+                AND c.IND_FORMAPAGO = #{formapago.id}
+            </if>
+            <if test="txtNumformatopago != null ">
+                AND c.TXT_NUMFORMATOPAGO like #{txtNumformatopago}
+            </if>
+            <if test="numDiasvenc != null ">
+                AND c.NUM_DIASVENC like #{numDiasvenc}
+            </if>
+            <if test="txtObservaciones != null">
+                AND c.txt_observaciones like #{txtObservaciones}
+            </if>
+            <if test="txtObsFactura != null">
+                AND c.txt_obs_factura like #{txtObsFactura}
+            </if>
+            <if test="fecAlta != null and fecHasta != null">
+                AND c.fec_alta between TO_CHAR(#{fecAlta}, 'DD/MM/YYYY') and TO_CHAR(#{fecHasta}, 'DD/MM/YYYY')
+            </if>
+            <if test="fecBaja != null and fecHasta != null ">
+                AND c.fec_baja between TO_CHAR(#{fecBaja}, 'DD/MM/YYYY') and TO_CHAR(#{fecHasta}, 'DD/MM/YYYY')
+            </if>
+            <if test="grpImpresion != null and grpImpresion.id != null ">
+                AND c.COD_GRPIMPRESION = #{grpImpresion.id}
+            </if>
+            <if test="tipoImpresion != null and tipoImpresion.id != null ">
+                AND c.IND_IMPRESION = #{tipoImpresion.id}
+            </if>
+            <if test="txtUsuarioWeb != null">
+            	AND c.TXT_USUARIO_WEB like #{txtUsuarioWeb}
+            </if>
+            <if test="txtPasswordWeb != null">
+            	AND c.TXT_PASSWORD_WEB like #{txtPasswordWeb}
+            </if>
+        </where>
+        ORDER BY c.TXT_NOMBRE, c.TXT_APELLIDO, c.TXT_LAST_APELLIDO
+    </select>
+    
+    <select id="minCliente" parameterType="ClienteCCDTO" resultType="long">
+        SELECT MIN(c.cod_cliente)
+        FROM cc_clientes c
+        <where>
+	        <if test="listadoDominio != null and listadoDominio.size()>0">
+	            c.cod_sec = (select max (sc.cod_sec) from cc_clientes sc where sc.cod_cliente = c.cod_cliente)
+	            AND c.COD_EMPRESA IN
+	            <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
+	                #{item.id}
+	            </foreach>
+	        </if>
+        </where>
+    </select>
+
+    <select id="maxCliente" parameterType="ClienteCCDTO" resultType="long">
+        SELECT MAX( cod_cliente)
+        FROM cc_clientes c
+        <where>
+	        <if test="listadoDominio != null and listadoDominio.size()>0">
+	            C.cod_sec = (select max (sc.cod_sec) from cc_clientes sc where sc.cod_cliente = c.cod_cliente)
+	            AND c.COD_EMPRESA IN
+	            <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
+	                #{item.id}
+	            </foreach>
+	        </if>
+        </where>
+    </select>
+    
+    <!-- MODIFICACIONES EN EL MAPPER DE CLIENTES, si se va indexar actualizar index-clientes-cc -->
+
+    <resultMap type="ClienteCCDTO" id="jerarquiaMap">
+        <id column="COD_CLIENTE" property="id" javaType="long" />
+        <result column="COD_CLIENTE" property="id" javaType="long" />
+        <result column="COD_CLIENTE_P" property="codClienteP" javaType="long" />
+
+        <!-- no será necesario en principio <result column="LEVEL" property="level" javaType="long" /> -->
+        <result column="TXT_NOMBRE" property="txtNombre" javaType="String" />
+        <result column="TXT_APELLIDO" property="txtApellido" javaType="String" />
+        <result column="TXT_LAST_APELLIDO" property="txtLastApellido" javaType="String" />
+    </resultMap>
+
+    <resultMap type="ClienteCCDTO" id="minCliente">
+        <result column="codCliente" property="id" javaType="long" />
+        <result column="codSec" property="codSec" javaType="long" />
+        <result column="codClienteP" property="codClienteP" javaType="long" />
+
+        <result column="fecAlta" property="fecAlta" javaType="Date" />
+        <result column="fecBaja" property="fecBaja" javaType="Date" />
+        <result column="fecDesde" property="fecDesde" javaType="Date" />
+        <result column="fecHasta" property="fecHasta" javaType="Date" />
+
+        <result column="txtNombre" property="txtNombre" javaType="String" />
+        <result column="txtApellido" property="txtApellido" javaType="String" />
+        <result column="txtLastApellido" property="txtLastApellido" javaType="String" />
+    </resultMap>
+
+	<resultMap type="ClienteCCDTO" id="basicCliente">
+		<id column="CODCLIENTE" property="id" javaType="long" />
+
+		<result column="CODCLIENTE"					property="id"						javaType="Long" />
+		<result column="CODSEC"						property="codSec"					javaType="Long" />
+		<result column="CODCLIENTEP"				property="codClienteP"				javaType="Long" />
+		<result column="FECALTA"					property="fecAlta"					javaType="Date" />
+		<result column="FECBAJA"					property="fecBaja"					javaType="Date" />
+		<result column="FECDESDE"					property="fecDesde"					javaType="Date" />
+		<result column="FECHASTA"					property="fecHasta"					javaType="Date" />
+		<result column="INDALTA"					property="indAlta"					javaType="Integer" />
+		<result column="INDACTUACION"				property="indActuacion"				javaType="Integer" />
+		<result column="INDFACTURABLE"				property="indFacturable"			javaType="Integer" />
+		<result column="TXTNUMFORMATOPAGO"			property="txtNumformatopago"		javaType="String" />
+		<result column="FEC_HASTA_NUMFORMATOPAGO"	property="fecHastaNumFormatoPago"	javaType="Date" />
+		<result column="TXTINDFISCAL"				property="txtIndfiscal"				javaType="String" />
+		<result column="IND_CENSADO"				property="indCensado"				javaType="Integer" />
+		<result column="NUMDIASVENC"				property="numDiasvenc"				javaType="String" />
+		<result column="TXTNOMBRE"					property="txtNombre"				javaType="String" />
+		<result column="TXTAPELLIDO"				property="txtApellido"				javaType="String" />
+		<result column="TXTLASTAPELLIDO"			property="txtLastApellido"			javaType="String" />
+		<result column="CODTIPCLIENTE"				property="codTipcliente"			javaType="Long" />
+		<result column="TXTNUMTELF1"				property="txtNumtelf1"				javaType="String" />
+		<result column="TXTNUMTELF2"				property="txtNumtelf2"				javaType="String" />
+		<result column="TXT_DESCTELEF1"				property="txtDesctelf1"				javaType="String" />
+		<result column="TXT_DESCTELEF2"				property="txtDesctelf2"				javaType="String" />
+		<result column="TXTNUMFAX"					property="txtNumfax"				javaType="String" />
+		<result column="TXTEMAIL"					property="txtEmail"					javaType="String" />
+		<result column="TXTOBSERVACIONES"			property="txtObservaciones"			javaType="String" />
+		<result column="COD_EMPRESA"				property="domain"					javaType="Long" />
+		<result column="TXTTITULAR" 				property="txtTitular" 				javaType="String" />
+		<result column="TXTOBSFACTURA" 				property="txtObsFactura" 			javaType="String" />
+		<result column="TXTUSUARIOWEB" 				property="txtUsuarioWeb" 			javaType="String" />
+		<result column="TXTPASSWORDWEB" 			property="txtPasswordWeb" 			javaType="String" />
+		<result column="IND_NUM_INTENTOS_WEB" 		property="indNumIntentosWeb" 		javaType="Integer" />
+		<result column="FEC_NACIMIENTO" 			property="fecNacimiento" 			javaType="Date" />
+		<result column="IND_GENERO" 				property="indGenero" 				javaType="Integer" />
+		<result column="COD_PASS_TOKEN"				property="codPassToken"				javaType="Long" />
+		
+		<association property="nacionalidad" javaType="PaisGEDTO">
+			<result column="COD_NACIONALIDAD"	property="id"	javaType="long" />
+		</association>
+		
+		<association property="catImpositiva" javaType="CatImpositivaBIDTO">
+			<result column="CODCATIMPOSITIVA"	property="id"	javaType="long" />
+			<result column="TXT_CATIMPOSITIVA"	property="name"	javaType="String" />
+		</association>
+		
+		<association property="formapago" javaType="FormaPagoCODTO">
+			<result column="INDFORMAPAGO"	property="id"		javaType="long" />
+			<result column="TXT_FORMAPAGO"	property="name"		javaType="String" />
+			<result column="IND_TIPO"		property="indTipo"	javaType="Integer" />
+			<result column="COD_N19"		property="codN19"	javaType="Integer" />
+		</association>
+		
+		<association property="tipoIdentificador" javaType="TipoIdentificadorCCDTO">
+			<result column="CODTIPINDFISCAL"	property="id"	javaType="long" />
+			<result column="TXT_TIPO_IDENT"		property="name"	javaType="String" />
+		</association>
+		
+		<association property="agrupacion" javaType="AgrupacionesMKDTO">
+			<result column="COD_CDESCUENTO"	property="id"	javaType="long" />
+			<result column="TXT_AGRUPACION"	property="name"	javaType="String" />
+		</association>
+		
+		<association property="catCliente" javaType="CATClienteDTO">
+			<result column="CODCATCLIENTE"		property="id"	javaType="long" />
+			<result column="TXT_CAT_CLIENTE"	property="name"	javaType="String" />
+		</association>
+		
+		<association property="grpImpresion" javaType="GRPImpresionDTO">
+			<result column="CODGRPIMPRESION"	property="id"	javaType="long" />
+			<result column="TXT_GRP_IMPRESION"	property="name"	javaType="String" />
+		</association>
+		
+			<association property="tipoImpresion" javaType="TipoImpresionGEDTO">
+			<result column="INDIMPRESION"		property="id"	javaType="long" />
+			<result column="DES_TIPO_IMPRESION"	property="name"	javaType="String" />
+		</association>
+		
+		<association property="ciclo" javaType="CiclosBIDTO">
+			<result column="COD_CICLO"	property="id"	javaType="long" />
+			<result column="DES_CICLO"	property="name"	javaType="String" />
+		</association>
+		
+		<association property="numSerie" javaType="NumSerieBIDTO">
+			<result column="COD_NUM_SERIE"	property="id"	javaType="long" />
+			<result column="S_TXT_NAME"		property="name"	javaType="String" />
+		</association>
+	</resultMap>
+
+
+    <resultMap type="ClienteCCDTO" id="basicClienteAV">
+        <id column="codCliente" property="id" javaType="long" />
+        <id column="codSec"  property="codSec" javaType="long" />
+        
+        <result column="codClienteP" property="codClienteP" javaType="long" />
+        
+        <result column="fecAlta" property="fecAlta" javaType="Date" />
+        <result column="fecBaja" property="fecBaja" javaType="Date" />
+        <result column="fecDesde" property="fecDesde" javaType="Date" />
+        <result column="fecHasta" property="fecHasta" javaType="Date" />
+
+        <result column="indAlta" property="indAlta" javaType="int" />
+        <result column="indActuacion" property="indActuacion" javaType="int" />
+        <result column="indFacturable" property="indFacturable" javaType="int" />
+
+        <result column="txtNumformatopago" property="txtNumformatopago" javaType="String" />
+        <result column="FEC_HASTA_NUMFORMATOPAGO" property="fecHastaNumFormatoPago" javaType="Date" />
+        <result column="txtIndfiscal" property="txtIndfiscal" javaType="String" />
+        <result column="IND_CENSADO" property="indCensado" javaType="Integer" />
+
+        <result column="numDiasvenc" property="numDiasvenc" javaType="String" />
+        <result column="txtNombre" property="txtNombre" javaType="String" />
+        <result column="txtApellido" property="txtApellido" javaType="String" />
+        <result column="txtLastApellido" property="txtLastApellido" javaType="String" />
+
+        <result column="codTipcliente" property="codTipcliente" javaType="long" />
+        <result column="txtNumtelf1" property="txtNumtelf1" javaType="String" />
+        <result column="txtNumtelf2" property="txtNumtelf2" javaType="String" />
+        <result column="TXT_DESCTELEF1" property="txtDesctelf1" javaType="String" />
+        <result column="TXT_DESCTELEF2" property="txtDesctelf2" javaType="String" />
+
+        <result column="txtNumfax" property="txtNumfax" javaType="String" />
+        <result column="txtEmail" property="txtEmail" javaType="String" />
+        <result column="txtObservaciones" property="txtObservaciones" javaType="String" />
+
+        <result column="txtTitular"             property="txtTitular"             javaType="String" />
+        <result column="txtObsFactura"             property="txtObsFactura"         javaType="String" />
+        <result column="txtUsuarioWeb"             property="txtUsuarioWeb"         javaType="String" />
+        <result column="txtPasswordWeb"         property="txtPasswordWeb"         javaType="String" />
+        <result column="IND_NUM_INTENTOS_WEB"     property="indNumIntentosWeb"     javaType="Integer" />
+        <result column="FEC_NACIMIENTO"         property="fecNacimiento"         javaType="Date" />
+        <result column="IND_GENERO"             property="indGenero"             javaType="Integer" />
+
+        <result column="COD_PASS_TOKEN" property="codPassToken" javaType="long" />
+        <result column="TXT_LOCALIDAD" property="localidad" javaType="String" />
+
+        <association property="nacionalidad" javaType="PaisGEDTO">
+            <result column="COD_NACIONALIDAD" property="id" javaType="long" />
+        </association>
+        <association property="catImpositiva" javaType="CatImpositivaBIDTO">
+            <result column="codCatimpositiva" property="id" javaType="long" />
+            <result column="TXT_CATIMPOSITIVA" property="name" javaType="String" />
+        </association>
+        <association property="formapago" javaType="FormaPagoCODTO">
+            <result column="indFormapago" property="id" javaType="long" />
+            <result column="TXT_FORMAPAGO" property="name" javaType="String" />
+        </association>
+        <association property="tipoIdentificador" javaType="TipoIdentificadorCCDTO">
+            <result column="codTipindfiscal" property="id" javaType="long" />
+            <result column="TXT_TIPO_IDENT" property="name" javaType="String" />
+        </association>
+        <association property="agrupacion" javaType="AgrupacionesMKDTO">
+            <result column="COD_CDESCUENTO" property="id" javaType="long" />
+            <result column="TXT_AGRUPACION" property="name" javaType="String" />
+        </association>
+        <association property="catCliente" javaType="CATClienteDTO">
+            <result column="codCatcliente" property="id" javaType="long" />
+            <result column="TXT_CAT_CLIENTE" property="name" javaType="String" />
+        </association>
+        <association property="grpImpresion" javaType="GRPImpresionDTO">
+            <result column="codGrpimpresion" property="id" javaType="long" />
+            <result column="TXT_GRP_IMPRESION" property="name" javaType="String" />
+        </association>
+        <association property="tipoImpresion" javaType="TipoImpresionGEDTO">
+            <result column="indImpresion" property="id" javaType="long" />
+            <result column="DES_TIPO_IMPRESION" property="name" javaType="String" />
+        </association>
+        <association property="ciclo" javaType="CiclosBIDTO">
+            <result column="COD_CICLO" property="id" javaType="long" />
+            <result column="DES_CICLO" property="name" javaType="String" />
+        </association>
+        <association property="numSerie" javaType="NumSerieBIDTO">
+            <result column="COD_NUM_SERIE" property="id" javaType="long" />
+        </association>
+
+        <collection property="direcciones" ofType="DireccionClienteCCDTO" resultMap="direccionClienteMap">
+        </collection>
+    </resultMap>
+
+    <resultMap type="DireccionClienteCCDTO" id="direccionClienteMap">
+        <association property="cliente" javaType="ClienteCCDTO">
+            <result column="COD_CLIENTE" property="id" javaType="long" />
+        </association>
+
+        <association property="direccion" javaType="DireccionCCDTO" resultMap="direccionMap">
+        </association>
+    </resultMap>
+
+    <!-- copiado de direcciones mapper -->
+    <resultMap type="DireccionCCDTO" id="direccionMap">
+        <id column="COD_DIRECCION" property="id" javaType="long" />
+        <result column="COD_DIRECCION" property="id" javaType="long" />
+
+        <result column="TXT_SOLO_CALLE" property="txtCalle" javaType="String" />
+        <result column="COD_POSTAL" property="codPostal" javaType="String" />
+        <result column="TXT_OBSERVACIONES" property="txtObservaciones" javaType="String" />
+        <result column="TXT_ESCALERA" property="txtEscalera" javaType="String" />
+        <result column="TXT_PLANTA" property="txtPlanta" javaType="String" />
+        <result column="TXT_PUERTA" property="txtPuerta" javaType="String" />
+        <result column="TXT_NUMERO" property="txtNumero" javaType="String" />
+        <result column="TXT_LETRA" property="txtLetra" javaType="String" />
+        <result column="TXT_BLOQUE" property="txtBloque" javaType="String" />
+        <result column="TXT_COORDENADAS_X" property="txtCoordenadasX" javaType="String" />
+        <result column="TXT_COORDENADAS_Y" property="txtCoordenadasY" javaType="String" />
+
+        <association property="tipoDireccion" javaType="TipoDireccionCCDTO">
+            <id property="id" column="COD_TIPO_DIRECCION" />
+            <result column="COD_TIPO_DIRECCION" property="id" javaType="long" />
+            <result column="TXT_TIPO_DIRECCION" property="name" javaType="String" />
+        </association>
+
+        <association property="tipoCalle" javaType="TipoCalleCCDTO">
+            <id property="id" column="COD_TIPO_CALLE" />
+            <result column="COD_TIPO_CALLE" property="id" javaType="long" />
+            <result column="TXT_TIPO_CALLE" property="name" javaType="String" />
+        </association>
+
+        <association property="localidad" javaType="LocalidadGEDTO">
+            <id property="id" column="COD_LOCALIDAD" />
+            <result column="COD_LOCALIDAD" property="id" javaType="long" />
+            <result column="TXT_LOCALIDAD" property="name" javaType="String" />
+
+            <association property="paisGEDTO" javaType="PaisGEDTO">
+                <id property="id" column="COD_PAIS" />
+                <result column="COD_PAIS" property="id" javaType="long" />
+                <result column="TXT_PAIS" property="name" javaType="String" />
+            </association>
+
+            <association property="provinciaGEDTO" javaType="ProvinciaGEDTO">
+                <id property="id" column="COD_PROVINCIA" />
+                <result column="COD_PROVINCIA" property="id" javaType="long" />
+                <result column="TXT_PROVINCIA" property="name" javaType="String" />
+            </association>
+        </association>
+
+        <association property="callejero" javaType="CallejeroCCDTO">
+            <result column="COD_CALLEJERO" property="codCallejero" javaType="String" />
+        </association>
+    </resultMap>
+
+</mapper>

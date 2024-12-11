@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.CarteraCOMapper">
+    
+    <insert id="save" parameterType="CarteraCODTO">
+        INSERT INTO CO_CARTERA ( 
+                COD_INTRO_CARTERA,
+                COD_CLIENTE,
+                COD_ABONADO, 
+                NUM_FACTINTERNO, 
+                TIP_DOCUM, 
+                COD_CENTREMI, 
+                COD_CONCEPTO, 
+                IMP_DEBE, 
+                IMP_HABER, 
+                IMP_SALDO, 
+                FEC_EFECTIVIDAD, 
+                FEC_ANTIGUEDAD, 
+                FEC_VENCIMIENTO, 
+                NUM_FACTURA , 
+                FEC_GENERACION, 
+                TXT_TITULAR, 
+                IND_FORMAPAGO, 
+                TXT_NUMFORMATOPAGO,
+                IND_REFINANCIACION )
+            VALUES ( 
+                #{id},
+                #{codCliente},
+                #{codAbonado}, 
+                #{factura.id, javaType=long, jdbcType=NUMERIC},
+                #{tipDocum, javaType=long, jdbcType=NUMERIC},
+                #{codCentremi, javaType=long, jdbcType=NUMERIC},
+                #{codConcepto},
+                #{impDebe},
+                #{impHaber},
+                #{impSaldo,  javaType=Double, jdbcType=NUMERIC},
+                #{fecEfectividad},
+                #{fecAntiguedad},
+                #{fecVencimiento},
+                #{factura.numFactura, javaType=String, jdbcType=VARCHAR}, 
+                #{fecGeneracion, javaType=Date, jdbcType=TIMESTAMP}, 
+                #{txtTitular, javaType=String, jdbcType=VARCHAR},
+                #{indFormapago, javaType=long, jdbcType=NUMERIC}, 
+                #{txtNumformatopago, javaType=String, jdbcType=VARCHAR},
+                #{indRefinanciacion, javaType=long, jdbcType=NUMERIC} 
+           )
+    </insert>
+                                                    
+    <update id="update" parameterType="CarteraCODTO">
+        UPDATE CO_CARTERA
+        <set>
+             FEC_GENERACION = #{fecGeneracion, javaType=Date, jdbcType=TIMESTAMP},
+             FEC_VENCIMIENTO = #{fecVencimiento, javaType=Date, jdbcType=TIMESTAMP},
+             FEC_EFECTIVIDAD = #{fecEfectividad, javaType=Date, jdbcType=TIMESTAMP},
+             TXT_TITULAR = #{txtTitular, javaType=String,jdbcType=VARCHAR},
+             IND_FORMAPAGO = #{indFormapago, javaType=long, jdbcType=NUMERIC}, 
+             TXT_NUMFORMATOPAGO = #{txtNumformatopago, javaType=String,jdbcType=VARCHAR}
+        </set>
+        WHERE COD_INTRO_CARTERA = #{id}
+    </update>
+    
+    <update id="updateDevolucion" parameterType="CarteraCODTO">
+        UPDATE CO_CARTERA
+        <set>
+             IMP_DEBE = #{impDebe,  javaType=Double, jdbcType=NUMERIC},
+             IMP_SALDO = #{impSaldo,  javaType=Double, jdbcType=NUMERIC}
+        </set>
+        WHERE COD_INTRO_CARTERA = #{id}
+    </update>
+    
+    <update id="updateImporte" parameterType="CarteraCODTO">
+        UPDATE CO_CARTERA
+        <set>
+             IMP_DEBE = #{impDebe,  javaType=Double, jdbcType=NUMERIC},
+             IMP_HABER = #{impHaber,  javaType=Double, jdbcType=NUMERIC},
+             IMP_SALDO = #{impSaldo,  javaType=Double, jdbcType=NUMERIC}
+        </set>
+        WHERE COD_INTRO_CARTERA = #{id}
+    </update>
+    
+    <update id="updateCSBExtra" parameterType="CarteraCODTO">
+        UPDATE CO_CARTERA
+        <set> 
+            FEC_GENERACION = #{fecGeneracion, javaType=Date, jdbcType=TIMESTAMP},
+            IND_REMESA_EXPRES=#{indRemesaExpres, javaType=int, jdbcType=NUMERIC}
+        </set>
+        WHERE COD_INTRO_CARTERA = #{id}
+        <!-- num_factinterno=#{factura.id} -->
+    </update>
+    
+     <update id="updateCambioFactura" parameterType="CarteraCODTO">
+        UPDATE CO_CARTERA
+        <set>
+             TXT_TITULAR = #{txtTitular, javaType=String,jdbcType=VARCHAR},
+             NUM_FACTURA = #{factura.numFactura, javaType=String,jdbcType=VARCHAR} 
+        </set>
+        WHERE  NUM_FACTINTERNO= #{factura.id}
+    </update>
+    
+    <update id="updateFechaGeneracionCartera" parameterType="CarteraCODTO">
+        UPDATE CO_CARTERA
+        SET FEC_GENERACION    = SYSDATE
+        WHERE cod_intro_cartera=#{id}
+            AND (SELECT IND_REMESAR_DEVN19 FROM CO_DATOSGENERALES)=1
+    </update>
+    
+    <update id="addCargo" parameterType="CarteraCODTO">
+        UPDATE CO_CARTERA
+        SET IMP_DEBE = IMP_DEBE + #{impDebe},
+            IMP_SALDO= IMP_DEBE + #{impDebe}
+        WHERE cod_intro_cartera=#{id}
+    </update>
+    
+    <update id="changeIBAN" parameterType="CarteraUpdatePayInfoDTO">
+        UPDATE CO_CARTERA
+           SET TXT_NUMFORMATOPAGO = #{newIban}
+         WHERE COD_CLIENTE = #{cartera.codCliente}
+           AND TXT_NUMFORMATOPAGO = #{cartera.txtNumformatopago}
+    </update>
+    
+    <update id="changeFormaPago" parameterType="CarteraUpdatePayInfoDTO">
+        UPDATE CO_CARTERA
+           SET IND_FORMAPAGO = #{newFormaPago.id}
+         WHERE COD_CLIENTE = #{cartera.codCliente}
+           AND IND_FORMAPAGO = #{cartera.indFormapago}
+    </update>
+    
+    <delete id="delete" parameterType="CarteraCODTO">
+        DELETE CO_CARTERA 
+        WHERE NUM_FACTINTERNO= #{factura.id}
+    </delete>
+    
+    <delete id="deleteByIntroCartera" parameterType="CarteraCODTO">
+        DELETE CO_CARTERA 
+        WHERE COD_INTRO_CARTERA = #{id}
+    </delete>
+    
+    <select id="getById" parameterType="CarteraCODTO" resultMap="carteraMapper">
+		SELECT C.COD_ABONADO,
+		       C.COD_CENTREMI,
+		       C.COD_CLIENTE,
+		       C.COD_CONCEPTO,
+		       C.COD_EMPRESA,
+		       C.COD_INCIDENCIA,
+		       C.COD_INTRO_CARTERA,
+		       C.FEC_ANTIGUEDAD,
+		       C.FEC_EFECTIVIDAD,
+		       C.FEC_GENERACION,
+		       C.FEC_PAGO,
+		       C.FEC_REQUERIDO,
+		       C.FEC_VENCIMIENTO,
+		       C.IMP_DEBE,
+		       C.IMP_HABER,
+		       C.IMP_SALDO,
+		       C.IND_FORMAPAGO,
+		       C.IND_REMESA_EXPRES,
+		       C.NUM_FACTINTERNO,
+		       C.NUM_FACTURA,
+		       C.TIP_DOCUM,
+		       C.TXT_NUMFORMATOPAGO,
+		       C.TXT_TITULAR,
+		       C.IND_REFINANCIACION,
+		       F.COD_NUM_SERIE
+		  FROM CO_CARTERA  C
+		       LEFT JOIN BI_FACTURA F ON C.NUM_FACTINTERNO = F.NUM_FACTINTERNO
+		 WHERE COD_INTRO_CARTERA = #{id}
+    </select>
+    
+    
+    <select id="getAll" parameterType="CarteraCODTO" resultMap="carteraMapper">
+        SELECT 
+            COD_ABONADO
+            ,COD_CLIENTE
+            ,COD_CONCEPTO
+            ,COD_INCIDENCIA
+            ,COD_INTRO_CARTERA
+            ,FEC_ANTIGUEDAD
+            ,FEC_EFECTIVIDAD
+            ,FEC_GENERACION
+            ,FEC_PAGO
+            ,FEC_REQUERIDO
+            ,FEC_VENCIMIENTO
+            ,IMP_DEBE
+            ,IMP_HABER
+            ,NUM_FACTINTERNO
+            ,NUM_FACTURA
+            ,TIP_DOCUM
+            ,IND_FORMAPAGO
+            ,TXT_NUMFORMATOPAGO
+            ,IND_REFINANCIACION
+        FROM CO_CARTERA
+        ORDER BY COD_CLIENTE, COD_ABONADO, FEC_ANTIGUEDAD
+    </select>
+    
+    <select id="find" parameterType="CarteraCODTO" resultMap="carteraMapper">
+        SELECT 
+            COD_ABONADO
+            ,COD_CLIENTE
+            ,COD_CONCEPTO
+            ,COD_INCIDENCIA
+            ,COD_INTRO_CARTERA
+            ,FEC_ANTIGUEDAD
+            ,FEC_EFECTIVIDAD
+            ,FEC_GENERACION
+            ,FEC_PAGO
+            ,FEC_REQUERIDO
+            ,FEC_VENCIMIENTO
+            ,IMP_DEBE
+            ,IMP_HABER
+            ,IMP_SALDO
+            ,NUM_FACTINTERNO
+            ,NUM_FACTURA
+            ,TIP_DOCUM
+            ,IND_FORMAPAGO
+            ,TXT_NUMFORMATOPAGO
+            ,IND_REFINANCIACION
+            ,TXT_TITULAR
+        FROM CO_CARTERA
+        <where>
+            <if test="codCliente != null">
+                COD_CLIENTE = #{codCliente}
+            </if>
+            
+            <if test="codAbonado != null">
+                AND COD_ABONADO = #{codAbonado}
+            </if>
+            
+            <if test="factura != null and factura.id != null">
+                AND NUM_FACTINTERNO = #{factura.id}
+            </if>
+        </where>
+        ORDER BY FEC_VENCIMIENTO DESC
+    </select>
+    
+    <select id="findCSBExtraordinario" parameterType="CarteraCODTO" resultMap="carteraCSBExtraMapper">
+        SELECT 
+        	CA.COD_INTRO_CARTERA, 
+        	CA.cod_cliente,
+        	CA.num_factinterno,
+        	CA.num_factura,
+        	CA.IND_REMESA_EXPRES,
+          	CA.txt_titular, 
+          	(CA.imp_debe-CA.imp_haber) as total, 
+          	CA.IND_FORMAPAGO, 
+          	CA.FEC_GENERACION,
+          	F.COD_NUM_SERIE as f_num_serie,
+          	C.COD_NUM_SERIE as c_num_serie
+        FROM CO_CARTERA CA
+			INNER JOIN CO_FORMAPAGO FP ON CA.IND_FORMAPAGO = FP.COD_FORMAPAGO
+			INNER JOIN CC_CLIENTES C ON CA.COD_CLIENTE = C.COD_CLIENTE
+			LEFT JOIN BI_FACTURA F ON CA.NUM_FACTINTERNO = F.NUM_FACTINTERNO 
+        WHERE C.COD_SEC = (SELECT MAX (C_.COD_SEC)
+                      		FROM CC_CLIENTES C_
+                     		WHERE C_.COD_CLIENTE = C.COD_CLIENTE) 
+            AND FP.COD_N19>0 
+            AND CA.FEC_GENERACION IS NOT null
+            <if test="fecRemesa != null">
+                <![CDATA[
+                    AND to_date (to_char(CA.FEC_GENERACION,'DD/MM/YYYY'),'DD/MM/YYYY' ) <= to_date(to_char(#{fecRemesa},'DD/MM/YYYY'),'DD/MM/YYYY')
+                ]]>
+            </if> 
+            AND CA.TXT_NUMFORMATOPAGO  IS NOT NULL
+            AND CA.imp_debe>0
+            <choose>
+                    <when test="tipDocum != null and tipDocum == 8">
+                        AND CA.TIP_DOCUM in (5,2,10,9,8)  
+                    </when>
+                    <otherwise>
+                        AND CA.TIP_DOCUM in (5,2,10,9)  
+                    </otherwise>
+            </choose>
+        ORDER BY CA.FEC_GENERACION DESC
+    </select>
+    
+    <select id="deudaTotalCliente" parameterType="CarteraCODTO" resultType="Double">
+        SELECT SUM(IMP_DEBE-IMP_HABER) 
+        FROM CO_CARTERA 
+        WHERE COD_CLIENTE=#{codCliente}
+    </select>
+     
+    <select id="obtenerCCCPorDefecto" parameterType="CarteraCODTO" resultType="String">
+         SELECT c.TXT_NUMFORMATOPAGO
+         FROM CC_CLIENTES c
+         WHERE c.COD_CLIENTE = #{codCliente}
+              AND COD_SEC = (
+                              SELECT MAX (COD_SEC)
+                              FROM CC_CLIENTES s
+                              WHERE s.COD_CLIENTE = c.COD_CLIENTE)
+    </select>
+    
+    <select id="obtenerCodN19FormaPago" parameterType="CarteraCODTO" resultType="Long">
+        SELECT cod_n19
+        FROM CO_FORMAPAGO
+        WHERE cod_formapago = #{indFormapago}
+    </select>
+    
+    <select id="obtenerImporteClienteCartera" parameterType="CarteraCODTO"  resultType="Double">
+        SELECT sum(imp_debe) 
+        FROM CO_CARTERA 
+        WHERE cod_cliente= #{codCliente}
+    </select>
+    
+    <select id="existeEnCartera" parameterType="CarteraCODTO"  resultType="Double">
+        SELECT sum(imp_debe) 
+        FROM CO_CARTERA 
+        WHERE cod_cliente= #{codCliente}
+    </select>
+    
+    
+    <select id="existeEnCarteraPorNumFactInterno" parameterType="CarteraCODTO"  resultType="Long">
+        SELECT count(1)
+        FROM CO_CARTERA 
+        WHERE NUM_FACTINTERNO = #{factura.id}
+    </select>
+    
+    <select id="obtenerIdentifRefinanciacion" resultType="Long">
+        SELECT CO_SEQ_REFINANCIACION.NEXTVAL FROM dual
+    </select>
+    
+    <select id="obtenerDatosPago" parameterType="CarteraCODTO" resultMap="carteraMapper">
+          SELECT IMP_SALDO,
+                 IMP_DEBE,
+                 IMP_HABER,
+                 COD_INTRO_CARTERA,
+                 COD_CLIENTE,
+                 NUM_FACTURA
+          FROM co_cartera cin
+          WHERE num_factinterno =  #{factura.id}
+                AND EXISTS (SELECT car.num_factinterno FROM co_cartera car WHERE car.num_factinterno=cin.num_factinterno)
+                <if test="listadoDominio != null and listadoDominio.size()>0">
+                    AND cin.cod_cliente IN (
+                        select scli.cod_cliente
+                        from cc_clientes scli
+                        where scli.cod_cliente  = cin.cod_cliente
+                            and scli.cod_empresa in 
+                                    <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
+                                                 #{item.id}
+                                    </foreach>
+                    )
+                </if>
+          
+    </select>
+    
+    <select id="obtenerAbonoCarteraPorIDFactura"  parameterType="CarteraCODTO" resultMap="carteraMapper">
+        SELECT 
+            COD_ABONADO
+                ,COD_CLIENTE
+                ,COD_CONCEPTO
+                ,COD_INCIDENCIA
+                ,COD_INTRO_CARTERA
+                ,FEC_ANTIGUEDAD
+                ,FEC_EFECTIVIDAD
+                ,FEC_GENERACION
+                ,FEC_PAGO
+                ,FEC_REQUERIDO
+                ,FEC_VENCIMIENTO
+                ,IMP_DEBE
+                ,IMP_HABER
+                ,IMP_SALDO
+                ,NUM_FACTINTERNO
+                ,NUM_FACTURA
+                ,TIP_DOCUM
+                ,IND_FORMAPAGO
+                ,TXT_NUMFORMATOPAGO
+                ,IND_REFINANCIACION
+            FROM CO_CARTERA 
+            WHERE  TIP_DOCUM = 6 
+                    AND NUM_FACTINTERNO IN ( 
+                            SELECT NUM_FACTINTERNO FROM BI_FACTURA WHERE NUM_FACTREF = #{factura.id} 
+                   )
+    </select>
+    
+    <select id="obtenerAbonoCarteraPorCliente"  parameterType="CarteraCODTO" resultMap="carteraMapper">
+        SELECT 
+            COD_ABONADO
+                ,COD_CLIENTE
+                ,COD_CONCEPTO
+                ,COD_INCIDENCIA
+                ,COD_INTRO_CARTERA
+                ,FEC_ANTIGUEDAD
+                ,FEC_EFECTIVIDAD
+                ,FEC_GENERACION
+                ,FEC_PAGO
+                ,FEC_REQUERIDO
+                ,FEC_VENCIMIENTO
+                ,IMP_DEBE
+                ,IMP_HABER
+                ,IMP_SALDO
+                ,NUM_FACTINTERNO
+                ,NUM_FACTURA
+                ,TIP_DOCUM
+                ,IND_FORMAPAGO
+                ,TXT_NUMFORMATOPAGO
+                ,IND_REFINANCIACION
+            FROM CO_CARTERA 
+            WHERE  TIP_DOCUM = 6 
+                    AND COD_CLIENTE = #{codCliente}
+            ORDER BY COD_INTRO_CARTERA ASC
+    </select>
+    
+    
+    <select id="obtenerDarkSideCarteraPorCliente"  parameterType="CarteraCODTO" resultMap="carteraMapper">
+        SELECT 
+            COD_ABONADO
+                ,COD_CLIENTE
+                ,COD_CONCEPTO
+                ,COD_INCIDENCIA
+                ,COD_INTRO_CARTERA
+                ,FEC_ANTIGUEDAD
+                ,FEC_EFECTIVIDAD
+                ,FEC_GENERACION
+                ,FEC_PAGO
+                ,FEC_REQUERIDO
+                ,FEC_VENCIMIENTO
+                ,IMP_DEBE
+                ,IMP_HABER
+                ,IMP_SALDO
+                ,NUM_FACTINTERNO
+                ,NUM_FACTURA
+                ,TIP_DOCUM
+                ,IND_FORMAPAGO
+                ,TXT_NUMFORMATOPAGO
+                ,IND_REFINANCIACION
+            FROM CO_CARTERA 
+            WHERE  (TIP_DOCUM = 8 or (TIP_DOCUM = 6 and (NUM_FACTINTERNO is null or NUM_FACTINTERNO = 0)) )
+                    AND COD_CLIENTE = #{codCliente}
+                    AND IMP_HABER>0
+                    AND (IMP_DEBE is null OR IMP_DEBE =0)
+            ORDER BY COD_INTRO_CARTERA ASC
+    </select>
+    
+    <select id="sepa"  parameterType="CarteraCODTO" resultMap="carteraMapper">
+        SELECT
+            A.COD_INTRO_CARTERA,
+            A.COD_CLIENTE,
+            A.IMP_DEBE,
+            A.FEC_GENERACION,
+            A.FEC_VENCIMIENTO,
+            A.NUM_FACTINTERNO,
+            A.TXT_TITULAR,
+            A.TXT_NUMFORMATOPAGO,
+            A.NUM_FACTURA,
+            A.IND_FORMAPAGO,
+            A.TXT_TITULAR_ALT,
+            A.FEC_ANTIGUEDAD - SYSDATE,
+            A.TIP_DOCUM
+         FROM  CO_CARTERA A
+         WHERE a.TXT_NUMFORMATOPAGO is not null
+                AND LENGTH(TRIM(a.TXT_NUMFORMATOPAGO))>0
+                AND a.IMP_DEBE >0  
+             <![CDATA[
+                AND TRUNC(A.FEC_GENERACION) <= TRUNC(SYSDATE)
+             ]]>
+             <choose>
+                    <when test="indFormapago != null">
+                        AND  A.IND_FORMAPAGO = #{indFormapago}  
+                    </when>
+                    <otherwise>
+                        AND A.IND_FORMAPAGO IN (SELECT COD_FORMAPAGO FROM CO_FORMAPAGO WHERE COD_N19>0)
+                    </otherwise>
+              </choose>
+              <choose>
+                    <when test="tipDocum != null and tipDocum == 8">
+                        AND a.TIP_DOCUM in (5,2,10,9,8)  
+                    </when>
+                    <otherwise>
+                        AND a.TIP_DOCUM in (5,2,10,9)  
+                    </otherwise>
+              </choose>
+              <if test="indRemesaExpres != null">
+                  AND IND_REMESA_EXPRES>0
+              </if>
+         ORDER BY A.IND_FORMAPAGO,A.COD_CLIENTE,  A.NUM_FACTINTERNO
+    </select>
+    
+    <select id="remesaStripe"  parameterType="CarteraCODTO" resultMap="carteraMapper">
+        SELECT
+            A.COD_INTRO_CARTERA,
+            A.COD_CLIENTE,
+            A.IMP_DEBE,
+            A.FEC_GENERACION,
+            A.FEC_VENCIMIENTO,
+            A.NUM_FACTINTERNO,
+            A.TXT_TITULAR,
+            A.TXT_NUMFORMATOPAGO,
+            A.NUM_FACTURA,
+            A.IND_FORMAPAGO,
+            A.TXT_TITULAR_ALT,
+            A.FEC_ANTIGUEDAD - SYSDATE,
+            A.TIP_DOCUM
+         FROM  CO_CARTERA A
+         WHERE  a.IMP_DEBE >0  
+             <![CDATA[
+                AND TRUNC(A.FEC_GENERACION) <= TRUNC(SYSDATE)
+             ]]>
+             	AND  A.IND_FORMAPAGO = #{indFormapago}  
+                AND a.TIP_DOCUM in (5,2,10,9)  
+             <if test="indRemesaExpres != null">
+                AND IND_REMESA_EXPRES>0
+             </if>
+         ORDER BY A.IND_FORMAPAGO,A.COD_CLIENTE,  A.NUM_FACTINTERNO
+    </select>
+    
+    <select id="enviarFacturasElectronicas" parameterType="CarteraCODTO" resultMap="carteraMapper">
+		<![CDATA[
+		SELECT C.COD_ABONADO,
+		       C.COD_CLIENTE,
+		       C.COD_CONCEPTO,
+		       C.COD_INCIDENCIA,
+		       C.COD_INTRO_CARTERA,
+		       C.FEC_ANTIGUEDAD,
+		       C.FEC_EFECTIVIDAD,
+		       C.FEC_GENERACION,
+		       C.FEC_PAGO,
+		       C.FEC_REQUERIDO,
+		       C.FEC_VENCIMIENTO,
+		       C.IMP_DEBE,
+		       C.IMP_HABER,
+		       C.IMP_SALDO,
+		       C.NUM_FACTINTERNO,
+		       C.NUM_FACTURA,
+		       C.TIP_DOCUM,
+		       C.IND_FORMAPAGO,
+		       C.TXT_NUMFORMATOPAGO,
+		       C.IND_REFINANCIACION,
+		       C.TXT_TITULAR
+		  FROM CO_CARTERA  C
+		       INNER JOIN BI_FACTURA F ON C.NUM_FACTINTERNO = F.NUM_FACTINTERNO
+		 WHERE     C.IMP_DEBE > 0
+		       AND TRUNC (C.FEC_GENERACION) <= TRUNC (SYSDATE)
+		       AND C.IND_FORMAPAGO = #{indFormapago}
+		       AND C.TIP_DOCUM IN (2, 5)
+		       AND F.B2BROUTER_INVOICE_ID IS NULL
+		]]>
+    </select>
+
+    <select id="cargoEnTarjeta"  parameterType="CarteraCODTO" resultMap="carteraMapper">
+        SELECT
+            A.COD_INTRO_CARTERA,
+            A.COD_CLIENTE,
+            A.IMP_DEBE,
+            A.FEC_GENERACION,
+            A.FEC_VENCIMIENTO,
+            A.NUM_FACTINTERNO,
+            A.TXT_TITULAR,
+            A.TXT_NUMFORMATOPAGO,
+            A.NUM_FACTURA,
+            A.IND_FORMAPAGO,
+            A.TXT_TITULAR_ALT,
+            A.FEC_ANTIGUEDAD - SYSDATE,
+            A.TIP_DOCUM
+         FROM  CO_CARTERA A
+         WHERE a.TXT_NUMFORMATOPAGO is not null
+                AND LENGTH(TRIM(a.TXT_NUMFORMATOPAGO))>0
+                AND a.IMP_DEBE > 0  
+             <![CDATA[
+                AND TRUNC(A.FEC_GENERACION) <= TRUNC(SYSDATE)
+             ]]>
+             <choose>
+                    <when test="indFormapago != null">
+                        AND  A.IND_FORMAPAGO = #{indFormapago}  
+                    </when>
+                    <otherwise>
+                        AND A.IND_FORMAPAGO IN (SELECT COD_FORMAPAGO FROM CO_FORMAPAGO WHERE IND_TIPO = 5)
+                    </otherwise>
+              </choose>
+              <choose>
+                    <when test="tipDocum != null and tipDocum == 8">
+                        AND a.TIP_DOCUM in (5,2,10,9,8)  
+                    </when>
+                    <otherwise>
+                        AND a.TIP_DOCUM in (5,2,10,9)  
+                    </otherwise>
+              </choose>
+         ORDER BY A.IND_FORMAPAGO,A.COD_CLIENTE,  A.NUM_FACTINTERNO
+    </select>
+    
+    <resultMap type="CarteraCODTO" id="carteraMapper">
+        <id column="COD_INTRO_CARTERA" property="id" javaType="long"/>
+        
+        <result column="COD_INTRO_CARTERA" property="id" javaType="Long" />
+        
+        <result column="COD_CENTREMI" property="codCentremi" javaType="Long" />
+        <result column="COD_ABONADO" property="codAbonado" javaType="Long" />
+        <result column="COD_CLIENTE" property="codCliente" javaType="Long" />
+        <result column="COD_CONCEPTO" property="codConcepto" javaType="Long" />
+        <result column="COD_INCIDENCIA" property="codIncidencia" javaType="Long" />
+        <result column="FEC_ANTIGUEDAD" property="fecAntiguedad" javaType="Date" />
+        <result column="FEC_EFECTIVIDAD" property="fecEfectividad" javaType="Date" />
+        <result column="FEC_GENERACION" property="fecGeneracion" javaType="Date" />
+        <result column="FEC_PAGO" property="fecPago" javaType="Date" />
+        <result column="FEC_REQUERIDO" property="fecRequerido" javaType="Date" />
+        <result column="FEC_VENCIMIENTO" property="fecVencimiento" javaType="Date" />
+        <result column="IMP_DEBE" property="impDebe" javaType="Double" />
+        <result column="IMP_HABER" property="impHaber" javaType="Double" />
+        <result column="IMP_SALDO" property="impSaldo" javaType="Double" />
+        <result column="IND_FORMAPAGO" property="indFormapago" javaType="Long" />
+        <result column="TIP_DOCUM" property="tipDocum" javaType="Long" />
+        <result column="TXT_NUMFORMATOPAGO" property="txtNumformatopago" javaType="String" />
+        <result column="IND_REMESA_EXPRES" property="indRemesaExpres" javaType="Integer" />
+        <result column="txt_titular" property="txtTitular" javaType="String" />
+        <result column="IND_REFINANCIACION" property="indRefinanciacion" javaType="Long" />
+        
+        <association property="factura" javaType="FacturaBIDTO">
+            <result column="NUM_FACTINTERNO" property="id" javaType="Long" />
+            <result column="NUM_FACTURA" property="numFactura" javaType="String" />
+            
+            <association property="numSerieBIDTO" javaType="NumSerieBIDTO">
+                <result column="COD_NUM_SERIE" property="id" javaType="Long" />
+            </association>
+        </association>
+    </resultMap>
+    
+    <resultMap type="CarteraCODTO" id="carteraCSBExtraMapper">
+        <id column="COD_INTRO_CARTERA" />
+        
+        <result column="COD_INTRO_CARTERA" property="id" javaType="Long" />
+        <result column="cod_cliente" property="codCliente" javaType="Long" />
+        <result column="IND_REMESA_EXPRES" property="indRemesaExpres" javaType="Integer" />
+        <result column="txt_titular" property="txtTitular" javaType="String" />
+        <result column="total" property="impDebe" javaType="Double" />
+        <result column="IND_FORMAPAGO" property="indFormapago" javaType="Long" />
+        <result column="FEC_GENERACION" property="fecGeneracion" javaType="Date" />
+
+        <association property="factura" javaType="FacturaBIDTO">
+            <result column="num_factinterno" property="id" javaType="Long" />
+            <result column="num_factura" property="numFactura" javaType="String" />
+            <association property="numSerieBIDTO" javaType="NumSerieBIDTO">
+	            <result column="f_num_serie" property="id" javaType="long" />
+	        </association>
+        </association>
+        
+        <association property="cliente" javaType="ClientesBIDTO">
+            <result column="cod_cliente" property="id" javaType="Long" />
+            <association property="numSerie" javaType="NumSerieBIDTO">
+	            <result column="c_num_serie" property="id" javaType="long" />
+	        </association>
+        </association>
+    </resultMap>
+</mapper>
