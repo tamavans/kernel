@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.ViewFacturaBIMapper">
+
+    <select id="findFacturasByCliente" parameterType="ViewFacturaBIDTO" resultMap="mapaVistaFacturasMapper">
+        SELECT ROWNUM,
+            NUM_FACTURA,
+            NUM_FACTINTERNO,
+            TIP_DOCUM,
+            FEC_EMISION,
+            FEC_VENCIMIENTO,
+            TOT_FACTURA,
+            IND_FORMAPAGO,
+            TXT_NUMFORMATOPAGO,
+            IND_PACOBROS,
+            TOT_PAGAR,
+            TIPO_FACTURA,
+            IND_PACONTABLE,
+            COD_CLIENTE,
+            TXT_OBS_FACTURA,
+            IND_M340
+        FROM (
+        
+        SELECT
+            NUM_FACTURA,
+            NUM_FACTINTERNO,
+            TIP_DOCUM,
+            FEC_EMISION,
+            FEC_VENCIMIENTO,
+            TOT_FACTURA,
+            IND_FORMAPAGO,
+            TXT_NUMFORMATOPAGO,
+            IND_PACOBROS,
+            TOT_PAGAR,
+            TIPO_FACTURA,
+            IND_PACONTABLE,
+            COD_CLIENTE,
+            TXT_OBS_FACTURA,
+            IND_M340
+        FROM BI_FACTURA
+        WHERE 
+            COD_CLIENTE = #{codCliente}
+        UNION 
+        SELECT
+            NUM_FACTURA,
+            NUM_FACTINTERNO,
+            TIP_DOCUM,
+            FEC_EMISION,
+            FEC_VENCIMIENTO,
+            TOT_FACTURA,
+            IND_FORMAPAGO,
+            TXT_NUMFORMATOPAGO,
+            IND_PACOBROS,
+            TOT_PAGAR,
+            TIPO_FACTURA,
+            IND_PACONTABLE,
+            COD_CLIENTE,
+            TXT_OBS_FACTURA,
+            IND_M340
+        FROM BI_FACTURA_SIMULACION
+        WHERE 
+            COD_CLIENTE = #{codCliente}
+        ORDER BY FEC_EMISION DESC, NUM_FACTINTERNO DESC
+        ) 
+        <where>
+            <if test="max != null">
+                 #{max} > ROWNUM 
+            </if>
+        </where>
+    </select>
+
+    <resultMap id="mapaVistaFacturasMapper" type="ViewFacturaBIDTO">
+        <result column="ROWNUM" property="id" javaType="Long" />
+        <result column="NUM_FACTINTERNO" property="numFactinterno" javaType="Long" />
+        <result column="NUM_FACTURA" property="numFactura" javaType="String" />
+        <result column="TIP_DOCUM" property="tipDocum" javaType="Long" />
+        <result column="TIP_PROCESO" property="tipProceso" javaType="Integer" />
+        <result column="COD_CENTRO_EMISOR" property="codCentroEmisor" javaType="Long" />
+        <result column="COD_CLIENTE" property="codCliente" javaType="Long" />
+        <result column="FEC_EMISION" property="fecEmision" javaType="Date" />
+        <result column="FEC_VENCIMIENTO" property="fecVencimiento" javaType="Date" />
+        <result column="COD_PERIODO" property="codPeriodo" javaType="Long" />
+        <result column="FEC_INIDATCOBROS" property="fecInidatcobros" javaType="Date" />
+        <result column="TOT_FACTURA" property="totFactura" javaType="Double" />
+        <result column="TOT_NETO" property="totNeto" javaType="Double" />
+        <result column="TOT_PAGAR" property="totPagar" javaType="Double" />
+        <result column="ACUM_DESCUENTO" property="acumDescuento" javaType="Double" />
+        <result column="ACUM_IVA" property="acumIva" javaType="Double" />
+        <result column="NUM_FACTREF" property="numFactref" javaType="Long" />
+        <result column="NOM_USUARORA" property="nomUsuarora" javaType="String" />
+        <result column="IND_PACOBROS" property="indPacobros" javaType="Integer" />
+        <result column="IND_PACONTABLE" property="indPacontable" javaType="Integer" />
+        <result column="IND_IMPRESION" property="indImpresion" javaType="Integer" />
+        <result column="FEC_DESDEF" property="fecDesdef" javaType="Date" />
+        <result column="FEC_HASTAF" property="fecHastaf" javaType="Date" />
+        <result column="TXT_INDFISCAL" property="txtIndfiscal" javaType="String" />
+        <result column="TXT_NOMBRE" property="txtNombre" javaType="String" />
+        <result column="TXT_APELLIDO" property="txtApellido" javaType="String" />
+        <result column="TXT_LAST_APELLIDO" property="txtLastApellido" javaType="String" />
+        <result column="TXT_CALLE" property="txtCalle" javaType="String" />
+        <result column="COD_LOCALIDAD" property="codLocalidad" javaType="Long" />
+        <result column="TXT_LOCALIDAD" property="txtLocalidad" javaType="String" />
+        <result column="COD_PROVINCIA" property="codProvincia" javaType="Long" />
+        <result column="TXT_PROVINCIA" property="txtProvincia" javaType="String" />
+        <result column="COD_PAIS" property="codPais" javaType="Long" />
+        <result column="TXT_PAIS" property="txtPais" javaType="String" />
+        <result column="COD_POSTAL" property="codPostal" javaType="String" />
+        <result column="IND_FORMAPAGO" property="indFormapago" javaType="Long" />
+        <result column="TXT_NUMFORMATOPAGO" property="txtNumformatopago" javaType="String" />
+        <result column="TXT_OBS_FACTURA" property="txtObsFactura" javaType="String" />
+        <result column="COD_GRPIMPRESION" property="codGrpimpresion" javaType="Long" />
+        <result column="COD_CDESCUENTO" property="codCdescuento" javaType="Long" />
+        <result column="COD_CATIMPOSITIVA" property="codCatimpositiva" javaType="Long" />
+        <result column="IND_TITULAR_PAGO" property="indTitularPago" javaType="Long" />
+        <result column="TXT_FICHERO_CONTA" property="txtFicheroConta" javaType="String" />
+        <result column="TIPO_FACTURA" property="tipoFactura" javaType="Integer" />
+        <result column="IND_M340" property="indM340" javaType="Integer" />
+    </resultMap>
+</mapper>
