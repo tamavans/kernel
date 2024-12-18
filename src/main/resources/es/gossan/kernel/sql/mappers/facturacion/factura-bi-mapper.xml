@@ -5,34 +5,35 @@
 
 <mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.FacturaBIMapper">
 
-    <update id="update" parameterType="FacturaBIDTO">
-        UPDATE bi_factura f
-        SET
-        f.NUM_FACTURA = #{numFactura},
-        f.TXT_NOMBRE = #{txtNombre},
-        f.TXT_APELLIDO = #{txtApellido, javaType=String, jdbcType=VARCHAR},
-        f.TXT_LAST_APELLIDO = #{txtLastApellido, javaType=String, jdbcType=VARCHAR},
-        f.TXT_INDFISCAL = #{txtIndfiscal},
-
-        f.IND_FORMAPAGO = #{indFormapago},
-        f.TXT_NUMFORMATOPAGO = #{txtNumformatopago, javaType=String, jdbcType=VARCHAR},
-
-        f.FEC_EMISION = #{fecEmision},
-        f.FEC_VENCIMIENTO = #{fecVencimiento},
-        f.IND_PACOBROS = #{indPacobros},
-        f.IND_PACONTABLE = #{indPacontable},
-
-        f.TOT_FACTURA = #{totFactura},
-        f.TOT_NETO = #{totNeto},
-        f.TOT_PAGAR = #{totPagar},
-        f.ACUM_IVA = #{acumIva},
-        f.ACUM_DESCUENTO = #{acumDescuento},
-        f.IND_MODIFICADA = #{indModificada},
-        f.IND_M340  = #{indLibroIva, javaType=int, jdbcType=NUMERIC},
-        f.TXT_OBS_FACTURA=#{txtObsFactura, javaType=String, jdbcType=VARCHAR}
-
-        WHERE f.num_factinterno = #{id}
-    </update>
+	<update id="update" parameterType="FacturaBIDTO">
+		UPDATE BI_FACTURA
+		SET
+			NUM_FACTURA						=#{numFactura,						jdbcType=VARCHAR},
+			TXT_NOMBRE						=#{txtNombre,						jdbcType=VARCHAR},
+			TXT_APELLIDO					=#{txtApellido,						jdbcType=VARCHAR},
+			TXT_LAST_APELLIDO				=#{txtLastApellido,					jdbcType=VARCHAR},
+			TXT_INDFISCAL					=#{txtIndfiscal,					jdbcType=VARCHAR},
+			IND_FORMAPAGO					=#{indFormapago,					jdbcType=NUMERIC},
+			TXT_NUMFORMATOPAGO				=#{txtNumformatopago,				jdbcType=VARCHAR},
+			FEC_EMISION						=#{fecEmision,						jdbcType=TIMESTAMP},
+			FEC_VENCIMIENTO					=#{fecVencimiento,					jdbcType=TIMESTAMP},
+			IND_PACOBROS					=#{indPacobros,						jdbcType=NUMERIC},
+			IND_PACONTABLE					=#{indPacontable,					jdbcType=NUMERIC},
+			TOT_FACTURA						=#{totFactura,						jdbcType=NUMERIC},
+			TOT_NETO						=#{totNeto,							jdbcType=NUMERIC},
+			TOT_PAGAR						=#{totPagar,						jdbcType=NUMERIC},
+			ACUM_IVA						=#{acumIva,							jdbcType=NUMERIC},
+			ACUM_DESCUENTO					=#{acumDescuento,					jdbcType=NUMERIC},
+			IND_MODIFICADA					=#{indModificada,					jdbcType=NUMERIC},
+			IND_M340						=#{indLibroIva,						jdbcType=NUMERIC},
+			TXT_OBS_FACTURA					=#{txtObsFactura,					jdbcType=VARCHAR},
+			VERIFACTU_REMISION_ESTADO		=#{verifactuRemisionEstado,			jdbcType=NUMERIC},
+			VERIFACTU_REGISTRO_ESTADO		=#{verifactuRegistroEstado,			jdbcType=NUMERIC},
+			VERIFACTU_REQUERIMIENTO_ESTADO	=#{verifactuRequerimientoEstado,	jdbcType=NUMERIC}
+		<where>
+			num_factinterno = #{id}
+		</where>
+	</update>
 
     <update id="actualizarDatosFactura" parameterType="FacturaBIDTO">
         UPDATE bi_factura f
@@ -255,6 +256,15 @@
             </if>
             <if test="numSerieBIDTO != null and numSerieBIDTO.id != null">
                 AND flip.COD_NUM_SERIE = #{numSerieBIDTO.id}
+            </if>
+            <if test="verifactuRemisionEstado != null">
+                AND flip.VERIFACTU_REMISION_ESTADO = #{verifactuRemisionEstado}
+            </if>
+            <if test="verifactuRegistroEstado != null">
+                AND flip.VERIFACTU_REGISTRO_ESTADO = #{verifactuRegistroEstado}
+            </if>
+            <if test="verifactuRequerimientoEstado != null">
+                AND flip.VERIFACTU_REQUERIMIENTO_ESTADO = #{verifactuRequerimientoEstado}
             </if>
         </where>
     </select>

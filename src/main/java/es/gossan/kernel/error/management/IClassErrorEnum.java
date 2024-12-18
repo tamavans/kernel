@@ -1,6 +1,6 @@
 package es.gossan.kernel.error.management;
 
-import jakarta.annotation.Nullable;
+import javax.annotation.Nullable;
 
 public interface IClassErrorEnum {
 

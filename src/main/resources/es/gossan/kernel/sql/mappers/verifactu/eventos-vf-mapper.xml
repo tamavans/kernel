@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.it.verifactu.mapper.EventosVFMapper">
+
+	<insert id="save" parameterType="EventoVFDTO">
+		<selectKey keyProperty="id" resultType="Long" order="BEFORE">
+			SELECT VF_EVENTOS_SEQ.NEXTVAL AS ID FROM DUAL
+		</selectKey>
+		INSERT INTO VF_EVENTOS (
+			COD_EVENTO,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			TIPO,
+			CON_ANOMALIAS,
+			XML,
+			PROCESO,
+			COD_EVENTO_ANTERIOR,
+			COD_EVENTO_SIGUIENTE
+		)
+		VALUES (
+			#{id,					jdbcType=NUMERIC},
+			#{fecha,				jdbcType=TIMESTAMP},
+			#{idEmisorFactura,		jdbcType=VARCHAR},
+			#{tipo,					jdbcType=NUMERIC},
+			#{conAnomalias,			jdbcType=NUMERIC},
+			#{xml					jdbcType=CLOB},
+			#{proceso,				jdbcType=NUMERIC},
+			#{eventoAnterior.id,	jdbcType=NUMERIC},
+			#{eventoSiguiente.id,	jdbcType=NUMERIC}
+		)
+	</insert>
+	
+	<update id="update" parameterType="EventoVFDTO">
+		UPDATE VF_EVENTOS
+		SET
+			FECHA					=#{fecha,				jdbcType=TIMESTAMP},
+			ID_EMISOR_FACTURA		=#{idEmisorFactura,		jdbcType=VARCHAR},
+			TIPO					=#{tipo,				jdbcType=NUMERIC},
+			CON_ANOMALIAS			=#{conAnomalias,		jdbcType=NUMERIC},
+			XML						=#{xml					jdbcType=CLOB},
+			PROCESO					=#{proceso,				jdbcType=NUMERIC},
+			COD_EVENTO_ANTERIOR		=#{eventoAnterior.id,	jdbcType=NUMERIC},
+			COD_EVENTO_SIGUIENTE	=#{eventoSiguiente.id,	jdbcType=NUMERIC}
+		<where>
+			COD_EVENTO = #{id}
+		</where>
+	</update>
+	
+	<select id="find" parameterType="EventoVFDTO" resultMap="map">
+		SELECT
+			COD_EVENTO,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			TIPO,
+			CON_ANOMALIAS,
+			XML,
+			PROCESO,
+			COD_EVENTO_ANTERIOR,
+			COD_EVENTO_SIGUIENTE
+		FROM VF_EVENTOS 
+		<where>
+			<if test="idEmisorFactura != null">
+				ID_EMISOR_FACTURA = #{idEmisorFactura}
+			</if>
+		</where>
+	</select>
+	
+	<select id="getById" parameterType="EventoVFDTO" resultMap="map">
+		SELECT
+			COD_EVENTO,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			TIPO,
+			CON_ANOMALIAS,
+			XML,
+			PROCESO,
+			COD_EVENTO_ANTERIOR,
+			COD_EVENTO_SIGUIENTE
+		FROM VF_EVENTOS 
+		<where>
+			COD_EVENTO = #{id}
+		</where>
+	</select>
+	
+	<delete id="delete" parameterType="EventoVFDTO">
+		DELETE FROM VF_EVENTOS
+		<where>
+			COD_EVENTO = #{id}
+		</where>
+	</delete>
+	
+	<select id="getAll" resultMap="map">
+		SELECT
+			COD_EVENTO,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			TIPO,
+			CON_ANOMALIAS,
+			XML,
+			PROCESO,
+			COD_EVENTO_ANTERIOR,
+			COD_EVENTO_SIGUIENTE
+		FROM VF_EVENTOS 
+	</select>
+	
+	<select id="getLast" parameterType="EventoVFDTO" resultMap="map">
+		SELECT
+			COD_EVENTO,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			TIPO,
+			CON_ANOMALIAS,
+			XML,
+			PROCESO,
+			COD_EVENTO_ANTERIOR,
+			COD_EVENTO_SIGUIENTE
+		FROM VF_EVENTOS 
+		<where>
+			<if test="idEmisorFactura == null">
+				COD_EVENTO = (SELECT MAX(COD_EVENTO)
+				                  FROM VF_EVENTOS)
+			</if>
+			<if test="idEmisorFactura != null">
+				COD_EVENTO = (SELECT MAX(COD_EVENTO)
+				                  FROM VF_EVENTOS
+				                 WHERE ID_EMISOR_FACTURA = #{idEmisorFactura})
+				AND ID_EMISOR_FACTURA = #{idEmisorFactura}
+			</if>
+		</where>
+	</select>
+	
+	<resultMap id="map" type="EventoVFDTO">
+		<id column="COD_EVENTO"
+		    property="id"/>
+		
+		<result	column="COD_EVENTO"
+		        property="id"/>
+		<result column="FECHA"
+		        property="fecha"/>
+		<result column="ID_EMISOR_FACTURA"
+		        property="idEmisorFactura"/>
+		<result column="TIPO"
+		        property="tipo"/>
+		<result column="CON_ANOMALIAS"
+		        property="conAnomalias"/>
+		<result column="XML"
+		        property="xml"/>
+		<result column="PROCESO"
+		        property="proceso"/>
+		
+		<association property="eventoAnterior"
+		             javaType="EventoVFDTO">
+		    <result column="COD_EVENTO_ANTERIOR"
+		            property="id"/>
+		</association>
+		
+		<association property="eventoSiguiente"
+		             javaType="EventoVFDTO">
+		    <result column="COD_EVENTO_SIGUIENTE"
+		            property="id"/>
+		</association>
+	</resultMap>
+</mapper>

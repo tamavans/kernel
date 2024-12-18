@@ -20,6 +20,11 @@ import es.gossan.kernel.app.co.cobros.business.CarteraCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.CollectionCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IntroCarteraCOBusiness;
 import es.gossan.kernel.app.ge.direccion.business.DireccionCCBusiness;
+import es.gossan.kernel.app.it.verifactu.business.ComunicacionesVFBusiness;
+import es.gossan.kernel.app.it.verifactu.business.EventosVFBusiness;
+import es.gossan.kernel.app.it.verifactu.business.ExcepcionesVFBusiness;
+import es.gossan.kernel.app.it.verifactu.business.RegistrosVFBusiness;
+import es.gossan.kernel.app.it.verifactu.business.SettingsVFBusiness;
 import es.gossan.kernel.app.mk.business.ComercialMKBusiness;
 import es.gossan.kernel.app.mk.business.PaqueteServicioMKBusiness;
 import es.gossan.kernel.app.mk.business.PaquetesMKBusiness;
@@ -165,6 +170,26 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link ComercialMKBusiness}
      */
     CLASS_0032("0032", ComercialMKBusiness.class.getName()),
+    /**
+     * Class: {@link SettingsBusiness}
+     */
+    CLASS_0033("0033", SettingsVFBusiness.class.getName()),
+    /**
+     * Class: {@link RegistrosVFBusiness}
+     */
+    CLASS_0034("0034", RegistrosVFBusiness.class.getName()),
+    /**
+     * Class: {@link RegistrosVFBusiness}
+     */
+    CLASS_0035("0035", ComunicacionesVFBusiness.class.getName()),
+    /**
+     * Class: {@link EventosVFBusiness}
+     */
+    CLASS_0036("0036", EventosVFBusiness.class.getName()),
+    /**
+     * Class: {@link ExcepcionesVFBusiness}
+     */
+    CLASS_0037("0037", ExcepcionesVFBusiness.class.getName()),
 
     // Importante!! Actualizar esta misma clase en el resto de proyectos (Gosbilling, be-gossan y kernel).
 

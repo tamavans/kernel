@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.it.verifactu.mapper.RegistrosVFMapper">
+
+	<select id="getNextSequenceValue" resultType="Long">
+		SELECT VF_REGISTROS_SEQ.NEXTVAL AS ID FROM DUAL
+	</select>
+
+	<insert id="save" parameterType="RegistroVFDTO">
+		INSERT INTO VF_REGISTROS (
+			COD_REGISTRO,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			TIPO,
+			NUM_FACTINTERNO,
+			COD_REGISTRO_ANULACION,
+			XML,
+			PROCESO,
+			COD_COMUNICACION,
+			ESTADO,
+			CODIGO_ERROR,
+			DESCRIPCION_ERROR,
+			COD_REGISTRO_ANTERIOR,
+			COD_REGISTRO_SIGUIENTE
+		)
+		VALUES (
+			#{id,						jdbcType=NUMERIC},
+			#{fecha,					jdbcType=TIMESTAMP},
+			#{idEmisorFactura,			jdbcType=VARCHAR},
+			#{tipo,						jdbcType=NUMERIC},
+			#{factura.id,				jdbcType=NUMERIC},
+			#{registroAnulacion.id,		jdbcType=NUMERIC},
+			#{xml,						jdbcType=CLOB},
+			#{proceso,					jdbcType=NUMERIC},
+			#{comunicacion.id,			jdbcType=NUMERIC},
+			#{estado,					jdbcType=VARCHAR},
+			#{codigoError,				jdbcType=NUMERIC},
+			#{descripcionError,			jdbcType=VARCHAR},
+			#{registroAnterior.id,		jdbcType=NUMERIC}
+			#{registroSiguiente.id,		jdbcType=NUMERIC}
+		)
+	</insert>
+	
+	<update id="update" parameterType="RegistroVFDTO">
+		UPDATE VF_REGISTROS
+		SET
+			FECHA					=#{fecha,					jdbcType=TIMESTAMP},
+			ID_EMISOR_FACTURA		=#{idEmisorFactura,			jdbcType=VARCHAR},
+			TIPO					=#{tipo,					jdbcType=NUMERIC},
+			NUM_FACTINTERNO			=#{factura.id,				jdbcType=NUMERIC},
+			COD_REGISTRO_ANULACION	=#{registroAnulacion.id,	jdbcType=NUMERIC},
+			XML						=#{xml,						jdbcType=CLOB},
+			PROCESO					=#{proceso,					jdbcType=NUMERIC},
+			COD_COMUNICACION		=#{comunicacion.id,			jdbcType=NUMERIC},
+			ESTADO					=#{estado,					jdbcType=VARCHAR},
+			CODIGO_ERROR=			=#{codigoError,				jdbcType=NUMERIC},
+			DESCRIPCION_ERROR		=#{descripcionError,		jdbcType=VARCHAR},
+			COD_REGISTRO_ANTERIOR	=#{registroAnterior.id,		jdbcType=NUMERIC},
+			COD_REGISTRO_SIGUIENTE	=#{registroSiguiente.id,	jdbcType=NUMERIC}
+		<where>
+			COD_REGISTRO = #{id}
+		</where>
+	</update>
+	
+	<select id="find" parameterType="RegistroVFDTO" resultMap="map">
+		SELECT
+			COD_REGISTRO,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			TIPO,
+			NUM_FACTINTERNO,
+			COD_REGISTRO_ANULACION,
+			XML,
+			PROCESO,
+			COD_COMUNICACION COMUNICACION_ID,
+			ESTADO,
+			CODIGO_ERROR,
+			DESCRIPCION_ERROR,
+			COD_REGISTRO_ANTERIOR,
+			COD_REGISTRO_SIGUIENTE
+		FROM VF_REGISTROS 
+		<where>
+			<if test="idEmisorFactura != null">
+				ID_EMISOR_FACTURA = #{idEmisorFactura}
+			</if>
+			<if test="proceso != null">
+				PROCESO = #{proceso}
+			</if>
+			<if test="factura != null and factura.id != null">
+				NUM_FACTINTERNO = #{factura.id}
+			</if>
+			<if test="comunicacion != null and comunicacion.id != null">
+				COD_COMUNICACION = #{comunicacion.id}
+			</if>
+		</where>
+	</select>
+	
+	<select id="getById" parameterType="RegistroVFDTO" resultMap="map">
+		SELECT
+			COD_REGISTRO,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			TIPO,
+			NUM_FACTINTERNO,
+			COD_REGISTRO_ANULACION,
+			XML,
+			PROCESO,
+			COD_COMUNICACION COMUNICACION_ID,
+			ESTADO,
+			CODIGO_ERROR,
+			DESCRIPCION_ERROR,
+			COD_REGISTRO_ANTERIOR,
+			COD_REGISTRO_SIGUIENTE
+		FROM VF_REGISTROS 
+		<where>
+			COD_REGISTRO = #{id}
+		</where>
+	</select>
+	
+	<delete id="delete" parameterType="RegistroVFDTO">
+		DELETE FROM VF_REGISTROS
+		<where>
+			COD_REGISTRO = #{id}
+		</where>
+	</delete>
+	
+	<select id="getAll" resultMap="map">
+		SELECT
+			COD_REGISTRO,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			TIPO,
+			NUM_FACTINTERNO,
+			COD_REGISTRO_ANULACION,
+			XML,
+			PROCESO,
+			COD_COMUNICACION COMUNICACION_ID,
+			ESTADO,
+			CODIGO_ERROR,
+			DESCRIPCION_ERROR,
+			COD_REGISTRO_ANTERIOR,
+			COD_REGISTRO_SIGUIENTE
+		FROM VF_REGISTROS 
+	</select>
+	
+	<select id="getLast" parameterType="RegistroVFDTO" resultMap="map">
+		SELECT
+			COD_REGISTRO,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			TIPO,
+			NUM_FACTINTERNO,
+			COD_REGISTRO_ANULACION,
+			XML,
+			PROCESO,
+			COD_COMUNICACION COMUNICACION_ID,
+			ESTADO,
+			CODIGO_ERROR,
+			DESCRIPCION_ERROR,
+			COD_REGISTRO_ANTERIOR,
+			COD_REGISTRO_SIGUIENTE
+		FROM VF_REGISTROS 
+		<where>
+			<if test="idEmisorFactura == null">
+				COD_REGISTRO = (SELECT MAX(COD_REGISTRO)
+				                  FROM VF_REGISTROS)
+			</if>
+			<if test="idEmisorFactura != null">
+				COD_REGISTRO = (SELECT MAX(COD_REGISTRO)
+				                  FROM VF_REGISTROS
+				                 WHERE ID_EMISOR_FACTURA = #{idEmisorFactura})
+				AND ID_EMISOR_FACTURA = #{idEmisorFactura}
+			</if>
+		</where>
+	</select>
+	
+	<select id="forComunicar" parameterType="RegistroVFDTO" resultMap="map">
+		SELECT *
+		FROM
+			SELECT
+				COD_REGISTRO,
+				FECHA,
+				ID_EMISOR_FACTURA,
+				TIPO,
+				NUM_FACTINTERNO,
+				COD_REGISTRO_ANULACION,
+				XML,
+				PROCESO,
+				COD_COMUNICACION COMUNICACION_ID,
+				ESTADO,
+				CODIGO_ERROR,
+				DESCRIPCION_ERROR,
+				COD_REGISTRO_ANTERIOR,
+				COD_REGISTRO_SIGUIENTE
+			FROM VF_REGISTROS 
+			<where>
+				    COD_COMUNICACION IS NULL
+				AND	ID_EMISOR_FACTURA = #{idEmisorFactura}
+				AND	PROCESO = #{proceso}
+			</where>
+			ORDER BY COR_REGISTRO ASC
+		<where>
+			<![CDATA[
+			ROWNUM <= 1000
+			]]>
+		</where>
+	</select>
+	
+	<resultMap id="map" type="RegistroVFDTO">
+		<id column="COD_REGISTRO"
+		    property="id"/>
+		
+		<result	column="COD_REGISTRO"
+		        property="id"/>
+		<result column="FECHA"
+		        property="fecha"/>
+		<result column="ID_EMISOR_FACTURA"
+		        property="idEmisorFactura"/>
+		<result column="TIPO"
+		        property="tipo"/>
+		<result column="XML"
+		        property="xml"/>
+		<result column="PROCESO"
+		        property="proceso"/>
+		<result column="ESTADO"
+		        property="estado"/>
+		<result column="CODIGO_ERROR"
+		        property="codigoError"/>
+		<result column="DESCRIPCION_ERROR"
+		        property="descripcionError"/>
+		
+		<association property="registroAnulacion"
+		             javaType="RegistroVFDTO">
+		    <result column="COD_REGISTRO_ANULACION"
+		            property="id"/>
+		</association>
+		
+		<association property="factura"
+		             javaType="FacturaBIDTO">
+		    <result column="NUM_FACTINTERNO"
+		            property="id"/>
+		</association>
+		
+		<association property="registroAnterior"
+		             javaType="RegistroVFDTO">
+		    <result column="COD_REGISTRO_ANTERIOR"
+		            property="id"/>
+		</association>
+		
+		<association property="registroSiguiente"
+		             javaType="RegistroVFDTO">
+		    <result column="COD_REGISTRO_SIGUIENTE"
+		            property="id"/>
+		</association>
+		
+		<association property="comunicacion"
+		             columnPrefix="COMUNICACION_"
+		             resultMap="es.gossan.kernel.app.it.verifactu.mapper.ComunicacionesVFMapper.map" />
+	</resultMap>
+</mapper>

@@ -1,0 +1,40 @@
+package es.gossan.kernel.app.it.verifactu.business;
+
+import java.util.List;
+
+import javax.annotation.Nullable;
+
+import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;
+import es.gossan.kernel.app.it.verifactu.mapper.RegistrosVFMapper;
+import es.gossan.kernel.core.IBasicBusiness;
+import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.RuleException;
+
+public interface IRegistrosVFBusiness extends IBasicBusiness<RegistroVFDTO, RegistrosVFMapper> {
+
+    /**
+     * @param dto
+     *            Permite aplicar filtros.
+     * @return El último registro existente, {@code null} si no existe registros.
+     */
+    @Nullable
+    RegistroVFDTO getLast(RegistroVFDTO dto) throws BusinessException, RuleException, ApiException;
+
+    /**
+     * Devuelve hasta 1000 registros pendientes de comunicar para un idEmisorFactura y proceso.
+     * 
+     * @param dto
+     *            Registro para informar el idEmisorFactura y proceso.
+     * @return Lista de registros a comunicar.
+     */
+    List<RegistroVFDTO> forComunicar(RegistroVFDTO dto) throws BusinessException, RuleException, ApiException;
+
+    /**
+     * Devuelve siguiente valor de la secuencia asociado a los registro.
+     * 
+     * @return Siguiente valor.
+     */
+    Long getNextSequenceValue() throws BusinessException, RuleException, ApiException;
+
+}

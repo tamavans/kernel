@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.it.verifactu.mapper.ExcepcionesVFMapper">
+
+	<insert id="save" parameterType="ExcepcionVFDTO">
+		<selectKey keyProperty="id" resultType="Long" order="BEFORE">
+			SELECT VF_EXCEPCIONES_SEQ.NEXTVAL AS ID FROM DUAL
+		</selectKey>
+		INSERT INTO VF_EXCEPCIONES (
+			COD_EXCEPCION,
+			FECHA,
+			COD_COMUNICACION,
+			COD_EVENTO,
+			COD_REGISTRO,
+			DESCRIPCION,
+			DETALLE,
+			RESUELTA,
+			TIPO,
+			ULTIMA_NOTIFICACION
+		)
+		VALUES (
+			#{id,					jdbcType=NUMERIC},
+			#{fecha,				jdbcType=TIMESTAMP},
+			#{comunicacion.id,		jdbcType=NUMERIC},
+			#{evento.id,			jdbcType=NUMERIC},
+			#{registro.id,			jdbcType=NUMERIC},
+			#{descripcion			jdbcType=VARCHAR},
+			#{detalle,				jdbcType=CLOB},
+			#{resuelta,				jdbcType=NUMERIC},
+			#{tipo,					jdbcType=NUMERIC},
+			#{ultimaModificacion,	jdbcType=NUMERIC}
+		)
+	</insert>
+	
+	<update id="update" parameterType="ExcepcionVFDTO">
+		UPDATE VF_EXCEPCIONES
+		SET
+			FECHA				=#{fecha,				jdbcType=TIMESTAMP},
+			COD_COMUNICACION	=#{comunicacion.id,		jdbcType=NUMERIC},
+			COD_EVENTO			=#{evento.id,			jdbcType=NUMERIC},
+			COD_REGISTRO		=#{registro.id,			jdbcType=NUMERIC},
+			DESCRIPCION			=#{descripcion			jdbcType=VARCHAR},
+			DETALLE				=#{detalle,				jdbcType=CLOB},
+			RESUELTA			=#{resuelta,			jdbcType=NUMERIC},
+			TIPO				=#{tipo,				jdbcType=NUMERIC},
+			ULTIMA_NOTIFICACION	=#{ultimaModificacion,	jdbcType=NUMERIC}
+		<where>
+			COD_EXCEPCION = #{id}
+		</where>
+	</update>
+	
+	<select id="find" parameterType="ExcepcionVFDTO" resultMap="map">
+		SELECT
+			COD_EXCEPCION,
+			FECHA,
+			COD_COMUNICACION,
+			COD_EVENTO,
+			COD_REGISTRO,
+			DESCRIPCION,
+			DETALLE,
+			RESUELTA,
+			TIPO,
+			ULTIMA_NOTIFICACION
+		FROM VF_EXCEPCIONES 
+		<where>
+			<if test="resuelta != null">
+				RESUELTA = #{resuelta}
+			</if>
+			<if test="tipo != null">
+				TIPO = #{tipo}
+			</if>
+			<if test="resuelta != null">
+				RESUELTA = #{resuelta}
+			</if>
+			<if test="comunicacion != null and comunicacion.id != null">
+				COMUNICACION = #{comunicacion.id}
+			</if>
+		</where>
+	</select>
+	
+	<select id="getById" parameterType="ExcepcionVFDTO" resultMap="map">
+		SELECT
+			COD_EXCEPCION,
+			FECHA,
+			COD_COMUNICACION,
+			COD_EVENTO,
+			COD_REGISTRO,
+			DESCRIPCION,
+			DETALLE,
+			RESUELTA,
+			TIPO,
+			ULTIMA_NOTIFICACION
+		FROM VF_EXCEPCIONES 
+		<where>
+			COD_EXCEPCION = #{id}
+		</where>
+	</select>
+	
+	<delete id="delete" parameterType="ExcepcionVFDTO">
+		DELETE FROM VF_EXCEPCIONES
+		<where>
+			COD_EXCEPCION = #{id}
+		</where>
+	</delete>
+	
+	<select id="getAll" resultMap="map">
+		SELECT
+			COD_EXCEPCION,
+			FECHA,
+			COD_COMUNICACION,
+			COD_EVENTO,
+			COD_REGISTRO,
+			DESCRIPCION,
+			DETALLE,
+			RESUELTA,
+			TIPO,
+			ULTIMA_NOTIFICACION
+		FROM VF_EXCEPCIONES 
+	</select>
+	
+	<resultMap id="map" type="ExcepcionVFDTO">
+		<id column="COD_EXCEPCION"
+		    property="id"/>
+		
+		<result	column="COD_EXCEPCION"
+		        property="id"/>
+		<result column="FECHA"
+		        property="fecha"/>
+		<result column="DESCRIPCION"
+		        property="descripcion"/>
+		<result column="DETALLE"
+		        property="detalle"/>
+		<result column="RESUELTA"
+		        property="resuelta"/>
+		<result column="TIPO"
+		        property="tipo"/>
+		<result column="ULTIMA_NOTIFICACION"
+		        property="ultimaNotificacion"/>
+		        
+		<association property="comunicacion"
+		             javaType="ComunicacionVFDTO">
+		    <result column="COD_COMUNICACION"
+		            property="id"/>
+		</association>
+		
+		<association property="evento"
+		             javaType="EventoVFDTO">
+		    <result column="COD_EVENTO"
+		            property="id"/>
+		</association>
+		
+		<association property="registro"
+		             javaType="RegistroVFDTO">
+		    <result column="COD_REGISTRO"
+		            property="id"/>
+		</association>
+	</resultMap>
+</mapper>

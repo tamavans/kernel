@@ -1,0 +1,38 @@
+package es.gossan.kernel.app.it.verifactu.mapper;
+
+import java.sql.SQLException;
+import java.util.List;
+
+import javax.annotation.Nullable;
+
+import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;
+import es.gossan.kernel.core.BaseMapperInterface;
+import es.gossan.kernel.core.exceptions.GossanMapperException;
+
+public interface RegistrosVFMapper extends BaseMapperInterface<RegistroVFDTO> {
+
+    /**
+     * @param dto
+     *            Permite aplicar filtros.
+     * @return El último registro existente, {@code null} si no existe registros.
+     */
+    @Nullable
+    RegistroVFDTO getLast(RegistroVFDTO dto) throws GossanMapperException, SQLException;
+
+    /**
+     * Devuelve hasta 1000 registros pendientes de comunicar para un idEmisorFactura y proceso.
+     * 
+     * @param dto
+     *            Registro para informar el idEmisorFactura y proceso.
+     * @return Lista de registros a comunicar.
+     */
+    List<RegistroVFDTO> forComunicar(RegistroVFDTO dto) throws GossanMapperException, SQLException;
+
+    /**
+     * Devuelve siguiente valor de la secuencia asociado a los registro.
+     * 
+     * @return Siguiente valor.
+     */
+    Long getNextSequenceValue() throws GossanMapperException, SQLException;
+
+}

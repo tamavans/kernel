@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.it.verifactu.mapper.ComunicacionesVFMapper">
+
+	<insert id="save" parameterType="ComunicacionVFDTO">
+		<selectKey keyProperty="id" resultType="Long" order="BEFORE">
+			SELECT VF_COMUNICACIONES_SEQ.NEXTVAL AS ID FROM DUAL
+		</selectKey>
+		INSERT INTO VF_COMUNICACIONES (
+			COD_COMUNICACION,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			ADDRESS,
+			REQUEST,
+			RESPONSE,
+			CSV,
+			EXCEPTION,
+			ESTADO,
+			RESPUESTA_PROCESADA
+		)
+		VALUES (
+			#{id,					jdbcType=NUMERIC},
+			#{fecha,				jdbcType=TIMESTAMP},
+			#{idEmisorFactura,		jdbcType=VARCHAR},
+			#{address,				jdbcType=VARCHAR},
+			#{request,				jdbcType=CLOB},
+			#{response,				jdbcType=CLOB},
+			#{csv,					jdbcType=VARCHAR},
+			#{exception,			jdbcType=CLOB},
+			#{estado,				jdbcType=VARCHAR},
+			#{respuestaProcesada,	jdbcType=TIMESTAMP}
+		)
+	</insert>
+	
+	<update id="update" parameterType="ComunicacionVFDTO">
+		UPDATE VF_COMUNICACIONES
+		SET
+			COD_COMUNICACION	=#{id,					jdbcType=NUMERIC},
+			FECHA				=#{fecha,				jdbcType=TIMESTAMP},
+			ID_EMISOR_FACTURA	=#{idEmisorFactura,		jdbcType=VARCHAR},
+			ADDRESS				=#{address,				jdbcType=VARCHAR},
+			REQUEST				=#{request,				jdbcType=CLOB},
+			RESPONSE			=#{response,			jdbcType=CLOB},
+			CSV					=#{csv,					jdbcType=VARCHAR},
+			EXCEPTION			=#{exception,			jdbcType=CLOB},
+			ESTADO				=#{estado,				jdbcType=VARCHAR},
+			RESPUESTA_PROCESADA	=#{respuestaProcesada,	jdbcType=TIMESTAMP}
+		<where>
+			COD_COMUNICACION = #{id}
+		</where>
+	</update>
+	
+	<select id="find" parameterType="ComunicacionVFCriteriaDTO" resultMap="map">
+		SELECT
+			COD_COMUNICACION,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			ADDRESS,
+			REQUEST,
+			RESPONSE,
+			CSV,
+			EXCEPTION,
+			ESTADO,
+			RESPUESTA_PROCESADA
+		FROM VF_COMUNICACIONES 
+		<where>
+			<if test="idEmisorFactura != null">
+				ID_EMISOR_FACTURA = #{idEmisorFactura}
+			</if>
+		</where>
+	</select>
+	
+	<select id="getById" parameterType="ComunicacionVFDTO" resultMap="map">
+		SELECT
+			COD_COMUNICACION,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			ADDRESS,
+			REQUEST,
+			RESPONSE,
+			CSV,
+			EXCEPTION,
+			ESTADO,
+			RESPUESTA_PROCESADA
+		FROM VF_COMUNICACIONES 
+		<where>
+			COD_COMUNICACION = #{id}
+		</where>
+	</select>
+	
+	<delete id="delete" parameterType="ComunicacionVFDTO">
+		DELETE FROM VF_COMUNICACIONES
+		<where>
+			COD_COMUNICACION = #{id}
+		</where>
+	</delete>
+	
+	<select id="getAll" resultMap="map">
+		SELECT
+			COD_COMUNICACION,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			ADDRESS,
+			REQUEST,
+			RESPONSE,
+			CSV,
+			EXCEPTION,
+			ESTADO,
+			RESPUESTA_PROCESADA
+		FROM VF_COMUNICACIONES 
+	</select>
+	
+	<select id="getLast" parameterType="ComunicacionVFCriteriaDTO" resultMap="map">
+		SELECT
+			COD_COMUNICACION,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			ADDRESS,
+			REQUEST,
+			RESPONSE,
+			CSV,
+			EXCEPTION,
+			ESTADO,
+			RESPUESTA_PROCESADA
+		FROM VF_COMUNICACIONES 
+		<where>
+			<if test="idEmisorFactura == null">
+				COD_COMUNICACION = (SELECT MAX(COD_COMUNICACION)
+				                  FROM VF_COMUNICACIONES)
+			</if>
+			<if test="idEmisorFactura != null">
+				COD_COMUNICACION = (SELECT MAX(COD_COMUNICACION)
+				                  FROM VF_COMUNICACIONES
+				                 WHERE ID_EMISOR_FACTURA = #{idEmisorFactura})
+				AND ID_EMISOR_FACTURA = #{idEmisorFactura}
+			</if>
+		</where>
+	</select>
+
+	<select id="forComunicar" resultMap="map">
+		SELECT
+			COD_COMUNICACION,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			ADDRESS,
+			REQUEST,
+			RESPONSE,
+			CSV,
+			EXCEPTION,
+			ESTADO,
+			RESPUESTA_PROCESADA
+		FROM VF_COMUNICACIONES 
+		<where>
+			ESTADO IS NULL
+		</where>
+		ORDER BY COD_COMUNICACION ASC
+	</select>
+
+	<select id="forProcesarRespuesta" parameterType="ComunicacionVFCriteriaDTO" resultMap="map">
+		SELECT
+			COD_COMUNICACION,
+			FECHA,
+			ID_EMISOR_FACTURA,
+			ADDRESS,
+			REQUEST,
+			RESPONSE,
+			CSV,
+			EXCEPTION,
+			ESTADO,
+			RESPUESTA_PROCESADA
+		FROM VF_COMUNICACIONES 
+		<where>
+			    RESPUESTA_PROCESADA = #{respuestaProcesada}
+			AND ESTADO
+			<foreach item="item" collection="estados" open="(" separator="," close=")">
+				#{item}
+			</foreach>
+		</where>
+		ORDER BY COD_COMUNICACION ASC
+	</select>
+
+	<resultMap id="map" type="ComunicacionVFDTO">
+		<id column="COD_COMUNICACION"
+		    property="id"/>
+		
+		<result	column="COD_COMUNICACION"
+		        property="id"/>
+		<result column="FECHA"
+		        property="fecha"/>
+		<result column="ID_EMISOR_FACTURA"
+		        property="idEmisorFactura"/>
+		<result column="ADDRESS"
+		        property="address"/>
+		<result column="REQUEST"
+		        property="request"/>
+		<result column="RESPONSE"
+		        property="response"/>
+		<result column="CSV"
+		        property="csv"/>
+		<result column="EXCEPTION"
+		        property="exception"/>
+		<result column="ESTADO"
+		        property="estado"/>
+		<result column="RESPUESTA_PROCESADA"
+		        property="respuestaProcesada"/>
+	</resultMap>
+</mapper>

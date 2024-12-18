@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.it.verifactu.mapper.SettingsVFMapper">
+
+	<insert id="save" parameterType="SettingVFDTO">
+		<selectKey keyProperty="id" resultType="Long" order="BEFORE">
+			SELECT VF_SETTINGS_SEQ.NEXTVAL AS ID FROM DUAL
+		</selectKey>
+		INSERT INTO VF_SETTINGS (
+			COD_SETTING,
+			ID_EMISOR_FACTURA,
+			FEC_DESDE,
+			FEC_HASTA,
+			MODO_TRABAJO,
+			CERTIFICADO_RUTA,
+			CENTIFICADO_PASS
+		)
+		VALUES (
+			#{id,				jdbcType=NUMERIC},
+			#{idEmisorFactura,	jdbcType=VARCHAR},
+			#{fecDesde,			jdbcType=TIMESTAMP},
+			#{fecHasta,			jdbcType=TIMESTAMP},
+			#{modoTrabajo,		jdbcType=NUMERIC},
+			#{certificadoRuta,	jdbcType=VARCHAR},
+			#{certificadoPass,	jdbcType=VARCHAR}
+		)
+	</insert>
+	
+	<update id="update" parameterType="SettingVFDTO">
+		UPDATE VF_SETTINGS
+		SET
+			ID_EMISOR_FACTURA	=#{idEmisorFactura,	jdbcType=VARCHAR},
+			FEC_DESDE			=#{fecDesde,		jdbcType=TIMESTAMP},
+			FEC_HASTA			=#{fecHasta,		jdbcType=TIMESTAMP},
+			MODO_TRABAJO		=#{modoTrabajo,		jdbcType=NUMERIC},
+			CERTIFICADO_RUTA	=#{certificadoRuta,	jdbcType=VARCHAR},
+			CENTIFICADO_PASS	=#{certificadoPass,	jdbcType=VARCHAR}
+		<where>
+			COD_SETTING = #{id}
+		</where>
+	</update>
+	
+	<select id="find" parameterType="SettingVFDTO" resultMap="map">
+		SELECT
+			COD_SETTING,
+			ID_EMISOR_FACTURA,
+			FEC_DESDE,
+			FEC_HASTA,
+			MODO_TRABAJO,
+			CERTIFICADO_RUTA,
+			CENTIFICADO_PASS
+		FROM VF_SETTINGS 
+		<where>
+			<if test="idEmisorFactura != null">
+				ID_EMISOR_FACTURA = #{idEmisorFactura}
+			</if>
+		</where>
+	</select>
+	
+	<select id="getById" parameterType="SettingVFDTO" resultMap="map">
+		SELECT
+			COD_SETTING,
+			ID_EMISOR_FACTURA,
+			FEC_DESDE,
+			FEC_HASTA,
+			MODO_TRABAJO,
+			CERTIFICADO_RUTA,
+			CENTIFICADO_PASS
+		FROM VF_SETTINGS 
+		<where>
+			COD_SETTING = #{id}
+		</where>
+	</select>
+	
+	<delete id="delete" parameterType="SettingVFDTO">
+		DELETE FROM VF_SETTINGS
+		<where>
+			COD_SETTING = #{id}
+		</where>
+	</delete>
+	
+	<select id="getAll" resultMap="map">
+		SELECT
+			COD_SETTING,
+			ID_EMISOR_FACTURA,
+			FEC_DESDE,
+			FEC_HASTA,
+			MODO_TRABAJO,
+			CERTIFICADO_RUTA,
+			CENTIFICADO_PASS
+		FROM VF_SETTINGS 
+	</select>
+	
+	<select id="getLast" parameterType="SettingVFDTO" resultMap="map">
+		SELECT
+			COD_SETTING,
+			ID_EMISOR_FACTURA,
+			FEC_DESDE,
+			FEC_HASTA,
+			MODO_TRABAJO,
+			CERTIFICADO_RUTA,
+			CENTIFICADO_PASS
+		FROM VF_SETTINGS 
+		<where>
+			<if test="idEmisorFactura == null">
+				COD_SETTING = (SELECT MAX(COD_SETTING)
+				                 FROM VF_SETTINGS)
+			</if>
+			<if test="idEmisorFactura != null">
+				COD_SETTING = (SELECT MAX(COD_SETTING)
+				                 FROM VF_SETTINGS
+				                WHERE ID_EMISOR_FACTURA = #{idEmisorFactura})
+				AND ID_EMISOR_FACTURA = #{idEmisorFactura}
+			</if>
+		</where>
+	</select>
+	
+	<select id="getDistinctIdEmisorFactura" resultMap="map">
+		SELECT
+			DISTINCT ID_EMISOR_FACTURA
+		FROM VF_SETTINGS
+	</select>
+	
+	<resultMap id="map" type="SettingVFDTO">
+		<id column="COD_SETTING"
+		    property="id"/>
+		
+		<result	column="COD_SETTING"
+		        property="id"/>
+		<result column="ID_EMISOR_FACTURA"
+		        property="idEmisorFactura"/>
+		<result column="FEC_DESDE"
+		        property="fecDesde"/>
+		<result column="FEC_HASTA"
+		        property="fecHasta"/>
+		<result column="MODO_TRABAJO"
+		        property="modoTrabajo"/>
+		<result column="CERTIFICADO_RUTA"
+		        property="certificadoRuta"/>
+		<result column="CENTIFICADO_PASS"
+		        property="certificadoPass"/>
+	</resultMap>
+</mapper>
