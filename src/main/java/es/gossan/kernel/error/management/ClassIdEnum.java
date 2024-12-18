@@ -26,6 +26,7 @@ import es.gossan.kernel.app.mk.business.PaquetesMKBusiness;
 import es.gossan.kernel.app.mk.business.ServiciosMKBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesSPBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesUsuariosSPBusiness;
+import es.gossan.kernel.core.mail.business.FacturaMailBusiness;
 import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.communication.mail.business.MailSender;
 import es.gossan.kernel.system.param.business.ParamGSBusiness;
@@ -156,10 +157,10 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link MailBusiness}
      */
     CLASS_0030("0030", MailBusiness.class.getName()),
-    // /**
-    // * Class: {@link FacturaMailBusiness}
-    // */
-    // CLASS_0031("0031", FacturaMailBusiness.class.getName()),
+    /**
+     * Class: {@link FacturaMailBusiness}
+     */
+    CLASS_0031("0031", FacturaMailBusiness.class.getName()),
     /**
      * Class: {@link ComercialMKBusiness}
      */
