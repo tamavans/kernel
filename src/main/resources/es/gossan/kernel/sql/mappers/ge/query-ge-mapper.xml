@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.ge.query.mapper.QueryGEMapper">
+
+    <insert id="save" parameterType="QueryGEDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select GE_SEQ_QUERY.nextval as id from dual
+        </selectKey>
+        INSERT INTO GE_QUERY (
+            COD_QUERY,
+            TXT_NOMBRE,
+            TXT_DESCRIPCION,
+            TXT_QUERY,
+            TXT_FIELD,
+            TXT_PARAM,
+            COD_ORDEN,
+            COD_CLASE,
+            COD_TIPO,
+            COD_PROCESO,
+            TXT_PERMISO
+        ) 
+        VALUES (
+                #{id},
+                #{name},
+                #{description,    javaType=String,    jdbcType=VARCHAR},
+                #{txtQuery},
+                #{txtField,       javaType=String,    jdbcType=VARCHAR},
+                #{txtParam,       javaType=String,    jdbcType=VARCHAR},
+                #{codOrden,       javaType=long,      jdbcType=NUMERIC},
+                #{codClase,       javaType=int,       jdbcType=NUMERIC},
+                #{tipo.id,        javaType=long,       jdbcType=NUMERIC},
+                #{codProceso,     javaType=long,      jdbcType=NUMERIC},
+                #{txtPermiso,     javaType=String,    jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    
+    <update id="update" parameterType="QueryGEDTO">
+        UPDATE GE_QUERY
+        <set>
+            TXT_NOMBRE      = #{name},
+            TXT_FIELD       = #{txtField,       javaType=String,    jdbcType=VARCHAR},
+            TXT_QUERY       = #{txtQuery},
+            TXT_PARAM       = #{txtParam,       javaType=String,    jdbcType=VARCHAR},
+            TXT_DESCRIPCION = #{description,    javaType=String,    jdbcType=VARCHAR},
+            COD_ORDEN       = #{codOrden,       javaType=long,      jdbcType=NUMERIC},
+            COD_CLASE       = #{codClase,       javaType=int,       jdbcType=NUMERIC},
+            COD_TIPO        = #{tipo.id,        javaType=long,       jdbcType=NUMERIC},
+            COD_PROCESO     = #{codProceso,     javaType=long,      jdbcType=NUMERIC},
+            TXT_PERMISO     = #{txtPermiso,     javaType=String,    jdbcType=VARCHAR}
+        </set>
+        WHERE COD_QUERY = #{id}
+    </update>
+    
+    
+    <delete id="delete" parameterType="QueryGEDTO">
+        DELETE FROM GE_QUERY WHERE COD_QUERY = #{id}
+    </delete>
+
+    <select id="getById" parameterType="QueryGEDTO" resultMap="mapQuery">
+        SELECT 
+            q.COD_QUERY,
+            q.TXT_NOMBRE,
+            q.TXT_FIELD,
+            q.TXT_QUERY,
+            q.TXT_DESCRIPCION,
+            q.COD_ORDEN,
+            q.COD_CLASE,
+            q.COD_TIPO,
+            q.COD_PROCESO,
+            q.TXT_PARAM,
+            q.TXT_PERMISO,
+            t.TXT_TIPO
+        FROM GE_QUERY q INNER JOIN GE_TIPO_QUERY t ON (q.COD_TIPO=t.COD_TIPO)
+        WHERE COD_QUERY = #{id}
+    </select>
+
+
+    <select id="getAll" resultMap="mapQuery" >
+        SELECT 
+            q.COD_QUERY,
+            q.TXT_NOMBRE,
+            q.TXT_FIELD,
+            q.TXT_QUERY,
+            q.TXT_DESCRIPCION,
+            q.COD_ORDEN,
+            q.COD_CLASE,
+            q.COD_TIPO,
+            q.COD_PROCESO,
+            q.TXT_PARAM,
+            q.TXT_PERMISO,
+            t.TXT_TIPO
+        FROM GE_QUERY q INNER JOIN GE_TIPO_QUERY t ON (q.COD_TIPO=t.COD_TIPO)
+    </select>
+
+    <select id="find" parameterType="QueryGEDTO" resultMap="mapQuery">
+        SELECT 
+            q.COD_QUERY,
+            q.TXT_NOMBRE,
+            q.TXT_FIELD,
+            q.TXT_QUERY,
+            q.TXT_DESCRIPCION,
+            q.COD_ORDEN,
+            q.COD_CLASE,
+            q.COD_TIPO,
+            q.COD_PROCESO,
+            q.TXT_PARAM,
+            q.TXT_PERMISO,
+            t.TXT_TIPO
+        FROM GE_QUERY q INNER JOIN GE_TIPO_QUERY t ON (q.COD_TIPO=t.COD_TIPO)
+        <where>
+            <if test="name != null">
+                q.TXT_NOMBRE like #{name}
+            </if>
+            <if test="description != null">
+                AND q.TXT_DESCRIPCION like #{description}
+            </if>
+            <if test="txtQuery != null">
+                AND q.TXT_QUERY like #{txtQuery}
+            </if>
+            <if test="tipo != null and tipo.id != null">
+                AND q.COD_TIPO = #{tipo.id}
+            </if>
+            <if test="codProceso != null">
+                AND q.COD_PROCESO = #{codProceso}
+            </if>
+            <if test="(mostrarPV == null or not mostrarPV ) and (mostrarInfoSystem == null or not mostrarInfoSystem)">
+                <![CDATA[
+                AND q.COD_TIPO <> 1
+                ]]>
+            </if>
+            <if test="mostrarInfoSystem">
+                AND IND_INFO_SYS = 1
+                    AND COD_CLASE =  3
+            </if>
+        </where>
+        ORDER BY q.COD_ORDEN, q.TXT_NOMBRE
+    </select>
+    
+    <select id="permisosQuerys" resultType="String">
+        SELECT DISTINCT (TXT_PERMISO) 
+        FROM GE_QUERY
+        WHERE TXT_PERMISO IS NOT NULL
+    </select>
+    
+    <select id="obtenerOrdenMaximo" resultType="Long">
+        SELECT MAX (COD_ORDEN)
+        FROM GE_QUERY
+        <where>
+            <choose>
+                <when test="codProceso != null">
+                    COD_PROCESO = #{codProceso}
+                </when>
+                <otherwise>
+                    COD_PROCESO = 1
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+
+ <!-- Result Maps  -->
+    <resultMap type="QueryGEDTO" id="mapQuery">
+        <id property="id" column="COD_QUERY" />
+        <result property="id"           column="COD_QUERY"              javaType="long"/>
+        <result property="name"         column="TXT_NOMBRE"             javaType="String"/>
+        <result property="description"  column="TXT_DESCRIPCION"        javaType="String"/>
+        <result property="txtField"     column="TXT_FIELD"              javaType="String"/>
+        <result property="txtQuery"     column="TXT_QUERY"              javaType="String"/>
+        <result property="txtParam"     column="TXT_PARAM"              javaType="String"/>
+        <result property="txtPermiso"   column="TXT_PERMISO"            javaType="String"/>
+        
+        <result property="codOrden"     column="COD_ORDEN"              javaType="Long"/>
+        <result property="codClase"     column="COD_CLASE"              javaType="Integer"/>
+        <result property="codProceso"   column="COD_PROCESO"            javaType="Long"/>
+        
+         <association property="tipo" javaType="TipoQueryGEDTO">
+            <result property="id"        column="COD_TIPO"               javaType="Long"/>
+            <result property="name"      column="TXT_TIPO"               javaType="String"/>
+        </association>
+    </resultMap>
+</mapper>
