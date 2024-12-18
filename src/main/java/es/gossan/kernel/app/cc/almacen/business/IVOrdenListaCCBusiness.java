@@ -65,6 +65,11 @@ public class IVOrdenListaCCBusiness extends AdapterBasicBusiness<IVOrdenListaCCD
         public String toString() {
             return code + ": " + message;
         }
+
+        @Override
+        public String getLanguageTag() {
+            return null;
+        }
     }
 
     private IIVStocksCCBusiness ivStocksCCBusiness;

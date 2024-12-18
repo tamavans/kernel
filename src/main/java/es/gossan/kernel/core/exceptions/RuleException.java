@@ -49,28 +49,28 @@ public class RuleException extends BusinessInternalException {
     }
 
     public RuleException(IClassIdEnum classId, IClassErrorEnum classError) {
-        super(classError.getMessage());
+        super(classError.getLanguageTag());
 
         code = exceptionCode(classId, classError);
         messageArgs = null;
     }
 
-    public RuleException(IClassIdEnum classId, IClassErrorEnum classError, String... args) {
-        super(classError.getMessage());
+    public RuleException(IClassIdEnum classId, IClassErrorEnum classError, Object... args) {
+        super(classError.getLanguageTag());
 
         code = exceptionCode(classId, classError);
         messageArgs = args;
     }
 
     public RuleException(Throwable cause, IClassIdEnum classId, IClassErrorEnum classError) {
-        super(classError.getMessage(), cause);
+        super(classError.getLanguageTag(), cause);
 
         code = exceptionCode(classId, classError);
         messageArgs = null;
     }
 
     public RuleException(Throwable cause, IClassIdEnum classId, IClassErrorEnum classError, Object... args) {
-        super(classError.getMessage(), cause);
+        super(classError.getLanguageTag(), cause);
 
         code = exceptionCode(classId, classError);
         messageArgs = args;

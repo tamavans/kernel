@@ -79,6 +79,11 @@ public class IVStocksAtributosCCBusiness extends AdapterBasicBusiness<IVStocksAt
         public String toString() {
             return code + ": " + message;
         }
+
+        @Override
+        public String getLanguageTag() {
+            return null;
+        }
     }
 
     private IVOrdenesCCMapper ivOrdenesCCDAO;

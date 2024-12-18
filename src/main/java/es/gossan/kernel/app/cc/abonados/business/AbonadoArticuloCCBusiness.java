@@ -86,6 +86,11 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
         public String toString() {
             return code + ": " + message;
         }
+
+        @Override
+        public String getLanguageTag() {
+            return null;
+        }
     }
 
     private static final String ERROR_ID = "id";

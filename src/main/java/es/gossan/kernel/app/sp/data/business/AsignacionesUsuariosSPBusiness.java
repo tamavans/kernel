@@ -56,6 +56,11 @@ public class AsignacionesUsuariosSPBusiness extends AdapterBasicBusiness<Asignac
         public String toString() {
             return code + ": " + message;
         }
+
+        @Override
+        public String getLanguageTag() {
+            return null;
+        }
     }
 
     private static final String ASIGNACION = "asignacion";

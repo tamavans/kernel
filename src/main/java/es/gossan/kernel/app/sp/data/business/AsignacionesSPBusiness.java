@@ -60,6 +60,11 @@ public class AsignacionesSPBusiness extends AdapterBasicBusiness<AsignacionesSPD
         public String toString() {
             return code + ": " + message;
         }
+
+        @Override
+        public String getLanguageTag() {
+            return null;
+        }
     }
 
     private static final String NAME = "name";

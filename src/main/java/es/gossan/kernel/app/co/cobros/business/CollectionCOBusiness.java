@@ -142,6 +142,11 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
         public String toString() {
             return code + ": " + message;
         }
+
+        @Override
+        public String getLanguageTag() {
+            return null;
+        }
     }
 
     @Override
