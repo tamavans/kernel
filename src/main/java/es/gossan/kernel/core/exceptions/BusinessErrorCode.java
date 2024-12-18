@@ -21,6 +21,8 @@ public enum BusinessErrorCode {
 
     ERROR_FATAL("COD_0000007"),
 
+    METHOD_UNAVAILABLE("COD_0000008"),
+
     ;
 
     private String code;
