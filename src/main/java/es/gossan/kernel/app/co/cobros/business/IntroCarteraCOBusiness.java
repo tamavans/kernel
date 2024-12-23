@@ -88,13 +88,10 @@ public class IntroCarteraCOBusiness extends AdapterBasicBusiness<IntroCarteraCOD
     protected void beforeDelete(IntroCarteraCODTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeDelete(dto);
 
-        if (dto.getCodIntroCartera() == null)
+        // Para eliminar tenemos que filtrar por codIntroCartera o factura o ambos.
+        if (dto.getCodIntroCartera() == null && dto.getFactura() == null)
             throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0002, COD_INTRO_CARTERA);
-
-        if (dto.getFactura() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0002, FACTURA);
-
-        if (dto.getFactura().getId() == null)
+        else if (dto.getFactura() != null && dto.getFactura().getId() == null)
             throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0002, FACTURA_ID);
     }
 
