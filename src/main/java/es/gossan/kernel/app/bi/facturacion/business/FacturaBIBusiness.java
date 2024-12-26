@@ -7,7 +7,6 @@ import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -331,46 +330,52 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public OperationResult<FacturaBIDTO> crearFactura(ClientesBIDTO dto, FacturaBIDTO factura, List<FacturaConceptoBIDTO> fconceptos,
+    public OperationResult<FacturaBIDTO> crearFactura(ClientesBIDTO clienteBI, FacturaBIDTO dto, List<FacturaConceptoBIDTO> fconceptos,
             ILogCCBusiness.OPERACION operacion) throws BusinessException, RuleException, ApiException {
 
-        checkCreateInvoice(factura);
+        crearFacturaValidar(dto);
 
-        SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.INVOICE);
-        DecimalFormat dformat = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FINE_FORMATO);
+        ProcessDTO processDTO = new ProcessDTO();
+
+        crearFacturaPrepararDatos(processDTO, clienteBI, dto);
 
         List<STRegCargos> cargos = new ArrayList<>();
-        ProcessDTO pdto = new ProcessDTO();
+        processDTO.setCargos(cargos);
 
-        pdto.setCargos(cargos);
-
-        pdto.setDatos(prepararDatos(numEjecucion(), dto, factura));
         for (FacturaConceptoBIDTO item : fconceptos) {
-            cargos.add(new STRegCargos(String.valueOf(item.getCodConcepto()), String.valueOf(item.getNumUnidades()),
-                    item.getImpConcepto() != null ? dformat.format(item.getImpConcepto()) : "0" /* IMP_CARGO */, ""/* codigoConceptoDTO */,
-                    ""/* NUM_DESCUENTO */, ""/* TIP_DESCUENTO */, item.getDesConcepto(), sdf.format(new Date())));
+            cargos.add(new STRegCargos(//
+                    item.getCodConcepto(), //
+                    item.getNumUnidades(), //
+                    item.getImpConcepto(), //
+                    null, //
+                    null, //
+                    null, //
+                    item.getDesConcepto(), //
+                    new Date()));
         }
 
-        long codeFact = processBusiness.enviarFacturas(pdto);
+        long nunFactInterno = processBusiness.enviarFacturas(processDTO);
 
-        FacturaBIDTO f = new FacturaBIDTO(codeFact);
-        f.setTxtObsFactura(factura.getTxtObsFactura());
-        actualizarObservaciones(f);
+        FacturaBIDTO facturaCreada = new FacturaBIDTO(nunFactInterno);
+        facturaCreada.setTxtObsFactura(dto.getTxtObsFactura());
+        actualizarObservaciones(facturaCreada);
+
+        facturaCreada = findById(new FacturaBIDTO(nunFactInterno));
 
         ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.PASO_COBRO_AL_FACTURAR);
         if (param != null && "1".equals(param.getValor())) {
-            pasoACobros(new FacturaBIDTO(codeFact));
+            pasoACobros(new FacturaBIDTO(nunFactInterno));
         }
 
         LogCCDTO logcc = new LogCCDTO();
-        logcc.setCodCliente(String.valueOf(dto.getCodCliente()));
+        logcc.setCodCliente(String.valueOf(clienteBI.getCodCliente()));
         logcc.setCodAbonado(null);
         logcc.setTxtOperacion(operacion.name());
         logcc.setClass(FacturaBIBusiness.class);
-        logcc.setDescription("NUM FACTINT: " + codeFact);
+        logcc.setDescription(String.format("NUM FACTINT: %s; NUM FACT: %s", facturaCreada.getId(), facturaCreada.getNumFactura()));
         logCCBusiness.create(logcc);
 
-        OperationResult<FacturaBIDTO> operationResult = new OperationResult<>(findById(new FacturaBIDTO(codeFact)));
+        OperationResult<FacturaBIDTO> operationResult = new OperationResult<>(facturaCreada);
 
         // Realizamos el paso contable de la factura si procede.
         if (!gosResourcesConn.pasoAContabilidad(operationResult.getResult())) {
@@ -388,201 +393,66 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         crearAbonoValidar(dto);
 
-        FacturaBIDTO factura = findHeader(dto);
+        ProcessDTO processDTO = new ProcessDTO();
+
+        crearAbonoPrepararDatos(processDTO, dto);
 
         List<STRegCargos> cargos = new ArrayList<>();
-        ProcessDTO pdto = new ProcessDTO();
-        SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.INVOICE);
-        DecimalFormat dformat = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FINE_FORMATO);
+        processDTO.setCargos(cargos);
 
-        String username = "no_indentificado";
-
-        GosUserDTO gu = contextApp.getUser();
-
-        if (gu != null) {
-            username = gu.getUsername();
-        }
-
-        Long numEjecucion = numEjecucion();
-        String diasVencimiento = null;
-        String sNumSerie = "0";
-        ClientesBIDTO cliente = clientesBIBusiness.findById(new ClientesBIDTO(factura.getCodCliente()));
-
-        if (factura.getTipDocum() != null && factura.getTipDocum().longValue() == TipoDocumentoEnum.OTRA_LINEA_FACTURACION.getId()) {
-            diasVencimiento = "-1";
-        } else {
-            if (dto.getClienteDTO() != null && !StringUtils.isBlank(dto.getClienteDTO().getNumDiasvenc())) {
-                diasVencimiento = dto.getClienteDTO().getNumDiasvenc();
-            } else {
-                if (cliente.getNumDiasvenc() != null) {
-                    diasVencimiento = String.valueOf(cliente.getNumDiasvenc());
-                }
-            }
-        }
-
-        if (dto.getFecVencimiento() == null) {
-            GregorianCalendar gc = new GregorianCalendar();
-            gc.setTime(dto.getFecEmision());
-            gc.add(Calendar.DAY_OF_YEAR, Integer.parseInt(diasVencimiento));
-            dto.setFecVencimiento(gc.getTime());
-        }
-
-        if (dto.getNumSerieBIDTO() != null && dto.getNumSerieBIDTO().getId() != null) {
-            sNumSerie = String.valueOf(dto.getNumSerieBIDTO().getId());
-        } else {
-            if (cliente.getNumSerie() != null && cliente.getNumSerie().getId() != null) {
-                sNumSerie = String.valueOf(cliente.getNumSerie().getId());
-            }
-        }
-
-        String provincia = null;
-        if (factura.getLocalidad() != null //
-                && factura.getLocalidad().getProvinciaGEDTO() != null //
-                && factura.getLocalidad().getProvinciaGEDTO().getId() != null) {
-            provincia = String.valueOf(factura.getLocalidad().getProvinciaGEDTO().getId());
-        }
-
-        String catImpositiva = null;
-        if (factura.getCatImpositiva() != null && factura.getCatImpositiva().getId() != null) {
-            catImpositiva = String.valueOf(factura.getCatImpositiva().getId());
-        } else if ((cliente.getCatImpositiva() != null && cliente.getCatImpositiva().getId() != null)) {
-            catImpositiva = String.valueOf(cliente.getCatImpositiva().getId());
-        }
-
-        String grpimpresion = null;
-        if (factura.getCodGrpimpresion() != null) {
-            grpimpresion = String.valueOf(factura.getCodGrpimpresion());
-        } else if (cliente.getGrpImpresion() != null && cliente.getGrpImpresion().getId() != null) {
-            grpimpresion = String.valueOf(cliente.getGrpImpresion().getId());
-        }
-
-        List<String> datos = Arrays.asList(
-
-                factura.getCodCliente() != null ? String.valueOf(factura.getCodCliente()) : null,
-
-                cliente.getCodClienteP() != null ? String.valueOf(cliente.getCodClienteP()) : null /* codClienteP */,
-
-                null /* sCodPeriodo */,
-
-                null /* sCodCiclo */,
-
-                null /* sFechaDesde */,
-
-                null /* sFechaHasta */,
-
-                null /* sIndAlta */,
-
-                null /* sIndActuacion */,
-
-                factura.getIndFormapago() != null ? String.valueOf(factura.getIndFormapago()) : null,
-
-                !StringUtils.isBlank(factura.getTxtNumformatopago()) ? factura.getTxtNumformatopago() : null,
-
-                factura.getTxtIndfiscal(),
-
-                factura.getTxtNombre(),
-
-                factura.getTxtApellido(),
-
-                factura.getTxtLastApellido(),
-
-                factura.getTxtCalle(),
-
-                factura.getCodPostal(),
-
-                provincia,
-
-                factura.getLocalidad() != null && factura.getLocalidad().getId() != null ? String.valueOf(factura.getLocalidad().getId()) : null,
-
-                factura.getLocalidad() != null && factura.getLocalidad().getPaisGEDTO() != null
-                        && factura.getLocalidad().getPaisGEDTO().getId() != null ? String.valueOf(factura.getLocalidad().getPaisGEDTO().getId())
-                                : null,
-
-                catImpositiva,
-
-                factura.getIndImpresion() != null ? String.valueOf(factura.getIndImpresion()) : null,
-
-                "1" /* sIndFacturable */,
-
-                diasVencimiento,
-
-                cliente.getAgrupacion() != null && cliente.getAgrupacion().getId() != null ? String.valueOf(cliente.getAgrupacion().getId())
-                        : null /* Descuentos */,
-
-                cliente.getCatCliente() != null && cliente.getCatCliente().getId() != null ? String.valueOf(cliente.getCatCliente().getId())
-                        : null /* sCodCatCliente */,
-
-                grpimpresion,
-
-                null /* sCodTipCliente */,
-
-                "6" /* sTipoFactura */,
-
-                numEjecucion != null ? String.valueOf(numEjecucion) : null,
-
-                sdf.format(dto.getFecEmision()) /* fecha abono */,
-
-                sdf.format(dto.getFecVencimiento()) /* fecha vencimiento */,
-
-                factura.getId() != null ? String.valueOf(factura.getId()) : null,
-
-                "0" /* sIndSimulacion */,
-
-                null /* numFactura */,
-
-                username,
-
-                sNumSerie);
-
-        pdto.setDatos(datos);
-
-        // Creo un MAP de los conceptos a abonar indexado por indOrden
-        Map<Long, FacturaConceptoBIDTO> mapCargosAAbonar = new TreeMap<>();
+        Map<Long, FacturaConceptoBIDTO> mapFacturaConcepto = new TreeMap<>();
 
         for (FacturaConceptoBIDTO facturaConceptoLoop : dto.getConceptos()) {
-            mapCargosAAbonar.put(facturaConceptoLoop.getIndOrden(), facturaConceptoLoop);
+            mapFacturaConcepto.put(facturaConceptoLoop.getIndOrden(), facturaConceptoLoop);
         }
 
-        List<FacturaConceptoBIDTO> listConceptosOriginales = facturaConceptoBIBusiness.find(new FacturaConceptoBIDTO(dto.getId()));
+        List<FacturaConceptoBIDTO> listFacturaConceptoBD = facturaConceptoBIBusiness.find(new FacturaConceptoBIDTO(dto.getId()));
 
-        FacturaConceptoBIDTO cargoAAbonar;
+        FacturaConceptoBIDTO facturaConceptoAAbonar;
 
-        for (FacturaConceptoBIDTO facturaConceptoLoop : listConceptosOriginales) {
-            if (facturaConceptoLoop.getTipConcepto().longValue() == TipoConceptoEnum.CARGOS.getValue()) {
+        for (FacturaConceptoBIDTO facturaConceptoBDLoop : listFacturaConceptoBD) {
 
-                cargoAAbonar = mapCargosAAbonar.get(facturaConceptoLoop.getIndOrden());
+            if (facturaConceptoBDLoop.getTipConcepto().longValue() == TipoConceptoEnum.CARGOS.getValue()) {
 
-                if (cargoAAbonar != null && cargoAAbonar.getAbono() != null) {
+                facturaConceptoAAbonar = mapFacturaConcepto.get(facturaConceptoBDLoop.getIndOrden());
+
+                if (facturaConceptoAAbonar != null && facturaConceptoAAbonar.getAbono() != null) {
 
                     cargos.add(new STRegCargos( //
-                            String.valueOf(facturaConceptoLoop.getCodConcepto()), //
-                            "1" /* NUM_UNIDADES */, //
-                            dformat.format(cargoAAbonar.getAbono()) /* IMP_CARGO */, //
-                            ""/* codigoConceptoDTO */, //
-                            ""/* NUM_DESCUENTO */, //
-                            ""/* TIP_DESCUENTO */, //
-                            !StringUtils.isBlank(cargoAAbonar.getDesConcepto()) ? cargoAAbonar.getDesConcepto()
-                                    : facturaConceptoLoop.getDesConcepto(), //
-                            cargoAAbonar.getFecValor() != null ? sdf.format(cargoAAbonar.getFecValor()) : ""));
+                            facturaConceptoBDLoop.getCodConcepto(), //
+                            1d, //
+                            facturaConceptoAAbonar.getAbono(), //
+                            null, //
+                            null, //
+                            null, //
+                            StringUtils.isNotBlank(facturaConceptoAAbonar.getDesConcepto()) //
+                                    ? facturaConceptoAAbonar.getDesConcepto() //
+                                    : facturaConceptoBDLoop.getDesConcepto(), //
+                            facturaConceptoAAbonar.getFecValor() != null //
+                                    ? facturaConceptoAAbonar.getFecValor() //
+                                    : null));
                 }
             }
         }
 
-        pdto.setCargos(cargos);
+        long nunFactInterno = processBusiness.enviarFacturas(processDTO);
 
-        long codeFact = processBusiness.enviarFacturas(pdto);
+        FacturaBIDTO facturaCreada = findById(new FacturaBIDTO(nunFactInterno));
 
-        pasoACobrosAbono(new FacturaBIDTO(codeFact));
+        ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.PASO_COBRO_AL_FACTURAR);
+        if (param != null && "1".equals(param.getValor())) {
+            pasoACobrosAbono(new FacturaBIDTO(nunFactInterno));
+        }
 
         LogCCDTO logcc = new LogCCDTO();
         logcc.setCodCliente(String.valueOf(dto.getCodCliente()));
         logcc.setCodAbonado(null);
         logcc.setTxtOperacion(ILogCCBusiness.OPERACION.CREAR_ABONO.name());
         logcc.setClass(FacturaBIBusiness.class);
-        logcc.setDescription("NUM ABONO: " + codeFact);
+        logcc.setDescription(String.format("NUM FACTINT: %s; NUM FACT: %s", facturaCreada.getId(), facturaCreada.getNumFactura()));
         logCCBusiness.create(logcc);
 
-        OperationResult<FacturaBIDTO> operationResult = new OperationResult<>(findById(new FacturaBIDTO(codeFact)));
+        OperationResult<FacturaBIDTO> operationResult = new OperationResult<>(facturaCreada);
 
         // Realizamos el paso contable de la factura si procede.
         if (!gosResourcesConn.pasoAContabilidad(operationResult.getResult())) {
@@ -910,162 +780,212 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         return importeAbonado;
     }
 
-    private List<String> prepararDatos(Long numEjecucion, ClientesBIDTO cliente, FacturaBIDTO factura) {
+    private void crearFacturaPrepararDatos(ProcessDTO processDTO, ClientesBIDTO clienteBI, FacturaBIDTO dto) throws BusinessException {
 
-        SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.INVOICE);
-
-        String sTipoFactura = null;
-        String sIndSimulacion = null;
-        String sNumSerie = "0";
-        String username = "no_indentificado";
         Integer modoFactura = ModoFacturaEnum.INMEDIATA.getValue();
+        TipoDocumentoEnum tipDocum = null;
+        Boolean simulacion = null;
 
-        if (factura.getModoFactura() != null) {
-            modoFactura = factura.getModoFactura();
-        }
-
-        if (cliente.getNumDiasvenc() == null) {
-            cliente.setNumDiasvenc(0l);
-        }
-
-        if (factura.getFecVencimiento() == null) {
-            if (factura.getFecEmision() != null) {
-                GregorianCalendar gc = new GregorianCalendar();
-                gc.setTime(factura.getFecEmision());
-                gc.add(Calendar.DAY_OF_YEAR, cliente.getNumDiasvenc().intValue());
-                factura.setFecVencimiento(gc.getTime());
-            } else {
-                factura.setFecVencimiento(null);
-            }
+        if (dto.getModoFactura() != null) {
+            modoFactura = dto.getModoFactura();
         }
 
         if (modoFactura != null) {
             if (modoFactura.intValue() == ModoFacturaEnum.INMEDIATA.getValue()) {
-                sTipoFactura = String.valueOf(TipoDocumentoEnum.INSTANTANEA.getId());
-                sIndSimulacion = "0";
+                tipDocum = TipoDocumentoEnum.INSTANTANEA;
+                simulacion = false;
             } else {
                 if (modoFactura.intValue() == ModoFacturaEnum.SIMULACION.getValue()) {
-                    sTipoFactura = String.valueOf(TipoDocumentoEnum.INSTANTANEA.getId());
-                    sIndSimulacion = "1";
+                    tipDocum = TipoDocumentoEnum.INSTANTANEA;
+                    simulacion = true;
                 } else {
                     if (modoFactura.intValue() == ModoFacturaEnum.PROFORMA.getValue()) {
-                        sTipoFactura = String.valueOf(TipoDocumentoEnum.PROFORMA.getId());
-                        sIndSimulacion = "0";
+                        tipDocum = TipoDocumentoEnum.PROFORMA;
+                        simulacion = false;
                     } else {
                         if (modoFactura.intValue() == ModoFacturaEnum.NO_FACTURABLE.getValue()) {
-                            sTipoFactura = String.valueOf(TipoDocumentoEnum.NO_FACTURABLE.getId());
-                            sIndSimulacion = "0";
-                            cliente.setNumDiasvenc(-1l);
+                            tipDocum = TipoDocumentoEnum.NO_FACTURABLE;
+                            simulacion = false;
+                            clienteBI.setNumDiasvenc(-1l);
                         }
                     }
                 }
             }
         }
 
-        if (factura.getNumSerieBIDTO() != null && factura.getNumSerieBIDTO().getId() != null) {
-            sNumSerie = String.valueOf(factura.getNumSerieBIDTO().getId());
+        if (clienteBI.getNumDiasvenc() == null) {
+            clienteBI.setNumDiasvenc(0l);
+        }
+
+        processDTO.setCodCliente(clienteBI.getCodCliente());
+        processDTO.setCodClienteP(clienteBI.getCodClienteP());
+
+        if (dto.getIndFormapago() != null) {
+            processDTO.setIndFormaPago(dto.getIndFormapago());
+        } else if (clienteBI.getFormapago() != null) {
+            processDTO.setIndFormaPago(clienteBI.getFormapago().getId());
+        }
+
+        processDTO.setTxtNumFormatoPago(clienteBI.getTxtNumformatopago());
+        processDTO.setTxtIndFiscal(clienteBI.getTxtIndfiscal());
+        processDTO.setTxtNombre(clienteBI.getTxtNombre());
+        processDTO.setTxtApellido(clienteBI.getTxtApellido());
+        processDTO.setTxtLastApellido(clienteBI.getTxtLastApellido());
+        processDTO.setTxtCalle(clienteBI.getTxtCalle());
+        processDTO.setCodPostal(clienteBI.getCodPostal());
+        processDTO.setCodProvincia(clienteBI.getLocalidad() != null //
+                && clienteBI.getLocalidad().getProvinciaGEDTO() != null //
+                        ? clienteBI.getLocalidad().getProvinciaGEDTO().getId() //
+                        : null);
+        processDTO.setCodLocalidad(clienteBI.getLocalidad() != null //
+                ? clienteBI.getLocalidad().getId()//
+                : null);
+        processDTO.setCodPais(clienteBI.getLocalidad() != null //
+                && clienteBI.getLocalidad().getPaisGEDTO() != null //
+                        ? clienteBI.getLocalidad().getPaisGEDTO().getId() //
+                        : null);
+        processDTO.setCodCatImpositiva(clienteBI.getCatImpositiva() != null //
+                ? clienteBI.getCatImpositiva().getId() //
+                : null);
+        processDTO.setIndImpresion(clienteBI.getTipoImpresion() != null //
+                ? clienteBI.getTipoImpresion().getId() //
+                : null);
+        processDTO.setFacturable(true);
+        processDTO.setNumDiasVenc(clienteBI.getNumDiasvenc() != null //
+                ? String.valueOf(clienteBI.getNumDiasvenc()) //
+                : null);
+        processDTO.setCodAgrupacion(clienteBI.getAgrupacion() != null //
+                ? clienteBI.getAgrupacion().getId() //
+                : 0);
+        processDTO.setCodCatCliente(clienteBI.getCatCliente() != null //
+                ? clienteBI.getCatCliente().getId() //
+                : null);
+        processDTO.setCodGrpImpresion(clienteBI.getGrpImpresion() != null //
+                ? clienteBI.getGrpImpresion().getId() //
+                : null);
+        processDTO.setTipDocum(tipDocum);
+        processDTO.setNumEjecucion(numEjecucion());
+        processDTO.setFecEmision(dto.getFecEmision());
+
+        if (dto.getFecVencimiento() != null) {
+            processDTO.setFecVencimiento(dto.getFecVencimiento());
         } else {
-            if (cliente.getNumSerie() != null && cliente.getNumSerie().getId() != null) {
-                sNumSerie = String.valueOf(cliente.getNumSerie().getId());
+            if (dto.getFecEmision() != null) {
+                GregorianCalendar gc = new GregorianCalendar();
+                gc.setTime(dto.getFecEmision());
+                gc.add(Calendar.DAY_OF_YEAR, clienteBI.getNumDiasvenc().intValue());
+                processDTO.setFecVencimiento(gc.getTime());
+            } else {
+                processDTO.setFecVencimiento(null);
             }
         }
 
+        processDTO.setSimulacion(simulacion);
+        processDTO.setNumFactura(dto.getNumFactura());
+
         GosUserDTO gu = contextApp.getUser();
-        if (gu != null) {
-            username = gu.getUsername();
+
+        processDTO.setUsername(gu != null//
+                ? gu.getUsername()//
+                : "no_indentificado");
+
+        if (dto.getNumSerieBIDTO() != null && dto.getNumSerieBIDTO().getId() != null) {
+            processDTO.setCodNumSerie(dto.getNumSerieBIDTO().getId());
+        } else if (clienteBI.getNumSerie() != null) {
+            processDTO.setCodNumSerie(clienteBI.getNumSerie().getId());
+        }
+    }
+
+    private void crearAbonoPrepararDatos(ProcessDTO processDTO, FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+
+        FacturaBIDTO facturaBD = findHeader(dto);
+        ClientesBIDTO clienteBI = clientesBIBusiness.findById(new ClientesBIDTO(facturaBD.getCodCliente()));
+
+        processDTO.setCodCliente(facturaBD.getCodCliente());
+        processDTO.setCodClienteP(clienteBI.getCodClienteP());
+        processDTO.setIndFormaPago(facturaBD.getIndFormapago());
+        processDTO.setTxtNumFormatoPago(facturaBD.getTxtNumformatopago());
+        processDTO.setTxtIndFiscal(facturaBD.getTxtIndfiscal());
+        processDTO.setTxtNombre(facturaBD.getTxtNombre());
+        processDTO.setTxtApellido(facturaBD.getTxtApellido());
+        processDTO.setTxtLastApellido(facturaBD.getTxtLastApellido());
+        processDTO.setTxtCalle(facturaBD.getTxtCalle());
+        processDTO.setCodPostal(facturaBD.getCodPostal());
+        processDTO.setCodProvincia(facturaBD.getLocalidad() != null //
+                && facturaBD.getLocalidad().getProvinciaGEDTO() != null//
+                        ? facturaBD.getLocalidad().getProvinciaGEDTO().getId()//
+                        : null);
+        processDTO.setCodLocalidad(facturaBD.getLocalidad() != null //
+                ? facturaBD.getLocalidad().getId()//
+                : null);
+        processDTO.setCodPais(facturaBD.getLocalidad() != null //
+                && facturaBD.getLocalidad().getPaisGEDTO() != null //
+                        ? facturaBD.getLocalidad().getPaisGEDTO().getId()//
+                        : null);
+
+        if (facturaBD.getCatImpositiva() != null && facturaBD.getCatImpositiva().getId() != null) {
+            processDTO.setCodCatImpositiva(facturaBD.getCatImpositiva().getId());
+        } else if ((clienteBI.getCatImpositiva() != null)) {
+            processDTO.setCodCatImpositiva(clienteBI.getCatImpositiva().getId());
         }
 
-        String formaPago = null;
-        if (factura.getIndFormapago() != null) {
-            formaPago = String.valueOf(factura.getIndFormapago());
-        } else if (cliente.getFormapago() != null && cliente.getFormapago().getId() != null) {
-            formaPago = String.valueOf(cliente.getFormapago().getId());
+        processDTO.setIndImpresion(facturaBD.getIndImpresion() != null//
+                ? facturaBD.getIndImpresion().longValue()//
+                : null);
+        processDTO.setFacturable(true);
+
+        if (facturaBD.getTipDocum() != null && facturaBD.getTipDocum().longValue() == TipoDocumentoEnum.OTRA_LINEA_FACTURACION.getId()) {
+            processDTO.setNumDiasVenc("-1");
+        } else {
+            if (dto.getClienteDTO() != null && !StringUtils.isBlank(dto.getClienteDTO().getNumDiasvenc())) {
+                processDTO.setNumDiasVenc(dto.getClienteDTO().getNumDiasvenc());
+            } else {
+                if (clienteBI.getNumDiasvenc() != null) {
+                    processDTO.setNumDiasVenc(clienteBI.getNumDiasvenc().toString());
+                }
+            }
         }
 
-        return Arrays.asList(
+        processDTO.setCodAgrupacion(clienteBI.getAgrupacion() != null //
+                ? clienteBI.getAgrupacion().getId() //
+                : null);
+        processDTO.setCodCatCliente(clienteBI.getCatCliente() != null //
+                ? clienteBI.getCatCliente().getId() //
+                : null);
 
-                cliente.getCodCliente() != null ? String.valueOf(cliente.getCodCliente()) : null,
+        if (facturaBD.getCodGrpimpresion() != null) {
+            processDTO.setCodGrpImpresion(facturaBD.getCodGrpimpresion());
+        } else if (clienteBI.getGrpImpresion() != null) {
+            processDTO.setCodGrpImpresion(clienteBI.getGrpImpresion().getId());
+        }
 
-                cliente.getCodClienteP() != null ? String.valueOf(cliente.getCodClienteP()) : "0",
+        processDTO.setTipDocum(TipoDocumentoEnum.ABONO);
+        processDTO.setNumEjecucion(numEjecucion());
+        processDTO.setFecEmision(facturaBD.getFecEmision());
 
-                null /* sCodPeriodo */,
+        if (dto.getFecVencimiento() != null) {
+            processDTO.setFecVencimiento(facturaBD.getFecVencimiento());
+        } else {
+            GregorianCalendar gc = new GregorianCalendar();
+            gc.setTime(dto.getFecEmision());
+            gc.add(Calendar.DAY_OF_YEAR, Integer.parseInt(processDTO.getNumDiasVenc()));
+            processDTO.setFecVencimiento(gc.getTime());
+        }
 
-                null /* sCodCiclo */,
+        processDTO.setNumFactInternoAbonar(facturaBD.getId());
+        processDTO.setSimulacion(false);
 
-                null /* sFechaDesde */,
+        GosUserDTO gu = contextApp.getUser();
 
-                null /* sFechaHasta */,
+        processDTO.setUsername(gu != null//
+                ? gu.getUsername()//
+                : "no_indentificado");
 
-                null /* sIndAlta */,
-
-                null /* sIndActuacion */,
-
-                formaPago,
-
-                cliente.getTxtNumformatopago(),
-
-                cliente.getTxtIndfiscal(),
-
-                cliente.getTxtNombre(),
-
-                cliente.getTxtApellido(),
-
-                cliente.getTxtLastApellido(),
-
-                cliente.getTxtCalle(),
-
-                cliente.getCodPostal(),
-
-                cliente.getLocalidad() != null && cliente.getLocalidad().getProvinciaGEDTO() != null
-                        && cliente.getLocalidad().getProvinciaGEDTO().getId() != null
-                                ? String.valueOf(cliente.getLocalidad().getProvinciaGEDTO().getId())
-                                : null,
-
-                cliente.getLocalidad() != null && cliente.getLocalidad().getId() != null ? String.valueOf(cliente.getLocalidad().getId()) : null,
-
-                cliente.getLocalidad() != null && cliente.getLocalidad().getPaisGEDTO() != null
-                        && cliente.getLocalidad().getPaisGEDTO().getId() != null //
-                                ? String.valueOf(cliente.getLocalidad().getPaisGEDTO().getId()) //
-                                : null,
-
-                cliente.getCatImpositiva() != null && cliente.getCatImpositiva().getId() != null ? String.valueOf(cliente.getCatImpositiva().getId())
-                        : null,
-
-                cliente.getTipoImpresion() != null && cliente.getTipoImpresion().getId() != null ? String.valueOf(cliente.getTipoImpresion().getId())
-                        : null,
-
-                "1"/* sIndFacturable */,
-
-                cliente.getNumDiasvenc() != null ? String.valueOf(cliente.getNumDiasvenc()) : null,
-
-                cliente.getAgrupacion() != null && cliente.getAgrupacion().getId() != null ? String.valueOf(cliente.getAgrupacion().getId())
-                        : "0" /* Descuentos */,
-
-                cliente.getCatCliente() != null && cliente.getCatCliente().getId() != null ? String.valueOf(cliente.getCatCliente().getId())
-                        : null /* sCodCatCliente */,
-
-                cliente.getGrpImpresion() != null && cliente.getGrpImpresion().getId() != null ? String.valueOf(cliente.getGrpImpresion().getId())
-                        : null /* sCodGrpImpresion */,
-
-                null /* sCodTipCliente */,
-
-                sTipoFactura,
-
-                numEjecucion != null ? String.valueOf(numEjecucion) : null,
-
-                factura.getFecEmision() != null ? sdf.format(factura.getFecEmision()) : null,
-
-                factura.getFecVencimiento() != null ? sdf.format(factura.getFecVencimiento()) : null,
-
-                null /* NumFactinterno */,
-
-                sIndSimulacion,
-
-                factura.getNumFactura() /* numFactura */,
-
-                username,
-
-                sNumSerie);
+        if (dto.getNumSerieBIDTO() != null && dto.getNumSerieBIDTO().getId() != null) {
+            processDTO.setCodNumSerie(dto.getNumSerieBIDTO().getId());
+        } else if (clienteBI.getNumSerie() != null) {
+            processDTO.setCodNumSerie(clienteBI.getNumSerie().getId());
+        }
     }
 
     public void validarPermisos(FacturaBIDTO dto) throws RuleException {
@@ -2899,7 +2819,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         }
     }
 
-    private void checkCreateInvoice(FacturaBIDTO factura) throws RuleException {
+    private void crearFacturaValidar(FacturaBIDTO factura) throws RuleException {
         if (!gosSecurity.tienePermiso(GosPermisosEnum.ALTA_FACTURA_INMEDIATA))
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
 

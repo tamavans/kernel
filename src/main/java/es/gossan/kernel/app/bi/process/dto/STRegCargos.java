@@ -1,166 +1,137 @@
 package es.gossan.kernel.app.bi.process.dto;
 
+import java.text.DecimalFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
 import org.apache.commons.lang3.StringUtils;
+
+import es.gossan.common.utils.formatters.GosFormatter;
 
 public class STRegCargos {
 
-    private String codCocepto;
-    private String numUnidades;
-    private String impCargo;
-    private String codConceptoDTO;
-    private String numDescuento;
-    private String tipDescuento;
-    private String txtConcepto;
-    private String fecValorReg;
+    private Long codCocepto;
+    private Double numUnidades;
+    private Double importe;
+    private Long codConceptoDTO;
+    private Double numDescuento;
+    private Integer tipDescuento;
+    private String descripcion;
+    private Date fecValor;
 
-    public STRegCargos(String codCocepto, String numUnidades, String impCargo, String codConceptoDTO, String numDescuento, String tipDescuento,
-            String txtConcepto, String fecValorReg) {
+    public STRegCargos(//
+            Long codCocepto, //
+            Double numUnidades, //
+            Double importe, //
+            Long codConceptoDTO, //
+            Double numDescuento, //
+            Integer tipDescuento, //
+            String descripcion, //
+            Date fecValor) {
+
         this.codCocepto = codCocepto;
         this.numUnidades = numUnidades;
-        this.impCargo = impCargo;
+        this.importe = importe;
         this.codConceptoDTO = codConceptoDTO;
         this.numDescuento = numDescuento;
         this.tipDescuento = tipDescuento;
-        this.txtConcepto = txtConcepto;
-        this.fecValorReg = fecValorReg;
+        this.descripcion = descripcion;
+        this.fecValor = fecValor;
     }
 
-    /**
-     * @return the codCocepto
-     */
-    public String getCodCocepto() {
+    public Long getCodCocepto() {
         return codCocepto;
     }
 
-    /**
-     * @param codCocepto
-     *            the codCocepto to set
-     */
-    public void setCodCocepto(String codCocepto) {
+    public void setCodCocepto(Long codCocepto) {
         this.codCocepto = codCocepto;
     }
 
-    /**
-     * @return the numUnidades
-     */
-    public String getNumUnidades() {
+    public Double getNumUnidades() {
         return numUnidades;
     }
 
-    /**
-     * @param numUnidades
-     *            the numUnidades to set
-     */
-    public void setNumUnidades(String numUnidades) {
+    public void setNumUnidades(Double numUnidades) {
         this.numUnidades = numUnidades;
     }
 
-    /**
-     * @return the impCargo
-     */
-    public String getImpCargo() {
-        return impCargo;
+    public Double getImporte() {
+        return importe;
     }
 
-    /**
-     * @param impCargo
-     *            the impCargo to set
-     */
-    public void setImpCargo(String impCargo) {
-        this.impCargo = impCargo;
+    public void setImporte(Double importe) {
+        this.importe = importe;
     }
 
-    /**
-     * @return the codConceptoDTO
-     */
-    public String getCodConceptoDTO() {
+    public Long getCodConceptoDTO() {
         return codConceptoDTO;
     }
 
-    /**
-     * @param codConceptoDTO
-     *            the codConceptoDTO to set
-     */
-    public void setCodConceptoDTO(String codConceptoDTO) {
+    public void setCodConceptoDTO(Long codConceptoDTO) {
         this.codConceptoDTO = codConceptoDTO;
     }
 
-    /**
-     * @return the numDescuento
-     */
-    public String getNumDescuento() {
+    public Double getNumDescuento() {
         return numDescuento;
     }
 
-    /**
-     * @param numDescuento
-     *            the numDescuento to set
-     */
-    public void setNumDescuento(String numDescuento) {
+    public void setNumDescuento(Double numDescuento) {
         this.numDescuento = numDescuento;
     }
 
-    /**
-     * @return the tipDescuento
-     */
-    public String getTipDescuento() {
+    public Integer getTipDescuento() {
         return tipDescuento;
     }
 
-    /**
-     * @param tipDescuento
-     *            the tipDescuento to set
-     */
-    public void setTipDescuento(String tipDescuento) {
+    public void setTipDescuento(Integer tipDescuento) {
         this.tipDescuento = tipDescuento;
     }
 
-    /**
-     * @return the txtConcepto
-     */
-    public String getTxtConcepto() {
-        return txtConcepto;
+    public String getDescripcion() {
+        return descripcion;
     }
 
-    /**
-     * @param txtConcepto
-     *            the txtConcepto to set
-     */
-    public void setTxtConcepto(String txtConcepto) {
-        this.txtConcepto = txtConcepto;
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 
-    /**
-     * @return the fecValorReg
-     */
-    public String getFecValorReg() {
-        return fecValorReg;
+    public Date getFecValor() {
+        return fecValor;
     }
 
-    /**
-     * @param fecValorReg
-     *            the fecValorReg to set
-     */
-    public void setFecValorReg(String fecValorReg) {
-        this.fecValorReg = fecValorReg;
+    public void setFecValor(Date fecValor) {
+        this.fecValor = fecValor;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Object#toString()
-     */
     public String toString() {
+        SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.INVOICE);
+        DecimalFormat df = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FINE_FORMATO);
         StringBuilder sbuild = new StringBuilder();
 
-        sbuild.append("|C|").append(codCocepto);
-        sbuild.append("|U|").append(numUnidades);
-        sbuild.append("|I|").append(impCargo);
-        sbuild.append("|D|").append(codConceptoDTO);
-        sbuild.append("|K|").append(numDescuento);
-        sbuild.append("|T|").append(tipDescuento);
-        sbuild.append("|L|").append(StringUtils.trim(txtConcepto));
-        sbuild.append("|F|").append(fecValorReg);
+        sbuild.append("|C|").append(codCocepto != null //
+                ? codCocepto.toString() //
+                : "");
+        sbuild.append("|U|").append(numUnidades != null //
+                ? numUnidades.toString() //
+                : "");
+        sbuild.append("|I|").append(importe != null //
+                ? df.format(importe)
+                : "0");
+        sbuild.append("|D|").append(codConceptoDTO != null //
+                ? codConceptoDTO.toString() //
+                : "");
+        sbuild.append("|K|").append(numDescuento != null //
+                ? numDescuento.toString()//
+                : "");
+        sbuild.append("|T|").append(tipDescuento != null//
+                ? tipDescuento.toString()//
+                : "");
+        sbuild.append("|L|").append(StringUtils.isNotBlank(descripcion) //
+                ? StringUtils.trim(descripcion) //
+                : "");
+        sbuild.append("|F|").append(fecValor != null //
+                ? sdf.format(fecValor) //
+                : "");
         sbuild.append("###");
 
         return sbuild.toString();
