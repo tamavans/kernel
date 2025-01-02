@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.mk.mapper.ServicioProvisionMKMapper">
+
+
+    <insert id="save" parameterType="ServicioProvisionMKDTO">
+        INSERT INTO MK_SERVICIO_PROVISION (
+            COD_SERVICIO,
+            COD_PROVISION,
+            ID_TEMPLATE,
+            IND_TIPO
+        ) VALUES (
+            #{servicio.id},
+            #{provision.id},
+            #{template},
+            #{tipo}
+        )
+    </insert>
+    
+
+    <update id="update" parameterType="ServicioProvisionMKDTO">
+        UPDATE MK_SERVICIO_PROVISION
+        <set>
+            IND_TIPO = #{tipo}
+        </set>
+        WHERE COD_SERVICIO = #{servicio.id} AND COD_PROVISION = #{provision.id} and ID_TEMPLATE = #{template}
+    </update>
+
+    <delete id="delete" parameterType="ServicioProvisionMKDTO">
+        DELETE FROM MK_SERVICIO_PROVISION
+        WHERE COD_SERVICIO = #{servicio.id} AND COD_PROVISION = #{provision.id} and ID_TEMPLATE = #{template}
+    </delete>
+
+    <select id="getById" parameterType="ServicioProvisionMKDTO" resultMap="mapBasic">
+        SELECT 
+            sp.COD_SERVICIO,
+            sp.COD_PROVISION,
+            sp.ID_TEMPLATE,
+            sp.IND_TIPO,
+            serv.TXT_SERVICIO,
+            p.TXT_NAME
+        FROM MK_SERVICIO_PROVISION  sp inner join MK_SERVICIOS serv on (sp.cod_servicio = serv.cod_servicio)
+                    inner join PR_SISTEMAS_PROVISION p on (sp.cod_provision = p.id)
+        WHERE COD_SERVICIO = #{servicio.id} AND COD_PROVISION = #{provision.id} and ID_TEMPLATE = #{template}
+    </select>
+
+
+    <select id="getAll" resultMap="mapBasic">
+        SELECT 
+            sp.COD_SERVICIO,
+            sp.COD_PROVISION,
+            sp.ID_TEMPLATE,
+            sp.IND_TIPO,
+            serv.TXT_SERVICIO,
+            p.TXT_NAME
+        FROM MK_SERVICIO_PROVISION  sp inner join MK_SERVICIOS serv on (sp.cod_servicio = serv.cod_servicio)
+                    inner join PR_SISTEMAS_PROVISION p on (sp.cod_provision = p.id)
+        ORDER BY p.TXT_NAME, serv.TXT_SERVICIO
+    </select>
+
+    <select id="find" parameterType="ServicioProvisionMKDTO" resultMap="mapBasic">
+        SELECT 
+            sp.COD_SERVICIO,
+            sp.COD_PROVISION,
+            sp.ID_TEMPLATE,
+            sp.IND_TIPO,
+            serv.TXT_SERVICIO,
+            p.TXT_NAME
+        FROM MK_SERVICIO_PROVISION  sp inner join MK_SERVICIOS serv on (sp.cod_servicio = serv.cod_servicio)
+                    inner join PR_SISTEMAS_PROVISION p on (sp.cod_provision = p.id)
+        <where>
+            <if test="servicio != null">
+                sp.COD_SERVICIO = #{servicio.id}
+            </if>
+            <if test="provision != null">
+                AND sp.COD_PROVISION = #{provision.id}
+            </if>
+            <if test="tipo != null">
+                AND sp.IND_TIPO = #{tipo}
+            </if>
+        </where>
+        ORDER BY  p.TXT_NAME, serv.TXT_SERVICIO
+    </select>
+    
+    <select id="findByPaquetes" parameterType="ServicioProvisionMKDTO" resultMap="mapBasic">
+        SELECT 
+            COD_SERVICIO,
+            COD_PROVISION,
+            IND_TIPO,
+            ID_TEMPLATE
+        FROM MK_SERVICIO_PROVISION 
+        <where>
+            COD_SERVICIO IN
+            ( select distinct cod_servicio from mk_paquete_servicio where cod_paquete in 
+            <foreach item="item" collection="filtroPaquetes" open="(" separator="," close=")">
+                #{item}
+            </foreach> )
+            
+             <if test="provision != null">
+                AND COD_PROVISION = #{provision.id}
+            </if>
+            <if test="tipo != null">
+                AND IND_TIPO = #{tipo}
+            </if>
+        </where>
+    </select>
+    
+
+    <!-- Result Maps -->
+    <resultMap id="mapBasic" type="ServicioProvisionMKDTO">
+        <id column="COD_SERVICIO" />
+        <id column="COD_PROVISION" />
+        <id column="ID_TEMPLATE" />
+        
+        <result column="ID_TEMPLATE"                   property="template" javaType="String" />
+            
+        <association property="servicio"        javaType="ServiciosMKDTO">
+            <result column="COD_SERVICIO"           property="id" javaType="long" />
+            <result column="TXT_SERVICIO"           property="name" javaType="String" />
+        </association>
+
+        <association property="provision"       javaType="SistemasProvisionPRDTO">
+            <result column="COD_PROVISION"          property="id" javaType="long" />
+            <result column="TXT_NAME"               property="name" javaType="String" />
+        </association>
+    </resultMap>
+
+</mapper>
