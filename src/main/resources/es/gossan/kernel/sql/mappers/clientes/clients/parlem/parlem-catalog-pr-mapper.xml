@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.clients.parlem.mapper.ParlemCatalogPRMapper">
+
+    <insert id="save" parameterType="ParlemCatalogPRDTO">
+        INSERT INTO PR_PARLEM_CATALOG (
+        	CATALOG_ID,
+        	DISP_NAME,
+        	FP_PRICE_WITHOUT_VAT_FINAL,
+        	TW_START_DATE,
+        	TW_END_DATE,
+        	DIS_PIM_BUSINESS_KEY,
+        	PAC_PIM_BUSINESS_CODE,
+        	SPE_PERMANENCE_TIME,
+        	SPE_PERMANENCE,
+        	DIS_NUMBER,
+        	DIS_PERCENTAJE,
+        	COD_PAQUETE,
+        	COD_SERVICIO,
+        	COD_SERVICIO_DESCUENTO,
+        	COD_SERVICIO_PROMOCION,
+        	COD_PENALIZACION,
+        	COD_CONCEPTO_PENALIZACION,
+        	COD_CONCEPTO_DEVOLUCION_PEN,
+        	OP_DURATION_DAYS_PRO_PRI,
+        	OP_PRO_PRI_END_DATE,
+        	OP_PRO_DUR_CALCULATION_METHOD
+        ) 
+        VALUES (
+            #{catalogId},
+            #{displayName},
+            #{finalPricePriceWithoutVatFinal},
+            #{timeWindowStartDate},
+            #{timeWindowEndDate, javaType=Date, jdbcType=TIMESTAMP},
+            #{displayPimBusinessKey},
+            #{packPimBusinessCode},
+            #{specificationsPermanenceTime, javaType=String, jdbcType=VARCHAR},
+            #{specificationsPermanence},
+            #{discountsNumber, javaType=Double, jdbcType=NUMERIC},
+            #{discountsPercentaje, javaType=Integer, jdbcType=NUMERIC},
+            #{codPaquete},
+            #{codServicio},
+            #{codServicioDescuento, javaType=Long, jdbcType=NUMERIC},
+            #{codServicioPromocion, javaType=Long, jdbcType=NUMERIC},
+            #{codPenalizacion, javaType=Long, jdbcType=NUMERIC},
+            #{codConceptoPenalizacion, javaType=Long, jdbcType=NUMERIC},
+            #{codConceptoDevolucionPenalizacion, javaType=Long, jdbcType=NUMERIC},
+            #{offerPriceDurationDaysPromotionalPrize, javaType=Integer, jdbcType=NUMERIC},
+            #{offerPricePromotionalPrizeEndDate, javaType=Date, jdbcType=TIMESTAMP},
+            #{offerPricePromotionalDurationCalculationMethod, javaType=String, jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <update id="update" parameterType="ParlemCatalogPRDTO">
+        UPDATE PR_PARLEM_CATALOG
+        <set>
+            DISP_NAME = #{displayName},
+        	FP_PRICE_WITHOUT_VAT_FINAL = #{finalPricePriceWithoutVatFinal},
+        	TW_START_DATE = #{timeWindowStartDate},
+        	TW_END_DATE = #{timeWindowEndDate, javaType=Date, jdbcType=TIMESTAMP},
+        	DIS_PIM_BUSINESS_KEY = #{displayPimBusinessKey},
+        	PAC_PIM_BUSINESS_CODE =  #{packPimBusinessCode},
+        	SPE_PERMANENCE_TIME = #{specificationsPermanenceTime, javaType=String, jdbcType=VARCHAR},
+        	SPE_PERMANENCE = #{specificationsPermanence},
+        	DIS_NUMBER = #{discountsNumber, javaType=Double, jdbcType=NUMERIC},
+        	DIS_PERCENTAJE = #{discountsPercentaje, javaType=Integer, jdbcType=NUMERIC},
+        	COD_PAQUETE = #{codPaquete},
+        	COD_SERVICIO = #{codServicio},
+        	COD_SERVICIO_DESCUENTO = #{codServicioDescuento, javaType=Long, jdbcType=NUMERIC},
+        	COD_SERVICIO_PROMOCION = #{codServicioPromocion, javaType=Long, jdbcType=NUMERIC},
+        	COD_PENALIZACION = #{codPenalizacion, javaType=Long, jdbcType=NUMERIC},
+        	COD_CONCEPTO_PENALIZACION = #{codConceptoPenalizacion, javaType=Long, jdbcType=NUMERIC},
+        	COD_CONCEPTO_DEVOLUCION_PEN = #{codConceptoDevolucionPenalizacion, javaType=Long, jdbcType=NUMERIC},
+        	OP_DURATION_DAYS_PRO_PRI = #{offerPriceDurationDaysPromotionalPrize, javaType=Integer, jdbcType=NUMERIC},
+        	OP_PRO_PRI_END_DATE = #{offerPricePromotionalPrizeEndDate, javaType=Date, jdbcType=TIMESTAMP},
+        	OP_PRO_DUR_CALCULATION_METHOD = #{offerPricePromotionalDurationCalculationMethod, javaType=String, jdbcType=VARCHAR}
+        </set>
+        WHERE CATALOG_ID = #{catalogId}
+    </update>
+
+	<select id="getById" parameterType="ParlemCatalogPRDTO"  resultMap="mapParlemCatalogPR">
+		SELECT
+			CATALOG_ID,
+        	DISP_NAME,
+        	FP_PRICE_WITHOUT_VAT_FINAL,
+        	TW_START_DATE,
+        	TW_END_DATE,
+        	DIS_PIM_BUSINESS_KEY,
+        	PAC_PIM_BUSINESS_CODE,
+        	SPE_PERMANENCE_TIME,
+        	SPE_PERMANENCE,
+        	DIS_NUMBER,
+        	DIS_PERCENTAJE,
+        	COD_PAQUETE,
+        	COD_SERVICIO,
+        	COD_SERVICIO_DESCUENTO,
+        	COD_SERVICIO_PROMOCION,
+        	COD_PENALIZACION,
+        	COD_CONCEPTO_PENALIZACION,
+        	COD_CONCEPTO_DEVOLUCION_PEN,
+        	OP_DURATION_DAYS_PRO_PRI,
+        	OP_PRO_PRI_END_DATE,
+        	OP_PRO_DUR_CALCULATION_METHOD
+        FROM PR_PARLEM_CATALOG 
+        WHERE CATALOG_ID = #{catalogId}
+    </select>
+
+    <select id="find" parameterType="ParlemCatalogPRDTO" resultMap="mapParlemCatalogPR">
+        SELECT
+			CATALOG_ID,
+        	DISP_NAME,
+        	FP_PRICE_WITHOUT_VAT_FINAL,
+        	TW_START_DATE,
+        	TW_END_DATE,
+        	DIS_PIM_BUSINESS_KEY,
+        	PAC_PIM_BUSINESS_CODE,
+        	SPE_PERMANENCE_TIME,
+        	SPE_PERMANENCE,
+        	DIS_NUMBER,
+        	DIS_PERCENTAJE,
+        	COD_PAQUETE,
+        	COD_SERVICIO,
+        	COD_SERVICIO_DESCUENTO,
+        	COD_SERVICIO_PROMOCION,
+        	COD_PENALIZACION,
+        	COD_CONCEPTO_PENALIZACION,
+        	COD_CONCEPTO_DEVOLUCION_PEN,
+        	OP_DURATION_DAYS_PRO_PRI,
+        	OP_PRO_PRI_END_DATE,
+        	OP_PRO_DUR_CALCULATION_METHOD
+        FROM PR_PARLEM_CATALOG 
+       	<where>
+       		<if test="packPimBusinessCode != null">
+       			PAC_PIM_BUSINESS_CODE = #{packPimBusinessCode}
+			</if>
+			<if test="displayPimBusinessKey != null">
+       			DIS_PIM_BUSINESS_KEY = #{displayPimBusinessKey}
+			</if>
+       	</where>
+    </select>
+    
+    <resultMap type="ParlemCatalogPRDTO" id="mapParlemCatalogPR">        
+        <result column="CATALOG_ID" 									property="catalogId" 											javaType="String" />
+       	<result column="DISP_NAME" 										property="displayName" 											javaType="String" />
+        <result column="FP_PRICE_WITHOUT_VAT_FINAL"						property="finalPricePriceWithoutVatFinal"						javaType="Double" />
+        <result column="TW_START_DATE" 									property="timeWindowStartDate"									javaType="Date" />
+        <result column="TW_END_DATE" 									property="timeWindowEndDate" 									javaType="Date" />
+        <result column="DIS_PIM_BUSINESS_KEY" 							property="displayPimBusinessKey" 								javaType="String" />
+        <result column="PAC_PIM_BUSINESS_CODE"							property="packPimBusinessCode"									javaType="String" />
+       	<result column="SPE_PERMANENCE_TIME" 							property="specificationsPermanenceTime" 						javaType="String" />
+       	<result column="SPE_PERMANENCE" 								property="specificationsPermanence" 							javaType="Boolean" />
+       	<result column="DIS_NUMBER" 									property="discountsNumber" 										javaType="Double" />
+       	<result column="DIS_PERCENTAJE" 								property="discountsPercentaje" 									javaType="Integer" />
+       	<result column="COD_PAQUETE" 									property="codPaquete"		 									javaType="Long" />
+       	<result column="COD_SERVICIO" 									property="codServicio"		 									javaType="Long" />
+       	<result column="COD_SERVICIO_DESCUENTO"							property="codServicioDescuento"		 							javaType="Long" />
+       	<result column="COD_SERVICIO_PROMOCION"							property="codServicioPromocion"		 							javaType="Long" />
+       	<result column="COD_PENALIZACION"								property="codPenalizacion"			 							javaType="Long" />
+      	<result column="COD_CONCEPTO_PENALIZACION"						property="codConceptoPenalizacion"			 					javaType="Long" />
+       	<result column="COD_CONCEPTO_DEVOLUCION_PEN"					property="codConceptoDevolucionPenalizacion"					javaType="Long" />
+       	<result column="OP_DURATION_DAYS_PRO_PRI"						property="offerPriceDurationDaysPromotionalPrize"				javaType="Integer" />
+       	<result column="OP_PRO_PRI_END_DATE"							property="offerPricePromotionalPrizeEndDate"					javaType="Date" />
+       	<result column="OP_PRO_DUR_CALCULATION_METHOD"					property="offerPricePromotionalDurationCalculationMethod"		javaType="String" />
+    </resultMap>
+</mapper>
