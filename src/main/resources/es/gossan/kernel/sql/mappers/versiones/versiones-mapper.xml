@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.versiones.mapper.VersionesMapper">
+    
+    <select id="getLastVersion" resultMap="mapperVersiones" resultType="VersionesDTO" >
+        SELECT
+            VERSION ,
+            FEC_DESDE
+        FROM VERSIONES 
+        WHERE VERSION = (
+	      SELECT MAX(VERSION)
+	      FROM VERSIONES
+	    )
+    </select>
+
+	<select id="getByVersion" parameterType="VersionesDTO" resultMap="mapperVersiones" resultType="VersionesDTO">
+        SELECT
+            VERSION ,
+            FEC_DESDE
+        FROM VERSIONES 
+        WHERE VERSION = #{version}  
+    </select>
+    
+    <select id="getByFecDesde" parameterType="VersionesDTO" resultMap="mapperVersiones" resultType="VersionesDTO">
+        SELECT
+            VERSION ,
+            FEC_DESDE
+        FROM VERSIONES 
+        WHERE FEC_DESDE LIKE #{fecDesde}  
+    </select>
+    
+    <select id="getAll" resultMap="mapperVersiones">
+        SELECT
+            VERSION ,
+            FEC_DESDE
+        FROM VERSIONES 
+        ORDER BY VERSION
+    </select>
+    
+    <resultMap type="VersionesDTO" id="mapperVersiones">
+        <result column="VERSION" property="version" javaType="String" />
+        <result column="FEC_DESDE" property="fecDesde" javaType="Date" />
+    </resultMap>
+</mapper>
