@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.IPDLogPRMapper">
+
+    <insert id="save" parameterType="IPDLogPRDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            select PR_SEQ_IPD_LOG.nextval as id from dual
+        </selectKey>
+        INSERT INTO PR_IPD_LOG (
+            COD_IPD_LOG 
+            , TXT_ID_FISCAL 
+            , COD_CLIENTE 
+            , TXT_NOMBRE 
+            , TXT_DIRECCION 
+            , TXT_TELEFONO 
+            , TXT_EMAIL 
+            , FEC_DESDE 
+            , FEC_HASTA 
+            , NUM_DIAS 
+            , IMP_PRECIO 
+            , TXT_CONCEPTO 
+            , COD_ACCION 
+            , COD_INCIDENCIA
+            , IND_ESTADO
+        ) 
+        VALUES (
+                #{id},
+                #{txtIdFiscal},
+                #{codCliente,       javaType=Long,       jdbcType=NUMERIC},
+                #{nombre,           javaType=String,     jdbcType=VARCHAR},
+                #{direccion,        javaType=String,     jdbcType=VARCHAR},
+                #{telefono,         javaType=String,     jdbcType=VARCHAR},
+                #{email,            javaType=String,     jdbcType=VARCHAR},
+                #{fecDesde,         javaType=Date,       jdbcType=TIMESTAMP},
+                #{fecHasta,         javaType=Date,       jdbcType=TIMESTAMP},
+                #{numDias,          javaType=Integer,    jdbcType=NUMERIC},
+                #{precio},
+                #{concepto,         javaType=String,     jdbcType=VARCHAR},
+                #{codAccion,        javaType=Long,       jdbcType=NUMERIC},
+                #{codIncidencia,    javaType=Long,       jdbcType=NUMERIC},
+                #{indEstado,        javaType=Integer,    jdbcType=NUMERIC}
+                )
+    </insert>
+    
+    <select id="find" parameterType="IPDLogPRDTO"  resultMap="map">
+        SELECT
+              COD_IPD_LOG 
+            , TXT_ID_FISCAL 
+            , COD_CLIENTE 
+            , TXT_NOMBRE 
+            , TXT_DIRECCION 
+            , TXT_TELEFONO 
+            , TXT_EMAIL
+            , FEC_DESDE 
+            , FEC_HASTA 
+            , NUM_DIAS 
+            , IMP_PRECIO 
+            , TXT_CONCEPTO 
+            , COD_ACCION 
+            , COD_INCIDENCIA 
+            , FEC_INTRO
+            , IND_ESTADO
+        FROM PR_IPD_LOG 
+        <where>
+            <if test="txtIdFiscal != null">
+                TXT_ID_FISCAL = #{txtIdFiscal}
+            </if>
+            <if test="codCliente != null">
+                AND COD_CLIENTE = #{codCliente}
+            </if>
+            <if test="nombre != null">
+                AND TXT_NOMBRE like #{nombre}
+            </if>
+            <if test="direccion != null">
+                AND TXT_DIRECCION like #{direccion}
+            </if>
+            <if test="telefono != null">
+                AND TXT_TELEFONO = #{telefono}
+            </if>
+            <if test="fecDesde != null and fecHasta != null">
+	            <![CDATA[
+	                AND NOT (FEC_HASTA < #{fecDesde}
+	                    OR FEC_DESDE > #{fecHasta})
+	                AND FEC_DESDE <= FEC_HASTA
+	            ]]>
+            </if>
+            <if test="codIncidencia != null">
+                AND COD_INCIDENCIA = #{codIncidencia}
+            </if>
+        </where> 
+        order by fec_desde
+    </select>
+
+    <delete id="delete" parameterType="FormaPagoCODTO">
+        DELETE FROM PR_IPD_LOG
+              WHERE COD_IPD_LOG = #{id}
+    </delete>
+
+    <!-- Result Maps  -->
+    <resultMap type="IPDLogPRDTO" id="map">
+        <id     column="COD_IPD_LOG"        property="id"               javaType="Long"   />
+        <result column="TXT_ID_FISCAL"      property="txtIdFiscal"      javaType="String" />
+        <result column="COD_CLIENTE"        property="codCliente"       javaType="Long"   />
+        <result column="TXT_NOMBRE"         property="nombre"           javaType="String" />
+        <result column="TXT_DIRECCION"      property="direccion"        javaType="String" />
+        <result column="TXT_TELEFONO"       property="telefono"         javaType="String" />
+        <result column="TXT_EMAIL"          property="email"            javaType="String" />
+        <result column="FEC_DESDE"          property="fecDesde"         javaType="Date"   />
+        <result column="FEC_HASTA"          property="fecHasta"         javaType="Date"   />
+        <result column="NUM_DIAS"           property="numDias"          javaType="Integer" />
+        <result column="IMP_PRECIO"         property="precio"           javaType="Double" />
+        <result column="TXT_CONCEPTO"       property="concepto"         javaType="String" />
+        <result column="COD_ACCION"         property="codAccion"        javaType="Long"   />
+        <result column="COD_INCIDENCIA"     property="codIncidencia"    javaType="Long"   />
+        <result column="FEC_INTRO"          property="fecIntro"         javaType="Date"   />
+        <result column="IND_ESTADO"         property="indEstado"        javaType="Integer"   />
+    </resultMap>
+</mapper>

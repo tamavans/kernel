@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.ServicioFinetworkPRMapper">
+    <select id="getAll" resultType="ServicioFinetworkPRDTO"  resultMap="mapProvision">
+        SELECT
+            COD_SERVICIO,
+            ID_FINETWORK
+        FROM PR_SERVICIO_FINETWORK
+    </select>
+    
+    <select id="find" parameterType="ServicioFinetworkPRDTO" resultMap="mapProvision">
+        SELECT
+            COD_SERVICIO,
+            ID_FINETWORK
+        FROM PR_SERVICIO_FINETWORK
+        <where>
+            <if test="codServicio != null">
+                AND COD_SERVICIO = #{codServicio}
+            </if>
+            <if test="idFinetwork != null">
+                AND ID_FINETWORK LIKE #{idFinetwork}
+            </if>
+        </where>
+        ORDER BY COD_SERVICIO, ID_FINETWORK
+    </select>
+    
+    <delete id="delete" parameterType="ServicioFinetworkPRDTO">
+        DELETE FROM PR_SERVICIO_FINETWORK
+        WHERE COD_SERVICIO = #{codServicio}
+          AND ID_FINETWORK LIKE #{idFinetwork}
+    </delete>
+    
+    <insert id="save" parameterType="ServicioFinetworkPRDTO">
+        INSERT INTO PR_SERVICIO_FINETWORK (
+            COD_SERVICIO,
+            ID_FINETWORK
+        ) VALUES (
+        	#{codServicio},
+			#{idFinetwork}
+        )
+    </insert>
+    
+    <!-- Result Maps  -->
+    <resultMap type="ServicioFinetworkPRDTO" id="mapProvision">
+        <id     column="COD_SERVICIO" />
+        <id     column="ID_FINETWORK" />
+                                                                                
+        <result column="COD_SERVICIO"          property="codServicio"                   javaType="Long" />
+        <result column="ID_FINETWORK"          property="idFinetwork"                   javaType="Integer" />
+	</resultMap>
+</mapper>

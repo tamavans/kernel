@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.cc.log.mapper.LogNotificacionCCMapper">
+
+
+    <insert id="save" parameterType="LogNotificacionCCDTO">
+        INSERT INTO CC_LOG_NOTIFICACIONES (
+			  COD_CLIENTE  
+			, NUM_FACTINTERNO  
+			, FEC_INTRO 
+			, TXT_USUARIO  
+			, IND_TIPO 
+			, IND_ESTADO 
+			, TXT_ERROR 
+			, TXT_DESC ) 
+        VALUES (
+            #{codCliente},
+            #{numFactInterno},
+            #{fecIntro},
+            #{usuario},
+            #{intTipo},
+            #{indEstado},
+            #{txtError,javaType=String,jdbcType=VARCHAR},
+            #{description,javaType=String,jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <select id="getAll" parameterType="LogNotificacionCCDTO" resultMap="mapDTO">
+        SELECT 
+          COD_CLIENTE  
+			, NUM_FACTINTERNO  
+			, FEC_INTRO 
+			, TXT_USUARIO  
+			, IND_TIPO 
+			, IND_ESTADO 
+			, TXT_ERROR 
+			, TXT_DESC 
+        FROM CC_LOG_NOTIFICACIONES
+        ORDER BY FEC_INTRO DESC
+    </select>
+
+	<select id="find" parameterType="LogNotificacionCCDTO" resultMap="mapDTO">
+        SELECT 
+          COD_CLIENTE  
+			, NUM_FACTINTERNO  
+			, FEC_INTRO 
+			, TXT_USUARIO  
+			, IND_TIPO 
+			, IND_ESTADO 
+			, TXT_ERROR 
+			, TXT_DESC 
+        FROM CC_LOG_NOTIFICACIONES
+        <where>
+        	<if test="indEstado != null">
+        		IND_ESTADO = #{indEstado}
+        	</if>
+        	<if test="intTipo != null">
+        		IND_TIPO = #{intTipo}
+        	</if>
+        	<if test="fecIntro != null">
+	        	<![CDATA[
+	        		AND FEC_INTRO >= #{fecIntro}
+	        	]]>
+        	</if>
+        </where>
+        ORDER BY FEC_INTRO DESC
+    </select>
+    
+	<resultMap type="LogNotificacionCCDTO" id="mapDTO">
+        <result property="codCliente"             	column="COD_CLIENTE"            javaType="Long"/>
+        <result property="numFactInterno"           column="NUM_FACTINTERNO"        javaType="Long"/>
+        <result property="fecIntro"             	column="FEC_INTRO"         		javaType="Date"/>
+        <result property="usuario"            		column="TXT_USUARIO"          	javaType="String"/>
+        <result property="intTipo"             		column="IND_TIPO"             	javaType="Integer"/>
+        <result property="indEstado"             	column="IND_ESTADO"           	javaType="Integer"/>
+        <result property="txtError"             	column="TXT_ERROR"            	javaType="String"/>
+        <result property="description"             	column="TXT_DESC"             	javaType="String"/>
+          
+    </resultMap>
+    
+    
+</mapper>

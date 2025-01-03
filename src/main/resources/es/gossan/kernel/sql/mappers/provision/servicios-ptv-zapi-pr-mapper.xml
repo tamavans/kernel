@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.ServicioPTVZapiPRMapper">
+
+
+    <insert id="save" parameterType="ServicioPTVZapiPRDTO">        
+        INSERT INTO PR_SERVICIO_PTV_ZAPI (
+            COD_SERVICIO,
+            ZAPI_TEMPLATE
+        ) 
+        VALUES (
+            #{codServicio,           javaType=long,      jdbcType=NUMERIC},
+            #{zapiTemplate,         javaType=String,    jdbcType=VARCHAR}
+        )
+    </insert>
+    
+    <delete id="delete" parameterType="ServicioPTVZapiPRDTO">
+        DELETE FROM PR_SERVICIO_PTV_ZAPI 
+        WHERE COD_SERVICIO = #{codServicio} and ZAPI_TEMPLATE =#{zapiTemplate}
+    </delete>
+    
+    
+    <select id="getAll" resultType="ServicioPTVZapiPRDTO"  resultMap="mapProvision">
+        SELECT
+            COD_SERVICIO,
+            ZAPI_TEMPLATE
+        FROM PR_SERVICIO_PTV_ZAPI
+       ORDER BY COD_SERVICIO, ZAPI_TEMPLATE
+    </select>
+    
+    <select id="find"  parameterType="ServicioPTVZapiPRDTO" resultMap="mapProvision">
+        SELECT
+            COD_SERVICIO,
+            ZAPI_TEMPLATE
+        FROM PR_SERVICIO_PTV_ZAPI
+        <where>
+            <if test="codServicio != null">
+                COD_SERVICIO = #{codServicio}
+            </if>
+            <if test="zapiTemplate != null">
+                AND ZAPI_TEMPLATE = #{zapiTemplate}
+                </if>
+        </where>
+        ORDER BY COD_SERVICIO, ZAPI_TEMPLATE
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="ServicioPTVZapiPRDTO" id="mapProvision">
+        <id     column="COD_SERVICIO" />
+        <id     column="ZAPI_TEMPLATE" />
+                                                                                
+        <result column="COD_SERVICIO"          property="codServicio"                   javaType="Long" />
+        <result column="ZAPI_TEMPLATE"         property="zapiTemplate"                   javaType="String" />
+        </resultMap>
+</mapper>

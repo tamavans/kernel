@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.pr.mapper.ServicioOpencablePRMapper">
+    <select id="getAll" resultType="ServicioOpencablePRDTO"  resultMap="mapProvision">
+        SELECT
+            COD_SERVICIO,
+            ID_OPENCABLE,
+            IND_TIPO
+        FROM PR_SERVICIO_OPENCABLE
+    </select>
+    
+    <select id="find" parameterType="ServicioOpencablePRDTO" resultMap="mapProvision">
+        SELECT
+            COD_SERVICIO,
+            ID_OPENCABLE,
+            IND_TIPO
+        FROM PR_SERVICIO_OPENCABLE
+        <where>
+            <if test="codServicio != null">
+                AND COD_SERVICIO = #{codServicio}
+            </if>
+            <if test="idOpencable != null">
+                AND ID_OPENCABLE = #{idOpencable}
+            </if>
+            <if test="indTipo != null">
+                AND IND_TIPO = #{indTipo}
+            </if>
+        </where>
+        ORDER BY COD_SERVICIO, ID_OPENCABLE, IND_TIPO
+    </select>
+    
+    <delete id="delete" parameterType="ServicioOpencablePRDTO">
+        DELETE FROM PR_SERVICIO_OPENCABLE
+         WHERE COD_SERVICIO = #{codServicio}
+           AND ID_OPENCABLE = #{idOpencable}
+           AND IND_TIPO = #{indTipo}
+    </delete>
+    
+    <insert id="save" parameterType="ServicioOpencablePRDTO">
+        INSERT INTO PR_SERVICIO_OPENCABLE (
+            COD_SERVICIO,
+            ID_OPENCABLE,
+            IND_TIPO
+        ) VALUES (
+        	#{codServicio},
+			#{idOpencable},
+			#{indTipo}
+        )
+    </insert>
+    
+    <!-- Result Maps  -->
+    <resultMap type="ServicioOpencablePRDTO" id="mapProvision">
+        <id column="COD_SERVICIO" />
+        <id column="ID_OPENCABLE" />
+        <id column="IND_TIPO" />
+                                                                                
+        <result column="COD_SERVICIO"          property="codServicio"                  javaType="Long" />
+        <result column="ID_OPENCABLE"          property="idOpencable"                  javaType="Integer" />
+        <result column="IND_TIPO"              property="indTipo"                      javaType="Integer" />
+	</resultMap>
+</mapper>
