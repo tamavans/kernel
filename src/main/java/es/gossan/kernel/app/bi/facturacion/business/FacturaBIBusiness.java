@@ -184,6 +184,10 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     @Override
     protected void beforeDelete(FacturaBIDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeDelete(dto);
+        if (dto.getIndPacobros() == 1) {
+            throw new RuleException(
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_SI));
+        }
         if (dto.getId() == null)
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
                     "No se informado el dto.id de entrada - dao: " + getDao().getClass().getName());
@@ -1720,6 +1724,10 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     @Override
     public void deleteAbono(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+        if (dto.getIndPacobros() == 1) {
+            throw new RuleException(
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_SI));
+        }
         if (dto == null || dto.getId() == null || dto.getTipDocum() == null || dto.getTotFactura() == null) {
             throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "Faltan datos: revisar numfactinterno, tipdocum, total factura");
         }

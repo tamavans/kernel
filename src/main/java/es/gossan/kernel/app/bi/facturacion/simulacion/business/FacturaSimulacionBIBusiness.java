@@ -16,6 +16,7 @@ import es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionBIDTO
 import es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionConceptoBIDTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.security.DomainDTO;
+import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.app.bi.facturacion.simulacion.mapper.FacturaSimulacionBIMapper;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -50,6 +51,10 @@ public class FacturaSimulacionBIBusiness extends AdapterBasicBusiness<FacturaSim
     @Override
     protected void beforeDelete(FacturaSimulacionBIDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeDelete(dto);
+        if (dto.getIndPacobros() == 1) {
+            throw new RuleException(
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_SI));
+        }
         if (dto.getId() == null) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
                     "No se informado el dto.id de entrada - dao: " + getDao().getClass().getName());
