@@ -3,12 +3,12 @@ package es.gossan.kernel.app.bi.facturacion.business;
 import java.util.Date;
 import java.util.List;
 
-import es.gossan.kernel.app.bi.facturacion.mapper.FacturaBIMapper;
 import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.co.cobros.CodigoProcesoPagoEnum;
+import es.gossan.kernel.app.bi.facturacion.mapper.FacturaBIMapper;
 import es.gossan.kernel.app.cc.log.business.ILogCCBusiness;
 import es.gossan.kernel.core.IBasicBusiness;
 import es.gossan.kernel.core.OperationResult;
@@ -20,7 +20,7 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     Long facturasProcesadas(FacturaBIDTO dto) throws BusinessException;
 
-    void actualizarPorDatosActuales(FacturaBIDTO dto) throws BusinessException;
+    void actualizarPorDatosActuales(FacturaBIDTO dto) throws BusinessException, RuleException;
 
     OperationResult<FacturaBIDTO> modificarFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException;
 

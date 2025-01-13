@@ -2051,10 +2051,17 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public void actualizarPorDatosActuales(FacturaBIDTO dto) throws BusinessException {
+    public void actualizarPorDatosActuales(FacturaBIDTO dto) throws BusinessException, RuleException {
+
+        if (dto.getIndPacobros() == 1) {
+            throw new RuleException(
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_SI));
+        }
+
         if (dto == null || dto.getId() == null) {
             throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT);
         }
+
         try {
             getDao().actualizarPorDatosActuales(dto);
 
