@@ -1983,6 +1983,11 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     @Override
     public void cambioCliente(FacturaBIDTO factura, ClienteCCDTO cliente) throws BusinessException, RuleException, ApiException {
 
+        if (factura.getIndPacobros() == 1) {
+            throw new RuleException(
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_SI));
+        }
+
         List<CanceladoCODTO> cancelado = canceladoCOBusiness.find(new CanceladoCODTO().setNumFacInternoObject(factura.getId()));
         if (cancelado == null || cancelado.isEmpty()) {
             List<CarteraCODTO> cartera = carteraCOBusiness.find(new CarteraCODTO(new FacturaBIDTO(factura.getId())));
