@@ -8,16 +8,16 @@ import org.springframework.web.context.ContextLoader;
 
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.utils.Constantes;
+import es.gossan.helpers.core.utils.CacheUtil;
 import es.gossan.kernel.app.it.vidsigner.connector.VIDsignerConnector;
+import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
-import es.gossan.kernel.core.utils.CachePool;
+import es.gossan.kernel.security.dto.GosUserDTO;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 @Configuration
 public class VIDsignerConnectionFactory {
-
-    private CachePool cachePool;
 
     private static final String FALTA_PARAMETRO = "Falta parámetro ";
 
@@ -25,14 +25,30 @@ public class VIDsignerConnectionFactory {
 
     private static final Logger logger = LoggerFactory.getLogger(VIDsignerConnectionFactory.class);
 
+    private IContextApp contextApp;
+
     public VIDsignerConnector vIDsignerConnector() {
-        VIDsignerConnector connector = (VIDsignerConnector) cachePool.getResource(this.getClass().getName(), VIDsignerConnector.class.getName());
+
+        GosUserDTO user = contextApp.getUser();
+        String profile = user.getConnectionProfile().name();
+
+        VIDsignerConnector connector = (VIDsignerConnector) CacheUtil.service.getResource( //
+                profile, //
+                this.getClass().getName(), //
+                VIDsignerConnector.class.getName() //
+        );
 
         if (connector == null) {
             connector = createConnector();
 
             if (connector != null)
-                cachePool.addResource(this.getClass().getName(), VIDsignerConnector.class.getName(), connector, MAX_TIME_ALIVE);
+                CacheUtil.service.addResource( //
+                        profile, //
+                        this.getClass().getName(), //
+                        VIDsignerConnector.class.getName(), //
+                        connector, //
+                        MAX_TIME_ALIVE //
+                );
         }
 
         return connector;
@@ -88,7 +104,7 @@ public class VIDsignerConnectionFactory {
         return connector;
     }
 
-    public void setCachePool(CachePool cachePool) {
-        this.cachePool = cachePool;
+    public void setContextApp(IContextApp contextApp) {
+        this.contextApp = contextApp;
     }
 }
