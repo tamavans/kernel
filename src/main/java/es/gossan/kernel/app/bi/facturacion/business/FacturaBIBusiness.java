@@ -3041,9 +3041,16 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         StringBuilder urlFile = new StringBuilder();
 
+        if (factura.getIndPacobros() == 0) {
+            throw new RuleException(
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_NO));
+        }
+
         if (!validarDescargaFactura(factura)) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
         }
+
+        // find by id factura y comprobar indPacobros si 0 throw rule exception
 
         ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.SERVICIOS_EXTERNOS);
         if (param != null) {
