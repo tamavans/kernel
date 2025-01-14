@@ -166,6 +166,12 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
     @Override
     public void sendMail(OrigenPeticionEnum origenPeticion, FacturaBIDTO factura, String emailNotificacion)
             throws BusinessException, RuleException, ApiException, MailGosException {
+
+        if (factura.getIndPacobros() == 0) {
+            throw new RuleException(
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_NO));
+        }
+
         try {
             if (origenPeticion == null)
                 throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0002, "origenPeticion");
