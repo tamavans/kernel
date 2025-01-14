@@ -4,10 +4,8 @@ import java.util.ArrayList;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.annotation.RequestScope;
 
 import es.gossan.common.dto.app.cc.clientes.ClienteAtributoCCDTO;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
@@ -25,8 +23,6 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 
-@Component("validarClienteOnly")
-@RequestScope
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class ValidarClienteOnly extends ValidarClienteImpl implements ValidarEntidades<ClienteCCDTO> {
 

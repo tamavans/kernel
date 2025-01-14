@@ -3,10 +3,8 @@ package es.gossan.kernel.app.st.personalizacion.validaciones.abonado;
 import java.util.Date;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.annotation.RequestScope;
 
 import es.gossan.common.dto.app.cc.abonados.AbonadoArticuloCCDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadoAtributoCCDTO;
@@ -18,8 +16,6 @@ import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 
-@Component("validarAbonadoOnly")
-@RequestScope
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class ValidarAbonadoOnly implements ValidarEntidades<AbonadosCCDTO> {
 

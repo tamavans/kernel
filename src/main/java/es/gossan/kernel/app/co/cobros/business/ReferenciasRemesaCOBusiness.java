@@ -7,19 +7,17 @@ import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
 import org.iban4j.IbanUtil;
-import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.ContextLoader;
-import org.springframework.web.context.annotation.RequestScope;
 
-import es.gossan.kernel.app.cc.clientes.business.IClienteFacturasCCBusiness;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.cc.clientes.ClienteFacturasCCDTO;
 import es.gossan.common.dto.app.co.cobros.ReferenciasRemesaCODTO;
 import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.cc.clientes.business.IClienteCCBusiness;
+import es.gossan.kernel.app.cc.clientes.business.IClienteFacturasCCBusiness;
 import es.gossan.kernel.app.co.cobros.mapper.ReferenciasRemesaCOMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -28,8 +26,6 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 
-@Component("referenciasRemesaCOBusiness")
-@RequestScope
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class ReferenciasRemesaCOBusiness extends AdapterBasicBusiness<ReferenciasRemesaCODTO, ReferenciasRemesaCOMapper>
         implements IReferenciasRemesaCOBusiness {

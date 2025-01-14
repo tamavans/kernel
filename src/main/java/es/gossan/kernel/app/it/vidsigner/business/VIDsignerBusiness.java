@@ -17,10 +17,8 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.annotation.RequestScope;
 
 import com.squareup.okhttp.logging.HttpLoggingInterceptor;
 import com.squareup.okhttp.logging.HttpLoggingInterceptor.Level;
@@ -61,8 +59,6 @@ import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import jakarta.annotation.PostConstruct;
 
-@Component("vIDsignerBusiness")
-@RequestScope
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class VIDsignerBusiness implements IVIDsignerBusiness {
 

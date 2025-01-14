@@ -6,10 +6,8 @@ import java.util.Optional;
 import java.util.Set;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.annotation.RequestScope;
 
 import es.gossan.common.dto.app.cc.abonados.AbonadoAtributoCCDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
@@ -21,15 +19,12 @@ import es.gossan.it.atenea.model.ResponseTransaction;
 import es.gossan.it.atenea.model.line.update.UpdateLine;
 import es.gossan.kernel.app.cc.abonados.business.IAbonadoAtributoCCBusiness;
 import es.gossan.kernel.app.cc.abonados.business.IAbonadosCCBusiness;
-import es.gossan.kernel.app.it.avatel.atenea.IRetryCreateLineAteneaBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 
-@Component("updateSubscriberAteneaBusiness")
-@RequestScope
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class UpdateSubscriberAteneaBusiness implements IUpdateSubscriberAteneaBusiness {
 

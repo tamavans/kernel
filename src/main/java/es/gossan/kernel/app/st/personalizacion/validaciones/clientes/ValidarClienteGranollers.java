@@ -2,10 +2,8 @@ package es.gossan.kernel.app.st.personalizacion.validaciones.clientes;
 
 import org.apache.commons.lang3.StringUtils;
 import org.iban4j.IbanUtil;
-import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.annotation.RequestScope;
 
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
@@ -18,8 +16,6 @@ import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 
-@Component("validarClienteGranollers")
-@RequestScope
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class ValidarClienteGranollers extends ValidarClienteImpl {
 

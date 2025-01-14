@@ -7,7 +7,6 @@ import java.util.TreeMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.utils.conn.ConnectionProfileEnum;
@@ -16,7 +15,6 @@ import es.gossan.kernel.system.param.business.CacheGSParamService;
 import es.gossan.kernel.system.param.business.CacheGSParamServiceImpl;
 import es.gossan.kernel.system.param.mapper.ParamGSMapper;
 
-@Component("cacheGSParamFactory")
 public class CacheGSParamFactory {
 
     private static final Logger logger = LoggerFactory.getLogger(CacheGSParamFactory.class);
