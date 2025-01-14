@@ -96,10 +96,16 @@ public class AbonadosBIBusiness extends AdapterBasicBusiness<AbonadosBIDTO, Abon
     }
 
     @Override
-    public void modificarFacturaInmediata(AbonadosBIDTO dto) throws BusinessException {
+    public void modificarFacturaInmediata(AbonadosBIDTO dto) throws BusinessException, RuleException {
+
+        if (dto.getFactura().getIndPacobros() == 1) {
+            throw new RuleException(
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_SI));
+        }
         if (dto == null || dto.getFactura() == null || dto.getFactura().getId() == null || dto.getFactura().getOldNumFactInterno() == null) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
         }
+
         try {
             getDao().modificarFacturaInmediata(dto);
         } catch (Exception ex) {

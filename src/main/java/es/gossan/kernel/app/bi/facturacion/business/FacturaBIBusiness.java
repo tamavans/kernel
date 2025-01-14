@@ -1040,6 +1040,12 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
      */
     @Override
     public OperationResult<FacturaBIDTO> modificarFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+
+        if (dto.getIndPacobros() == 1) {
+            throw new RuleException(
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_SI));
+        }
+
         long linea = 0; // contador de líneas de las facturas
         List<FacturaConceptoBIDTO> corig = null;
 

@@ -8,7 +8,7 @@ import es.gossan.kernel.core.exceptions.RuleException;
 
 public interface IAbonadosBIBusiness extends IBasicBusiness<AbonadosBIDTO, AbonadosBIMapper> {
 
-    void modificarFacturaInmediata(AbonadosBIDTO dto) throws BusinessException;
+    void modificarFacturaInmediata(AbonadosBIDTO dto) throws BusinessException, RuleException;
 
     void cambiarAbonadoCliente(AbonadosBIDTO dto) throws BusinessException;
 
