@@ -10,5 +10,10 @@ import es.gossan.kernel.core.exceptions.RuleException;
 
 public interface IContratoREBusiness extends Serializable {
 
+    void init();
+
     StreamDTO imprimeContrato(ContratoREDTO dto) throws RuleException, BusinessException, ApiException;
+
+    public StreamDTO firmarContratoDisco(byte[] content, String contentType, String fileName, ContratoREDTO contrato)
+            throws BusinessException, RuleException, ApiException;
 }
