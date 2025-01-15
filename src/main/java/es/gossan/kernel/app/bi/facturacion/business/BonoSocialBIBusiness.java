@@ -8,7 +8,6 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 
-import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
@@ -129,7 +128,6 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
                 && !storedAttribute.getValue().trim().equals("");
     }
 
-    @NotNull
     private static ClienteAtributoCCDTO buildClientAttributeFilter(long clientId, long codAtributo) {
         ClienteCCDTO client = new ClienteCCDTO();
         client.setId(clientId);
