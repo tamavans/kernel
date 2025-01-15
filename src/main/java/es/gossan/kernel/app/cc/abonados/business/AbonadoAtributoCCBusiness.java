@@ -5,7 +5,6 @@ import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,7 +32,6 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
 
     private static final long serialVersionUID = -1783810353215145464L;
 
-    @Autowired
     private transient IContextApp contextApp;
 
     @Override
@@ -206,5 +204,9 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
         } catch (Exception ex) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex.getMessage());
         }
+    }
+
+    public void setContextApp(IContextApp contextApp) {
+        this.contextApp = contextApp;
     }
 }

@@ -8,7 +8,6 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,7 +40,6 @@ public class IntroCarteraCOBusiness extends AdapterBasicBusiness<IntroCarteraCOD
     private static final String FACTURA_ID = "factura.id";
     private static final String FACTURA_NUM_FACTURA = "factura.numFactura";
 
-    @Autowired
     private transient IContextApp contextApp;
 
     @Override
@@ -370,5 +368,9 @@ public class IntroCarteraCOBusiness extends AdapterBasicBusiness<IntroCarteraCOD
         } catch (SQLException | GossanMapperException e) {
             throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, e);
         }
+    }
+
+    public void setContextApp(IContextApp contextApp) {
+        this.contextApp = contextApp;
     }
 }

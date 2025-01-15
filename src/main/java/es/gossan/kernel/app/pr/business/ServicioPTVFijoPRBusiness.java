@@ -3,7 +3,6 @@ package es.gossan.kernel.app.pr.business;
 import java.sql.SQLException;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,12 +22,6 @@ public class ServicioPTVFijoPRBusiness extends AdapterBasicBusiness<ServicioPTVF
         implements IServicioPTVFijoPRBusiness {
 
     private static final long serialVersionUID = 1510437650952223446L;
-
-    @Override
-    @Autowired(required = true)
-    public void setDao(ServicioPTVFijoPRMapper servicioPTVFijoPRDAO) {
-        super.setDao(servicioPTVFijoPRDAO);
-    }
 
     @Override
     public void init() {

@@ -3,7 +3,6 @@ package es.gossan.kernel.app.cc.atributos.business;
 import java.sql.SQLException;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,12 +21,6 @@ import es.gossan.kernel.core.exceptions.RuleException;
 public class GRPImpresionBusiness extends AdapterBasicBusiness<GRPImpresionDTO, GRPImpresionMapper> implements IGRPImpresionBusiness {
 
     private static final long serialVersionUID = -2661092215254943533L;
-
-    @Override
-    @Autowired(required = true)
-    public void setDao(GRPImpresionMapper grpImpresionMapper) {
-        super.setDao(grpImpresionMapper);
-    }
 
     @Override
     public void init() {

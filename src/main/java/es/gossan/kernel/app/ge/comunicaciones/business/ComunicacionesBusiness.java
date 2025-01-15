@@ -17,7 +17,6 @@ import java.util.regex.Pattern;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.ContextLoader;
@@ -82,7 +81,6 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
     private static final Logger logger = LoggerFactory.getLogger(ComunicacionesBusiness.class);
 
-    @Autowired
     private IContextApp contextApp;
     private IIncidenciasPasosSPBusiness incidenciasPasosSPBusiness;
     private IIntroCarteraCOBusiness introCarteraCOBusiness;

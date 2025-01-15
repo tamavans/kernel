@@ -4,7 +4,6 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
@@ -24,7 +23,6 @@ import es.gossan.kernel.core.utils.IUtilsMessages;
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class UserIntranetBusiness implements IUserIntranetBusiness {
 
-    @Autowired
     private RestTemplate restTemplate;
     private GossanIntranetConnector gossanIntranetConnector;
     private IUtilsMessages utilsMessages;

@@ -2,7 +2,6 @@ package es.gossan.kernel.app.co.cobros.business;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,12 +22,6 @@ public class DatosGeneralesCOBusiness extends AdapterBasicBusiness<DatosGenerale
     @Override
     public void init() {
         // No hacemos nada
-    }
-
-    @Override
-    @Autowired(required = true)
-    public void setDao(DatosGeneralesCOMapper datosGeneralesCODAO) {
-        super.setDao(datosGeneralesCODAO);
     }
 
     @Override

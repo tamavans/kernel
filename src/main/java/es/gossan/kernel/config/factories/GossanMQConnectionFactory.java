@@ -7,9 +7,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Scope;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.context.ContextLoader;
 
@@ -22,25 +19,19 @@ import es.gossan.kernel.mq.connector.GossanMQConnector;
 import es.gossan.kernel.security.dto.GosUserDTO;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
-@Configuration
 public class GossanMQConnectionFactory {
 
     private static final Logger logger = LoggerFactory.getLogger(GossanMQConnectionFactory.class);
 
     private static final Map<ConnectionProfileEnum, GossanMQConnector> cache;
 
-    @Autowired
     private IContextApp contextApp;
-
-    @Autowired
     private RestTemplate restTemplate;
 
     static {
         cache = new TreeMap<>();
     }
 
-    @Bean
-    @Scope("prototype")
     public GossanMQConnector gossanMQConnector() {
         GossanMQConnector conn = null;
         GosUserDTO user = contextApp.getUser();
@@ -84,10 +75,12 @@ public class GossanMQConnectionFactory {
         return conn;
     }
 
+    @Autowired
     public void setContextApp(IContextApp contextApp) {
         this.contextApp = contextApp;
     }
 
+    @Autowired
     public void setRestTemplate(RestTemplate restTemplate) {
         this.restTemplate = restTemplate;
     }

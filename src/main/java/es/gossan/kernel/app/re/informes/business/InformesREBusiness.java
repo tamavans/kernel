@@ -8,7 +8,6 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,9 +32,7 @@ public class InformesREBusiness extends AdapterBasicBusiness<InformesREDTO, Info
 
     private static final Logger logger = LoggerFactory.getLogger(InformesREBusiness.class);
 
-    @Autowired
     private IContextApp contextApp;
-
     private IBKInformesREBusiness bkInformesREBusiness;
 
     @Override
@@ -173,8 +170,8 @@ public class InformesREBusiness extends AdapterBasicBusiness<InformesREDTO, Info
         }
     }
 
-    public IBKInformesREBusiness getBkInformesREBusiness() {
-        return bkInformesREBusiness;
+    public void setContextApp(IContextApp contextApp) {
+        this.contextApp = contextApp;
     }
 
     public void setBkInformesREBusiness(IBKInformesREBusiness bkInformesREBusiness) {

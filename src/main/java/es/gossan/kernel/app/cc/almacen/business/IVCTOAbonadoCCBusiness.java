@@ -4,7 +4,6 @@ import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,12 +25,6 @@ import es.gossan.kernel.core.exceptions.RuleException;
 public class IVCTOAbonadoCCBusiness extends AdapterBasicBusiness<IVCTOAbonadoCCDTO, IVCTOAbonadoCCMapper> implements IIVCTOAbonadoCCBusiness {
 
     private static final long serialVersionUID = -1255918795774185258L;
-
-    @Override
-    @Autowired(required = true)
-    public void setDao(IVCTOAbonadoCCMapper ivCTOAbonadoCCDAO) {
-        super.setDao(ivCTOAbonadoCCDAO);
-    }
 
     @Override
     public void init() {

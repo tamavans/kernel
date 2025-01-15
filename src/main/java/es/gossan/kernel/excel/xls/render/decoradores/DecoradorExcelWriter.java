@@ -14,9 +14,7 @@ import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.util.CellRangeAddress;
-import org.springframework.beans.factory.annotation.Autowired;
 
-import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.excel.dto.CeldaExcelDTO;
 import es.gossan.kernel.excel.dto.FilaExcelDTO;
@@ -27,9 +25,6 @@ import es.gossan.kernel.excel.exception.WriterExcelException;
 import es.gossan.kernel.excel.xls.estilos.IEstilosFacade;
 
 public abstract class DecoradorExcelWriter implements IExcelWriter {
-
-    @Autowired
-    private IContextApp contextApp;
 
     /**
      * Servicio para obtener los estilos de las celdas.

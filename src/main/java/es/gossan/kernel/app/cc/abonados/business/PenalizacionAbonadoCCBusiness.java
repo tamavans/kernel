@@ -5,7 +5,6 @@ import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,12 +36,6 @@ public class PenalizacionAbonadoCCBusiness extends AdapterBasicBusiness<Penaliza
     private IConceptosBIBusiness conceptosBIBusiness;
     private IClienteCCBusiness clienteCCBusiness;
     private ILogCCBusiness logCCBusiness;
-
-    @Override
-    @Autowired(required = true)
-    public void setDao(PenalizacionAbonadoCCMapper penalizacionAbonadoCCDAO) {
-        super.setDao(penalizacionAbonadoCCDAO);
-    }
 
     @Override
     public void init() {

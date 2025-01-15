@@ -13,7 +13,6 @@ import java.util.Map;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -53,9 +52,7 @@ public class GestionDocumentalCCBusiness extends AdapterBasicBusiness<GestionDoc
     private static final long serialVersionUID = 1991198278135954896L;
     private static final Logger logger = LoggerFactory.getLogger(GestionDocumentalCCBusiness.class);
 
-    @Autowired
     private transient IContextApp contextApp;
-
     private ILogCCBusiness logCCBusiness;
     private transient IMailBusiness mailBusiness;
     private IParamGSBusiness paramGSBusiness;
@@ -336,11 +333,4 @@ public class GestionDocumentalCCBusiness extends AdapterBasicBusiness<GestionDoc
         this.gestionDocumentalFactory = gestionDocumentalFactory;
     }
 
-    public IGestionDocumentalFactory getGestionDocumentalFactory() {
-        return gestionDocumentalFactory;
-    }
-
-    public void setStrategy(IGestionDocumentalStrategy strategy) {
-        this.strategy = strategy;
-    }
 }

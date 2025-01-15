@@ -16,7 +16,6 @@ import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -71,19 +70,12 @@ public class VIDsignerBusiness implements IVIDsignerBusiness {
     private static final String USER_AGENT = "gossan-gosbilling";
     private static final String PRE_EXTERNAL_ID = "VIDsigner_";
 
-    @Autowired(required = false)
     private VIDsignerConnector vIDsignerConnector;
-    @Autowired
     private IGestionDocumentalCCBusiness gestionDocumentalCCBusiness;
-    @Autowired
     private IParamGSBusiness paramGSBusiness;
-    @Autowired
     private IClienteCCBusiness clienteCCBusiness;
-    @Autowired
     private IUtilsMessages utilsMessages;
-    @Autowired
     private INumSerieBIBusiness numSerieBIBusiness;
-    @Autowired
     private IEmpresaBIBusiness empresaBIBusiness;
 
     private DevicesApi devicesApi;

@@ -4,13 +4,12 @@ import java.sql.SQLException;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import es.gossan.kernel.app.pr.mapper.ServicioPTVZapiPRMapper;
 import es.gossan.common.dto.app.pr.ServicioPTVZapiPRDTO;
 import es.gossan.common.lang.FinalKeyPropertiesEnum;
+import es.gossan.kernel.app.pr.mapper.ServicioPTVZapiPRMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
@@ -25,11 +24,9 @@ public class ServicioPTVZapiPRBusiness extends AdapterBasicBusiness<ServicioPTVZ
 
     private static final long serialVersionUID = 5491350052840198715L;
 
-    @Autowired
-    private IUtilsMessages utilsMessages;
-
     @Override
     public void init() {
+        // No hacemos nada
     }
 
     @Override

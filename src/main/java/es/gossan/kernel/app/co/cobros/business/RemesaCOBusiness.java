@@ -3,7 +3,6 @@ package es.gossan.kernel.app.co.cobros.business;
 import java.util.Date;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,7 +20,6 @@ public class RemesaCOBusiness extends AdapterBasicBusiness<RemesaCODTO, RemesaCO
 
     private static final long serialVersionUID = 619343849775829162L;
 
-    @Autowired
     private transient IContextApp contextApp;
 
     @Override
@@ -36,5 +34,9 @@ public class RemesaCOBusiness extends AdapterBasicBusiness<RemesaCODTO, RemesaCO
         dto.setFecSistema(new Date());
         if (StringUtils.isBlank(dto.getUsuario()))
             dto.setUsuario(contextApp.getUser().getUsername());
+    }
+
+    public void setContextApp(IContextApp contextApp) {
+        this.contextApp = contextApp;
     }
 }

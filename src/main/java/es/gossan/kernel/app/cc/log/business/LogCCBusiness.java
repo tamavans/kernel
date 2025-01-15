@@ -3,7 +3,6 @@ package es.gossan.kernel.app.cc.log.business;
 import java.util.Date;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,14 +25,7 @@ public class LogCCBusiness extends AdapterBasicBusiness<LogCCDTO, LogCCMapper> i
     private static final long serialVersionUID = 6109629746744852803L;
     public static final String TOKEN = " # ";
 
-    @Autowired
     private IContextApp contextApp;
-
-    @Override
-    @Autowired(required = true)
-    public void setDao(LogCCMapper logCCDAO) {
-        super.setDao(logCCDAO);
-    }
 
     @Override
     public void init() {
@@ -109,5 +101,9 @@ public class LogCCBusiness extends AdapterBasicBusiness<LogCCDTO, LogCCMapper> i
         log.setDescription(String.format("Incidencia [id: %d sec: %d] ", incidenciasPasos.getIncidencia().getId(), incidenciasPasos.getCodSeq()));
         log.setTxtDetalle(incidenciasPasos.toString());
         return log;
+    }
+
+    public void setContextApp(IContextApp contextApp) {
+        this.contextApp = contextApp;
     }
 }

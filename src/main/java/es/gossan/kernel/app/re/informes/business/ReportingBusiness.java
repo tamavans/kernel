@@ -16,8 +16,6 @@ import javax.sql.DataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -71,15 +69,9 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
     private static final long serialVersionUID = -5318110948360688212L;
     private static final Logger logger = LoggerFactory.getLogger(ReportingBusiness.class);
 
-    @Autowired
     private transient IContextApp contextApp;
-
-    @Autowired
     private transient IUtilsMessages utilsMessages;
-
-    @Qualifier("dataSource")
     private transient DataSource dataSource;
-
     private IParamGSBusiness paramGSBusiness;
     private IPeriodosBIBusiness periodosBIBusiness;
     private transient ILogReportingBusiness logReportingBusiness;
@@ -663,5 +655,9 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
 
     public void setDataSource(DataSource dataSource) {
         this.dataSource = dataSource;
+    }
+
+    public void setContextApp(IContextApp contextApp) {
+        this.contextApp = contextApp;
     }
 }

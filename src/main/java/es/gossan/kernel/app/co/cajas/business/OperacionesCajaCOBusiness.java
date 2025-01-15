@@ -7,7 +7,6 @@ import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,15 +38,10 @@ public class OperacionesCajaCOBusiness extends AdapterBasicBusiness<OperacionesC
 
     private Logger logger = LoggerFactory.getLogger(OperacionesCajaCOBusiness.class);
 
-    @Autowired
     private transient IContextApp contextApp;
-    @Autowired
     private IConceptosCajaCOBusiness conceptosCajaCOBusiness;
-    @Autowired
     private IIntroCarteraCOBusiness introCarteraCOBusiness;
-    @Autowired
     private ICabecerasCajaCOBusiness cabecerasCajaCOBusiness;
-    @Autowired
     private IParamGSBusiness paramGSBusiness;
 
     @Override

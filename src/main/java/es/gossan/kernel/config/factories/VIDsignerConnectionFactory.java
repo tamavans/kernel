@@ -3,7 +3,7 @@ package es.gossan.kernel.config.factories;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.context.ContextLoader;
 
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
@@ -16,7 +16,6 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.security.dto.GosUserDTO;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
-@Configuration
 public class VIDsignerConnectionFactory {
 
     private static final String FALTA_PARAMETRO = "Falta parámetro ";
@@ -106,5 +105,8 @@ public class VIDsignerConnectionFactory {
 
     public void setContextApp(IContextApp contextApp) {
         this.contextApp = contextApp;
+    @Autowired
+    public void setCachePool(CachePool cachePool) {
+        this.cachePool = cachePool;
     }
 }

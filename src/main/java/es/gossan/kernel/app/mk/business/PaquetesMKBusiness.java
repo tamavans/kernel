@@ -4,7 +4,6 @@ import java.sql.SQLException;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,9 +40,7 @@ public class PaquetesMKBusiness extends AdapterBasicBusiness<PaquetesMKDTO, Paqu
     private static final String PRODUCTO_ID = "producto.id";
     private static final String COD_AGRUPACION = "codAgrupacion";
 
-    @Autowired
     private IContextApp contextApp;
-
     private IPaqueteServicioMKBusiness paqueteServicioMKBusiness;
     private IPaqueteAgrupacionesMKBusiness paqueteAgrupacionesMKBusiness;
     private IPaqueteGRPImpresionMKBusiness paqueteGRPImpresionMKBusiness;
@@ -235,6 +232,10 @@ public class PaquetesMKBusiness extends AdapterBasicBusiness<PaquetesMKDTO, Paqu
         }
 
         dto.setName(StringUtils.trim(dto.getName()));
+    }
+
+    public void setContextApp(IContextApp contextApp) {
+        this.contextApp = contextApp;
     }
 
     public void setPaqueteServicioMKBusiness(IPaqueteServicioMKBusiness paqueteServicioMKBusiness) {

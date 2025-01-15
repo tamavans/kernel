@@ -19,7 +19,6 @@ public class CacheGSParamFactory {
 
     private static final Logger logger = LoggerFactory.getLogger(CacheGSParamFactory.class);
 
-    @Autowired
     private IContextApp contextApp;
 
     private static final Map<ConnectionProfileEnum, CacheGSParamService> cacheParametersByProfile;
@@ -59,6 +58,11 @@ public class CacheGSParamFactory {
     public void refresh() {
         cacheParametersByProfile.remove(contextApp.getProfile());
         cacheParametersByProfile.put(contextApp.getProfile(), new CacheGSParamServiceImpl(load()));
+    }
+
+    @Autowired
+    public void setContextApp(IContextApp contextApp) {
+        this.contextApp = contextApp;
     }
 
 }

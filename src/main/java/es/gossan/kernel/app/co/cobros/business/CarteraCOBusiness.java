@@ -7,7 +7,6 @@ import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.iban4j.IbanUtil;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -55,12 +54,6 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public void init() {
         // No hacemos nada
-    }
-
-    @Override
-    @Autowired(required = true)
-    public void setDao(CarteraCOMapper carteraCODAO) {
-        super.setDao(carteraCODAO);
     }
 
     @Override

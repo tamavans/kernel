@@ -6,7 +6,6 @@ import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,7 +36,6 @@ public class FacturaSimulacionBIBusiness extends AdapterBasicBusiness<FacturaSim
 
     private static final Logger logger = LoggerFactory.getLogger(FacturaSimulacionBIBusiness.class);
 
-    @Autowired
     private transient IContextApp contextApp;
     private IFacturaSimulacionAbonadoBIBusiness facturaSimulacionAbonadoBIBusiness;
     private IFacturaSimulacionConceptoBIBusiness facturaSimulacionConceptoBIBusiness;
@@ -147,6 +145,10 @@ public class FacturaSimulacionBIBusiness extends AdapterBasicBusiness<FacturaSim
         } catch (SQLException | GossanMapperException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
+    }
+
+    public void setContextApp(IContextApp contextApp) {
+        this.contextApp = contextApp;
     }
 
     public void setFacturaSimulacionAbonadoBIBusiness(IFacturaSimulacionAbonadoBIBusiness facturaSimulacionAbonadoBIBusiness) {

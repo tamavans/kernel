@@ -5,7 +5,6 @@ import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,9 +35,7 @@ public class ClienteAtributoCCBusiness extends AdapterBasicBusiness<ClienteAtrib
 
     private static final long serialVersionUID = -5705437809522537611L;
 
-    @Autowired
     private transient IContextApp contextApp;
-
     private IParamGSBusiness paramGSBusiness;
 
     @Override
@@ -212,6 +209,10 @@ public class ClienteAtributoCCBusiness extends AdapterBasicBusiness<ClienteAtrib
         } else {
             return String.format("%s_%s", Constantes.DEFAULT_LOCALE_LANG, Constantes.DEFAULT_LOCALE_COUNTRY);
         }
+    }
+
+    public void setContextApp(IContextApp contextApp) {
+        this.contextApp = contextApp;
     }
 
     public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {

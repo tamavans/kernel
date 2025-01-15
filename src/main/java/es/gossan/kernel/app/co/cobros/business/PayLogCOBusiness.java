@@ -3,7 +3,6 @@ package es.gossan.kernel.app.co.cobros.business;
 import java.text.DecimalFormat;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,12 +20,6 @@ import es.gossan.kernel.core.exceptions.RuleException;
 public class PayLogCOBusiness extends AdapterBasicBusiness<PayLogCODTO, PayLogCOMapper> implements IPayLogCOBusiness {
 
     private static final long serialVersionUID = -2655721625918217672L;
-
-    @Override
-    @Autowired(required = true)
-    public void setDao(PayLogCOMapper payLogCODAO) {
-        super.setDao(payLogCODAO);
-    }
 
     @Override
     public void init() {
