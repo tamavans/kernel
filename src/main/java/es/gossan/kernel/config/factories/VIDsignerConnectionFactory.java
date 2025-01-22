@@ -103,10 +103,9 @@ public class VIDsignerConnectionFactory {
         return connector;
     }
 
+    @Autowired
     public void setContextApp(IContextApp contextApp) {
         this.contextApp = contextApp;
-    @Autowired
-    public void setCachePool(CachePool cachePool) {
-        this.cachePool = cachePool;
     }
+
 }
