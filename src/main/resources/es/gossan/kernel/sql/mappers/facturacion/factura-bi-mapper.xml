@@ -247,9 +247,6 @@
             <if test="txtLastApellido != null">
                 AND flip.TXT_LAST_APELLIDO like #{txtLastApellido}
             </if>
-            <if test="importeMin != null">
-                AND flip.TOT_FACTURA >= #{importeMin}
-            </if>
             <if test="indPacobros != null">
                 AND flip.IND_PACOBROS = #{indPacobros}
             </if>
