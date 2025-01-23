@@ -1,9 +1,10 @@
 package es.gossan.kernel.versiones.dto;
 
-import java.io.Serializable;
 import java.util.Date;
 
-public class VersionesDTO implements Serializable {
+import es.gossan.common.dto.core.BasicDTO;
+
+public class VersionesDTO extends BasicDTO {
 
     private static final long serialVersionUID = 2293313475551156803L;
 

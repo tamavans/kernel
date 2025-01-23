@@ -1,12 +1,12 @@
 package es.gossan.kernel.versiones.mapper;
 
 import java.sql.SQLException;
-import java.util.List;
 
+import es.gossan.kernel.core.BaseMapperInterface;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.versiones.dto.VersionesDTO;
 
-public interface VersionesMapper {
+public interface VersionesMapper extends BaseMapperInterface<VersionesDTO> {
 
     VersionesDTO getLastVersion() throws GossanMapperException, SQLException;
 
@@ -14,5 +14,4 @@ public interface VersionesMapper {
 
     VersionesDTO getByFecDesde(VersionesDTO criteria) throws GossanMapperException, SQLException;
 
-    List<VersionesDTO> getAll() throws GossanMapperException, SQLException;
 }
