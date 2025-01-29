@@ -642,7 +642,12 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                         }
                     }
 
-                    totalImpuesto = ((double) Math.round(totalImpuesto * 100) / 100) * (impuestoLoop.getPrcImpuesto() / 100 + 1);
+                    // El facturador opera de la siguiente manera.
+                    // 1º Calcula el importe del impuesto asociado al importe neto asociado al PrcImpuesto.
+                    // 2º Redondea el importe del impuesto asociado al importe neto asociado al PrcImpuesto.
+                    // 3º Redondea el importe neto asociado al PrcImpuesto.
+                    // 4º Suma el impote neto asociado al PrcImpuesto redondeado con el importe del impuesto asociado al PrcImpueto redondeado.
+                    totalImpuesto = (Math.round(totalImpuesto * 100) / 100d) + (Math.round(totalImpuesto * impuestoLoop.getPrcImpuesto()) / 100d);
                     importeAbonado += totalImpuesto;
                 }
             }
