@@ -11,14 +11,14 @@
 		</selectKey>
 		INSERT INTO VF_SETTINGS (
 			COD_SETTING,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
 			MODO_TRABAJO
 		)
 		VALUES (
 			#{id,				jdbcType=NUMERIC},
-			#{idEmisorFactura,	jdbcType=VARCHAR},
+			#{empresa.id,		jdbcType=NUMERIC},
 			#{fecDesde,			jdbcType=TIMESTAMP},
 			#{fecHasta,			jdbcType=TIMESTAMP},
 			#{modoTrabajo,		jdbcType=NUMERIC}
@@ -28,7 +28,7 @@
 	<update id="update" parameterType="SettingVFDTO">
 		UPDATE VF_SETTINGS
 		SET
-			ID_EMISOR_FACTURA	=#{idEmisorFactura,	jdbcType=VARCHAR},
+			COD_EMPRESA			=#{empresa.id,		jdbcType=NUMERIC},
 			FEC_DESDE			=#{fecDesde,		jdbcType=TIMESTAMP},
 			FEC_HASTA			=#{fecHasta,		jdbcType=TIMESTAMP},
 			MODO_TRABAJO		=#{modoTrabajo,		jdbcType=NUMERIC}
@@ -40,14 +40,14 @@
 	<select id="find" parameterType="SettingVFDTO" resultMap="map">
 		SELECT
 			COD_SETTING,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
 			MODO_TRABAJO
 		FROM VF_SETTINGS 
 		<where>
-			<if test="idEmisorFactura != null">
-				ID_EMISOR_FACTURA = #{idEmisorFactura}
+			<if test="empresa != null and empresa.id != null">
+				COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
 	</select>
@@ -55,7 +55,7 @@
 	<select id="getById" parameterType="SettingVFDTO" resultMap="map">
 		SELECT
 			COD_SETTING,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
 			MODO_TRABAJO
@@ -75,7 +75,7 @@
 	<select id="getAll" resultMap="map">
 		SELECT
 			COD_SETTING,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
 			MODO_TRABAJO
@@ -85,29 +85,23 @@
 	<select id="getLast" parameterType="SettingVFDTO" resultMap="map">
 		SELECT
 			COD_SETTING,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
 			MODO_TRABAJO
 		FROM VF_SETTINGS 
 		<where>
-			<if test="idEmisorFactura == null">
+			<if test="empresa == null or empresa.id == null">
 				COD_SETTING = (SELECT MAX(COD_SETTING)
 				                 FROM VF_SETTINGS)
 			</if>
-			<if test="idEmisorFactura != null">
+			<if test="empresa != null and empresa.id != null">
 				COD_SETTING = (SELECT MAX(COD_SETTING)
 				                 FROM VF_SETTINGS
-				                WHERE ID_EMISOR_FACTURA = #{idEmisorFactura})
-				AND ID_EMISOR_FACTURA = #{idEmisorFactura}
+				                WHERE COD_EMPRESA = #{empresa.id})
+				AND COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
-	</select>
-	
-	<select id="getDistinctIdEmisorFactura" resultMap="map">
-		SELECT
-			DISTINCT ID_EMISOR_FACTURA
-		FROM VF_SETTINGS
 	</select>
 	
 	<resultMap id="map" type="SettingVFDTO">
@@ -116,13 +110,17 @@
 		
 		<result	column="COD_SETTING"
 		        property="id"/>
-		<result column="ID_EMISOR_FACTURA"
-		        property="idEmisorFactura"/>
 		<result column="FEC_DESDE"
 		        property="fecDesde"/>
 		<result column="FEC_HASTA"
 		        property="fecHasta"/>
 		<result column="MODO_TRABAJO"
 		        property="modoTrabajo"/>
+		
+		<association property="empresa"
+		             javaType="EmpresaBIDTO">
+		    <result column="COD_EMPRESA"
+		            property="id"/>
+		</association>
 	</resultMap>
 </mapper>

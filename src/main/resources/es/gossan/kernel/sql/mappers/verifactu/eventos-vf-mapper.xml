@@ -12,7 +12,7 @@
 		INSERT INTO VF_EVENTOS (
 			COD_EVENTO,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			TIPO,
 			CON_ANOMALIAS,
 			XML,
@@ -23,7 +23,7 @@
 		VALUES (
 			#{id,					jdbcType=NUMERIC},
 			#{fecha,				jdbcType=TIMESTAMP},
-			#{idEmisorFactura,		jdbcType=VARCHAR},
+			#{empresa.id,			jdbcType=NUMERIC},
 			#{tipo,					jdbcType=NUMERIC},
 			#{conAnomalias,			jdbcType=NUMERIC},
 			#{xml					jdbcType=CLOB},
@@ -37,7 +37,7 @@
 		UPDATE VF_EVENTOS
 		SET
 			FECHA					=#{fecha,				jdbcType=TIMESTAMP},
-			ID_EMISOR_FACTURA		=#{idEmisorFactura,		jdbcType=VARCHAR},
+			COD_EMPRESA				=#{empresa.id,			jdbcType=NUMERIC},
 			TIPO					=#{tipo,				jdbcType=NUMERIC},
 			CON_ANOMALIAS			=#{conAnomalias,		jdbcType=NUMERIC},
 			XML						=#{xml					jdbcType=CLOB},
@@ -53,7 +53,7 @@
 		SELECT
 			COD_EVENTO,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			TIPO,
 			CON_ANOMALIAS,
 			XML,
@@ -62,8 +62,8 @@
 			COD_EVENTO_SIGUIENTE
 		FROM VF_EVENTOS 
 		<where>
-			<if test="idEmisorFactura != null">
-				ID_EMISOR_FACTURA = #{idEmisorFactura}
+			<if test="empresa != null and empresa.id != null">
+				COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
 	</select>
@@ -72,7 +72,7 @@
 		SELECT
 			COD_EVENTO,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			TIPO,
 			CON_ANOMALIAS,
 			XML,
@@ -96,7 +96,7 @@
 		SELECT
 			COD_EVENTO,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			TIPO,
 			CON_ANOMALIAS,
 			XML,
@@ -110,7 +110,7 @@
 		SELECT
 			COD_EVENTO,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			TIPO,
 			CON_ANOMALIAS,
 			XML,
@@ -119,15 +119,15 @@
 			COD_EVENTO_SIGUIENTE
 		FROM VF_EVENTOS 
 		<where>
-			<if test="idEmisorFactura == null">
+			<if test="empresa == null or empresa.id == null">
 				COD_EVENTO = (SELECT MAX(COD_EVENTO)
 				                  FROM VF_EVENTOS)
 			</if>
-			<if test="idEmisorFactura != null">
+			<if test="empresa != null and empresa.id != null">
 				COD_EVENTO = (SELECT MAX(COD_EVENTO)
 				                  FROM VF_EVENTOS
-				                 WHERE ID_EMISOR_FACTURA = #{idEmisorFactura})
-				AND ID_EMISOR_FACTURA = #{idEmisorFactura}
+				                 WHERE COD_EMPRESA = #{empresa.id})
+				AND COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
 	</select>
@@ -140,8 +140,6 @@
 		        property="id"/>
 		<result column="FECHA"
 		        property="fecha"/>
-		<result column="ID_EMISOR_FACTURA"
-		        property="idEmisorFactura"/>
 		<result column="TIPO"
 		        property="tipo"/>
 		<result column="CON_ANOMALIAS"
@@ -160,6 +158,12 @@
 		<association property="eventoSiguiente"
 		             javaType="EventoVFDTO">
 		    <result column="COD_EVENTO_SIGUIENTE"
+		            property="id"/>
+		</association>
+		
+		<association property="empresa"
+		             javaType="EmpresaBIDTO">
+		    <result column="COD_EMPRESA"
 		            property="id"/>
 		</association>
 	</resultMap>

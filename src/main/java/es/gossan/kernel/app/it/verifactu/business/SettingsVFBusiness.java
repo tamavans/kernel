@@ -2,9 +2,7 @@ package es.gossan.kernel.app.it.verifactu.business;
 
 import java.sql.SQLException;
 import java.util.Date;
-import java.util.List;
 
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,7 +26,7 @@ public class SettingsVFBusiness extends AdapterBasicBusiness<SettingVFDTO, Setti
 
     private static final long serialVersionUID = 4049284219019096571L;
 
-    private static final FSync<String, SettingVFDTO, SettingVFDTO> createSync = new FSync<>();
+    private static final FSync<Long, SettingVFDTO, SettingVFDTO> createSync = new FSync<>();
 
     @Override
     public void init() {
@@ -50,12 +48,12 @@ public class SettingsVFBusiness extends AdapterBasicBusiness<SettingVFDTO, Setti
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0001);
 
-        if (StringUtils.isBlank(dto.getIdEmisorFactura()))
+        if (dto.getEmpresa() == null || dto.getEmpresa().getId() == null)
             throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_ID_EMISOR_FACTURA);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_EMPRESA);
 
         // Solo es posible crear una configuración al mismo tiempo para un emisor de factura.
-        return createSync.execute(dto.getIdEmisorFactura(), dto, super::create);
+        return createSync.execute(dto.getEmpresa().getId(), dto, super::create);
     }
 
     @Override
@@ -71,7 +69,7 @@ public class SettingsVFBusiness extends AdapterBasicBusiness<SettingVFDTO, Setti
     protected SettingVFDTO doCreate(SettingVFDTO dto) throws BusinessInternalException {
         // Buscamos la última configuración del emisor de factura.
         SettingVFDTO filter = new SettingVFDTO();
-        filter.setIdEmisorFactura(dto.getIdEmisorFactura());
+        filter.setEmpresa(dto.getEmpresa());
 
         SettingVFDTO dtoOld;
         try {
@@ -107,25 +105,11 @@ public class SettingsVFBusiness extends AdapterBasicBusiness<SettingVFDTO, Setti
         if (dto.getModoTrabajo() == null)
             throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_MODO_TRABAJO);
-
-        if (dto.getIdEmisorFactura().length() > SettingVFDTO.ID_EMISOR_FACTURA_SIZE)
-            throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0007,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_ID_EMISOR_FACTURA,
-                    dto.getIdEmisorFactura().length(), SettingVFDTO.ID_EMISOR_FACTURA_SIZE);
     }
 
-    private void afterVerify(SettingVFDTO dto) throws BusinessException {
+    private void afterVerify(SettingVFDTO dto) {
         dto.setFecDesde(new Date());
         dto.setFecHasta(null);
-    }
-
-    @Override
-    public List<SettingVFDTO> getDistinctIdEmisorFactura() throws BusinessException, RuleException, ApiException {
-        try {
-            return getDao().getDistinctIdEmisorFactura();
-        } catch (GossanMapperException | SQLException e) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-        }
     }
 
     @Override

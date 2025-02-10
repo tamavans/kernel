@@ -12,7 +12,7 @@
 		INSERT INTO VF_COMUNICACIONES (
 			COD_COMUNICACION,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			ADDRESS,
 			REQUEST,
 			RESPONSE,
@@ -24,7 +24,7 @@
 		VALUES (
 			#{id,					jdbcType=NUMERIC},
 			#{fecha,				jdbcType=TIMESTAMP},
-			#{idEmisorFactura,		jdbcType=VARCHAR},
+			#{empresa.id,			jdbcType=NUMERIC},
 			#{address,				jdbcType=VARCHAR},
 			#{request,				jdbcType=CLOB},
 			#{response,				jdbcType=CLOB},
@@ -40,7 +40,7 @@
 		SET
 			COD_COMUNICACION	=#{id,					jdbcType=NUMERIC},
 			FECHA				=#{fecha,				jdbcType=TIMESTAMP},
-			ID_EMISOR_FACTURA	=#{idEmisorFactura,		jdbcType=VARCHAR},
+			COD_EMPRESA			=#{empresa.id,			jdbcType=NUMERIC},
 			ADDRESS				=#{address,				jdbcType=VARCHAR},
 			REQUEST				=#{request,				jdbcType=CLOB},
 			RESPONSE			=#{response,			jdbcType=CLOB},
@@ -57,7 +57,7 @@
 		SELECT
 			COD_COMUNICACION,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			ADDRESS,
 			REQUEST,
 			RESPONSE,
@@ -67,8 +67,8 @@
 			RESPUESTA_PROCESADA
 		FROM VF_COMUNICACIONES 
 		<where>
-			<if test="idEmisorFactura != null">
-				ID_EMISOR_FACTURA = #{idEmisorFactura}
+			<if test="empresa != null or empresa.id != null">
+				COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
 	</select>
@@ -77,7 +77,7 @@
 		SELECT
 			COD_COMUNICACION,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			ADDRESS,
 			REQUEST,
 			RESPONSE,
@@ -102,7 +102,7 @@
 		SELECT
 			COD_COMUNICACION,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			ADDRESS,
 			REQUEST,
 			RESPONSE,
@@ -117,7 +117,7 @@
 		SELECT
 			COD_COMUNICACION,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			ADDRESS,
 			REQUEST,
 			RESPONSE,
@@ -127,15 +127,15 @@
 			RESPUESTA_PROCESADA
 		FROM VF_COMUNICACIONES 
 		<where>
-			<if test="idEmisorFactura == null">
+			<if test="empresa == null or empresa.id == null">
 				COD_COMUNICACION = (SELECT MAX(COD_COMUNICACION)
 				                  FROM VF_COMUNICACIONES)
 			</if>
-			<if test="idEmisorFactura != null">
+			<if test="empresa != null and empresa.id != null">
 				COD_COMUNICACION = (SELECT MAX(COD_COMUNICACION)
 				                  FROM VF_COMUNICACIONES
-				                 WHERE ID_EMISOR_FACTURA = #{idEmisorFactura})
-				AND ID_EMISOR_FACTURA = #{idEmisorFactura}
+				                 WHERE COD_EMPRESA = #{empresa.id})
+				AND COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
 	</select>
@@ -144,7 +144,7 @@
 		SELECT
 			COD_COMUNICACION,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			ADDRESS,
 			REQUEST,
 			RESPONSE,
@@ -163,7 +163,7 @@
 		SELECT
 			COD_COMUNICACION,
 			FECHA,
-			ID_EMISOR_FACTURA,
+			COD_EMPRESA,
 			ADDRESS,
 			REQUEST,
 			RESPONSE,
@@ -190,8 +190,6 @@
 		        property="id"/>
 		<result column="FECHA"
 		        property="fecha"/>
-		<result column="ID_EMISOR_FACTURA"
-		        property="idEmisorFactura"/>
 		<result column="ADDRESS"
 		        property="address"/>
 		<result column="REQUEST"
@@ -206,5 +204,11 @@
 		        property="estado"/>
 		<result column="RESPUESTA_PROCESADA"
 		        property="respuestaProcesada"/>
+		
+		<association property="empresa"
+		             javaType="EmpresaBIDTO">
+		    <result column="COD_EMPRESA"
+		            property="id"/>
+		</association>
 	</resultMap>
 </mapper>

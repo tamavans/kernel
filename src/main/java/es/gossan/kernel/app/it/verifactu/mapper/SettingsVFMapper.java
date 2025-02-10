@@ -1,7 +1,6 @@
 package es.gossan.kernel.app.it.verifactu.mapper;
 
 import java.sql.SQLException;
-import java.util.List;
 
 import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
 import es.gossan.kernel.core.BaseMapperInterface;
@@ -16,8 +15,4 @@ public interface SettingsVFMapper extends BaseMapperInterface<SettingVFDTO> {
      */
     SettingVFDTO getLast(SettingVFDTO dto) throws GossanMapperException, SQLException;
 
-    /**
-     * @return Los CIF que tienen aplicados alguna configuración.
-     */
-    List<SettingVFDTO> getDistinctIdEmisorFactura() throws GossanMapperException, SQLException;
 }

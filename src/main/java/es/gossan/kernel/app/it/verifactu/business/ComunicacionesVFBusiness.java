@@ -28,7 +28,7 @@ public class ComunicacionesVFBusiness extends AdapterBasicBusiness<ComunicacionV
 
     private static final long serialVersionUID = 4049284219019096571L;
 
-    private static final FSync<String, ComunicacionVFDTO, ComunicacionVFDTO> createSync = new FSync<>();
+    private static final FSync<Long, ComunicacionVFDTO, ComunicacionVFDTO> createSync = new FSync<>();
     private static final FSync<Long, ComunicacionVFDTO, ComunicacionVFDTO> updateSync = new FSync<>();
 
     @Override
@@ -65,12 +65,12 @@ public class ComunicacionesVFBusiness extends AdapterBasicBusiness<ComunicacionV
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0001);
 
-        if (StringUtils.isBlank(dto.getIdEmisorFactura()))
+        if (dto.getEmpresa() == null || dto.getEmpresa().getId() == null)
             throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_ID_EMISOR_FACTURA);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_EMPRESA);
 
         // Solo es posible crear una configuración al mismo tiempo para un emisor de factura.
-        return createSync.execute(dto.getIdEmisorFactura(), dto, super::create);
+        return createSync.execute(dto.getEmpresa().getId(), dto, super::create);
     }
 
     @Override
@@ -85,18 +85,13 @@ public class ComunicacionesVFBusiness extends AdapterBasicBusiness<ComunicacionV
             throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_FECHA);
 
-        if (StringUtils.isBlank(dto.getIdEmisorFactura()))
+        if (dto.getEmpresa() == null || dto.getEmpresa().getId() == null)
             throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_ID_EMISOR_FACTURA);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_EMPRESA);
 
         if (dto.getProceso() == null)
             throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_PROCESO);
-
-        if (dto.getIdEmisorFactura().length() > ComunicacionVFDTO.ID_EMISOR_FACTURA_SIZE)
-            throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0007,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_ID_EMISOR_FACTURA,
-                    dto.getIdEmisorFactura().length(), ComunicacionVFDTO.ID_EMISOR_FACTURA_SIZE);
 
         if (StringUtils.isNotBlank(dto.getAddress()) && dto.getAddress().length() > ComunicacionVFDTO.ADDRESS_SIZE)
             throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0007,
