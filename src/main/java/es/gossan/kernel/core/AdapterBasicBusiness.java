@@ -104,7 +104,7 @@ public abstract class AdapterBasicBusiness<E extends BasicDTO, DAO extends BaseM
     }
 
     @Override
-    protected void afterFindAll(List<E> dto) throws RuleException, BusinessException {
+    protected void afterFindAll(List<E> list) throws RuleException, BusinessException {
     }
 
     @Override
