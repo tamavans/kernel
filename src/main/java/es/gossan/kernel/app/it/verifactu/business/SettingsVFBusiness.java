@@ -9,11 +9,8 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
-import es.gossan.common.dto.app.it.verifactu.SettingVFModoTrabajoEnum;
 import es.gossan.common.lang.FinalKeyPropertiesEnum;
-import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
-import es.gossan.helpers.encryption.ReversibleEncryption;
 import es.gossan.kernel.app.it.verifactu.mapper.SettingsVFMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -111,43 +108,15 @@ public class SettingsVFBusiness extends AdapterBasicBusiness<SettingVFDTO, Setti
             throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_MODO_TRABAJO);
 
-        if (dto.getModoTrabajo() == SettingVFModoTrabajoEnum.VERIFACTU) {
-            if (StringUtils.isBlank(dto.getCertificadoRuta()))
-                throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0002,
-                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_CERTIFICADO_RUTA);
-
-            if (StringUtils.isBlank(dto.getCertificadoPass()))
-                throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0002,
-                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_CERTIFICADO_PASS);
-        }
-
         if (dto.getIdEmisorFactura().length() > SettingVFDTO.ID_EMISOR_FACTURA_SIZE)
             throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0007,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_ID_EMISOR_FACTURA,
                     dto.getIdEmisorFactura().length(), SettingVFDTO.ID_EMISOR_FACTURA_SIZE);
-
-        if (StringUtils.isNotBlank(dto.getCertificadoRuta()) && dto.getCertificadoRuta().length() > SettingVFDTO.CERTIFICADO_RUTA_SIZE)
-            throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0007,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_CERTIFICADO_RUTA,
-                    dto.getCertificadoRuta().length(), SettingVFDTO.CERTIFICADO_RUTA_SIZE);
-
-        if (StringUtils.isNotBlank(dto.getCertificadoPass()) && dto.getCertificadoPass().length() > SettingVFDTO.CERTIFICADO_PASS_SIZE)
-            throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0007,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_CERTIFICADO_PASS,
-                    dto.getCertificadoPass().length(), SettingVFDTO.CERTIFICADO_PASS_SIZE);
     }
 
     private void afterVerify(SettingVFDTO dto) throws BusinessException {
         dto.setFecDesde(new Date());
         dto.setFecHasta(null);
-
-        if (StringUtils.isNotBlank(dto.getCertificadoPass())) {
-            try {
-                dto.setCertificadoPass(ReversibleEncryption.encrypt(dto.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
-            } catch (Exception e) {
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-            }
-        }
     }
 
     @Override

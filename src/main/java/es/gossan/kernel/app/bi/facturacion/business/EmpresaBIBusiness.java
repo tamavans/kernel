@@ -1,6 +1,7 @@
 package es.gossan.kernel.app.bi.facturacion.business;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
@@ -8,7 +9,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO;
 import es.gossan.common.lang.FinalKeyPropertiesEnum;
+import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
+import es.gossan.helpers.encryption.ReversibleEncryption;
 import es.gossan.kernel.app.bi.facturacion.mapper.EmpresaBIMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -17,6 +20,8 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, EmpresaBIMapper> implements IEmpresaBIBusiness {
@@ -176,6 +181,16 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
                         String.valueOf(MAX_LENGTH_20)));
             }
 
+            if (StringUtils.isNotBlank(dto.getCertificadoRuta()) && dto.getCertificadoRuta().length() > EmpresaBIDTO.CERTIFICADO_RUTA_SIZE)
+                throw new RuleException(ClassIdEnum.CLASS_0038, GenericErrorEnum.ERROR_0007,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADORUTA, dto.getCertificadoRuta().length(),
+                        EmpresaBIDTO.CERTIFICADO_RUTA_SIZE);
+
+            if (StringUtils.isNotBlank(dto.getCertificadoPass()) && dto.getCertificadoPass().length() > EmpresaBIDTO.CERTIFICADO_PASS_SIZE)
+                throw new RuleException(ClassIdEnum.CLASS_0038, GenericErrorEnum.ERROR_0007,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADO_PASS, dto.getCertificadoPass().length(),
+                        EmpresaBIDTO.CERTIFICADO_PASS_SIZE);
+
             if (getDao().exists(dto) > 0) {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
             }
@@ -189,6 +204,8 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
         super.beforeCreate(dto);
 
         validate(dto);
+
+        afterValidate(dto);
     }
 
     @Override
@@ -196,6 +213,8 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
         super.beforeModify(dto);
 
         validate(dto);
+
+        afterValidate(dto);
     }
 
     @Override
@@ -209,5 +228,59 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
+    }
+
+    private void afterValidate(EmpresaBIDTO dto) throws BusinessException {
+        encriptCertificadoPass(dto);
+    }
+
+    private void encriptCertificadoPass(EmpresaBIDTO dto) throws BusinessException {
+        if (StringUtils.isNotBlank(dto.getCertificadoPass())) {
+            try {
+                dto.setCertificadoPass(ReversibleEncryption.encrypt(dto.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
+            } catch (Exception e) {
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+            }
+        }
+    }
+
+    @Override
+    protected void afterFind(List<EmpresaBIDTO> list, EmpresaBIDTO dto) throws RuleException, BusinessException {
+        super.afterFind(list, dto);
+
+        if (list != null && !list.isEmpty()) {
+            for (EmpresaBIDTO empresaLoop : list) {
+                decryptCertificadoPass(empresaLoop);
+            }
+        }
+    }
+
+    private void decryptCertificadoPass(EmpresaBIDTO empresaLoop) throws BusinessException {
+        if (StringUtils.isNotBlank(empresaLoop.getCertificadoPass())) {
+            try {
+                empresaLoop.setCertificadoPass(
+                        ReversibleEncryption.decrypt(empresaLoop.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
+            } catch (Exception e) {
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+            }
+        }
+    }
+
+    @Override
+    protected void afterFindAll(List<EmpresaBIDTO> list) throws RuleException, BusinessException {
+        super.afterFindAll(list);
+
+        if (list != null && !list.isEmpty()) {
+            for (EmpresaBIDTO empresaLoop : list) {
+                decryptCertificadoPass(empresaLoop);
+            }
+        }
+    }
+
+    @Override
+    protected void afterFindById(EmpresaBIDTO dto) throws RuleException, BusinessException, ApiException {
+        super.afterFindById(dto);
+
+        decryptCertificadoPass(dto);
     }
 }

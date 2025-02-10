@@ -14,18 +14,14 @@
 			ID_EMISOR_FACTURA,
 			FEC_DESDE,
 			FEC_HASTA,
-			MODO_TRABAJO,
-			CERTIFICADO_RUTA,
-			CENTIFICADO_PASS
+			MODO_TRABAJO
 		)
 		VALUES (
 			#{id,				jdbcType=NUMERIC},
 			#{idEmisorFactura,	jdbcType=VARCHAR},
 			#{fecDesde,			jdbcType=TIMESTAMP},
 			#{fecHasta,			jdbcType=TIMESTAMP},
-			#{modoTrabajo,		jdbcType=NUMERIC},
-			#{certificadoRuta,	jdbcType=VARCHAR},
-			#{certificadoPass,	jdbcType=VARCHAR}
+			#{modoTrabajo,		jdbcType=NUMERIC}
 		)
 	</insert>
 	
@@ -35,9 +31,7 @@
 			ID_EMISOR_FACTURA	=#{idEmisorFactura,	jdbcType=VARCHAR},
 			FEC_DESDE			=#{fecDesde,		jdbcType=TIMESTAMP},
 			FEC_HASTA			=#{fecHasta,		jdbcType=TIMESTAMP},
-			MODO_TRABAJO		=#{modoTrabajo,		jdbcType=NUMERIC},
-			CERTIFICADO_RUTA	=#{certificadoRuta,	jdbcType=VARCHAR},
-			CENTIFICADO_PASS	=#{certificadoPass,	jdbcType=VARCHAR}
+			MODO_TRABAJO		=#{modoTrabajo,		jdbcType=NUMERIC}
 		<where>
 			COD_SETTING = #{id}
 		</where>
@@ -49,9 +43,7 @@
 			ID_EMISOR_FACTURA,
 			FEC_DESDE,
 			FEC_HASTA,
-			MODO_TRABAJO,
-			CERTIFICADO_RUTA,
-			CENTIFICADO_PASS
+			MODO_TRABAJO
 		FROM VF_SETTINGS 
 		<where>
 			<if test="idEmisorFactura != null">
@@ -66,9 +58,7 @@
 			ID_EMISOR_FACTURA,
 			FEC_DESDE,
 			FEC_HASTA,
-			MODO_TRABAJO,
-			CERTIFICADO_RUTA,
-			CENTIFICADO_PASS
+			MODO_TRABAJO
 		FROM VF_SETTINGS 
 		<where>
 			COD_SETTING = #{id}
@@ -88,9 +78,7 @@
 			ID_EMISOR_FACTURA,
 			FEC_DESDE,
 			FEC_HASTA,
-			MODO_TRABAJO,
-			CERTIFICADO_RUTA,
-			CENTIFICADO_PASS
+			MODO_TRABAJO
 		FROM VF_SETTINGS 
 	</select>
 	
@@ -100,9 +88,7 @@
 			ID_EMISOR_FACTURA,
 			FEC_DESDE,
 			FEC_HASTA,
-			MODO_TRABAJO,
-			CERTIFICADO_RUTA,
-			CENTIFICADO_PASS
+			MODO_TRABAJO
 		FROM VF_SETTINGS 
 		<where>
 			<if test="idEmisorFactura == null">
@@ -138,9 +124,5 @@
 		        property="fecHasta"/>
 		<result column="MODO_TRABAJO"
 		        property="modoTrabajo"/>
-		<result column="CERTIFICADO_RUTA"
-		        property="certificadoRuta"/>
-		<result column="CENTIFICADO_PASS"
-		        property="certificadoPass"/>
 	</resultMap>
 </mapper>

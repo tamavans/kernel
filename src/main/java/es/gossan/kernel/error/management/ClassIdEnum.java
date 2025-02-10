@@ -1,5 +1,6 @@
 package es.gossan.kernel.error.management;
 
+import es.gossan.kernel.app.bi.facturacion.business.EmpresaBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.FacturaBIBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadoArticuloCCBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadoAtributoCCBusiness;
@@ -190,6 +191,10 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link ExcepcionesVFBusiness}
      */
     CLASS_0037("0037", ExcepcionesVFBusiness.class.getName()),
+    /**
+     * Class: {@link EmpresaBIBusiness}
+     */
+    CLASS_0038("0038", EmpresaBIBusiness.class.getName()),
 
     // Importante!! Actualizar esta misma clase en el resto de proyectos (Gosbilling, be-gossan y kernel).
 

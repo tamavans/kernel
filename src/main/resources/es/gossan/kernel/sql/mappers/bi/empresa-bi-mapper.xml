@@ -29,6 +29,8 @@
 			,TXT_PAIS
 			,TXT_TIPO_PERSONA
 			,TXT_XML_CONFIG_MAIL
+			,CERTIFICADO_RUTA
+			,CENTIFICADO_PASS
 		) VALUES (
 		    #{id,					javaType=Long,		jdbcType=NUMERIC},
 		    #{name,					javaType=String,	jdbcType=VARCHAR},
@@ -48,7 +50,9 @@
 		    #{localidad,			javaType=String,	jdbcType=VARCHAR},
 		    #{pais,					javaType=String,	jdbcType=VARCHAR},
 		    #{txtTipoPersona,		javaType=String,	jdbcType=VARCHAR},
-		    #{txtXmlConfigMail,		javaType=String,	jdbcType=VARCHAR}
+		    #{txtXmlConfigMail,		javaType=String,	jdbcType=VARCHAR},
+		    #{certificadoRuta,	                        jdbcType=VARCHAR},
+		    #{certificadoPass,	                        jdbcType=VARCHAR}
 		)
 	</insert>
 	
@@ -72,7 +76,9 @@
 		    TXT_LOCALIDAD = 			#{localidad,			javaType=String,	jdbcType=VARCHAR},
 		    TXT_PAIS = 					#{pais,					javaType=String,	jdbcType=VARCHAR},
 		    TXT_TIPO_PERSONA = 			#{txtTipoPersona,		javaType=String,	jdbcType=VARCHAR},
-		    TXT_XML_CONFIG_MAIL = 		#{txtXmlConfigMail,		javaType=String,	jdbcType=VARCHAR}
+		    TXT_XML_CONFIG_MAIL = 		#{txtXmlConfigMail,		javaType=String,	jdbcType=VARCHAR},
+		    CERTIFICADO_RUTA =			#{certificadoRuta,							jdbcType=VARCHAR},
+		    CENTIFICADO_PASS =			#{certificadoPass,							jdbcType=VARCHAR}
 		</set>
 		WHERE COD_EMPRESA = #{id}
 	</update>
@@ -98,6 +104,8 @@
 			,TXT_PAIS
 			,TXT_TIPO_PERSONA
 			,TXT_XML_CONFIG_MAIL
+			,CERTIFICADO_RUTA
+			,CENTIFICADO_PASS
         FROM BI_EMPRESA 
         WHERE COD_EMPRESA = #{id}
     </select>
@@ -123,6 +131,8 @@
 			,TXT_PAIS
 			,TXT_TIPO_PERSONA
 			,TXT_XML_CONFIG_MAIL
+			,CERTIFICADO_RUTA
+			,CENTIFICADO_PASS
         FROM BI_EMPRESA
         <where>
             <if test="id!= null">
@@ -160,6 +170,8 @@
 			,TXT_PAIS
 			,TXT_TIPO_PERSONA
 			,TXT_XML_CONFIG_MAIL
+			,CERTIFICADO_RUTA
+			,CENTIFICADO_PASS
         FROM BI_EMPRESA
     ORDER BY TXT_RAZON_SOCIAL
     </select>
@@ -210,5 +222,9 @@
         <result column="TXT_PAIS"               property="pais"                 javaType="String"/>
         <result column="TXT_TIPO_PERSONA"       property="txtTipoPersona"       javaType="String"/>
         <result column="TXT_XML_CONFIG_MAIL"    property="txtXmlConfigMail"     javaType="String"/>
+		<result column="CERTIFICADO_RUTA"
+		        property="certificadoRuta"/>
+		<result column="CENTIFICADO_PASS"
+		        property="certificadoPass"/>
     </resultMap>
 </mapper>
