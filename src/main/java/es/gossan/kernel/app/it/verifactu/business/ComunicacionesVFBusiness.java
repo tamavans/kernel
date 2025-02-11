@@ -97,6 +97,10 @@ public class ComunicacionesVFBusiness extends AdapterBasicBusiness<ComunicacionV
             throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0007,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_ADDRESS, dto.getAddress().length(),
                     ComunicacionVFDTO.ADDRESS_SIZE);
+
+        if (dto.getRespuestaProcesada() == null)
+            throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_RESPUESTA_PROCESADA);
     }
 
     @Override
