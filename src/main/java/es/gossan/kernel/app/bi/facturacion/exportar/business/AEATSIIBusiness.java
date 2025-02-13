@@ -37,17 +37,16 @@ import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.it.aeat.sii.AEATService;
 import es.gossan.it.aeat.sii.AEATServiceBuilder;
 import es.gossan.it.aeat.sii.AEATServiceBuilder.EndPoint;
-import es.gossan.it.aeat.sii.AEATServiceBuilder.Version;
 import es.gossan.it.aeat.sii.DataException;
 import es.gossan.it.aeat.sii.NotServiceAvailable;
 import es.gossan.it.aeat.sii.model.BodySiiResponse;
 import es.gossan.it.aeat.sii.model.EnvelopeSII;
 import es.gossan.it.aeat.sii.model.EnvelopeSIIResponse;
-import es.gossan.it.aeat.sii.v1_1.ClaveTipoComunicacionType;
-import es.gossan.it.aeat.sii.v1_1.EstadoRegistroType;
-import es.gossan.it.aeat.sii.v1_1.RespuestaExpedidaType;
-import es.gossan.it.aeat.sii.v1_1.RespuestaLRFEmitidasType;
-import es.gossan.it.aeat.sii.v1_1.SuministroLRFacturasEmitidas;
+import es.gossan.it.aeat.sii.respuestasuministro.EstadoRegistroType;
+import es.gossan.it.aeat.sii.respuestasuministro.RespuestaExpedidaType;
+import es.gossan.it.aeat.sii.respuestasuministro.RespuestaLRFEmitidasType;
+import es.gossan.it.aeat.sii.suministroinformacion.ClaveTipoComunicacionType;
+import es.gossan.it.aeat.sii.suministrolr.SuministroLRFacturasEmitidas;
 import es.gossan.kernel.app.bi.facturacion.business.IEmpresaBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.IFacturaBIBusiness;
 import es.gossan.kernel.app.pr.business.ISIILogManualPRBusiness;
@@ -79,6 +78,7 @@ public class AEATSIIBusiness implements IAEATSIIBusiness {
 
     private String urlCert = null;
     private String siiPath = null;
+    private EndPoint endPoint = null;
 
     public void init() {
         try {
@@ -90,6 +90,8 @@ public class AEATSIIBusiness implements IAEATSIIBusiness {
             param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.SII_PATH);
             if (param != null && !StringUtils.isBlank(param.getValor()))
                 siiPath = param.getValor();
+
+            endPoint = EndPoint.valueOf(paramGSBusiness.obtenerValor(FinalParamGSEnum.SII_END_POINT, EndPoint.PRODUCT.name()));
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
         }
@@ -128,26 +130,22 @@ public class AEATSIIBusiness implements IAEATSIIBusiness {
 
     @Override
     public AEATSIIResponse send(SIILogManualPRDTO file, String passwdCert) throws BusinessException, RuleException, ApiException {
-
-        List<String> facturasEstados = Collections.emptyList();
-        SIILogManualPRDTO fileResponse = null;
         try {
-            AEATService service = new AEATServiceBuilder(Version.V1_1, EndPoint.PRODUCT).certificatePath(urlCert).password(passwdCert).build();
+            AEATService service = new AEATServiceBuilder(endPoint).certificatePath(urlCert).password(passwdCert).build();
             EnvelopeSII document = loadSupplyFile(file.getId());
             RespuestaLRFEmitidasType respuesta = service.send(document.getBody().getSuministroLRFacturasEmitidas());
             StringWriter xml = serializeResponseEnvelope(respuesta);
-            fileResponse = saveFileLog(file.getId(), null, xml.toString().getBytes());
 
             markAsSended(file);
 
-            facturasEstados = processInvoicesResponse(respuesta);
+            return new AEATSIIResponse(saveFileLog(file.getId(), null, xml.toString().getBytes()), processInvoicesResponse(respuesta));
         } catch (DataException e) {
             throw new RuleException(e.getLocalizedMessage(), e);
         } catch (NotServiceAvailable ns) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.AEAT_SII_CERT_ERR_MESSAGE));
+        } catch (Exception e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
-
-        return new AEATSIIResponse(fileResponse, facturasEstados);
     }
 
     private StringWriter serializeResponseEnvelope(RespuestaLRFEmitidasType respuesta) {
