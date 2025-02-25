@@ -52,6 +52,10 @@ public enum GenericErrorEnum implements IClassErrorEnum {
      * Description: El campo %s tiene un valor no válido: %d
      */
     ERROR_0012("0012", "El campo %s tiene un valor no válido: %d"), //
+    /**
+     * Description: El registro ya existe
+     */
+    ERROR_0013("0013", "El registro ya existe", FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE), //
 
     ;
 

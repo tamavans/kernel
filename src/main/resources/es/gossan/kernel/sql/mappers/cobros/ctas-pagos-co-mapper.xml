@@ -58,6 +58,26 @@
          ORDER BY TXT_CUENTA
     </select>
     
+    <delete id="delete" parameterType="CtasPagosCODTO">
+        DELETE FROM CO_CTAS_PAGOS
+              WHERE COD_CTA_PAGO = #{id}
+    </delete>
+    
+    <select id="existsName" parameterType="CtasPagosCODTO" resultType="long">
+        SELECT count(1)
+          FROM CO_CTAS_PAGOS 
+         WHERE TXT_CUENTA = #{name}
+         <if test="id != null">
+             <![CDATA[ AND COD_CTA_PAGO <> #{id} ]]>
+         </if>
+    </select>
+    
+    <select id="existsId" parameterType="CtasPagosCODTO" resultType="long">
+        SELECT count(1)
+          FROM CO_CTAS_PAGOS 
+         WHERE COD_CTA_PAGO = #{id}
+    </select>
+    
     <resultMap id="cuentasPagosMapper"  type="CtasPagosCODTO">
         <id column="COD_CTA_PAGO"               property="id" javaType="long"/>
         <result column="COD_CTA_PAGO"           property="id" javaType="Long" />
