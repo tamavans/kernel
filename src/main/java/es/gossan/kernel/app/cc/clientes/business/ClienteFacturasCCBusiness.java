@@ -12,7 +12,6 @@ import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.cc.clientes.ClienteFacturasCCDTO;
 import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
 import es.gossan.common.dto.app.co.cobros.ReferenciasRemesaCODTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.bi.facturacion.business.INumSerieBIBusiness;
 import es.gossan.kernel.app.cc.clientes.mapper.ClienteFacturasCCMapper;
@@ -24,6 +23,7 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class ClienteFacturasCCBusiness extends AdapterBasicBusiness<ClienteFacturasCCDTO, ClienteFacturasCCMapper>

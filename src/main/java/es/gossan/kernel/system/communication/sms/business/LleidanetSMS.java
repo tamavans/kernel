@@ -21,11 +21,11 @@ import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.helpers.http.RestUtils;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 public class LleidanetSMS implements IProveedorSMS {
 

@@ -8,7 +8,6 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.helpers.encryption.ReversibleEncryption;
@@ -22,6 +21,7 @@ import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, EmpresaBIMapper> implements IEmpresaBIBusiness {

@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.ge.direccion.CodigoPostalGEDTO;
 import es.gossan.common.dto.app.ge.direccion.DireccionCCDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.Constantes.BusinessExceptionCause;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.ge.direccion.mapper.DireccionCCMapper;
@@ -23,6 +22,7 @@ import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class DireccionCCBusiness extends AdapterBasicBusiness<DireccionCCDTO, DireccionCCMapper> implements IDireccionCCBusiness {

@@ -18,7 +18,6 @@ import es.gossan.common.dto.app.cc.log.LogCCDTO;
 import es.gossan.common.dto.app.ra.llamadas.AcumuladoRADTO;
 import es.gossan.common.dto.app.ra.llamadas.LlamadaRADTO;
 import es.gossan.common.dto.app.sp.incidencias.IncidenciasSPDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.app.bi.facturacion.business.IAbonadosBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.simulacion.business.ICargosBIBusiness;
 import es.gossan.kernel.app.cc.abonados.mapper.AbonadosCCMapper;
@@ -38,6 +37,7 @@ import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.dto.GosUserDTO;
 import es.gossan.kernel.system.lucene.business.IGosLuceneBusiness;
 

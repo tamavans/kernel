@@ -13,10 +13,10 @@ import es.gossan.kernel.app.co.cobros.devoluciones.business.LectorSEPAXML.Lector
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.dto.app.bi.facturacion.GenCSBSEPADTO;
 import es.gossan.common.dto.app.co.cobros.DevolucionDTO;
 import es.gossan.common.dto.core.WrapperDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 
 public class LecturaSEPAX9DTemplate implements ILecturaDevolucionesTemplate {
 

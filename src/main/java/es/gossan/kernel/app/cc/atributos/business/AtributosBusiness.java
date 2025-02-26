@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.cc.clientes.AtributosDTO;
 import es.gossan.common.dto.core.ItemDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.kernel.app.cc.atributos.mapper.AtributosMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -20,6 +19,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class AtributosBusiness extends AdapterBasicBusiness<AtributosDTO, AtributosMapper> implements IAtributosBusiness {

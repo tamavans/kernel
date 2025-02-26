@@ -22,7 +22,6 @@ import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.mk.comercial.GRPServicioBIDTO;
 import es.gossan.common.dto.app.mk.comercial.GRPServicioConceptoDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.dto.enums.TipoConceptoEnum;
 import es.gossan.common.utils.security.GosPermisosEnum;
 import es.gossan.kernel.app.bi.facturacion.business.IConceptosBIBusiness;
@@ -38,6 +37,7 @@ import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.GosSecurity;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 

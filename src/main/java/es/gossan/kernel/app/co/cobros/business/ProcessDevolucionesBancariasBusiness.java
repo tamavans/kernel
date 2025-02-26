@@ -9,7 +9,6 @@ import es.gossan.common.dto.app.bi.facturacion.ErroresRecepcionCSBDTO;
 import es.gossan.common.dto.app.bi.facturacion.GenCSBSEPADTO;
 import es.gossan.common.dto.app.bi.facturacion.TipoFicheroDevolucion;
 import es.gossan.common.dto.app.co.cobros.DevolucionDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.app.co.cobros.devoluciones.business.IDevolucionesBancariasBussines;
 import es.gossan.kernel.app.co.cobros.devoluciones.business.ILecturaDevolucionesFactoryMethod;
 import es.gossan.kernel.app.co.cobros.devoluciones.business.ILecturaDevolucionesTemplate;
@@ -18,6 +17,7 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 public class ProcessDevolucionesBancariasBusiness implements IProcessDevolucionesBancariasBusiness {
 

@@ -1,6 +1,6 @@
 package es.gossan.kernel.error.management;
 
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 public enum GenericErrorEnum implements IClassErrorEnum {
 

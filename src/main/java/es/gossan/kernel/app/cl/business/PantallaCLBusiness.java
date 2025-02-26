@@ -9,7 +9,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.cc.callcenter.AccionCLDTO;
 import es.gossan.common.dto.app.cc.callcenter.PantallaCLDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.cl.mapper.PantallaCLMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -18,6 +17,7 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class PantallaCLBusiness extends AdapterBasicBusiness<PantallaCLDTO, PantallaCLMapper> implements IPantallaCLBusiness {

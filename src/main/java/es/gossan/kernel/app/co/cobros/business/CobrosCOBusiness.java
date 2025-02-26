@@ -18,13 +18,13 @@ import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
 import es.gossan.common.dto.app.co.cobros.FormaPagoEnum;
 import es.gossan.common.dto.app.co.cobros.ResponseCobroCODTO;
 import es.gossan.common.dto.mail.MailDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.validate.EmailValidator;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
 import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 

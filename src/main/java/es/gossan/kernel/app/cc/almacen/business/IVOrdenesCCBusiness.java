@@ -20,7 +20,6 @@ import es.gossan.common.dto.app.cc.almacen.IVStocksCCDTO;
 import es.gossan.common.dto.app.cc.almacen.TipoOrdenesEnum;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.sp.incidencias.EstadosSPDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.common.utils.security.GosPermisosEnum;
 import es.gossan.kernel.app.cc.almacen.mapper.IVOrdenesCCMapper;
@@ -33,6 +32,7 @@ import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.error.management.IClassErrorEnum;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.GosSecurity;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)

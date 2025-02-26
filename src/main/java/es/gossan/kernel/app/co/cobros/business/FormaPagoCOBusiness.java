@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
 import es.gossan.common.dto.app.co.cobros.FormaPagoEnum;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.common.utils.validate.ValidateCIFNIF;
 import es.gossan.kernel.app.co.cobros.mapper.FormaPagoCOMapper;
@@ -21,6 +20,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class FormaPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, FormaPagoCOMapper> implements IFormaPagoCOBusiness {

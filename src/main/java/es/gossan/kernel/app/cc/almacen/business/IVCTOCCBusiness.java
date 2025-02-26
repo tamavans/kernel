@@ -12,7 +12,6 @@ import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
 import es.gossan.common.dto.app.cc.almacen.IVCTOAbonadoCCDTO;
 import es.gossan.common.dto.app.cc.almacen.IVCTOCCDTO;
 import es.gossan.common.dto.app.cc.almacen.IVCTOModeloCCDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.app.cc.almacen.mapper.IVCTOCCMapper;
 import es.gossan.kernel.app.ge.direccion.business.IDireccionCCBusiness;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -23,6 +22,7 @@ import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class IVCTOCCBusiness extends AdapterBasicBusiness<IVCTOCCDTO, IVCTOCCMapper> implements IIVCTOCCBusiness {

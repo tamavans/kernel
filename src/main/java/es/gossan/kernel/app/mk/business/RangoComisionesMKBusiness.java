@@ -4,7 +4,6 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.mk.comercial.RangoComisionesMKDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.mk.mapper.RangoComisionesMKMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -13,6 +12,7 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class RangoComisionesMKBusiness extends AdapterBasicBusiness<RangoComisionesMKDTO, RangoComisionesMKMapper>

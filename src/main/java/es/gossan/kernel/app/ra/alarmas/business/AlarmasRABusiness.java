@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.bi.facturacion.PeriodosBIDTO;
 import es.gossan.common.dto.app.ra.alarmas.AlarmaBoolEjecutadoEnum;
 import es.gossan.common.dto.app.ra.alarmas.AlarmasRADTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.app.bi.facturacion.business.IPeriodosBIBusiness;
 import es.gossan.kernel.app.ra.alarmas.mapper.AlarmasRAMapper;
 import es.gossan.kernel.config.IContextApp;
@@ -20,6 +19,7 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class AlarmasRABusiness extends AdapterBasicBusiness<AlarmasRADTO, AlarmasRAMapper> implements IAlarmasRABusiness {

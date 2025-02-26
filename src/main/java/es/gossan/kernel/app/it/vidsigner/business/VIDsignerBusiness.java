@@ -29,7 +29,6 @@ import es.gossan.common.dto.app.cc.clientes.GestionDocumentalCCDTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.core.ItemDTO;
 import es.gossan.common.dto.core.StreamDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.it.vidsigner.client.api.DevicesApi;
 import es.gossan.it.vidsigner.client.api.DocumentsApi;
@@ -55,6 +54,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import jakarta.annotation.PostConstruct;
 

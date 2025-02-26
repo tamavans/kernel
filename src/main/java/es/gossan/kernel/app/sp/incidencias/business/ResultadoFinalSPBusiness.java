@@ -9,7 +9,6 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.sp.incidencias.RelTipoResultadoSPDTO;
 import es.gossan.common.dto.app.sp.incidencias.ResultadoFinalSPDTO;
 import es.gossan.common.dto.app.sp.incidencias.TiposSPDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.sp.data.business.IRelTipoResultadoSPBusiness;
 import es.gossan.kernel.app.sp.incidencias.mapper.ResultadoFinalSPMapper;
@@ -20,6 +19,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class ResultadoFinalSPBusiness extends AdapterBasicBusiness<ResultadoFinalSPDTO, ResultadoFinalSPMapper> implements IResultadoFinalSPBusiness {

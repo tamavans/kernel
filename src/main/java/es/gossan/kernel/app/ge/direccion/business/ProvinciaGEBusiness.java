@@ -14,7 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.bi.facturacion.ZonaImpositivaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.ZonaImpositivaProvinciaBIDTO;
 import es.gossan.common.dto.app.ge.direccion.ProvinciaGEDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.app.bi.facturacion.business.IZonaImpositivaBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.IZonaImpositivaProvinciaBIBusiness;
 import es.gossan.kernel.app.ge.direccion.mapper.ProvinciaGEMapper;
@@ -25,6 +24,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.ssh.ISSHBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)

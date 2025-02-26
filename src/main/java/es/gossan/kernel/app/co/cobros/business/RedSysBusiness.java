@@ -37,7 +37,6 @@ import es.gossan.common.dto.app.co.cobros.PayDTO;
 import es.gossan.common.dto.app.co.cobros.PayLogCODTO;
 import es.gossan.common.dto.app.co.cobros.RedSysResponseDTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.bi.facturacion.business.IFacturaBIBusiness;
 import es.gossan.kernel.app.cc.clientes.business.IClienteCCBusiness;
@@ -49,6 +48,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)

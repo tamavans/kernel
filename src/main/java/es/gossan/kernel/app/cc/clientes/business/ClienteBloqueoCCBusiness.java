@@ -7,7 +7,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.cc.clientes.ClienteBloqueoCCDTO;
 import es.gossan.common.dto.app.cc.log.LogCCDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.app.cc.clientes.mapper.ClienteBloqueoCCMapper;
 import es.gossan.kernel.app.cc.log.business.ILogCCBusiness;
 import es.gossan.kernel.config.IContextApp;
@@ -17,6 +16,7 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.dto.GosUserDTO;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)

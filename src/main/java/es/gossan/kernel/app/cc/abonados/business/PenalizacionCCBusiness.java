@@ -8,7 +8,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.cc.abonados.PenalizacionCCDTO;
 import es.gossan.common.dto.app.cc.log.LogCCDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.cc.abonados.mapper.PenalizacionCCMapper;
 import es.gossan.kernel.app.cc.log.business.ILogCCBusiness;
@@ -19,6 +18,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class PenalizacionCCBusiness extends AdapterBasicBusiness<PenalizacionCCDTO, PenalizacionCCMapper> implements IPenalizacionCCBusiness {

@@ -39,7 +39,6 @@ import es.gossan.common.dto.app.re.informes.TipoReportingEnum;
 import es.gossan.common.dto.core.ItemDTO;
 import es.gossan.common.dto.core.StreamDTO;
 import es.gossan.common.dto.security.DomainDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.bi.facturacion.business.IPeriodosBIBusiness;
@@ -59,6 +58,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.it.external.IExternalFunctionsBusiness;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.dto.GosUserDTO;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 

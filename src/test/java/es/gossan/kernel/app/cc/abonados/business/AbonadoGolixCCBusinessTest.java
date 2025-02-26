@@ -12,10 +12,10 @@ import org.mockito.junit.MockitoJUnitRunner;
 import es.gossan.common.dto.app.cc.abonados.AbonadoGolixCCDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
 import es.gossan.common.dto.app.pr.ProvisionEnum;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @RunWith(MockitoJUnitRunner.class)
 public class AbonadoGolixCCBusinessTest {

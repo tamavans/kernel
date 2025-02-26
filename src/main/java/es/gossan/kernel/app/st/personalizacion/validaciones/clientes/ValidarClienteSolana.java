@@ -3,10 +3,10 @@ package es.gossan.kernel.app.st.personalizacion.validaciones.clientes;
 import org.apache.commons.lang3.StringUtils;
 
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.app.st.personalizacion.validaciones.ValidarEntidades;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 public class ValidarClienteSolana extends ValidarClienteImpl implements ValidarEntidades<ClienteCCDTO> {
 

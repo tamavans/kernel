@@ -11,7 +11,6 @@ import es.gossan.common.dto.app.co.cajas.ArqueosCODTO;
 import es.gossan.common.dto.app.co.cajas.CabecerasCajaCODTO;
 import es.gossan.common.dto.app.co.cajas.CajasCODTO;
 import es.gossan.common.dto.app.co.cajas.CajasUsuariosCODTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.co.cajas.mapper.CabecerasCajaCOMapper;
 import es.gossan.kernel.config.IContextApp;
@@ -21,6 +20,7 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.dto.GosUserDTO;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)

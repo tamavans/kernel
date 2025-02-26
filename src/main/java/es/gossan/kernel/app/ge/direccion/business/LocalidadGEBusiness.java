@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.ge.direccion.CodigoPostalGEDTO;
 import es.gossan.common.dto.app.ge.direccion.LocalidadGEDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.app.ge.direccion.mapper.LocalidadGEMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -20,6 +19,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.ssh.ISSHBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)

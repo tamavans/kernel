@@ -15,7 +15,6 @@ import es.gossan.common.dto.app.mk.comercial.AgrupacionesDescuentosMKDTO;
 import es.gossan.common.dto.app.mk.comercial.AgrupacionesMKDTO;
 import es.gossan.common.dto.app.mk.comercial.CuadrantesDescuentoMKDTO;
 import es.gossan.common.dto.app.mk.comercial.PaqueteAgrupacionesMKDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.mk.mapper.AgrupacionesMKMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -25,6 +24,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class AgrupacionesMKBusiness extends AdapterBasicBusiness<AgrupacionesMKDTO, AgrupacionesMKMapper> implements IAgrupacionesMKBusiness {

@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
 import es.gossan.common.dto.app.cc.almacen.EstadosPuertosCTOEnum;
 import es.gossan.common.dto.app.cc.almacen.IVCTOAbonadoCCDTO;
-import es.gossan.common.lang.FinalKeyPropertiesEnum;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.formatters.DireccionFormatter;
 import es.gossan.kernel.app.cc.almacen.mapper.IVCTOAbonadoCCMapper;
@@ -20,6 +19,7 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class IVCTOAbonadoCCBusiness extends AdapterBasicBusiness<IVCTOAbonadoCCDTO, IVCTOAbonadoCCMapper> implements IIVCTOAbonadoCCBusiness {
