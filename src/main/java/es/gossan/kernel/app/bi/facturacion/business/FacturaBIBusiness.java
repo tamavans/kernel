@@ -1817,7 +1817,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                         }
 
                         IntroCarteraCODTO pasoAcobros = introCarteraCOBusiness
-                                .findById(new IntroCarteraCODTO().setOBJCodIntroCartera(pagoCancel.getCodIntroCartera()));
+                                .findById(new IntroCarteraCODTO().setCodIntroCarteraObject(pagoCancel.getCodIntroCartera()));
                         CarteraCODTO cartera = null;
 
                         cartera = carteraCOBusiness.findById(new CarteraCODTO().setCodIntroCartera(pagoCancel.getCodIntroCartera()));
