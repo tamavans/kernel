@@ -144,16 +144,17 @@ public class Devolucion implements IDevolucionesBancarias {
             collec.setCodIntroCartera(intro.getId());
             collec.setTxtObservaciones(dto.getContexto().getFileName());
             collec.setCheckBloqueaoCliente(false);
+            collec.setCodCtaDesaplicado(dto.getCuentaContable());
 
             Long idCartera = collectionCOBusiness.desaplicarPago(collec);
             if (idCartera > 0) {
                 carteraCOBusiness.updateFechaGeneracionCartera(new CarteraCODTO().setIdObject(idCartera));
                 dto.setCartera(carteraCOBusiness.findById(new CarteraCODTO().setIdObject(idCartera)));
             } else {
-                logger.info(new StringBuilder(">>>> PAGO DESPALICADO : [").append(dto.getRefInterna()).append("] ######").toString());
+                logger.info(">>>> PAGO DESPALICADO : [{}] ######", dto.getRefInterna());
             }
         } else {
-            logger.info(new StringBuilder(">>>> PAGO DESPALICADO : [").append(dto.getRefInterna()).append("] ######").toString());
+            logger.info(">>>> PAGO DESPALICADO : [{}] ######", dto.getRefInterna());
         }
     }
 

@@ -7,16 +7,17 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import org.slf4j.Logger; import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+import es.gossan.common.dto.app.bi.facturacion.GenCSBSEPADTO;
+import es.gossan.common.dto.app.co.cobros.DevolucionDTO;
+import es.gossan.common.dto.core.WrapperDTO;
 import es.gossan.kernel.app.co.cobros.devoluciones.business.LectorSEPAXML.LectorSEPAXMLBuilder;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
-import es.gossan.common.dto.app.bi.facturacion.GenCSBSEPADTO;
-import es.gossan.common.dto.app.co.cobros.DevolucionDTO;
-import es.gossan.common.dto.core.WrapperDTO;
 
 public class LecturaSEPAX9DTemplate implements ILecturaDevolucionesTemplate {
 
@@ -60,17 +61,27 @@ public class LecturaSEPAX9DTemplate implements ILecturaDevolucionesTemplate {
                 xmlStreams.add(getStreamForBAOS(baos, 0));
             }
 
-            if (xmlStreams != null && !xmlStreams.isEmpty()) {
+            if (!xmlStreams.isEmpty()) {
                 for (InputStream xmlFile : xmlStreams)
                     devoluciones.addAll(new LectorSEPAXMLBuilder()
 
-                            .fechaDevolucion(dto.getFechaDevolucion()).fileName(dto.getFileName()).xmlStream(xmlFile).tokensNFactura(tokensNFactura)
+                            .fechaDevolucion(dto.getFechaDevolucion())
+
+                            .fileName(dto.getFileName())
+
+                            .xmlStream(xmlFile)
+
+                            .tokensNFactura(tokensNFactura)
 
                             .validateCodRemesa(Boolean.TRUE.equals(dto.getValidarCodigoRemesa()))
 
                             .validateRefereciaSEPA(Boolean.TRUE.equals(dto.getValidarReferenciaSEPA()))
 
-                            .build().leerDevoluciones());
+                            .cuentaContable(dto.getCuentaContable())
+
+                            .build()
+
+                            .leerDevoluciones());
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);

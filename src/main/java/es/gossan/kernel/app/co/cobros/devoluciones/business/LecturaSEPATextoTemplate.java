@@ -12,14 +12,15 @@ import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger; import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import es.gossan.kernel.core.exceptions.BusinessErrorCode;
-import es.gossan.kernel.core.exceptions.BusinessException;
-import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.common.dto.app.bi.facturacion.GenCSBSEPADTO;
 import es.gossan.common.dto.app.co.cobros.ContextoDevolucionDTO;
 import es.gossan.common.dto.app.co.cobros.DevolucionDTO;
+import es.gossan.kernel.core.exceptions.BusinessErrorCode;
+import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.RuleException;
 
 @Deprecated
 public class LecturaSEPATextoTemplate implements ILecturaDevolucionesTemplate {
@@ -69,7 +70,7 @@ public class LecturaSEPATextoTemplate implements ILecturaDevolucionesTemplate {
                                 StringUtils.substring(concepto, 13, StringUtils.indexOf(concepto, "FECHA")),
                                 // motivo de la devolucion -- 1
                                 StringUtils.trim(StringUtils.substring(linea, 581, 585)),
-                                new ContextoDevolucionDTO(dto.getFileName(), Boolean.FALSE, Boolean.FALSE), fechaDevolucion);
+                                new ContextoDevolucionDTO(dto.getFileName(), Boolean.FALSE, Boolean.FALSE), fechaDevolucion, dto.getCuentaContable());
                         devolucion.setIban(StringUtils.trim(StringUtils.substring(linea, 403, 427)));
                         list.add(devolucion);
                     }

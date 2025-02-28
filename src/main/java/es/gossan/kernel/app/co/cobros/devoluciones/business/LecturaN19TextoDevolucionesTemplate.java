@@ -68,7 +68,7 @@ public class LecturaN19TextoDevolucionesTemplate implements ILecturaDevoluciones
                                 StringUtils.substring(concepto, 13, StringUtils.indexOf(concepto, "FECHA")),
                                 // motivo de la devolucion -- 1
                                 StringUtils.substring(linea, 154, 155), new ContextoDevolucionDTO(dto.getFileName(), Boolean.FALSE, Boolean.FALSE),
-                                fechaDevolucion);
+                                fechaDevolucion, dto.getCuentaContable());
                         list.add(devolucion);
                     }
                 }

@@ -19,7 +19,8 @@ import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
 
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger; import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -39,23 +40,22 @@ public class LectorSEPAXML {
     private Boolean validateCodRemesa;
     private Boolean validateRefereciaSEPA;
     private InputStream xmlStream;
+    private Long cuentaContable;
 
     public LectorSEPAXML(String fileName, InputStream xmlStream, List<WrapperDTO<String, String>> tokensNFactura, Date fechaDevolucion,
-            Boolean validateCodRemesa, Boolean validateRefereciaSEPA) {
+            Boolean validateCodRemesa, Boolean validateRefereciaSEPA, Long cuentaContable) {
         this.fileName = fileName;
         this.xmlStream = xmlStream;
         this.tokensNFactura = tokensNFactura;
         this.fechaDevolucion = fechaDevolucion;
         this.validateCodRemesa = validateCodRemesa;
         this.validateRefereciaSEPA = validateRefereciaSEPA;
+        this.cuentaContable = cuentaContable;
     }
 
     public List<DevolucionDTO> leerDevoluciones()
             throws ParserConfigurationException, XPathExpressionException, ParseException, IOException, SAXException {
         List<DevolucionDTO> devoluciones = null;
-
-        // tokens para buscar
-
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
         DocumentBuilder db = dbf.newDocumentBuilder();
         Document doc = db.parse(xmlStream);
@@ -66,7 +66,7 @@ public class LectorSEPAXML {
         String sremesa = null;
         try {
             sremesa = xPath.compile("//Document/CstmrPmtStsRpt/OrgnlGrpInfAndSts/OrgnlMsgId").evaluate(doc);
-            codRemesa = Long.parseLong(obtenerSoloDigitos(sremesa)); // TO-DO MOVER obtenerSoloDigitos A UTILS ENUM
+            codRemesa = Long.parseLong(obtenerSoloDigitos(sremesa)); // TODO MOVER obtenerSoloDigitos A UTILS ENUM
         } catch (Exception ex) {
             logger.warn(ex.getMessage());
             if (!StringUtils.isBlank(sremesa)) {
@@ -83,8 +83,8 @@ public class LectorSEPAXML {
         if (nodeList != null && nodeList.getLength() > 0) {
 
             Node node = null;
-            DevolucionDTO item = null;
-            devoluciones = new ArrayList<DevolucionDTO>();
+            DevolucionDTO devolucion = null;
+            devoluciones = new ArrayList<>();
 
             Date fechaSEPA = fechaDevolucion;
             if (fechaSEPA == null) {
@@ -93,17 +93,18 @@ public class LectorSEPAXML {
 
             for (int i = 0; i < nodeList.getLength(); i++) {
                 node = nodeList.item(i);
-                item = new DevolucionDTO();
-                item.setMotivo(xPath.compile("./StsRsnInf/Rsn/Cd").evaluate(node));
-                item.setRefInterna(xPath.compile("./OrgnlEndToEndId").evaluate(node));
-                item.setNombre(xPath.compile("./OrgnlTxRef/Dbtr/Nm").evaluate(node));
-                item.setNumFactura(recuperarNumFactura(xPath.compile("./OrgnlTxRef/RmtInf/Ustrd").evaluate(node)));
-                item.setMandato(xPath.compile("./OrgnlTxRef/MndtRltdInf/MndtId").evaluate(node));
-                item.setIban(xPath.compile("./OrgnlTxRef/DbtrAcct/Id/IBAN").evaluate(node));
-                item.setFecha(fechaSEPA);
-                item.setContexto(contexto);
-                item.setCodRemesa(codRemesa);
-                devoluciones.add(item);
+                devolucion = new DevolucionDTO();
+                devolucion.setMotivo(xPath.compile("./StsRsnInf/Rsn/Cd").evaluate(node));
+                devolucion.setRefInterna(xPath.compile("./OrgnlEndToEndId").evaluate(node));
+                devolucion.setNombre(xPath.compile("./OrgnlTxRef/Dbtr/Nm").evaluate(node));
+                devolucion.setNumFactura(recuperarNumFactura(xPath.compile("./OrgnlTxRef/RmtInf/Ustrd").evaluate(node)));
+                devolucion.setMandato(xPath.compile("./OrgnlTxRef/MndtRltdInf/MndtId").evaluate(node));
+                devolucion.setIban(xPath.compile("./OrgnlTxRef/DbtrAcct/Id/IBAN").evaluate(node));
+                devolucion.setFecha(fechaSEPA);
+                devolucion.setContexto(contexto);
+                devolucion.setCodRemesa(codRemesa);
+                devolucion.setCuentaContable(cuentaContable);
+                devoluciones.add(devolucion);
             }
 
         }
@@ -122,7 +123,7 @@ public class LectorSEPAXML {
         try {
             numFactura = StringUtils.trim(StringUtils.substringBetween(concepto, "FACT. NUM:", "FECHA"));
         } catch (Exception ex) {
-            logger.error(ex.getMessage() + ": " + String.valueOf(concepto), ex);
+            logger.error(ex.getMessage() + ": " + concepto, ex);
         }
 
         if (StringUtils.isBlank(numFactura)) {
@@ -134,7 +135,7 @@ public class LectorSEPAXML {
                             break;
                         }
                     } catch (Exception ex) {
-                        logger.error(ex.getMessage() + ": " + String.valueOf(concepto), ex);
+                        logger.error(ex.getMessage() + ": " + concepto, ex);
                     }
                 }
             }
@@ -143,7 +144,7 @@ public class LectorSEPAXML {
                 try {
                     numFactura = StringUtils.trim(StringUtils.substringBetween(concepto, "FACT:", "-"));
                 } catch (Exception ex) {
-                    logger.error(ex.getMessage() + ": " + String.valueOf(concepto), ex);
+                    logger.error(ex.getMessage() + ": " + concepto, ex);
                     numFactura = null;
                 }
             }
@@ -160,9 +161,7 @@ public class LectorSEPAXML {
         private InputStream xmlStream;
         private Boolean validateCodRemesa;
         private Boolean validateRefereciaSEPA;
-
-        public LectorSEPAXMLBuilder() {
-        }
+        private Long cuentaContable;
 
         public LectorSEPAXMLBuilder fechaDevolucion(Date fechaDevolucion) {
             this.fechaDevolucion = fechaDevolucion;
@@ -194,8 +193,13 @@ public class LectorSEPAXML {
             return this;
         }
 
+        public LectorSEPAXMLBuilder cuentaContable(Long cuentaContable) {
+            this.cuentaContable = cuentaContable;
+            return this;
+        }
+
         public LectorSEPAXML build() {
-            return new LectorSEPAXML(fileName, xmlStream, tokensNFactura, fechaDevolucion, validateCodRemesa, validateRefereciaSEPA);
+            return new LectorSEPAXML(fileName, xmlStream, tokensNFactura, fechaDevolucion, validateCodRemesa, validateRefereciaSEPA, cuentaContable);
         }
 
     }

@@ -110,9 +110,10 @@
     <update id="updateIntroCarteraDesplicar" parameterType="IntroCarteraCODTO">
         UPDATE CO_INTRO_CARTERA
         <set> 
-            FEC_DESAPLICACION   = #{fecDesaplicacion, javaType=Date, jdbcType=TIMESTAMP} ,
-            IND_DESAPLICADO = #{indDesaplicado, javaType=long, jdbcType=NUMERIC} ,
-            TXT_OBS_DESAPLICADO = #{txtObsDesaplicado, javaType=String, jdbcType=VARCHAR} 
+            FEC_DESAPLICACION   = #{fecDesaplicacion, javaType=Date, jdbcType=TIMESTAMP},
+            IND_DESAPLICADO     = #{indDesaplicado, javaType=Long, jdbcType=NUMERIC},
+            TXT_OBS_DESAPLICADO = #{txtObsDesaplicado, javaType=String, jdbcType=VARCHAR},
+            COD_CTACONTABLE     = #{codCtaDesaplicado, javaType=Long, jdbcType=NUMERIC}
         </set>
          WHERE cod_intro_cartera = #{codIntroCartera}
     </update>

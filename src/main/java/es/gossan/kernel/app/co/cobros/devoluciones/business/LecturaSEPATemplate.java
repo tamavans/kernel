@@ -29,23 +29,29 @@ public class LecturaSEPATemplate implements ILecturaDevolucionesTemplate {
 
     @Override
     public List<DevolucionDTO> leerDevoluciones(GenCSBSEPADTO dto) throws BusinessException, RuleException {
-        List<DevolucionDTO> devoluciones = null;
-
-        // tokens para buscar
-
         try {
+            return new LectorSEPAXMLBuilder()
 
-            devoluciones = new LectorSEPAXMLBuilder().fechaDevolucion(dto.getFechaDevolucion()).fileName(dto.getFileName())
+                    .fechaDevolucion(dto.getFechaDevolucion())
+
+                    .fileName(dto.getFileName())
 
                     .validateCodRemesa(Boolean.TRUE.equals(dto.getValidarCodigoRemesa()))
 
                     .validateRefereciaSEPA(Boolean.TRUE.equals(dto.getValidarReferenciaSEPA()))
 
-                    .xmlStream(new ByteArrayInputStream(dto.getIs())).tokensNFactura(tokensNFactura).build().leerDevoluciones();
+                    .xmlStream(new ByteArrayInputStream(dto.getIs()))
+
+                    .tokensNFactura(tokensNFactura)
+
+                    .cuentaContable(dto.getCuentaContable())
+
+                    .build()
+
+                    .leerDevoluciones();
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CSB_ERROR_LECTURA));
         }
-        return devoluciones;
     }
 }
