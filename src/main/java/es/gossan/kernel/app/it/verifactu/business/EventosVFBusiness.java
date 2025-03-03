@@ -1,5 +1,7 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
+import java.sql.SQLException;
+
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,6 +13,7 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
+import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
@@ -100,4 +103,21 @@ public class EventosVFBusiness extends AdapterBasicBusiness<EventoVFDTO, Eventos
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_PROCESO);
     }
 
+    @Override
+    public EventoVFDTO getLast(EventoVFDTO dto) throws BusinessException, RuleException, ApiException {
+        try {
+            return getDao().getLast(dto);
+        } catch (GossanMapperException | SQLException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
+    @Override
+    public EventoVFDTO getFirst(EventoVFDTO dto) throws BusinessException, RuleException, ApiException {
+        try {
+            return getDao().getFirst(dto);
+        } catch (GossanMapperException | SQLException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
 }

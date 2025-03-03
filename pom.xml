@@ -464,6 +464,11 @@
 			<artifactId>itext</artifactId>
 			<version>${itext-version}</version>
 		</dependency>
+		<dependency>
+			<groupId>es.gossan.it</groupId>
+			<artifactId>aeat-verifactu</artifactId>
+			<version>1.0.0</version>
+		</dependency>
 	</dependencies>
 	<build>
 		<plugins>

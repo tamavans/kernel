@@ -1,9 +1,29 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
+import javax.annotation.Nullable;
+
 import es.gossan.common.dto.app.it.verifactu.EventoVFDTO;
 import es.gossan.kernel.app.it.verifactu.mapper.EventosVFMapper;
 import es.gossan.kernel.core.IBasicBusiness;
+import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.RuleException;
 
 public interface IEventosVFBusiness extends IBasicBusiness<EventoVFDTO, EventosVFMapper> {
 
+    /**
+     * @param dto
+     *            Permite aplicar filtros.
+     * @return El último registro existente, {@code null} si no existe registros.
+     */
+    @Nullable
+    EventoVFDTO getLast(EventoVFDTO dto) throws BusinessException, RuleException, ApiException;
+
+    /**
+     * @param dto
+     *            Permite aplicar filtros.
+     * @return El primer registro existente, {@code null} si no existe registros.
+     */
+    @Nullable
+    EventoVFDTO getFirst(EventoVFDTO dto) throws BusinessException, RuleException, ApiException;
 }

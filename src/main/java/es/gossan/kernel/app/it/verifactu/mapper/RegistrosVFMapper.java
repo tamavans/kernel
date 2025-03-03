@@ -20,6 +20,13 @@ public interface RegistrosVFMapper extends BaseMapperInterface<RegistroVFDTO> {
     RegistroVFDTO getLast(RegistroVFDTO dto) throws GossanMapperException, SQLException;
 
     /**
+     * @param dto
+     *            Permite aplicar filtros.
+     * @return La primera configuración realizada.
+     */
+    RegistroVFDTO getFirst(RegistroVFDTO dto) throws GossanMapperException, SQLException;
+
+    /**
      * Devuelve hasta 1000 registros pendientes de comunicar para una empresa y proceso.
      * 
      * @param dto

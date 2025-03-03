@@ -61,7 +61,7 @@ public interface IDetectarAnomaliasRegistroBusiness<E extends BasicDTO> {
      *         {@code true} si la propiedad 'registro siguiente' no está vacía y el registro siguiente existe.<br>
      *         {@code false} en caso contrario.
      */
-    boolean trazabilidadCadenaRegistroFaltanteRegistroPosterior(E dto) throws BusinessException, RuleException, ApiException;
+    boolean trazabilidadCadenaRegistroFaltanteRegistroSiguiente(E dto) throws BusinessException, RuleException, ApiException;
 
     /**
      * L1E-07 Trazabilidad-cadena-huella - La huella del registro no se corresponde con la 'huella del registro anterior' almacenada en el registro
@@ -78,7 +78,7 @@ public interface IDetectarAnomaliasRegistroBusiness<E extends BasicDTO> {
      *         registro.<br>
      *         {@code false} en caso contrario.
      */
-    boolean trazabilidadCadenaHuellaNoCoincideRegistroPosterior(E dto) throws BusinessException, RuleException, ApiException;
+    boolean trazabilidadCadenaHuellaNoCoincideRegistroSiguiente(E dto) throws BusinessException, RuleException, ApiException;
 
     /**
      * L1E-08 Trazabilidad-cadena-huella - El campo 'huella del registro anterior' no se corresponde con la huella del registro anterior.<br>
@@ -125,7 +125,7 @@ public interface IDetectarAnomaliasRegistroBusiness<E extends BasicDTO> {
      *         del registro posterior.<br>
      *         {@code false} en caso contrario.
      */
-    boolean trazabilidadFechasRegistroPosterior(E dto) throws BusinessException, RuleException, ApiException;
+    boolean trazabilidadFechasRegistroSiguiente(E dto) throws BusinessException, RuleException, ApiException;
 
     /**
      * LIE-13 Trazabilidad-fechas - Registro con fecha-hora de generación posterior a la fecha-hora actual del sistema.<br>
@@ -146,6 +146,6 @@ public interface IDetectarAnomaliasRegistroBusiness<E extends BasicDTO> {
      *            Registro a verificar.
      * @return Lista con las anomalias detectadas o lista vacía si no exiten anomalías.
      */
-    List<TipoAnomaliaEnum> verificar(E dto);
+    List<TipoAnomaliaEnum> verificar(E dto) throws BusinessException, RuleException, ApiException;
 
 }

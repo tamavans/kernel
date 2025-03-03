@@ -14,4 +14,11 @@ public interface EventosVFMapper extends BaseMapperInterface<EventoVFDTO> {
      * @return La última configuración realizada.
      */
     EventoVFDTO getLast(EventoVFDTO dto) throws GossanMapperException, SQLException;
+
+    /**
+     * @param dto
+     *            Permite aplicar filtros.
+     * @return La primera configuración realizada.
+     */
+    EventoVFDTO getFirst(EventoVFDTO dto) throws GossanMapperException, SQLException;
 }

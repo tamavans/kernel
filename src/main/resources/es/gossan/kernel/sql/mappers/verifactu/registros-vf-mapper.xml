@@ -177,6 +177,37 @@
 		</where>
 	</select>
 	
+	<select id="getFirst" parameterType="RegistroVFDTO" resultMap="map">
+		SELECT
+			COD_REGISTRO,
+			FECHA,
+			COD_EMPRESA,
+			TIPO,
+			NUM_FACTINTERNO,
+			COD_REGISTRO_ANULACION,
+			XML,
+			PROCESO,
+			COD_COMUNICACION COMUNICACION_ID,
+			ESTADO,
+			CODIGO_ERROR,
+			DESCRIPCION_ERROR,
+			COD_REGISTRO_ANTERIOR,
+			COD_REGISTRO_SIGUIENTE
+		FROM VF_REGISTROS 
+		<where>
+			<if test="empresa == null or empresa.id == null">
+				COD_REGISTRO = (SELECT MIN(COD_REGISTRO)
+				                  FROM VF_REGISTROS)
+			</if>
+			<if test="empresa != null and empresa.id != null">
+				COD_REGISTRO = (SELECT MIN(COD_REGISTRO)
+				                  FROM VF_REGISTROS
+				                 WHERE COD_EMPRESA = #{empresa.id})
+				AND COD_EMPRESA = #{empresa.id}
+			</if>
+		</where>
+	</select>
+	
 	<select id="forComunicar" parameterType="RegistroVFDTO" resultMap="map">
 		SELECT *
 		FROM

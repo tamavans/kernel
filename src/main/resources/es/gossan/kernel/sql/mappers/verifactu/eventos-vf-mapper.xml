@@ -132,6 +132,31 @@
 		</where>
 	</select>
 	
+	<select id="getFirst" parameterType="EventoVFDTO" resultMap="map">
+	    SELECT
+	        COD_EVENTO,
+	        FECHA,
+	        COD_EMPRESA,
+	        TIPO,
+	        CON_ANOMALIAS,
+	        XML,
+	        PROCESO,
+	        COD_EVENTO_ANTERIOR,
+	        COD_EVENTO_SIGUIENTE
+	    FROM VF_EVENTOS 
+	    <where>
+	        <if test="empresa == null or empresa.id == null">
+	            COD_EVENTO = (SELECT MIN(COD_EVENTO) FROM VF_EVENTOS)
+	        </if>
+	        <if test="empresa != null and empresa.id != null">
+	            COD_EVENTO = (SELECT MIN(COD_EVENTO)
+	                              FROM VF_EVENTOS
+	                             WHERE COD_EMPRESA = #{empresa.id})
+	            AND COD_EMPRESA = #{empresa.id}
+	        </if>
+	    </where>
+	</select>
+	
 	<resultMap id="map" type="EventoVFDTO">
 		<id column="COD_EVENTO"
 		    property="id"/>

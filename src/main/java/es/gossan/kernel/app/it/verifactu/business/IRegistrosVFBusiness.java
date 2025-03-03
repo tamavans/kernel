@@ -22,6 +22,14 @@ public interface IRegistrosVFBusiness extends IBasicBusiness<RegistroVFDTO, Regi
     RegistroVFDTO getLast(RegistroVFDTO dto) throws BusinessException, RuleException, ApiException;
 
     /**
+     * @param dto
+     *            Permite aplicar filtros.
+     * @return El primer registro existente, {@code null} si no existe registros.
+     */
+    @Nullable
+    RegistroVFDTO getFirst(RegistroVFDTO dto) throws BusinessException, RuleException, ApiException;
+
+    /**
      * Devuelve hasta 1000 registros pendientes de comunicar para una empresa y proceso.
      * 
      * @param dto

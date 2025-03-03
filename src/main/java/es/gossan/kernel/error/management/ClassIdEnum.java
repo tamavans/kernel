@@ -23,6 +23,8 @@ import es.gossan.kernel.app.co.cobros.business.CtasPagosCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IntroCarteraCOBusiness;
 import es.gossan.kernel.app.ge.direccion.business.DireccionCCBusiness;
 import es.gossan.kernel.app.it.verifactu.business.ComunicacionesVFBusiness;
+import es.gossan.kernel.app.it.verifactu.business.DetectarAnomaliasRegistroEventoBusiness;
+import es.gossan.kernel.app.it.verifactu.business.DetectarAnomaliasRegistroFacturacionBusiness;
 import es.gossan.kernel.app.it.verifactu.business.EventosVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.ExcepcionesVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.RegistrosVFBusiness;
@@ -200,6 +202,16 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link CtasPagosCOBusiness}
      */
     CLASS_0039("0039", CtasPagosCOBusiness.class.getName()),
+
+    /**
+     * Class: {@link DetectarAnomaliasRegistroEventoBusiness}
+     */
+    CLASS_0040("0040", DetectarAnomaliasRegistroEventoBusiness.class.getName()),
+
+    /**
+     * Class: {@link DetectarAnomaliasRegistroFacturacionBusiness}
+     */
+    CLASS_0041("0041", DetectarAnomaliasRegistroFacturacionBusiness.class.getName()),
 
     // Importante!! Actualizar esta misma clase en el resto de proyectos (Gosbilling, be-gossan y kernel).
 
