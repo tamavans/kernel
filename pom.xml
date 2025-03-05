@@ -502,6 +502,7 @@
 						<configuration>
 							<usedDependencies>
 							</usedDependencies>
+							<verbose>true</verbose>
 						</configuration>
 						<executions>
 							<execution>
