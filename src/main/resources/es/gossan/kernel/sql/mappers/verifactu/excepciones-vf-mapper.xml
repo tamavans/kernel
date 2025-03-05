@@ -72,9 +72,6 @@
 			<if test="tipo != null">
 				TIPO = #{tipo}
 			</if>
-			<if test="resuelta != null">
-				RESUELTA = #{resuelta}
-			</if>
 			<if test="comunicacion != null and comunicacion.id != null">
 				COMUNICACION = #{comunicacion.id}
 			</if>

@@ -366,6 +366,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_ATRIBUTOS_CC_VAL_HIST = "es.gossan.gosbilling.atributos.validate.field.hist";
     public static final String MESSAGE_ATRIBUTOS_CC_VAL_NAME = "es.gossan.gosbilling.atributos.validate.field.name";
     public static final String MESSAGE_AUTH_VAL_PERM_GROUP = "es.gossan.gosbilling.perm.messages.permOrGroup";
+    public static final String MESSAGE_AVISOS_EXCEPCIONES_NO_RESULETAS_VERIFACTU = "es.gossan.gosbilling.integration.verifactu.excepciones.title.listado";
     public static final String MESSAGE_AVISOS_GENERICOS_ANOMALIAS = "es.gossan.avisos.genericos.anomalias";
     public static final String MESSAGE_AVISOS_GENERICOS_FALTAN_LLAMADAS = "es.gossan.avisos.genericos.faltan.llamadas";
     public static final String MESSAGE_AVISOS_TELEFONIA_FALTA_DIA = "es.gossan.avisos.telefonia.diario.falta_dia";
