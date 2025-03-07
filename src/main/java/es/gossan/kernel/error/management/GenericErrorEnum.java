@@ -29,9 +29,9 @@ public enum GenericErrorEnum implements IClassErrorEnum {
      */
     ERROR_0006("0006", "El campo %s debe tener como mínimo %s caracteres"), //
     /**
-     * Description: El campo %s debe tener como máximo %s caracteres
+     * Description: El campo %s es demasiado largo (total: %s, máximo %s)
      */
-    ERROR_0007("0007", "El campo %s debe tener como máximo %s caracteres", FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH), //
+    ERROR_0007("0007", "El campo %s es demasiado largo (total: %s, máximo %s)", FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH), //
     /**
      * Description: El campo %s debe ser mayor que %d
      */

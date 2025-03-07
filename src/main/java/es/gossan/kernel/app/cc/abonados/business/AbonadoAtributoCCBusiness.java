@@ -86,7 +86,7 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
         }
 
         if (!StringUtils.isBlank(dto.getValue()) && dto.getValue().length() > MAX_LENGTH_VALUE) {
-            throw new ApiException(ClassIdEnum.CLASS_0019, GenericErrorEnum.ERROR_0007, "value", MAX_LENGTH_VALUE);
+            throw new ApiException(ClassIdEnum.CLASS_0019, GenericErrorEnum.ERROR_0007, "value", dto.getValue().length(), MAX_LENGTH_VALUE);
         }
 
         dto.setCodPassTokenSave(System.currentTimeMillis());
@@ -105,7 +105,7 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
         }
 
         if (!StringUtils.isBlank(dto.getValue()) && dto.getValue().length() > MAX_LENGTH_VALUE) {
-            throw new ApiException(ClassIdEnum.CLASS_0019, GenericErrorEnum.ERROR_0007, "value", MAX_LENGTH_VALUE);
+            throw new ApiException(ClassIdEnum.CLASS_0019, GenericErrorEnum.ERROR_0007, "value", dto.getValue().length(), MAX_LENGTH_VALUE);
         }
 
         AbonadoAtributoCCDTO dtoDb = null;
