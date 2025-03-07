@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.bi.facturacion.PeriodosBIDTO;
 import es.gossan.common.dto.app.cc.clientes.CATClienteDTO;
 import es.gossan.common.dto.app.cc.clientes.GRPImpresionDTO;
-import es.gossan.common.dto.app.co.cajas.CajasCODTO;
+import es.gossan.common.dto.app.co.cajas.CajaCODTO;
 import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
 import es.gossan.common.dto.app.ge.TecnologiaGEDTO;
 import es.gossan.common.dto.app.ge.direccion.LocalidadGEDTO;
@@ -118,7 +118,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
         List<CATClienteDTO> listCATCliente = null;
         List<ItemDTO<Object>> catClientes = null;
 
-        List<CajasCODTO> listCajas = null;
+        List<CajaCODTO> listCajas = null;
         List<ItemDTO<Object>> cajas = null;
 
         List<LocalidadGEDTO> listLocalidad = null;
@@ -258,10 +258,10 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
                                             cajas.add(new ItemDTO<>(0, ""));
                                         }
 
-                                        listCajas = cajasCOBusiness.find(new CajasCODTO());
+                                        listCajas = cajasCOBusiness.find(new CajaCODTO());
 
                                         if (listCajas != null && !listCajas.isEmpty()) {
-                                            for (CajasCODTO item : listCajas) {
+                                            for (CajaCODTO item : listCajas) {
                                                 cajas.add(new ItemDTO<>(item.getId(), item.getName()));
                                             }
                                         }

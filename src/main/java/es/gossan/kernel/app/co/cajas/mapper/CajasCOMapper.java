@@ -2,11 +2,11 @@ package es.gossan.kernel.app.co.cajas.mapper;
 
 import java.sql.SQLException;
 
-import es.gossan.common.dto.app.co.cajas.CajasCODTO;
+import es.gossan.common.dto.app.co.cajas.CajaCODTO;
 import es.gossan.kernel.core.BaseMapperInterface;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 
-public interface CajasCOMapper extends BaseMapperInterface<CajasCODTO> {
+public interface CajasCOMapper extends BaseMapperInterface<CajaCODTO> {
 
     /**
      * Devuelve el numero de operaciones en curso que tiene abierta una caja.
@@ -15,8 +15,8 @@ public interface CajasCOMapper extends BaseMapperInterface<CajasCODTO> {
      *            Filtro que contiene el codigo de la caja, sera un valor obligatorio
      * @return Numero de operaciones en curso que tiene abierta una caja.
      */
-    Long operacionesEnCurso(CajasCODTO dto) throws SQLException, GossanMapperException;
+    Long operacionesEnCurso(CajaCODTO dto) throws SQLException, GossanMapperException;
 
-    Long existsName(CajasCODTO dto) throws SQLException, GossanMapperException;
+    Long existsName(CajaCODTO dto) throws SQLException, GossanMapperException;
 
 }

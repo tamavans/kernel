@@ -132,7 +132,7 @@
         <result column="TXT_DESCRIPCION"         property="description"     javaType="String" />
         <result column="FEC_CIERRE"              property="fecCierre"       javaType="Date" />
         
-        <association property="caja" javaType="CajasCODTO">
+        <association property="caja" javaType="CajaCODTO">
             <result column="COD_CAJA"            property="id"     javaType="long" />
         </association>
     </resultMap>

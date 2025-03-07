@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.co.cajas.CabecerasCajaCODTO;
-import es.gossan.common.dto.app.co.cajas.CajasCODTO;
+import es.gossan.common.dto.app.co.cajas.CajaCODTO;
 import es.gossan.common.dto.app.co.cajas.CajasUsuariosCODTO;
 import es.gossan.kernel.app.co.cajas.ControladorCajasEnum;
 import es.gossan.kernel.app.co.cajas.mapper.CajasCOMapper;
@@ -29,7 +29,7 @@ import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.dto.GosUserDTO;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class CajasCOBusiness extends AdapterBasicBusiness<CajasCODTO, CajasCOMapper> implements ICajasCOBusiness {
+public class CajasCOBusiness extends AdapterBasicBusiness<CajaCODTO, CajasCOMapper> implements ICajasCOBusiness {
 
     private static final long serialVersionUID = 2056635177097886642L;
 
@@ -45,7 +45,7 @@ public class CajasCOBusiness extends AdapterBasicBusiness<CajasCODTO, CajasCOMap
     }
 
     @Override
-    protected void beforeCreate(CajasCODTO dto) throws RuleException, BusinessException, ApiException {
+    protected void beforeCreate(CajaCODTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeCreate(dto);
 
         validate(dto);
@@ -61,7 +61,7 @@ public class CajasCOBusiness extends AdapterBasicBusiness<CajasCODTO, CajasCOMap
     }
 
     @Override
-    protected void afterCreate(CajasCODTO dto, CajasCODTO created) throws RuleException, BusinessException, ApiException {
+    protected void afterCreate(CajaCODTO dto, CajaCODTO created) throws RuleException, BusinessException, ApiException {
         super.afterCreate(dto, created);
         CabecerasCajaCODTO cabecera = new CabecerasCajaCODTO();
         cabecera.setCaja(dto);
@@ -71,14 +71,14 @@ public class CajasCOBusiness extends AdapterBasicBusiness<CajasCODTO, CajasCOMap
     }
 
     @Override
-    protected void beforeModify(CajasCODTO dto) throws RuleException, BusinessException, ApiException {
+    protected void beforeModify(CajaCODTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeModify(dto);
 
         validate(dto);
     }
 
     @Override
-    protected void beforeDelete(CajasCODTO dto) throws RuleException, BusinessException, ApiException {
+    protected void beforeDelete(CajaCODTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeDelete(dto);
 
         List<CajasUsuariosCODTO> clist = null;
@@ -91,12 +91,12 @@ public class CajasCOBusiness extends AdapterBasicBusiness<CajasCODTO, CajasCOMap
         // valida que las cabeceras abiertas no tengan operaciones y q no existan cabeceras cerradas.
         list = cabecerasCajaCOBusiness.obtenerCabecerasVacias(filtro);
         if (list == null || list.isEmpty()) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSSINESS_CAJA_CO_VALIDA_OPERACIONES));
+            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_MESSAGE_DELETE_OPERACIONES_ASOCIADAS));
         } else {
             for (CabecerasCajaCODTO item : list) {
                 // Valida si tiene operaciones asignadas la cabecera no cerrada.
                 if (item.getId() != null && item.getId().longValue() < 0) {
-                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSSINESS_CAJA_CO_VALIDA_ARQUEO));
+                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_MESSAGE_DELETE_ARQUEOS_ASOCIADOS));
                 }
                 for (CabecerasCajaCODTO ele : list) {
                     cabecerasCajaCOBusiness.delete(ele);
@@ -116,7 +116,7 @@ public class CajasCOBusiness extends AdapterBasicBusiness<CajasCODTO, CajasCOMap
     }
 
     @Override
-    public boolean operacionesEnCurso(CajasCODTO dto) throws BusinessException {
+    public boolean operacionesEnCurso(CajaCODTO dto) throws BusinessException {
         if (dto != null && dto.getId() != null) {
             try {
                 Long value = getDao().operacionesEnCurso(dto);
@@ -130,8 +130,8 @@ public class CajasCOBusiness extends AdapterBasicBusiness<CajasCODTO, CajasCOMap
     }
 
     @Override
-    public CajasCODTO cajaActiva() throws BusinessException, RuleException, ApiException {
-        CajasCODTO caja = null;
+    public CajaCODTO cajaActiva() throws BusinessException, RuleException, ApiException {
+        CajaCODTO caja = null;
         GosUserDTO user = contextApp.getUser();
         if (user != null) {
             CajasUsuariosCODTO filtro = new CajasUsuariosCODTO();
@@ -140,7 +140,7 @@ public class CajasCOBusiness extends AdapterBasicBusiness<CajasCODTO, CajasCOMap
             List<CajasUsuariosCODTO> cajasUsuariosList = cajasUsuariosCOBusiness.find(filtro);
 
             if (cajasUsuariosList != null && !cajasUsuariosList.isEmpty()) {
-                caja = new CajasCODTO(cajasUsuariosList.get(0).getCodCaja());
+                caja = new CajaCODTO(cajasUsuariosList.get(0).getCodCaja());
             }
         }
         return caja;
@@ -166,30 +166,30 @@ public class CajasCOBusiness extends AdapterBasicBusiness<CajasCODTO, CajasCOMap
         return sessionName.concat(String.valueOf(codCaja));
     }
 
-    private void validate(CajasCODTO dto) throws RuleException, BusinessException {
+    private void validate(CajaCODTO dto) throws RuleException, BusinessException {
         if (StringUtils.isBlank(dto.getName()))
             throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CAJAS_FIELD_NOMBRE);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_NOMBRE);
 
-        if (dto.getName().length() > CajasCODTO.NAME_SIZE)
+        if (dto.getName().length() > CajaCODTO.NAME_SIZE)
             throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0007,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CAJAS_FIELD_NOMBRE, dto.getName().length(), CajasCODTO.NAME_SIZE);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_NOMBRE, dto.getName().length(), CajaCODTO.NAME_SIZE);
 
-        if (!StringUtils.isBlank(dto.getDescription()) && dto.getDescription().length() > CajasCODTO.DESCRIPTION_SIZE)
+        if (!StringUtils.isBlank(dto.getDescription()) && dto.getDescription().length() > CajaCODTO.DESCRIPTION_SIZE)
             throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0007,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CAJAS_FIELD_DESCRIPCION, dto.getDescription().length(),
-                    CajasCODTO.DESCRIPTION_SIZE);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_DESCRIPCION, dto.getDescription().length(),
+                    CajaCODTO.DESCRIPTION_SIZE);
 
         if (dto.getIndDefecto() != null
-                && (dto.getIndDefecto() < CajasCODTO.IND_DEFECTO_MIN_NUMBER || dto.getIndDefecto() > CajasCODTO.IND_DEFECTO_MAX_NUMBER))
+                && (dto.getIndDefecto() < CajaCODTO.IND_DEFECTO_MIN_NUMBER || dto.getIndDefecto() > CajaCODTO.IND_DEFECTO_MAX_NUMBER))
             throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0012,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CAJAS_FIELD_IND_ORDEN);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_IND_ORDEN);
 
         if (existsName(dto) > 0)
             throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0013);
     }
 
-    private Long existsName(CajasCODTO dto) throws BusinessException {
+    private Long existsName(CajaCODTO dto) throws BusinessException {
         try {
             return getDao().existsName(dto);
         } catch (GossanMapperException | SQLException e) {

@@ -147,8 +147,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String BUSSINESS_CABECERA_CAJA_CO_VALIDA_IMPINI_OBL = "es.gossan.gosbilling.business.cabeceras.caja.co.validacion.imp.inicial.obl";
     public static final String BUSSINESS_CABECERA_CAJA_CO_VALIDA_RECUENTO = "es.gossan.gosbilling.business.cabeceras.caja.co.validacion.recuento";
     public static final String BUSSINESS_CABECERA_CAJA_CO_VALIDA_VNEGATIVO = "es.gossan.gosbilling.business.cabeceras.caja.co.validacion.valor.negativo";
-    public static final String BUSSINESS_CAJA_CO_VALIDA_ARQUEO = "es.gossan.gosbilling.business.caja.co.validacion.arqueos";
-    public static final String BUSSINESS_CAJA_CO_VALIDA_OPERACIONES = "es.gossan.gosbilling.business.caja.co.validacion.operaciones";
     public static final String BUSSINESS_CAJA_USUARIO_CO_VALIDA_USR_EXISTENTE = "es.gossan.gosbilling.asociar.usuarios.cajas.validar.arbol.caja.usuario.usr.asociado";
     public static final String BUSSINESS_CONCEPTOS_CAJA_CO_VALIDA_ELIMINAR_CONCEPTO = "es.gossan.gosbilling.business.conceptos.caja.co.validacion.eliminar.concepto";
     public static final String BUSSINESS_CONCEPTOS_CAJA_CO_VALIDA_NOMBRE = "es.gossan.gosbilling.business.conceptos.caja.co.validacion.nombre.obl";
@@ -203,12 +201,15 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_CORE_GENERIC_CICLO_PERIODO = "es.gossan.core.generic.ciclo.periodo";
     public static final String ES_GOSSAN_CORE_GENERIC_DATE_INTERVAL = "es.gossan.core.generic.date.interval";
     public static final String ES_GOSSAN_GOSBILLING_BI_FACTURAS_TIPO_DOCUM = "es.gossan.gosbilling.bi.facturas.tipo.docum_";
+    public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_DESCRIPCION = "es.gossan.gosbilling.cajas.co.field.description";
+    public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_IND_ORDEN = "es.gossan.gosbilling.cajas.co.field.ind.orden";
+    public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_NOMBRE = "es.gossan.gosbilling.cajas.co.field.name";
+    public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_MESSAGE_DELETE_ARQUEOS_ASOCIADOS = "es.gossan.gosbilling.cajas.co.message.delete.arqueos.asociados";
+    public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_MESSAGE_DELETE_OPERACIONES_ASOCIADAS = "es.gossan.gosbilling.cajas.co.message.delete.operaciones.asociadas";
+    public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_MESSAGE_DELETE_USUARIOS_ASOCIADOS = "es.gossan.gosbilling.cajas.co.message.delete.usuarios.asociados";
     public static final String ES_GOSSAN_GOSBILLING_CC_ABONADOS_SERVICIO_TIPO_DESCUENTO = "es.gossan.gosbilling.cc.abonados.servicio.tipo.descuento_";
     public static final String ES_GOSSAN_GOSBILLING_CC_CLIENTES_COSTE_TOTAL_PAQUETE_CONTRATADO = "es.gossan.gosbilling.cc.clientes.coste.total.paquete.contratado_";
     public static final String ES_GOSSAN_GOSBILLING_CC_CLIENTES_EDIT_FIELD_PERSONAL_TIPO_HERENCIA_CLIENTE = "es.gossan.gosbilling.cc.clientes.edit.field.personal.tipo.herencia.cliente_";
-    public static final String ES_GOSSAN_GOSBILLING_CO_CAJAS_FIELD_DESCRIPCION = "es.gossan.gosbilling.gestion.cajas.field.descripcion";
-    public static final String ES_GOSSAN_GOSBILLING_CO_CAJAS_FIELD_NOMBRE = "es.gossan.gosbilling.gestion.cajas.field.nombre";
-    public static final String ES_GOSSAN_GOSBILLING_CO_CAJAS_FIELD_IND_ORDEN = "es.gossan.gosbilling.gestion.cajas.field.orden";
     public static final String ES_GOSSAN_GOSBILLING_CO_CTAS_PAGOS_FIELD_ID = "es.gossan.gosbilling.co.ctasPagos.field.id";
     public static final String ES_GOSSAN_GOSBILLING_CO_CTAS_PAGOS_FIELD_NAME = "es.gossan.gosbilling.co.ctasPagos.field.name";
     public static final String ES_GOSSAN_GOSBILLING_CTO_LISTADO_PUERTOS_LIST_ESTADO = "es.gossan.gossbilling.cto.listado.puertos.list.estado_";
@@ -378,7 +379,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_BLACK_LIST_IDENTIFICACION_FISCAL_DUPLICADA = "es.gossan.gosbilling.editar.blackList.message.identificacionFiscalDuplicada";
     public static final String MESSAGE_BLACK_LIST_OBLIGATORIO_IDENTIFICACION_FISCAL = "es.gossan.gosbilling.editar.blackList.message.obligatorio.identificacion.fiscal";
     public static final String MESSAGE_BLACK_LIST_OBLIGATORIO_NOMBRE = "es.gossan.gosbilling.editar.blackList.message.obligatorio.nombre";
-    public static final String MESSAGE_BUSCAR_CAJA_AVISO_USUARIO_ELIMINAR = "es.gossan.gosbilling.gestion.cajas.aviso.eliminar";
     public static final String MESSAGE_BUSCAR_DESCUENTO_LLAMADAS_TITLE = "es.gossan.gosbilling.buscar.descuento.llamadas.title";
     public static final String MESSAGE_BUSCAR_DESCUENTO_TARIFARIO_TITLE = "es.gossan.gosbilling.buscar.descuento.tarifario.title";
     public static final String MESSAGE_BUSCAR_FACTURA_VALIDAR_DESAPLICAR = "es.gossan.gosbilling.buscar.facturas.validar.desaplicar";
@@ -1370,5 +1370,4 @@ public final class FinalKeyPropertiesEnum {
     public static final String VE_CLIENTE_ONLY_WEB_PASS_OBL = "es.gossan.gosbilling.cc.clientes.validacion.only.web.pass_obl";
     public static final String VE_CLIENTE_ONLY_WEB_USU = "es.gossan.gosbilling.cc.clientes.validacion.only.web.usu";
     public static final String VE_CONEXION_ALEA_XEMA = "es.gossan.gosbilling.cc.abonados.alea.error.carga";
-
 }

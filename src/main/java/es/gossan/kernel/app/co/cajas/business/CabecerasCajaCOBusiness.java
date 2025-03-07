@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.co.cajas.ArqueosCODTO;
 import es.gossan.common.dto.app.co.cajas.CabecerasCajaCODTO;
-import es.gossan.common.dto.app.co.cajas.CajasCODTO;
+import es.gossan.common.dto.app.co.cajas.CajaCODTO;
 import es.gossan.common.dto.app.co.cajas.CajasUsuariosCODTO;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.co.cajas.mapper.CabecerasCajaCOMapper;
@@ -151,7 +151,7 @@ public class CabecerasCajaCOBusiness extends AdapterBasicBusiness<CabecerasCajaC
 
             if (cajasUsuariosList != null && !cajasUsuariosList.isEmpty()) {
                 CabecerasCajaCODTO cabeceraCajaFind = new CabecerasCajaCODTO();
-                cabeceraCajaFind.setCaja(new CajasCODTO(cajasUsuariosList.get(0).getCodCaja()));
+                cabeceraCajaFind.setCaja(new CajaCODTO(cajasUsuariosList.get(0).getCodCaja()));
                 cabeceraCajaFind.setActiva(true);
 
                 List<CabecerasCajaCODTO> cabecerasCajaList = find(cabeceraCajaFind);

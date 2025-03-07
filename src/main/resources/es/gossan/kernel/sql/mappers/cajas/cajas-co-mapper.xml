@@ -5,7 +5,7 @@
 
 <mapper namespace="es.gossan.kernel.app.co.cajas.mapper.CajasCOMapper">
 
-    <insert id="save" parameterType="CajasCODTO">
+    <insert id="save" parameterType="CajaCODTO">
         <selectKey keyProperty="id" resultType="Long" order="BEFORE">
             select CO_SEQ_CAJAS.nextval as id from dual
         </selectKey>
@@ -27,7 +27,7 @@
         )
     </insert>
     
-    <update id="update" parameterType="CajasCODTO">
+    <update id="update" parameterType="CajaCODTO">
         UPDATE CO_CAJAS
         <set>
              TXT_NOMBRE = #{name},
@@ -37,7 +37,7 @@
         WHERE COD_CAJA = #{id}
     </update>
     
-    <select id="getById" parameterType="CajasCODTO" resultMap="cajasCOMapper">
+    <select id="getById" parameterType="CajaCODTO" resultMap="cajasCOMapper">
         SELECT 
           COD_CAJA,
           TXT_NOMBRE,
@@ -53,7 +53,7 @@
             COD_CAJA = #{id}
     </select>
     
-    <update id="bajaLogica" parameterType="CajasCODTO">
+    <update id="bajaLogica" parameterType="CajaCODTO">
         UPDATE CO_CAJAS
         <set>
              FEC_BAJA = #{fecBaja}
@@ -61,11 +61,11 @@
         WHERE COD_CAJA = #{id}
     </update>
     
-    <delete id="delete" parameterType="CajasCODTO">
+    <delete id="delete" parameterType="CajaCODTO">
         DELETE FROM CO_CAJAS WHERE COD_CAJA = #{id}
     </delete>
     
-    <select id="find" parameterType="CajasCODTO" resultMap="cajasCOMapper">
+    <select id="find" parameterType="CajaCODTO" resultMap="cajasCOMapper">
         SELECT 
           COD_CAJA,
           TXT_NOMBRE,
@@ -90,7 +90,7 @@
         ORDER BY IND_DEFECTO, TXT_NOMBRE 
     </select> 
     
-    <select id="getAll" parameterType="CajasCODTO" resultMap="cajasUsuarioCOMapper">
+    <select id="getAll" parameterType="CajaCODTO" resultMap="cajasUsuarioCOMapper">
         SELECT 
           CA.COD_CAJA,
           CA.TXT_NOMBRE,
@@ -107,7 +107,7 @@
     </select> 
     
     
-    <select id="operacionesEnCurso" parameterType="CajasCODTO" resultType="Long">
+    <select id="operacionesEnCurso" parameterType="CajaCODTO" resultType="Long">
         SELECT SUM(total)
         FROM (
                  (
@@ -126,7 +126,7 @@
               )
     </select> 
     
-    <select id="existsName" parameterType="CajasCODTO" resultType="Long">
+    <select id="existsName" parameterType="CajaCODTO" resultType="Long">
         SELECT count(1)
           FROM CO_CAJAS 
          WHERE TXT_NOMBRE = #{name}
@@ -135,7 +135,7 @@
          </if>
     </select>
     
-    <resultMap id="cajasCOMapper" type="CajasCODTO">
+    <resultMap id="cajasCOMapper" type="CajaCODTO">
         <result column="COD_CAJA"               property="id"               javaType="long" />
         <result column="TXT_NOMBRE"             property="name"             javaType="String" />
         <result column="TXT_DESCRIPCION"        property="description"      javaType="String" />
@@ -147,7 +147,7 @@
         <result column="TXT_USUARIO_BAJA"       property="txtUsuarioBaja"   javaType="String" />
     </resultMap>
     
-    <resultMap id="cajasUsuarioCOMapper" type="CajasCODTO">
+    <resultMap id="cajasUsuarioCOMapper" type="CajaCODTO">
         <result column="COD_CAJA"               property="id"               javaType="long" />
         <result column="TXT_NOMBRE"             property="name"             javaType="String" />
         <result column="TXT_DESCRIPCION"        property="description"      javaType="String" />
