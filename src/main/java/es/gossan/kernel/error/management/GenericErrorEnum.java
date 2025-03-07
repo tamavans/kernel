@@ -49,9 +49,9 @@ public enum GenericErrorEnum implements IClassErrorEnum {
      */
     ERROR_0011("0011", "El parámetro %s debe ser mayor que %d"), //
     /**
-     * Description: El campo %s tiene un valor no válido: %d
+     * Description: El campo %s tiene un valor no válido
      */
-    ERROR_0012("0012", "El campo %s tiene un valor no válido: %d"), //
+    ERROR_0012("0012", "El campo %s tiene un valor no válido", FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALOR_NO_VALIDO), //
     /**
      * Description: El registro ya existe
      */

@@ -130,7 +130,7 @@ public class IVOrdenesCCBusiness extends AdapterBasicBusiness<IVOrdenesCCDTO, IV
                         dto.setClienteOrigen(clienteCCBusiness.findById(new ClienteCCDTO(dto.getCodOrigen())));
                         break;
                     default:
-                        throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0012, IND_ORDEN, dto.getIndOrden());
+                        throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0012, IND_ORDEN);
                 }
             }
 

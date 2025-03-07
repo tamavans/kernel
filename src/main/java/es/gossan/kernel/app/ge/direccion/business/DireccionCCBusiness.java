@@ -198,7 +198,7 @@ public class DireccionCCBusiness extends AdapterBasicBusiness<DireccionCCDTO, Di
         if (StringUtils.isNotBlank(dto.getTxtNumero()) //
                 && !StringUtils.isNumeric(dto.getTxtNumero()) //
                 && !StringUtils.trim(dto.getTxtNumero()).equals(DireccionCCDTO.SNUM)) {
-            throw new ApiException(ClassIdEnum.CLASS_0028, GenericErrorEnum.ERROR_0012, "txtNumero", dto.getTxtNumero());
+            throw new ApiException(ClassIdEnum.CLASS_0028, GenericErrorEnum.ERROR_0012, "txtNumero");
         }
 
         // Verificamos que la localidad existe.
