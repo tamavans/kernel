@@ -126,6 +126,14 @@
               )
     </select> 
     
+    <select id="existsName" parameterType="CajasCODTO" resultType="Long">
+        SELECT count(1)
+          FROM CO_CAJAS 
+         WHERE TXT_NOMBRE = #{name}
+         <if test="id != null">
+             <![CDATA[ AND COD_CAJA <> #{id} ]]>
+         </if>
+    </select>
     
     <resultMap id="cajasCOMapper" type="CajasCODTO">
         <result column="COD_CAJA"               property="id"               javaType="long" />

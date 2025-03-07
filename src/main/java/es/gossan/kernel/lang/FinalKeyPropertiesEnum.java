@@ -148,7 +148,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String BUSSINESS_CABECERA_CAJA_CO_VALIDA_RECUENTO = "es.gossan.gosbilling.business.cabeceras.caja.co.validacion.recuento";
     public static final String BUSSINESS_CABECERA_CAJA_CO_VALIDA_VNEGATIVO = "es.gossan.gosbilling.business.cabeceras.caja.co.validacion.valor.negativo";
     public static final String BUSSINESS_CAJA_CO_VALIDA_ARQUEO = "es.gossan.gosbilling.business.caja.co.validacion.arqueos";
-    public static final String BUSSINESS_CAJA_CO_VALIDA_NOMBRE_OBL = "es.gossan.gosbilling.business.caja.co.validacion.nombre.obl";
     public static final String BUSSINESS_CAJA_CO_VALIDA_OPERACIONES = "es.gossan.gosbilling.business.caja.co.validacion.operaciones";
     public static final String BUSSINESS_CAJA_USUARIO_CO_VALIDA_USR_EXISTENTE = "es.gossan.gosbilling.asociar.usuarios.cajas.validar.arbol.caja.usuario.usr.asociado";
     public static final String BUSSINESS_CONCEPTOS_CAJA_CO_VALIDA_ELIMINAR_CONCEPTO = "es.gossan.gosbilling.business.conceptos.caja.co.validacion.eliminar.concepto";
@@ -207,6 +206,9 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_CC_ABONADOS_SERVICIO_TIPO_DESCUENTO = "es.gossan.gosbilling.cc.abonados.servicio.tipo.descuento_";
     public static final String ES_GOSSAN_GOSBILLING_CC_CLIENTES_COSTE_TOTAL_PAQUETE_CONTRATADO = "es.gossan.gosbilling.cc.clientes.coste.total.paquete.contratado_";
     public static final String ES_GOSSAN_GOSBILLING_CC_CLIENTES_EDIT_FIELD_PERSONAL_TIPO_HERENCIA_CLIENTE = "es.gossan.gosbilling.cc.clientes.edit.field.personal.tipo.herencia.cliente_";
+    public static final String ES_GOSSAN_GOSBILLING_CO_CAJAS_FIELD_DESCRIPCION = "es.gossan.gosbilling.gestion.cajas.field.descripcion";
+    public static final String ES_GOSSAN_GOSBILLING_CO_CAJAS_FIELD_NOMBRE = "es.gossan.gosbilling.gestion.cajas.field.nombre";
+    public static final String ES_GOSSAN_GOSBILLING_CO_CAJAS_FIELD_IND_ORDEN = "es.gossan.gosbilling.gestion.cajas.field.orden";
     public static final String ES_GOSSAN_GOSBILLING_CO_CTAS_PAGOS_FIELD_ID = "es.gossan.gosbilling.co.ctasPagos.field.id";
     public static final String ES_GOSSAN_GOSBILLING_CO_CTAS_PAGOS_FIELD_NAME = "es.gossan.gosbilling.co.ctasPagos.field.name";
     public static final String ES_GOSSAN_GOSBILLING_CTO_LISTADO_PUERTOS_LIST_ESTADO = "es.gossan.gossbilling.cto.listado.puertos.list.estado_";
@@ -1368,4 +1370,5 @@ public final class FinalKeyPropertiesEnum {
     public static final String VE_CLIENTE_ONLY_WEB_PASS_OBL = "es.gossan.gosbilling.cc.clientes.validacion.only.web.pass_obl";
     public static final String VE_CLIENTE_ONLY_WEB_USU = "es.gossan.gosbilling.cc.clientes.validacion.only.web.usu";
     public static final String VE_CONEXION_ALEA_XEMA = "es.gossan.gosbilling.cc.abonados.alea.error.carga";
+
 }
