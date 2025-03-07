@@ -169,15 +169,15 @@ public class CajasCOBusiness extends AdapterBasicBusiness<CajaCODTO, CajasCOMapp
     private void validate(CajaCODTO dto) throws RuleException, BusinessException {
         if (StringUtils.isBlank(dto.getName()))
             throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_NOMBRE);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_NAME);
 
         if (dto.getName().length() > CajaCODTO.NAME_SIZE)
             throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0007,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_NOMBRE, dto.getName().length(), CajaCODTO.NAME_SIZE);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_NAME, dto.getName().length(), CajaCODTO.NAME_SIZE);
 
         if (!StringUtils.isBlank(dto.getDescription()) && dto.getDescription().length() > CajaCODTO.DESCRIPTION_SIZE)
             throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0007,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_DESCRIPCION, dto.getDescription().length(),
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_DESCRIPTION, dto.getDescription().length(),
                     CajaCODTO.DESCRIPTION_SIZE);
 
         if (dto.getIndDefecto() != null
