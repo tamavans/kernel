@@ -37,6 +37,22 @@
         WHERE COD_CAJA = #{id}
     </update>
     
+    <select id="getById" parameterType="CajasCODTO" resultMap="cajasCOMapper">
+        SELECT 
+          COD_CAJA,
+          TXT_NOMBRE,
+          TXT_DESCRIPCION,
+          FEC_CREACION,
+          FEC_BAJA,
+          IND_DEFECTO,
+          TXT_USUARIO_ALTA,
+          TXT_USUARIO_BAJA,
+          TXT_USUARIO_MODIF
+        FROM CO_CAJAS 
+        WHERE
+            COD_CAJA = #{id}
+    </select>
+    
     <update id="bajaLogica" parameterType="CajasCODTO">
         UPDATE CO_CAJAS
         <set>
