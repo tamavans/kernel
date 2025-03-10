@@ -202,6 +202,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_CORE_GENERIC_DATE_INTERVAL = "es.gossan.core.generic.date.interval";
     public static final String ES_GOSSAN_GOSBILLING_BI_FACTURAS_TIPO_DOCUM = "es.gossan.gosbilling.bi.facturas.tipo.docum_";
     public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_DESCRIPTION = "es.gossan.gosbilling.cajas.co.field.description";
+    public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_COD_CTA_CONTABLE = "es.gossan.gosbilling.cajas.co.field.cod.cta.contable";
     public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_IND_ORDEN = "es.gossan.gosbilling.cajas.co.field.ind.orden";
     public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_NAME = "es.gossan.gosbilling.cajas.co.field.name";
     public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_MESSAGE_DELETE_ARQUEOS_ASOCIADOS = "es.gossan.gosbilling.cajas.co.message.delete.arqueos.asociados";
