@@ -64,7 +64,7 @@
             #{indContable,  javaType=Date, jdbcType=TIMESTAMP},
             #{txtFicheroConta,  javaType=String,jdbcType=VARCHAR},
             #{codCabeceraCaja, javaType=long,jdbcType=NUMERIC},
-            #{codCtaCaja, javaType=long,jdbcType=NUMERIC},
+            #{codCtaPago, javaType=long,jdbcType=NUMERIC},
             #{numFacturaAbonada,  javaType=String,jdbcType=VARCHAR},
             #{codRefCartera, javaType=long,jdbcType=NUMERIC},
             #{txtTitular,  javaType=String,jdbcType=VARCHAR},
@@ -79,7 +79,7 @@
             TXT_OBSERVACIONES=#{txtObservaciones, javaType=String,jdbcType=VARCHAR}
                 ,TXT_OBS_DESAPLICADO=#{txtObsDesaplicado, javaType=String, jdbcType=VARCHAR}
                 ,COD_CAB_CAJA=#{codCabeceraCaja, javaType=long,jdbcType=NUMERIC}
-                ,COD_CTA_PAGO=#{codCtaCaja, javaType=long,jdbcType=NUMERIC}
+                ,COD_CTA_PAGO=#{codCtaPago, javaType=long,jdbcType=NUMERIC}
             <if test="fecIntro != null">
                 , FEC_INTRO = #{fecIntro}
             </if>
@@ -95,7 +95,8 @@
     <update id="actualizarCaja" parameterType="IntroCarteraCODTO">
         UPDATE CO_INTRO_CARTERA
         <set>
-            COD_CAB_CAJA=#{codCabeceraCaja, javaType=long,jdbcType=NUMERIC}
+            COD_CAB_CAJA=#{codCabeceraCaja,	jdbcType=NUMERIC},
+            COD_CTA_PAGO=#{codCtaPago,		jdbcType=NUMERIC}
             <if test="usuario != null">
                 , USUARIO = #{usuario}
             </if>
