@@ -26,7 +26,7 @@ import es.gossan.common.utils.validate.EmailValidator;
 import es.gossan.common.utils.validate.ValidateCIFNIF;
 import es.gossan.kernel.app.cc.clientes.mapper.ClienteCCMapper;
 import es.gossan.kernel.app.cl.business.IBlackListCLBusiness;
-import es.gossan.kernel.app.co.cobros.business.IFormaPagoCOBusiness;
+import es.gossan.kernel.app.co.cobros.business.IFormasPagoCOBusiness;
 import es.gossan.kernel.app.st.personalizacion.validaciones.ValidarEntidades;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
@@ -46,7 +46,7 @@ public class ValidarClienteImpl implements ValidarEntidades<ClienteCCDTO> {
     private ClienteCCMapper dao;
     protected IUtilsMessages utilsMessages;
     private IParamGSBusiness paramGSBusiness;
-    private IFormaPagoCOBusiness formaPagoCOBusiness;
+    private IFormasPagoCOBusiness formasPagoCOBusiness;
     private IBlackListCLBusiness blackListCLBusiness;
 
     @Override
@@ -133,7 +133,7 @@ public class ValidarClienteImpl implements ValidarEntidades<ClienteCCDTO> {
         } catch (Exception ex) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.VE_CLIENTE_GENERICO_NDVENC));
         }
-        if (cliente.getFormapago() != null && cliente.getFormapago().getCodN19() != null && cliente.getFormapago().getCodN19().intValue() > 0
+        if (cliente.getFormapago() != null && cliente.getFormapago().getCodN19() != null && cliente.getFormapago().getCodN19().getValue() > 0
                 && codNum <= 0) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.VE_CLIENTE_ONLY_NDVENC));
         }
@@ -179,7 +179,7 @@ public class ValidarClienteImpl implements ValidarEntidades<ClienteCCDTO> {
 
         FormaPagoCODTO forma = null;
         try {
-            forma = formaPagoCOBusiness.findById(dto.getFormapago());
+            forma = formasPagoCOBusiness.findById(dto.getFormapago());
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
         }
@@ -187,7 +187,7 @@ public class ValidarClienteImpl implements ValidarEntidades<ClienteCCDTO> {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTES_CC_VALID_FORMAPAGO));
         }
 
-        if (forma.getCodN19() != null && forma.getCodN19() > 0) {
+        if (forma.getCodN19() != null && forma.getCodN19().getValue() > 0) {
             if (StringUtils.isBlank(dto.getTxtNumformatopago())) {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTES_CC_CCC_OBLIGATORIO));
             } else if (!IbanUtil.isValid(dto.getTxtNumformatopago())) {
@@ -351,8 +351,8 @@ public class ValidarClienteImpl implements ValidarEntidades<ClienteCCDTO> {
         this.paramGSBusiness = paramGSBusiness;
     }
 
-    public void setFormaPagoCOBusiness(IFormaPagoCOBusiness formaPagoCOBusiness) {
-        this.formaPagoCOBusiness = formaPagoCOBusiness;
+    public void setFormasPagoCOBusiness(IFormasPagoCOBusiness formasPagoCOBusiness) {
+        this.formasPagoCOBusiness = formasPagoCOBusiness;
     }
 
     public void setBlackListCLBusiness(IBlackListCLBusiness blackListCLBusiness) {

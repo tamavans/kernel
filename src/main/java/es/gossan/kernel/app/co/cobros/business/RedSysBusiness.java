@@ -63,7 +63,7 @@ public class RedSysBusiness implements IRedSysBusiness {
     private IFacturaBIBusiness facturaBIBusiness;
     private IUtilsMessages utilsMessages;
     private IClienteCCBusiness clienteCCBusiness;
-    private IFormaPagoCOBusiness formaPagoCOBusiness;
+    private IFormasPagoCOBusiness formasPagoCOBusiness;
     private RestTemplate restTemplate;
 
     private static final String TYPE_TRANSACTION_DELETE_REFERENCE = "44";
@@ -213,7 +213,7 @@ public class RedSysBusiness implements IRedSysBusiness {
         FormaPagoCODTO formaPago = null;
         ClienteCCDTO cliente = null;
 
-        formaPago = formaPagoCOBusiness.findById(new FormaPagoCODTO(cartera.getIndFormapago()));
+        formaPago = formasPagoCOBusiness.findById(new FormaPagoCODTO(cartera.getIndFormapago()));
 
         if (Objects.equals(formaPago.getIndTipo(), FormaPagoEnum.TARJETA.getValue())) {
             return cartera.getTxtNumformatopago();
@@ -796,8 +796,8 @@ public class RedSysBusiness implements IRedSysBusiness {
         this.clienteCCBusiness = clienteCCBusiness;
     }
 
-    public void setFormaPagoCOBusiness(IFormaPagoCOBusiness formaPagoCOBusiness) {
-        this.formaPagoCOBusiness = formaPagoCOBusiness;
+    public void setFormasPagoCOBusiness(IFormasPagoCOBusiness formasPagoCOBusiness) {
+        this.formasPagoCOBusiness = formasPagoCOBusiness;
     }
 
     public void setRestTemplate(RestTemplate restTemplate) {

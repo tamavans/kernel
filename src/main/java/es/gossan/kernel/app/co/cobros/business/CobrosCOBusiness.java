@@ -33,7 +33,7 @@ public class CobrosCOBusiness implements ICobrosCOBusiness {
     private static final Logger logger = LoggerFactory.getLogger(CobrosCOBusiness.class);
 
     private IUtilsMessages utilsMessages;
-    private IFormaPagoCOBusiness formaPagoCOBusiness;
+    private IFormasPagoCOBusiness formasPagoCOBusiness;
     private ICarteraCOBusiness carteraCOBusiness;
     private IRedSysBusiness redSysBusiness;
     private ICollectionCOBusiness collectionCOBusiness;
@@ -53,9 +53,9 @@ public class CobrosCOBusiness implements ICobrosCOBusiness {
             formaPago = new FormaPagoCODTO();
         }
 
-        formaPago.setIndTipo(FormaPagoEnum.TARJETA.getValue());
+        formaPago.setIndTipo(FormaPagoEnum.TARJETA);
 
-        listFormaPago = formaPagoCOBusiness.find(formaPago);
+        listFormaPago = formasPagoCOBusiness.find(formaPago);
 
         for (FormaPagoCODTO formaPagoLoop : listFormaPago) {
             listCartera = carteraCOBusiness.cargoEnTarjeta(new CarteraCODTO().setIndFormapagoObject(formaPagoLoop.getId()));
@@ -169,8 +169,8 @@ public class CobrosCOBusiness implements ICobrosCOBusiness {
         this.utilsMessages = utilsMessages;
     }
 
-    public void setFormaPagoCOBusiness(IFormaPagoCOBusiness formaPagoCOBusiness) {
-        this.formaPagoCOBusiness = formaPagoCOBusiness;
+    public void setFormasPagoCOBusiness(IFormasPagoCOBusiness formasPagoCOBusiness) {
+        this.formasPagoCOBusiness = formasPagoCOBusiness;
     }
 
     public void setCarteraCOBusiness(ICarteraCOBusiness carteraCOBusiness) {

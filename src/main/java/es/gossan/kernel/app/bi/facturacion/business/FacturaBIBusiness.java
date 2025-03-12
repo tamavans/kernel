@@ -73,7 +73,7 @@ import es.gossan.kernel.app.co.cobros.business.ICanceladoCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.ICarteraCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.ICollectionCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IDatosGeneralesCOBusiness;
-import es.gossan.kernel.app.co.cobros.business.IFormaPagoCOBusiness;
+import es.gossan.kernel.app.co.cobros.business.IFormasPagoCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IIntroCarteraCOBusiness;
 import es.gossan.kernel.app.it.gosresources.GosResourcesConn;
 import es.gossan.kernel.app.mk.business.IGRPServicioConceptoBusiness;
@@ -170,7 +170,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     private IImpuestoBIBusiness impuestoBIBusiness;
     private ILogCCBusiness logCCBusiness;
     private transient ICollectionCOBusiness collectionCOBusiness;
-    private IFormaPagoCOBusiness formaPagoCOBusiness;
+    private IFormasPagoCOBusiness formasPagoCOBusiness;
     private IDatosGeneralesCOBusiness datosGeneralesCOBusiness;
     private IGRPServicioConceptoBusiness grpServicioConceptoBusiness;
     private IParamGSBusiness paramGSBusiness;
@@ -2471,10 +2471,10 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                     List<DatosGeneralesCODTO> list = datosGeneralesCOBusiness.findAll(null);
                     if (list != null && !list.isEmpty() && list.get(0).getIndPagoManualCobrado() != null
                             && list.get(0).getIndPagoManualCobrado().intValue() == 1 && factura.getIndFormapago() != null) {
-                        FormaPagoCODTO fpago = formaPagoCOBusiness.findById(new FormaPagoCODTO(factura.getIndFormapago()));
+                        FormaPagoCODTO fpago = formasPagoCOBusiness.findById(new FormaPagoCODTO(factura.getIndFormapago()));
 
                         if (fpago.getIndPagoCobrado() != null && fpago.getIndPagoCobrado().intValue() == 1 && fpago.getCodN19() != null
-                                && fpago.getCodN19() == 0) {
+                                && fpago.getCodN19().getValue() == 0) {
                             pagoCobrado = true;
 
                             Double importePago;
@@ -3182,8 +3182,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         this.collectionCOBusiness = collectionCOBusiness;
     }
 
-    public void setFormaPagoCOBusiness(IFormaPagoCOBusiness formaPagoCOBusiness) {
-        this.formaPagoCOBusiness = formaPagoCOBusiness;
+    public void setFormasPagoCOBusiness(IFormasPagoCOBusiness formasPagoCOBusiness) {
+        this.formasPagoCOBusiness = formasPagoCOBusiness;
     }
 
     public void setDatosGeneralesCOBusiness(IDatosGeneralesCOBusiness datosGeneralesCOBusiness) {

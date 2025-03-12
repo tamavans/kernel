@@ -135,7 +135,7 @@
         <association property="formapago"       javaType="FormaPagoCODTO">
             <result column="IND_FORMAPAGO"      property="id"                   javaType="long" />
             <result column="TXT_FORMAPAGO"      property="name"                 javaType="String" />
-            <result column="COD_N19"            property="codN19"               javaType="int" />
+            <result column="COD_N19"            property="codN19" />
         </association>
          
         <association property="numSerie"        javaType="NumSerieBIDTO">

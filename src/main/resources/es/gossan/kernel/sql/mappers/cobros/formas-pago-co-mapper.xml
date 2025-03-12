@@ -3,7 +3,7 @@
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.FormaPagoCOMapper">
+<mapper namespace="es.gossan.kernel.app.co.cobros.mapper.FormasPagoCOMapper">
 
     <insert id="save">
         <selectKey keyProperty="id" resultType="Long" order="BEFORE">
@@ -39,7 +39,7 @@
         VALUES (
             #{id},
             #{name},
-            #{codN19},  
+            #{codN19, jdbcType=NUMERIC},  
             #{codCCCCobro, javaType=String,jdbcType=VARCHAR},   
             #{indFiscal, javaType=String,jdbcType=VARCHAR}, 
             #{indSufijoEnvio, javaType=String,jdbcType=VARCHAR},    
@@ -58,7 +58,7 @@
             #{indVisible, javaType=int,jdbcType=NUMERIC},
             #{propositoPago, javaType=String,jdbcType=VARCHAR},
             #{indFinanciacion, javaType=int,jdbcType=NUMERIC},
-            #{indTipo, javaType=int,jdbcType=NUMERIC},
+            #{indTipo, jdbcType=NUMERIC},
             #{indOrden, javaType=int,jdbcType=NUMERIC},
             #{empresa.id, javaType=long,jdbcType=NUMERIC},
             #{txtPermiso, javaType=String,jdbcType=VARCHAR}
@@ -69,7 +69,7 @@
         UPDATE CO_FORMAPAGO
         <set>
             TXT_FORMAPAGO           = #{name},
-            COD_N19                 = #{codN19},
+            COD_N19                 = #{codN19, jdbcType=NUMERIC},
             COD_CCC_COBRO           = #{codCCCCobro, javaType=String,jdbcType=VARCHAR},
             IND_FISCAL              = #{indFiscal, javaType=String,jdbcType=VARCHAR},
             IND_SUFIJO_ENVIO        = #{indSufijoEnvio, javaType=String,jdbcType=VARCHAR},
@@ -88,7 +88,7 @@
             IND_VISIBLE             = #{indVisible, javaType=int,jdbcType=NUMERIC},
             TXT_PROPOSITO_PAGO 		= #{propositoPago, javaType=String,jdbcType=VARCHAR},
             IND_FINANCIACION 		= #{indFinanciacion, javaType=int,jdbcType=NUMERIC},
-            IND_TIPO                = #{indTipo, javaType=int,jdbcType=NUMERIC},
+            IND_TIPO                = #{indTipo, jdbcType=NUMERIC},
             IND_ORDEN               = #{indOrden, javaType=int,jdbcType=NUMERIC},
             COD_EMPRESA             = #{empresa.id, javaType=long,jdbcType=NUMERIC},
             TXT_PERMISO             = #{txtPermiso, javaType=String,jdbcType=VARCHAR}
@@ -249,7 +249,7 @@
         <result column="COD_FORMAPAGO"              property="id"                       javaType="long" />
         <result column="TXT_FORMAPAGO"              property="name"                     javaType="String" />
         <result column="IND_PERSONA"                property="indPersona"               javaType="int" />
-        <result column="COD_N19"                    property="codN19"                   javaType="int" />
+        <result column="COD_N19"                    property="codN19" />
         <result column="COD_CCC_COBRO"              property="codCCCCobro"              javaType="String" />
         <result column="IND_FISCAL"                 property="indFiscal"                javaType="String" />
         <result column="IND_SUFIJO_ENVIO"           property="indSufijoEnvio"           javaType="String" />
@@ -270,7 +270,7 @@
         <result column="IND_PERSONA_ALTER"          property="indPersonaAlter"          javaType="int" />
         
         <result column="IND_VISIBLE"                property="indVisible"               javaType="int" />
-        <result column="IND_TIPO"                   property="indTipo"                  javaType="int" />
+        <result column="IND_TIPO"                   property="indTipo" />
         <result column="IND_ORDEN"                  property="indOrden"                 javaType="int" />
         
         <result column="TXT_PERMISO"                property="txtPermiso"               javaType="String" />

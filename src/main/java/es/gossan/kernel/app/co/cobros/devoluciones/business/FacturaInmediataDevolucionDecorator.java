@@ -22,7 +22,7 @@ import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.bi.facturacion.business.IClientesBIBusiness;
 import es.gossan.kernel.app.cc.log.business.LogCCBusiness;
 import es.gossan.kernel.app.co.cobros.business.IDatosGeneralesCOBusiness;
-import es.gossan.kernel.app.co.cobros.business.IFormaPagoCOBusiness;
+import es.gossan.kernel.app.co.cobros.business.IFormasPagoCOBusiness;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
@@ -38,7 +38,7 @@ public class FacturaInmediataDevolucionDecorator extends DevolucionAbstractDecor
 
     private ISSHBusiness sshBusiness;
     private IDatosGeneralesCOBusiness datosGeneralesCOBusiness;
-    private IFormaPagoCOBusiness formaPagoCOBusiness;
+    private IFormasPagoCOBusiness formasPagoCOBusiness;
     private IClientesBIBusiness clientesBIBusiness;
     private IUtilsMessages utilsMessages;
 
@@ -89,9 +89,9 @@ public class FacturaInmediataDevolucionDecorator extends DevolucionAbstractDecor
                     ClientesBIDTO bcliente = clientesBIBusiness.findById(new ClientesBIDTO(dto.getCartera().getCodCliente()));
 
                     if (indFormaPago != null) {
-                        bcliente.setFormapago(formaPagoCOBusiness.findById(new FormaPagoCODTO(indFormaPago)));
+                        bcliente.setFormapago(formasPagoCOBusiness.findById(new FormaPagoCODTO(indFormaPago)));
 
-                        if (bcliente.getFormapago().getCodN19() <= 0) {
+                        if (bcliente.getFormapago().getCodN19().getValue() <= 0) {
                             bcliente.setTxtNumformatopago(null);
                         }
                     }

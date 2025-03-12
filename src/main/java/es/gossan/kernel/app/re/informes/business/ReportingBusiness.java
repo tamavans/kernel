@@ -45,7 +45,7 @@ import es.gossan.kernel.app.bi.facturacion.business.IPeriodosBIBusiness;
 import es.gossan.kernel.app.cc.atributos.business.ICATClienteBusiness;
 import es.gossan.kernel.app.cc.atributos.business.IGRPImpresionBusiness;
 import es.gossan.kernel.app.co.cajas.business.ICajasCOBusiness;
-import es.gossan.kernel.app.co.cobros.business.IFormaPagoCOBusiness;
+import es.gossan.kernel.app.co.cobros.business.IFormasPagoCOBusiness;
 import es.gossan.kernel.app.ge.data.business.ITecnologiaGEBusiness;
 import es.gossan.kernel.app.ge.direccion.business.ILocalidadGEBusiness;
 import es.gossan.kernel.app.ge.direccion.business.IProvinciaGEBusiness;
@@ -77,7 +77,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
     private transient ILogReportingBusiness logReportingBusiness;
     private IInformesREBusiness informesREBusiness;
     private ICATClienteBusiness catClienteBusiness;
-    private IFormaPagoCOBusiness formaPagoCOBusiness;
+    private IFormasPagoCOBusiness formasPagoCOBusiness;
     private IGRPImpresionBusiness grpImpresionBusiness;
     private ICajasCOBusiness cajasCOBusiness;
     private ILocalidadGEBusiness localidadGEBusiness;
@@ -204,7 +204,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
                                             formasPago.add(new ItemDTO<>(0, ""));
                                         }
 
-                                        listFormaPago = formaPagoCOBusiness.find(new FormaPagoCODTO());
+                                        listFormaPago = formasPagoCOBusiness.find(new FormaPagoCODTO());
 
                                         if (listFormaPago != null && !listFormaPago.isEmpty()) {
                                             for (FormaPagoCODTO item : listFormaPago) {
@@ -617,8 +617,8 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
         this.catClienteBusiness = catClienteBusiness;
     }
 
-    public final void setFormaPagoCOBusiness(IFormaPagoCOBusiness formaPagoCOBusiness) {
-        this.formaPagoCOBusiness = formaPagoCOBusiness;
+    public final void setFormasPagoCOBusiness(IFormasPagoCOBusiness formasPagoCOBusiness) {
+        this.formasPagoCOBusiness = formasPagoCOBusiness;
     }
 
     public final void setGrpImpresionBusiness(IGRPImpresionBusiness grpImpresionBusiness) {

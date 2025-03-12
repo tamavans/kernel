@@ -48,7 +48,7 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     private ILogCCBusiness logCCBusiness;
     private IIntroCarteraCOBusiness introCarteraCOBusiness;
     private IIncidenciasPasosSPBusiness incidenciasPasosSPBusiness;
-    private IFormaPagoCOBusiness formaPagoCOBusiness;
+    private IFormasPagoCOBusiness formasPagoCOBusiness;
     private IContextApp contextApp;
 
     @Override
@@ -458,13 +458,13 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public void cambiarSistemaPago(CarteraCODTO dto) throws BusinessException, RuleException, ApiException {
 
-        FormaPagoCODTO formapago = formaPagoCOBusiness.findById(new FormaPagoCODTO(dto.getIndFormapago()));
+        FormaPagoCODTO formapago = formasPagoCOBusiness.findById(new FormaPagoCODTO(dto.getIndFormapago()));
         if (formapago == null) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
                     utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_BUSINESS_CARTERA_FIELD_FORMA_PAGO)));
         }
 
-        if (formapago.getCodBancoN19() != null && formapago.getCodN19().intValue() > 0 && !IbanUtil.isValid(dto.getTxtNumformatopago())) {
+        if (formapago.getCodBancoN19() != null && formapago.getCodN19().getValue() > 0 && !IbanUtil.isValid(dto.getTxtNumformatopago())) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "NCC"));
         }
 
@@ -502,8 +502,8 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
         this.incidenciasPasosSPBusiness = incidenciasPasosSPBusiness;
     }
 
-    public void setFormaPagoCOBusiness(IFormaPagoCOBusiness formaPagoCOBusiness) {
-        this.formaPagoCOBusiness = formaPagoCOBusiness;
+    public void setFormasPagoCOBusiness(IFormasPagoCOBusiness formasPagoCOBusiness) {
+        this.formasPagoCOBusiness = formasPagoCOBusiness;
     }
 
     public void setContextApp(IContextApp contextApp) {

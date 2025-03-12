@@ -15,7 +15,7 @@ import es.gossan.common.dto.app.co.cobros.ReferenciasRemesaCODTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.bi.facturacion.business.INumSerieBIBusiness;
 import es.gossan.kernel.app.cc.clientes.mapper.ClienteFacturasCCMapper;
-import es.gossan.kernel.app.co.cobros.business.IFormaPagoCOBusiness;
+import es.gossan.kernel.app.co.cobros.business.IFormasPagoCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IReferenciasRemesaCOBusiness;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -33,7 +33,7 @@ public class ClienteFacturasCCBusiness extends AdapterBasicBusiness<ClienteFactu
 
     private IReferenciasRemesaCOBusiness referenciasRemesaCOBusiness;
     private IClienteCCBusiness clienteCCBusiness;
-    private IFormaPagoCOBusiness formaPagoCOBusiness;
+    private IFormasPagoCOBusiness formasPagoCOBusiness;
     private INumSerieBIBusiness numSerieBIBusiness;
 
     @Override
@@ -57,9 +57,9 @@ public class ClienteFacturasCCBusiness extends AdapterBasicBusiness<ClienteFactu
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "formapago"));
         }
 
-        FormaPagoCODTO formaPago = formaPagoCOBusiness.findById(new FormaPagoCODTO(dto.getFormapago().getId()));
+        FormaPagoCODTO formaPago = formasPagoCOBusiness.findById(new FormaPagoCODTO(dto.getFormapago().getId()));
 
-        if (formaPago.getCodN19() != null && formaPago.getCodN19() > 0) {
+        if (formaPago.getCodN19() != null && formaPago.getCodN19().getValue() > 0) {
             if (StringUtils.isBlank(dto.getTxtNumformatopago())) {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTES_CC_CCC_OBLIGATORIO));
             } else if (!IbanUtil.isValid(dto.getTxtNumformatopago())) {
@@ -166,8 +166,8 @@ public class ClienteFacturasCCBusiness extends AdapterBasicBusiness<ClienteFactu
         this.clienteCCBusiness = clienteCCBusiness;
     }
 
-    public void setFormaPagoCOBusiness(IFormaPagoCOBusiness formaPagoCOBusiness) {
-        this.formaPagoCOBusiness = formaPagoCOBusiness;
+    public void setFormasPagoCOBusiness(IFormasPagoCOBusiness formasPagoCOBusiness) {
+        this.formasPagoCOBusiness = formasPagoCOBusiness;
     }
 
     public void setNumSerieBIBusiness(INumSerieBIBusiness numSerieBIBusiness) {

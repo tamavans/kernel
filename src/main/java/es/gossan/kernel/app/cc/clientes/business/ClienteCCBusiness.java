@@ -299,7 +299,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
         }
 
-        if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19() > 0
+        if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19().getValue() > 0
                 && !StringUtils.isBlank(dto.getTxtNumformatopago())) {
             dto.setTxtNumformatopago(StringUtils.upperCase(StringUtils.replace(dto.getTxtNumformatopago(), "-", "")));
         }
@@ -329,7 +329,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
             dto.setNacionalidad(new PaisGEDTO(Constantes.Direcciones.PAIS_ESP));
         }
 
-        if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19() > 0
+        if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19().getValue() > 0
                 && !StringUtils.isBlank(dto.getTxtNumformatopago())) {
             dto.setTxtNumformatopago(StringUtils.upperCase(StringUtils.replace(dto.getTxtNumformatopago(), "-", "")));
         }
@@ -384,7 +384,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
                 || StringUtils.equalsIgnoreCase(systemConfig.value(Constantes.SystemConfig.CLIENTE_ID), ClientList.ESTABANELL.name())) {
             // En Granolles si la forma de pago del cliente es domiciliación, la referencia de la remesa se crea en la creación/edición del cliente y
             // no en el momento de la facturación
-            if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19() > 0) {
+            if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19().getValue() > 0) {
                 ReferenciasRemesaCODTO rrco = new ReferenciasRemesaCODTO();
                 rrco.setCodCliente(dto.getId());
                 rrco.setTxtCtaAct(dto.getTxtNumformatopago());
@@ -573,7 +573,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
         contextoValidacion.obtenerValidadorCliente().validar(dto);
 
-        if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19() > 0
+        if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19().getValue() > 0
                 && !StringUtils.isBlank(dto.getTxtNumformatopago())) {
             dto.setTxtNumformatopago(StringUtils.upperCase(StringUtils.replace(dto.getTxtNumformatopago(), "-", "")));
         }
@@ -601,7 +601,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
          */
         if (dto.getFormapago() != null //
                 && dto.getFormapago().getCodN19() != null //
-                && dto.getFormapago().getCodN19() > 0 //
+                && dto.getFormapago().getCodN19().getValue() > 0 //
                 && original.getFormapago() != null //
                 && original.getFormapago().getCodN19() != null //
                 && StringUtils.isNoneBlank(dto.getTxtNumformatopago()) //
@@ -702,7 +702,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
                 || StringUtils.equalsIgnoreCase(systemConfig.value(Constantes.SystemConfig.CLIENTE_ID), ClientList.ESTABANELL.name())) {
             // En Granolles si la forma de pago del cliente es domiciliación, la referencia de la remesa se crea en la creación/edición del cliente y
             // no en el momento de la facturación
-            if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19() > 0) {
+            if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19().getValue() > 0) {
                 ReferenciasRemesaCODTO rrco = new ReferenciasRemesaCODTO();
                 rrco.setCodCliente(dto.getId());
                 rrco = referenciasRemesaCOBusiness.findById(rrco);
@@ -727,7 +727,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
          */
         if (dto.getFormapago() != null //
                 && dto.getFormapago().getCodN19() != null //
-                && dto.getFormapago().getCodN19() > 0 //
+                && dto.getFormapago().getCodN19().getValue() > 0 //
                 && clienteOriginal.getFormapago() != null //
                 && clienteOriginal.getFormapago().getCodN19() != null //
                 && StringUtils.isNoneBlank(dto.getTxtNumformatopago()) //

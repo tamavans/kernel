@@ -96,7 +96,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
     private ILogCCBusiness logCCBusiness;
     private ICabecerasCajaCOBusiness cabecerasCajaCOBusiness;
     private IOperacionesCajaCOBusiness operacionesCajaCOBusiness;
-    private IFormaPagoCOBusiness formaPagoCOBusiness;
+    private IFormasPagoCOBusiness formasPagoCOBusiness;
     private IParamGSBusiness paramGSBusiness;
     private IMessageMQBusiness messageMQBusiness;
     private IComunicacionesBusiness comunicacionesBusiness;
@@ -972,13 +972,13 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
 
                 synchronized (CollectionCOBusiness.class) {
 
-                    FormaPagoCODTO formapago = formaPagoCOBusiness.findById(new FormaPagoCODTO(dto.getCodFormaPago()));
+                    FormaPagoCODTO formapago = formasPagoCOBusiness.findById(new FormaPagoCODTO(dto.getCodFormaPago()));
                     if (formapago == null) {
                         throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
                                 utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_BUSINESS_CARTERA_FIELD_FORMA_PAGO)));
                     }
 
-                    if (formapago.getCodBancoN19() != null && formapago.getCodN19().intValue() > 0 && !IbanUtil.isValid(dto.getTxtFormaPago())) {
+                    if (formapago.getCodBancoN19() != null && formapago.getCodN19().getValue() > 0 && !IbanUtil.isValid(dto.getTxtFormaPago())) {
                         throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "NCC"));
                     }
 
@@ -1550,8 +1550,8 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
         this.operacionesCajaCOBusiness = operacionesCajaCOBusiness;
     }
 
-    public void setFormaPagoCOBusiness(IFormaPagoCOBusiness formaPagoCOBusiness) {
-        this.formaPagoCOBusiness = formaPagoCOBusiness;
+    public void setFormasPagoCOBusiness(IFormasPagoCOBusiness formasPagoCOBusiness) {
+        this.formasPagoCOBusiness = formasPagoCOBusiness;
     }
 
     public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {

@@ -8,11 +8,12 @@ import org.iban4j.IbanUtil;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.gossan.common.dto.app.co.cobros.FormaPagoCOCodN19Enum;
 import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
 import es.gossan.common.dto.app.co.cobros.FormaPagoEnum;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.common.utils.validate.ValidateCIFNIF;
-import es.gossan.kernel.app.co.cobros.mapper.FormaPagoCOMapper;
+import es.gossan.kernel.app.co.cobros.mapper.FormasPagoCOMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
@@ -23,7 +24,7 @@ import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class FormaPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, FormaPagoCOMapper> implements IFormaPagoCOBusiness {
+public class FormasPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, FormasPagoCOMapper> implements IFormasPagoCOBusiness {
 
     private static final long serialVersionUID = -7134277375246350528L;
 
@@ -38,8 +39,8 @@ public class FormaPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, Fo
 
         validate(dto);
 
-        if (dto.getIndTipo() != FormaPagoEnum.DOMICILIACION.getValue() && dto.getIndTipo() != FormaPagoEnum.DEFECTO.getValue()) {
-            dto.setCodN19(0);
+        if (dto.getIndTipo() != FormaPagoEnum.DOMICILIACION && dto.getIndTipo() != FormaPagoEnum.DEFECTO) {
+            dto.setCodN19(FormaPagoCOCodN19Enum.NO_ES_N19);
         }
 
         if (StringUtils.isBlank(dto.getName())) {
@@ -60,15 +61,15 @@ public class FormaPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, Fo
             dto.setCodOficinaN19(0);
         }
         if (dto.getIndTipo() == null) {
-            dto.setIndTipo(0);
+            dto.setIndTipo(FormaPagoEnum.DEFECTO);
         }
 
-        if (dto.getCodN19().longValue() > 0 && (StringUtils.isBlank(dto.getTxtDescripcionDefecto()))) {
+        if (dto.getCodN19().getValue() > 0 && (StringUtils.isBlank(dto.getTxtDescripcionDefecto()))) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_DESC));
 
         }
 
-        if (dto.getIndTipo() == FormaPagoEnum.TRANSFERENCIA.getValue() && StringUtils.isBlank(dto.getCodCCCCobro())) {
+        if (dto.getIndTipo() == FormaPagoEnum.TRANSFERENCIA && StringUtils.isBlank(dto.getCodCCCCobro())) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_IBAN_TRANSFERENCIA));
         }
     }
@@ -93,11 +94,11 @@ public class FormaPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, Fo
         validate(dto);
 
         if (dto.getIndTipo() == null) {
-            dto.setIndTipo(0);
+            dto.setIndTipo(FormaPagoEnum.DEFECTO);
         }
 
-        if (dto.getIndTipo() != FormaPagoEnum.DOMICILIACION.getValue() && dto.getIndTipo() != FormaPagoEnum.DEFECTO.getValue()) {
-            dto.setCodN19(0);
+        if (dto.getIndTipo() != FormaPagoEnum.DOMICILIACION && dto.getIndTipo() != FormaPagoEnum.DEFECTO) {
+            dto.setCodN19(FormaPagoCOCodN19Enum.NO_ES_N19);
         }
 
         if (StringUtils.isBlank(dto.getName())) {
@@ -108,18 +109,18 @@ public class FormaPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, Fo
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_COD_N19));
         }
 
-        if (dto.getCodN19().longValue() > 0 && (StringUtils.isBlank(dto.getTxtDescripcionDefecto()))) {
+        if (dto.getCodN19().getValue() > 0 && (StringUtils.isBlank(dto.getTxtDescripcionDefecto()))) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_DESC));
 
         }
 
-        if (dto.getIndTipo() == FormaPagoEnum.TRANSFERENCIA.getValue() && StringUtils.isBlank(dto.getCodCCCCobro())) {
+        if (dto.getIndTipo() == FormaPagoEnum.TRANSFERENCIA && StringUtils.isBlank(dto.getCodCCCCobro())) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_IBAN_TRANSFERENCIA));
         }
     }
 
     private void validate(FormaPagoCODTO dto) throws RuleException {
-        if (dto.getIndTipo() == FormaPagoEnum.DEFECTO.getValue() || dto.getIndTipo() == FormaPagoEnum.DOMICILIACION.getValue()) {
+        if (dto.getIndTipo() == FormaPagoEnum.DEFECTO || dto.getIndTipo() == FormaPagoEnum.DOMICILIACION) {
 
             if (!validateIBAN(dto.getCodCCCCobro())) {
                 throw new RuleException(utilsMessages.getMessage( //

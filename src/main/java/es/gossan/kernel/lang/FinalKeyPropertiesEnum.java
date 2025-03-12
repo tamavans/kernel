@@ -838,8 +838,8 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_FESTIVO_DIA = "es.gossan.gosbilling.holidays.day";
     public static final String MESSAGE_FIN_CREAR_DESCUENTO_TARIFARIO = "es.gossan.gosbilling.fin.crear.descuento.tarifario.txt";
     public static final String MESSAGE_FIN_MODIFICAR_DESCUENTO_TARIFARIO = "es.gossan.gosbilling.fin.modificar.descuento.tarifario.txt";
-    public static final String MESSAGE_FORMA_PAGO_COMBO_IND_TIPO = "es.gossan.gosbilling.edicion.forma.pago.field.indTipo.id_";
-    public static final String MESSAGE_FORMA_PAGO_COMBO_N19 = "es.gossan.gosbilling.edicion.forma.pago.combo.n19.opc";
+    public static final String MESSAGE_FORMA_PAGO_COMBO_IND_TIPO = "es.gossan.gosbilling.edicion.forma.pago.field.indTipo.";
+    public static final String MESSAGE_FORMA_PAGO_COMBO_N19 = "es.gossan.gosbilling.edicion.forma.pago.combo.n19.";
     public static final String MESSAGE_FORMA_PAGO_FIELD_IND_FISCAL = "es.gossan.gosbilling.edicion.forma.pago.field.indFiscal";
     public static final String MESSAGE_FORMA_PAGO_FIELD_IND_FISCAL_ALTER = "es.gossan.gosbilling.edicion.forma.pago.field.indFiscalAlter";
     public static final String MESSAGE_FORMA_PAGO_FIELD_INVALID = "es.gossan.gosbilling.edicion.forma.pago.field.invalid";

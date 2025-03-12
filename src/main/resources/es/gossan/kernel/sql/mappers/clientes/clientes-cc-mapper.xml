@@ -1713,8 +1713,8 @@
 		<association property="formapago" javaType="FormaPagoCODTO">
 			<result column="INDFORMAPAGO"	property="id"		javaType="long" />
 			<result column="TXT_FORMAPAGO"	property="name"		javaType="String" />
-			<result column="IND_TIPO"		property="indTipo"	javaType="Integer" />
-			<result column="COD_N19"		property="codN19"	javaType="Integer" />
+			<result column="IND_TIPO"		property="indTipo" />
+			<result column="COD_N19"		property="codN19" />
 		</association>
 		
 		<association property="tipoIdentificador" javaType="TipoIdentificadorCCDTO">

@@ -10,7 +10,7 @@ import org.slf4j.LoggerFactory;
 import es.gossan.common.dto.app.bi.facturacion.TipoFicheroDevolucion;
 import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
 import es.gossan.common.dto.core.WrapperDTO;
-import es.gossan.kernel.app.co.cobros.business.IFormaPagoCOBusiness;
+import es.gossan.kernel.app.co.cobros.business.IFormasPagoCOBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
@@ -21,7 +21,7 @@ public class LecturaDevolucionesFactoryMethodImpl implements ILecturaDevolucione
 
     private static final Logger logger = LoggerFactory.getLogger(LecturaDevolucionesFactoryMethodImpl.class);
 
-    private IFormaPagoCOBusiness formaPagoCOBusiness;
+    private IFormasPagoCOBusiness formasPagoCOBusiness;
     private IUtilsMessages utilsMessages;
 
     @Override
@@ -65,7 +65,7 @@ public class LecturaDevolucionesFactoryMethodImpl implements ILecturaDevolucione
         filtro.setFiltroN19(Boolean.TRUE);
         List<FormaPagoCODTO> listFPago = null;
         try {
-            listFPago = formaPagoCOBusiness.find(filtro);
+            listFPago = formasPagoCOBusiness.find(filtro);
         } catch (RuleException re) {
             logger.error(re.getMessage(), re);
         }
@@ -85,8 +85,8 @@ public class LecturaDevolucionesFactoryMethodImpl implements ILecturaDevolucione
         return tokensNFactura;
     }
 
-    public void setFormaPagoCOBusiness(IFormaPagoCOBusiness formaPagoCOBusiness) {
-        this.formaPagoCOBusiness = formaPagoCOBusiness;
+    public void setFormasPagoCOBusiness(IFormasPagoCOBusiness formasPagoCOBusiness) {
+        this.formasPagoCOBusiness = formasPagoCOBusiness;
     }
 
     public void setUtilsMessages(IUtilsMessages utilsMessages) {

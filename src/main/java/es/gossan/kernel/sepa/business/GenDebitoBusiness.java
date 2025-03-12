@@ -46,7 +46,7 @@ import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.kernel.app.bi.facturacion.business.IFacturaBIBusiness;
 import es.gossan.kernel.app.co.cobros.business.ICarteraCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.ICollectionCOBusiness;
-import es.gossan.kernel.app.co.cobros.business.IFormaPagoCOBusiness;
+import es.gossan.kernel.app.co.cobros.business.IFormasPagoCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IReferenciasRemesaCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IRemesaCOBusiness;
 import es.gossan.kernel.app.ge.data.business.IBancosGEBusiness;
@@ -85,7 +85,7 @@ public class GenDebitoBusiness implements Serializable, IGenDebitoBusiness {
     private ICarteraCOBusiness carteraCOBusiness = null;
     private transient ICollectionCOBusiness collectionCOBusiness = null;
     private transient IMailBusiness mailBusiness = null;
-    private IFormaPagoCOBusiness formaPagoCOBusiness = null;
+    private IFormasPagoCOBusiness formasPagoCOBusiness = null;
     private IBancosGEBusiness bancosGEBusiness;
     private IRemesaCOBusiness remesaCOBusiness;
     private IReferenciasRemesaCOBusiness referenciasRemesaCOBusiness;
@@ -167,7 +167,7 @@ public class GenDebitoBusiness implements Serializable, IGenDebitoBusiness {
                     }
                 }
                 filtro.setFiltroN19(Boolean.TRUE);
-                List<FormaPagoCODTO> lfp = formaPagoCOBusiness.find(filtro);
+                List<FormaPagoCODTO> lfp = formasPagoCOBusiness.find(filtro);
 
                 RemesaCODTO remesa = null;
                 ObjectFactory objectFactory = new ObjectFactory();
@@ -673,9 +673,9 @@ public class GenDebitoBusiness implements Serializable, IGenDebitoBusiness {
     }
 
     private String obtenerInstrumentoPago(FormaPagoCODTO formapago) {
-        if (formapago.getCodN19().intValue() == 4)
+        if (formapago.getCodN19().getValue() == 4)
             return "CORE";
-        if (formapago.getCodN19().intValue() == 5)
+        if (formapago.getCodN19().getValue() == 5)
             return "B2B";
         return "COR1";
     }
@@ -773,8 +773,8 @@ public class GenDebitoBusiness implements Serializable, IGenDebitoBusiness {
         this.mailBusiness = mailBusiness;
     }
 
-    public void setFormaPagoCOBusiness(IFormaPagoCOBusiness formaPagoCOBusiness) {
-        this.formaPagoCOBusiness = formaPagoCOBusiness;
+    public void setFormasPagoCOBusiness(IFormasPagoCOBusiness formasPagoCOBusiness) {
+        this.formasPagoCOBusiness = formasPagoCOBusiness;
     }
 
     public void setBancosGEBusiness(IBancosGEBusiness bancosGEBusiness) {
