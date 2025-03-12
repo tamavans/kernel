@@ -145,19 +145,6 @@
                AND IND_ORDEN = #{indOrden}
     </update>
     
-<!--     <update id="actualizarConceptosTraficos" parameterType="FacturaConceptoBIDTO"> -->
-<!--         UPDATE  BI_FACTURA_CONCEPTO -->
-<!--         <set> -->
-<!--              OPT_TRAFICO = 1 -->
-<!--         </set> -->
-<!--         WHERE  -->
-<!--             NUM_FACTINTERNO = #{factura.id} -->
-<!--             AND COD_CONCEPTO IN  -->
-<!--             <foreach item="item" index="index" collection="listConceptos" open="(" separator="," close=")"> -->
-<!--                     #{item} -->
-<!--             </foreach> -->
-<!--     </update> -->
-    
     <delete id="delete" parameterType="FacturaConceptoBIDTO">
         DELETE BI_FACTURA_CONCEPTO
         <where>
@@ -212,6 +199,8 @@
             ,DES_CONCEPTO
             ,TXT_RELACION
             ,TXT_RELACION_2
+            ,COD_ABONADOSERVICIO
+            ,COD_ABONADOSERVICIO_SEC
         FROM BI_FACTURA_CONCEPTO 
         <where>
             <if test="factura != null and factura.id != null">
@@ -232,18 +221,6 @@
         </where>
         ORDER BY IND_ORDEN
     </select>
-    
-    
-<!--     <select id="obtenerConceptosTrafico"  parameterType="FacturaConceptoBIDTO" resultType="Long"> -->
-<!--         SELECT -->
-<!--             COD_CONCEPTO -->
-<!--         FROM BI_FACTURA_CONCEPTO  -->
-<!--         WHERE  -->
-<!--             OPT_TRAFICO = 1 -->
-<!--             AND NUM_FACTINTERNO = #{factura.id} -->
-<!--         ORDER BY IND_ORDEN -->
-<!--     </select> -->
-    
     
     <resultMap id="mapFacturaConceptoBI" type="FacturaConceptoBIDTO">
         <id column="NUM_FACTINTERNO"/>
@@ -287,7 +264,9 @@
         <result column="NOM_USUARORA" property="nomUsuarora" javaType="String" />
         <result column="TXT_RELACION" property="txtRelacion" javaType="String" />
         <result column="TXT_RELACION_2" property="txtRelacion2" javaType="String" />
-
+        <result column="COD_ABONADOSERVICIO" property="codAbonadoServicio" />
+        <result column="COD_ABONADOSERVICIO_SEC" property="codAbonadoServicioSec" />
+        
         <association property="factura" javaType="FacturaBIDTO">
             <result column="NUM_FACTINTERNO"  property="id" javaType="Long" />
         </association>
