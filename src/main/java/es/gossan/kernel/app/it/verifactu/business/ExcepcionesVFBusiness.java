@@ -1,6 +1,7 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
 import java.util.Date;
+import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -59,6 +60,7 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         dto.setDescripcion(oldDto.getDescripcion());
         dto.setDetalle(oldDto.getDetalle());
         dto.setTipo(oldDto.getTipo());
+        dto.setNotificarSoporte(oldDto.getNotificarSoporte());
 
         verify(dto);
 
@@ -79,6 +81,12 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         dto.setFecha(new Date());
         dto.setResuelta(false);
 
+        if (dto.getNotificarSoporte() == null)
+            dto.setNotificarSoporte(false);
+
+        if (dto.getNumeroOcurrencias() == null)
+            dto.setNumeroOcurrencias(1);
+
         verify(dto);
 
         // Todas las excepciones se registran también en el log.
@@ -87,6 +95,10 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     }
 
     private void verify(ExcepcionVFDTO dto) throws RuleException, BusinessException {
+        if (dto.getEmpresa() == null)
+            throw new RuleException(ClassIdEnum.CLASS_0037, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_EMPRESA);
+
         if (dto.getFecha() == null)
             throw new RuleException(ClassIdEnum.CLASS_0037, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_FECHA);
@@ -119,6 +131,82 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         if (dto.getTipo() == null)
             throw new RuleException(ClassIdEnum.CLASS_0037, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_TIPO);
+
+        if (dto.getNumeroOcurrencias() == null)
+            throw new RuleException(ClassIdEnum.CLASS_0037, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_NUMERO_OCURRENCIAS);
     }
 
+    @Override
+    public void persistir(ExcepcionVFDTO dto) throws RuleException, BusinessException, ApiException {
+        verifyPersistirResolver(dto);
+
+        List<ExcepcionVFDTO> listExcepcion = findPersistirResolver(dto);
+
+        if (listExcepcion.isEmpty())
+            create(dto);
+        else if (listExcepcion.size() == 1) {
+            dto = listExcepcion.get(0);
+            dto.setNumeroOcurrencias(dto.getNumeroOcurrencias() + 1);
+            modify(dto);
+        } else
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format("Existen %s notificaciones del tipo %s para la empresa %s",
+                    listExcepcion.size(), dto.getTipo().name(), dto.getEmpresa()));
+    }
+
+    @Override
+    public void rosolver(ExcepcionVFDTO dto) throws RuleException, BusinessException, ApiException {
+        verifyPersistirResolver(dto);
+
+        List<ExcepcionVFDTO> listExcepcion = findPersistirResolver(dto);
+
+        if (listExcepcion.isEmpty()) {
+            // No hacemos nada
+        } else if (listExcepcion.size() == 1) {
+            dto = listExcepcion.get(0);
+            dto.setResuelta(true);
+            modify(dto);
+        } else
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format("Existen %s notificaciones del tipo %s para la empresa %s",
+                    listExcepcion.size(), dto.getTipo().name(), dto.getEmpresa()));
+    }
+
+    private void verifyPersistirResolver(ExcepcionVFDTO dto) throws RuleException, BusinessException {
+        if (dto.getEmpresa() == null)
+            throw new RuleException(ClassIdEnum.CLASS_0037, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_EMPRESA);
+
+        if (dto.getTipo() == null)
+            throw new RuleException(ClassIdEnum.CLASS_0037, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_TIPO);
+
+        int count = 0;
+
+        if (dto.getComunicacion() == null || dto.getComunicacion().getId() == null)
+            count++;
+
+        if (dto.getRegistro() == null || dto.getRegistro().getId() == null)
+            count++;
+
+        if (dto.getEvento() == null || dto.getEvento().getId() == null)
+            count++;
+
+        if (count > 1)
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                    String.format(Constantes.BusinessExceptionCause.SOLO_ES_POSIBLE_ESTABLECER_UNO_DE_LOS_SIGUIENTES_CAMPOS_AL_MISMO_TIEMPO,
+                            "comunicacion, registro o evento"));
+    }
+
+    private List<ExcepcionVFDTO> findPersistirResolver(ExcepcionVFDTO dto) throws BusinessException, RuleException, ApiException {
+        ExcepcionVFDTO excepcionFilter = new ExcepcionVFDTO();
+
+        excepcionFilter.setEmpresa(dto.getEmpresa());
+        excepcionFilter.setTipo(dto.getTipo());
+        excepcionFilter.setComunicacion(dto.getComunicacion());
+        excepcionFilter.setRegistro(dto.getRegistro());
+        excepcionFilter.setEvento(dto.getEvento());
+        excepcionFilter.setResuelta(false);
+
+        return find(excepcionFilter);
+    }
 }

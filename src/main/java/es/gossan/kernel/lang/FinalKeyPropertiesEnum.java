@@ -240,9 +240,11 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_XML = "es.gossan.gosbilling.integration.verifactu.eventos.field.xml";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_COMUNICACION = "es.gossan.gosbilling.integration.verifactu.excepciones.field.comunicacion";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_DESCRIPCION = "es.gossan.gosbilling.integration.verifactu.excepciones.field.descripcion";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_EMPRESA = "es.gossan.gosbilling.integration.verifactu.excepciones.field.empresa";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_DETALLE = "es.gossan.gosbilling.integration.verifactu.excepciones.field.detalle";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_EVENTO = "es.gossan.gosbilling.integration.verifactu.excepciones.field.evento";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_FECHA = "es.gossan.gosbilling.integration.verifactu.excepciones.field.fecha";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_NUMERO_OCURRENCIAS = "es.gossan.gosbilling.integration.verifactu.excepciones.field.numero.ocurrencias";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_REGISTRO = "es.gossan.gosbilling.integration.verifactu.excepciones.field.registro";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_RESUELTA = "es.gossan.gosbilling.integration.verifactu.excepciones.field.resuelta";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_FIELD_TIPO = "es.gossan.gosbilling.integration.verifactu.excepciones.field.tipo";
