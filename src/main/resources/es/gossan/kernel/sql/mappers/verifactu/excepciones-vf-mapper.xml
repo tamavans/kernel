@@ -19,7 +19,9 @@
 			DETALLE,
 			RESUELTA,
 			TIPO,
-			ULTIMA_NOTIFICACION
+			ULTIMA_NOTIFICACION,
+			NOTIFICAR_SOPORTE,
+			COD_EMPRESA
 		)
 		VALUES (
 			#{id,					jdbcType=NUMERIC},
@@ -31,7 +33,9 @@
 			#{detalle,				jdbcType=CLOB},
 			#{resuelta,				jdbcType=NUMERIC},
 			#{tipo,					jdbcType=NUMERIC},
-			#{ultimaModificacion,	jdbcType=NUMERIC}
+			#{ultimaModificacion,	jdbcType=NUMERIC},
+			#{notificarSoporte,		jdbcType=NUMERIC},
+			#{empresa.id,			jdbcType=NUMERIC}
 		)
 	</insert>
 	
@@ -46,7 +50,9 @@
 			DETALLE				=#{detalle,				jdbcType=CLOB},
 			RESUELTA			=#{resuelta,			jdbcType=NUMERIC},
 			TIPO				=#{tipo,				jdbcType=NUMERIC},
-			ULTIMA_NOTIFICACION	=#{ultimaModificacion,	jdbcType=NUMERIC}
+			ULTIMA_NOTIFICACION	=#{ultimaModificacion,	jdbcType=NUMERIC},
+			NOTIFICAR_SOPORTE	=#{notificarSoporte,	jdbcType=NUMERIC},
+			COD_EMPRESA			=#{empresa.id,			jdbcType=NUMERIC}
 		<where>
 			COD_EXCEPCION = #{id}
 		</where>
@@ -63,7 +69,9 @@
 			DETALLE,
 			RESUELTA,
 			TIPO,
-			ULTIMA_NOTIFICACION
+			ULTIMA_NOTIFICACION,
+			NOTIFICAR_SOPORTE,
+			COD_EMPRESA
 		FROM VF_EXCEPCIONES 
 		<where>
 			<if test="resuelta != null">
@@ -73,7 +81,10 @@
 				TIPO = #{tipo}
 			</if>
 			<if test="comunicacion != null and comunicacion.id != null">
-				COMUNICACION = #{comunicacion.id}
+				COD_COMUNICACION = #{comunicacion.id}
+			</if>
+			<if test="empresa != null and empresa.id != null">
+				COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
 	</select>
@@ -89,7 +100,9 @@
 			DETALLE,
 			RESUELTA,
 			TIPO,
-			ULTIMA_NOTIFICACION
+			ULTIMA_NOTIFICACION,
+			NOTIFICAR_SOPORTE,
+			COD_EMPRESA
 		FROM VF_EXCEPCIONES 
 		<where>
 			COD_EXCEPCION = #{id}
@@ -114,7 +127,9 @@
 			DETALLE,
 			RESUELTA,
 			TIPO,
-			ULTIMA_NOTIFICACION
+			ULTIMA_NOTIFICACION,
+			NOTIFICAR_SOPORTE,
+			COD_EMPRESA
 		FROM VF_EXCEPCIONES 
 	</select>
 	
@@ -136,6 +151,8 @@
 		        property="tipo"/>
 		<result column="ULTIMA_NOTIFICACION"
 		        property="ultimaNotificacion"/>
+		<result column="NOTIFICAR_SOPORTE"
+		        property="notificarSoporte"/>
 		        
 		<association property="comunicacion"
 		             javaType="ComunicacionVFDTO">
@@ -152,6 +169,12 @@
 		<association property="registro"
 		             javaType="RegistroVFDTO">
 		    <result column="COD_REGISTRO"
+		            property="id"/>
+		</association>
+		
+		<association property="empresa"
+		             javaType="EmpresaBIDTO">
+		    <result column="COD_EMPRESA"
 		            property="id"/>
 		</association>
 	</resultMap>
