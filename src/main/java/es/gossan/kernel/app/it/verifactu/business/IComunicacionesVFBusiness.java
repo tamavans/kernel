@@ -12,10 +12,17 @@ import es.gossan.kernel.core.v2.IBasicBusiness;
 public interface IComunicacionesVFBusiness extends IBasicBusiness<ComunicacionVFDTO, ComunicacionVFCriteriaDTO> {
 
     /**
-     * Devuelve las comunicaciones pendientes de comunicar.
+     * Devuelve las comunicaciones pendientes de comunicar de una empresa.
      * 
-     * @return Lista de comunicaciones a comunicar.
+     * @return Lista de comunicaciones a comunicar de una empresa.
      */
-    List<ComunicacionVFDTO> forComunicar() throws BusinessException, RuleException, ApiException;
+    List<ComunicacionVFDTO> forComunicar(ComunicacionVFCriteriaDTO criteria) throws BusinessException, RuleException, ApiException;
+
+    /**
+     * Devuelve las comunicaciones pendientes de procesar de una empresa.
+     * 
+     * @return Lista de comunicaciones pendientes de procesar de una empresa.
+     */
+    List<ComunicacionVFDTO> forProcesarRespuesta(ComunicacionVFCriteriaDTO criteria) throws BusinessException, RuleException, ApiException;
 
 }

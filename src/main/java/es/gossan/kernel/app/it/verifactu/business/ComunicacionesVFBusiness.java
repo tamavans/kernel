@@ -104,9 +104,18 @@ public class ComunicacionesVFBusiness extends AdapterBasicBusiness<ComunicacionV
     }
 
     @Override
-    public List<ComunicacionVFDTO> forComunicar() throws BusinessException, RuleException, ApiException {
+    public List<ComunicacionVFDTO> forComunicar(ComunicacionVFCriteriaDTO criteria) throws BusinessException, RuleException, ApiException {
         try {
-            return getDao().forComunicar();
+            return getDao().forComunicar(criteria);
+        } catch (GossanMapperException | SQLException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
+    @Override
+    public List<ComunicacionVFDTO> forProcesarRespuesta(ComunicacionVFCriteriaDTO criteria) throws BusinessException, RuleException, ApiException {
+        try {
+            return getDao().forProcesarRespuesta(criteria);
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }

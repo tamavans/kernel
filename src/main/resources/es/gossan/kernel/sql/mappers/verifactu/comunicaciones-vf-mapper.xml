@@ -140,7 +140,7 @@
 		</where>
 	</select>
 
-	<select id="forComunicar" resultMap="map">
+	<select id="forComunicar" parameterType="ComunicacionVFCriteriaDTO" resultMap="map">
 		SELECT
 			COD_COMUNICACION,
 			FECHA,
@@ -154,7 +154,8 @@
 			RESPUESTA_PROCESADA
 		FROM VF_COMUNICACIONES 
 		<where>
-			ESTADO IS NULL
+			    COD_EMPRESA = #{empresa.id}
+			AND ESTADO IS NULL
 		</where>
 		ORDER BY COD_COMUNICACION ASC
 	</select>
@@ -173,7 +174,8 @@
 			RESPUESTA_PROCESADA
 		FROM VF_COMUNICACIONES 
 		<where>
-			    RESPUESTA_PROCESADA = #{respuestaProcesada}
+			    COD_EMPRESA = #{empresa.id}
+			AND RESPUESTA_PROCESADA = #{respuestaProcesada}
 			AND ESTADO
 			<foreach item="item" collection="estados" open="(" separator="," close=")">
 				#{item}
