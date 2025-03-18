@@ -1,12 +1,14 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
 import java.sql.SQLException;
+import java.util.Calendar;
 import java.util.Date;
 
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
+import es.gossan.common.dto.app.it.verifactu.SettingVFModoTrabajoEnum;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.it.verifactu.mapper.SettingsVFMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -71,19 +73,50 @@ public class SettingsVFBusiness extends AdapterBasicBusiness<SettingVFDTO, Setti
         SettingVFDTO filter = new SettingVFDTO();
         filter.setEmpresa(dto.getEmpresa());
 
-        SettingVFDTO dtoOld;
+        SettingVFDTO lastDto;
         try {
-            dtoOld = getDao().getLast(filter);
+            lastDto = getDao().getLast(filter);
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, new Exception(UtilsEnum.instance.toStringObject(dto), e));
         }
 
         // Si existe una configuración previa establecemos la fecha hasta.
-        if (dtoOld != null) {
-            dtoOld.setFecHasta(dto.getFecDesde());
+        if (lastDto != null) {
+            Calendar fecDesdeLastDto = Calendar.getInstance();
+            fecDesdeLastDto.setTime(lastDto.getFecDesde());
+
+            boolean create = true;
+
+            // Si la nueva fecDesde es mayor que la del último registro tenemos que actualizar el último registro y crear uno nuevo, en
+            // otro caso, actualizamos el último registro y no creamos.
+            if (dto.getFecDesde().compareTo(fecDesdeLastDto.getTime()) > 0) {
+
+                // Si estamos trabajando en modo VeriFactu tenemos que completar el año para pasar a modo NO VeriFactu.
+                if (lastDto.getModoTrabajo() == SettingVFModoTrabajoEnum.VERIFACTU //
+                        && dto.getModoTrabajo() == SettingVFModoTrabajoEnum.NO_VERIFACTU) {
+
+                    Calendar fecDesdeNew = Calendar.getInstance();
+
+                    fecDesdeNew.set(fecDesdeLastDto.get(Calendar.YEAR) + 1, 0, 1, 0, 0, 0);
+
+                    dto.setFecDesde(fecDesdeNew.getTime());
+                }
+
+                lastDto.setFecHasta(dto.getFecDesde());
+
+                create = true;
+            } else {
+                lastDto.setModoTrabajo(dto.getModoTrabajo());
+
+                create = false;
+            }
 
             try {
-                doModify(dtoOld);
+                if (create) {
+                    doModify(lastDto);
+                } else {
+                    return doModify(lastDto);
+                }
             } catch (BusinessInternalException e) {
                 errOracle(e);
 
