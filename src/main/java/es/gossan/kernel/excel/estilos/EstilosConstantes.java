@@ -49,21 +49,21 @@ public final class EstilosConstantes {
      * @deprecated ELIMINAR AL ELIMINAR COMPATIBILIDAD CON XLS Constante que define el color rojo pasado por parametro para construir nuestro color
      *             por RGB para la fuente.
      */
-    @Deprecated(since = "2.2", forRemoval = true)
+    @Deprecated(since = "2.2")
     public static final byte COLOR_FUENTE_COMP_ROJO_RBG = (byte) 64;
 
     /**
      * @deprecated ELIMINAR AL ELIMINAR COMPATIBILIDAD CON XLS Constante que define el verde rojo pasado por parametro para construir nuestro color
      *             por RGB para la fuente.
      */
-    @Deprecated(since = "2.2", forRemoval = true)
+    @Deprecated(since = "2.2")
     public static final byte COLOR_FUENTE_COMP_VERDE_RGB = (byte) 64;
 
     /**
      * @deprecated ELIMINAR AL ELIMINAR COMPATIBILIDAD CON XLS Constante que define el color azul pasado por parametro para construir nuestro color
      *             por RGB para la fuente.
      */
-    @Deprecated(since = "2.2", forRemoval = true)
+    @Deprecated(since = "2.2")
     public static final byte COLOR_FUENTE_COMP_AZUL_RGB = (byte) 64;
 
 }
