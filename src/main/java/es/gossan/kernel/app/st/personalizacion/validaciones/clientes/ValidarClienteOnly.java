@@ -63,7 +63,7 @@ public class ValidarClienteOnly extends ValidarClienteImpl implements ValidarEnt
                     valor = super.getDao().buscarWebUserUnico(cliente);
                 } catch (Exception e) {
                     throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.VE_CLIENTE_ONLY_WEB_USU),
-                            new BusinessException(UtilsEnum.instance.toStringObject(cliente), e)); // para q envie el mail.
+                            new Exception(UtilsEnum.instance.toStringObject(cliente), e)); // para q envie el mail.
                 }
                 if (valor != null && valor.longValue() > 0) {
                     throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.VE_CLIENTE_ONLY_WEB_USU));
@@ -111,7 +111,7 @@ public class ValidarClienteOnly extends ValidarClienteImpl implements ValidarEnt
                         if (cliente.getAtributos() != null && !cliente.getAtributos().isEmpty()) {
                             for (ClienteAtributoCCDTO atr : cliente.getAtributos()) {
                                 if (atr.getAtributo().getId() == Constantes.Atributos.Cliente.LOCALE) {
-                                    locale = "_" + StringUtils.trim(atr.getName());
+                                    locale = "_" + StringUtils.trim(atr.getValue());
                                 }
                             }
                         }

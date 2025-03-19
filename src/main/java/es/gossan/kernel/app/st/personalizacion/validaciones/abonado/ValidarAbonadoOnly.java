@@ -82,8 +82,8 @@ public class ValidarAbonadoOnly implements ValidarEntidades<AbonadosCCDTO> {
         if (dto.getAtributos() != null && !dto.getAtributos().isEmpty()) {
             for (AbonadoAtributoCCDTO item : dto.getAtributos()) {
                 if (item.getAtributo().getId() == ATRIBUTO_COMERCIAL) {
-                    if (StringUtils.isBlank(item.getName())) {
-                        item.setName("NO ASIGNADO");
+                    if (StringUtils.isBlank(item.getValue())) {
+                        item.setValue("NO ASIGNADO");
                         item.setFecValor(new Date());
                     }
                     break;

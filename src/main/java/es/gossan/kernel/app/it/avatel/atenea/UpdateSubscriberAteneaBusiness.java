@@ -119,7 +119,7 @@ public class UpdateSubscriberAteneaBusiness implements IUpdateSubscriberAteneaBu
 
                     // Si ya existe en bbdd sólo modificamos si han cambiado sus valores.
                     if (aux != null) {
-                        if (!StringUtils.equals(aux.getName(), atrib.getName())
+                        if (!StringUtils.equals(aux.getValue(), atrib.getValue())
                                 || (aux.getFecValor() != null && !aux.getFecValor().equals(atrib.getFecValor()))
                                 || aux.getFecValor() == null && atrib.getFecValor() != null) {
                             atrib.setAbonado(dto);

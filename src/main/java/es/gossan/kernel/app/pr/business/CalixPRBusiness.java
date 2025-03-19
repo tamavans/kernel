@@ -31,7 +31,7 @@ public class CalixPRBusiness extends AdapterBasicBusiness<CalixPRDTO, CalixPRMap
 
                 @SuppressWarnings("unused")
                 public Long getLocalidad() {
-                    return new Long(localidad);
+                    return Long.valueOf(localidad);
                 }
             });
         } catch (Exception ex) {
