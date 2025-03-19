@@ -1435,17 +1435,6 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         return count != null && count.longValue() > 0;
     }
 
-    /**
-     * @deprecated Use {@link ClienteCCBusiness#findLocale(ClienteCCDTO)}
-     */
-    @Deprecated(since = "2024-04-12", forRemoval = true)
-    @Override
-    public String obtenerLocale(ClienteCCDTO cliente) {
-        Locale locale = findLocale(cliente, null);
-
-        return locale == null ? "" : "_" + locale.toString();
-    }
-
     @Override
     public Locale findLocale(ClienteCCDTO cliente) {
         return findLocale(cliente, null);

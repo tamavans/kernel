@@ -5,15 +5,15 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
+import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
+import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
+import es.gossan.common.dto.security.DomainDTO;
 import es.gossan.kernel.app.cc.clientes.mapper.ClienteCCMapper;
 import es.gossan.kernel.core.IBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
-import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
-import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
-import es.gossan.common.dto.security.DomainDTO;
 
 /**
  * Definición de las operaciones de negocio específicas sobre el dominio CCCLiente.
@@ -117,12 +117,6 @@ public interface IClienteCCBusiness extends IBasicBusiness<ClienteCCDTO, Cliente
     ClienteCCDTO clienteBasicoPorID(ClienteCCDTO dto) throws BusinessException;
 
     Boolean clienteConPaqueteSeleccionado(ClienteCCDTO dto) throws BusinessException;
-
-    /**
-     * @deprecated Use {@link ClienteCCBusiness#findLocale(ClienteCCDTO)}
-     */
-    @Deprecated(since = "2024-04-12", forRemoval = true)
-    String obtenerLocale(ClienteCCDTO cliente);
 
     List<AbonadosCCDTO> obtenerAbonadosPaquetesBuscador(ClienteCCDTO cliente) throws BusinessException;
 
