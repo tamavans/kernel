@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.us.mapper.UsuarioUSMapper">
+
+    <insert id="save" parameterType="UsuarioUSDTO">
+        INSERT INTO US_USUARIO (
+                TXT_NOMBRE,
+                TXT_PASSWORD
+        ) 
+        VALUES (
+                #{name},
+                #{passwd}
+        )
+    </insert>
+    
+    <update id="update" parameterType="UsuarioUSDTO">
+        UPDATE US_USUARIO
+        <set>
+             TXT_PASSWORD = #{passwd}
+        </set>
+        WHERE TXT_NOMBRE = #{name}
+    </update>
+    
+    
+    <select id="exists" parameterType="UsuarioUSDTO" resultType="long">
+        SELECT
+             count (1)
+        FROM US_USUARIO 
+        WHERE TXT_NOMBRE = #{name}
+    </select>
+    
+    
+</mapper>
