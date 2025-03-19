@@ -12,7 +12,7 @@ public class ApiException extends BusinessInternalException {
     private final String code;
     private final transient Object[] messageArgs;
 
-    @Deprecated(forRemoval = true, since = "2024-10-18")
+    @Deprecated(since = "2024-10-18")
     public ApiException(String message) {
         super(message);
 
