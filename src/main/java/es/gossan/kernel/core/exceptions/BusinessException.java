@@ -9,7 +9,7 @@ import es.gossan.kernel.error.management.IClassIdEnum;
 public class BusinessException extends BusinessInternalException {
 
     private static final long serialVersionUID = -5549883214061244281L;
-    private final String[] args;
+    private final Object[] args;
 
     /**
      * @deprecated Use {@link BusinessException(BusinessErrorCode message, String cause)}
@@ -34,17 +34,17 @@ public class BusinessException extends BusinessInternalException {
     }
 
     /**
-     * @deprecated Use {@link BusinessException(BusinessErrorCode message, Throwable th, String... args)}
+     * @deprecated Use {@link BusinessException(BusinessErrorCode message, Throwable th, Object... args)}
      * @param message
      *            Code del BusinessErrorCode.ERROR_INTERNO
      */
     @Deprecated
-    public BusinessException(String message, Throwable th, String... args) {
+    public BusinessException(String message, Throwable th, Object... args) {
         super(message, th);
         this.args = args;
     }
 
-    public BusinessException(BusinessErrorCode message, Throwable th, String... args) {
+    public BusinessException(BusinessErrorCode message, Throwable th, Object... args) {
         super(message.getCode(), th);
         this.args = args;
     }
@@ -103,7 +103,7 @@ public class BusinessException extends BusinessInternalException {
         this.args = null;
     }
 
-    public String[] getArgs() {
+    public Object[] getArgs() {
         return args;
     }
 }
