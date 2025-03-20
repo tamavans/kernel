@@ -7,10 +7,10 @@ import java.util.Date;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
-import es.gossan.common.dto.app.it.verifactu.SettingVFModoTrabajoEnum;
+import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFDTO;
+import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFEnum;
 import es.gossan.common.utils.UtilsEnum;
-import es.gossan.kernel.app.it.verifactu.mapper.SettingsVFMapper;
+import es.gossan.kernel.app.it.verifactu.mapper.ModosTrabajoVFMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
@@ -24,11 +24,11 @@ import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.util.FSync;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class SettingsVFBusiness extends AdapterBasicBusiness<SettingVFDTO, SettingsVFMapper> implements ISettingsVFBusiness {
+public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDTO, ModosTrabajoVFMapper> implements IModosTrabajoVFBusiness {
 
     private static final long serialVersionUID = 4049284219019096571L;
 
-    private static final FSync<Long, SettingVFDTO, SettingVFDTO> createSync = new FSync<>();
+    private static final FSync<Long, ModoTrabajoVFDTO, ModoTrabajoVFDTO> createSync = new FSync<>();
 
     @Override
     public void init() {
@@ -36,30 +36,30 @@ public class SettingsVFBusiness extends AdapterBasicBusiness<SettingVFDTO, Setti
     }
 
     @Override
-    public SettingVFDTO modify(SettingVFDTO dto) throws BusinessException, RuleException, ApiException {
+    public ModoTrabajoVFDTO modify(ModoTrabajoVFDTO dto) throws BusinessException, RuleException, ApiException {
         throw new BusinessException(BusinessErrorCode.METHOD_UNAVAILABLE);
     }
 
     @Override
-    public void delete(SettingVFDTO dto) throws BusinessException, RuleException, ApiException {
+    public void delete(ModoTrabajoVFDTO dto) throws BusinessException, RuleException, ApiException {
         throw new BusinessException(BusinessErrorCode.METHOD_UNAVAILABLE);
     }
 
     @Override
-    public SettingVFDTO create(SettingVFDTO dto) throws BusinessException, RuleException, ApiException {
+    public ModoTrabajoVFDTO create(ModoTrabajoVFDTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0001);
 
         if (dto.getEmpresa() == null || dto.getEmpresa().getId() == null)
             throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_EMPRESA);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_FIELD_EMPRESA);
 
         // Solo es posible crear una configuración al mismo tiempo para un emisor de factura.
         return createSync.execute(dto.getEmpresa().getId(), dto, super::create);
     }
 
     @Override
-    protected void beforeCreate(SettingVFDTO dto) throws RuleException, BusinessException, ApiException {
+    protected void beforeCreate(ModoTrabajoVFDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeCreate(dto);
 
         verify(dto);
@@ -68,12 +68,12 @@ public class SettingsVFBusiness extends AdapterBasicBusiness<SettingVFDTO, Setti
     }
 
     @Override
-    protected SettingVFDTO doCreate(SettingVFDTO dto) throws BusinessInternalException {
+    protected ModoTrabajoVFDTO doCreate(ModoTrabajoVFDTO dto) throws BusinessInternalException {
         // Buscamos la última configuración del emisor de factura.
-        SettingVFDTO filter = new SettingVFDTO();
+        ModoTrabajoVFDTO filter = new ModoTrabajoVFDTO();
         filter.setEmpresa(dto.getEmpresa());
 
-        SettingVFDTO lastDto;
+        ModoTrabajoVFDTO lastDto;
         try {
             lastDto = getDao().getLast(filter);
         } catch (GossanMapperException | SQLException e) {
@@ -92,8 +92,8 @@ public class SettingsVFBusiness extends AdapterBasicBusiness<SettingVFDTO, Setti
             if (dto.getFecDesde().compareTo(fecDesdeLastDto.getTime()) > 0) {
 
                 // Si estamos trabajando en modo VeriFactu tenemos que completar el año para pasar a modo NO VeriFactu.
-                if (lastDto.getModoTrabajo() == SettingVFModoTrabajoEnum.VERIFACTU //
-                        && dto.getModoTrabajo() == SettingVFModoTrabajoEnum.NO_VERIFACTU) {
+                if (lastDto.getModoTrabajo() == ModoTrabajoVFEnum.VERIFACTU //
+                        && dto.getModoTrabajo() == ModoTrabajoVFEnum.NO_VERIFACTU) {
 
                     Calendar fecDesdeNew = Calendar.getInstance();
 
@@ -134,19 +134,19 @@ public class SettingsVFBusiness extends AdapterBasicBusiness<SettingVFDTO, Setti
         }
     }
 
-    private void verify(SettingVFDTO dto) throws RuleException {
+    private void verify(ModoTrabajoVFDTO dto) throws RuleException {
         if (dto.getModoTrabajo() == null)
             throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_MODO_TRABAJO);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_FIELD_MODO_TRABAJO);
     }
 
-    private void afterVerify(SettingVFDTO dto) {
+    private void afterVerify(ModoTrabajoVFDTO dto) {
         dto.setFecDesde(new Date());
         dto.setFecHasta(null);
     }
 
     @Override
-    public SettingVFDTO getLast(SettingVFDTO dto) throws BusinessException, RuleException, ApiException {
+    public ModoTrabajoVFDTO getLast(ModoTrabajoVFDTO dto) throws BusinessException, RuleException, ApiException {
         try {
             return getDao().getLast(dto);
         } catch (GossanMapperException | SQLException e) {

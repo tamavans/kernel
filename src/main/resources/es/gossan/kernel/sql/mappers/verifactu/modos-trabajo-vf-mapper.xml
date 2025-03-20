@@ -3,13 +3,13 @@
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="es.gossan.kernel.app.it.verifactu.mapper.SettingsVFMapper">
+<mapper namespace="es.gossan.kernel.app.it.verifactu.mapper.ModosTrabajoVFMapper">
 
-	<insert id="save" parameterType="SettingVFDTO">
+	<insert id="save" parameterType="ModoTrabajoVFDTO">
 		<selectKey keyProperty="id" resultType="Long" order="BEFORE">
-			SELECT VF_SETTINGS_SEQ.NEXTVAL AS ID FROM DUAL
+			SELECT VF_MODOS_TRABAJO_SEQ.NEXTVAL AS ID FROM DUAL
 		</selectKey>
-		INSERT INTO VF_SETTINGS (
+		INSERT INTO VF_MODOS_TRABAJO (
 			COD_SETTING,
 			COD_EMPRESA,
 			FEC_DESDE,
@@ -25,8 +25,8 @@
 		)
 	</insert>
 	
-	<update id="update" parameterType="SettingVFDTO">
-		UPDATE VF_SETTINGS
+	<update id="update" parameterType="ModoTrabajoVFDTO">
+		UPDATE VF_MODOS_TRABAJO
 		SET
 			COD_EMPRESA			=#{empresa.id,		jdbcType=NUMERIC},
 			FEC_DESDE			=#{fecDesde,		jdbcType=TIMESTAMP},
@@ -37,14 +37,14 @@
 		</where>
 	</update>
 	
-	<select id="find" parameterType="SettingVFDTO" resultMap="map">
+	<select id="find" parameterType="ModoTrabajoVFDTO" resultMap="map">
 		SELECT
 			COD_SETTING,
 			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
 			MODO_TRABAJO
-		FROM VF_SETTINGS 
+		FROM VF_MODOS_TRABAJO 
 		<where>
 			<if test="empresa != null and empresa.id != null">
 				COD_EMPRESA = #{empresa.id}
@@ -52,21 +52,21 @@
 		</where>
 	</select>
 	
-	<select id="getById" parameterType="SettingVFDTO" resultMap="map">
+	<select id="getById" parameterType="ModoTrabajoVFDTO" resultMap="map">
 		SELECT
 			COD_SETTING,
 			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
 			MODO_TRABAJO
-		FROM VF_SETTINGS 
+		FROM VF_MODOS_TRABAJO 
 		<where>
 			COD_SETTING = #{id}
 		</where>
 	</select>
 	
-	<delete id="delete" parameterType="SettingVFDTO">
-		DELETE FROM VF_SETTINGS
+	<delete id="delete" parameterType="ModoTrabajoVFDTO">
+		DELETE FROM VF_MODOS_TRABAJO
 		<where>
 			COD_SETTING = #{id}
 		</where>
@@ -79,32 +79,32 @@
 			FEC_DESDE,
 			FEC_HASTA,
 			MODO_TRABAJO
-		FROM VF_SETTINGS 
+		FROM VF_MODOS_TRABAJO 
 	</select>
 	
-	<select id="getLast" parameterType="SettingVFDTO" resultMap="map">
+	<select id="getLast" parameterType="ModoTrabajoVFDTO" resultMap="map">
 		SELECT
 			COD_SETTING,
 			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
 			MODO_TRABAJO
-		FROM VF_SETTINGS 
+		FROM VF_MODOS_TRABAJO 
 		<where>
 			<if test="empresa == null or empresa.id == null">
 				COD_SETTING = (SELECT MAX(COD_SETTING)
-				                 FROM VF_SETTINGS)
+				                 FROM VF_MODOS_TRABAJO)
 			</if>
 			<if test="empresa != null and empresa.id != null">
 				COD_SETTING = (SELECT MAX(COD_SETTING)
-				                 FROM VF_SETTINGS
+				                 FROM VF_MODOS_TRABAJO
 				                WHERE COD_EMPRESA = #{empresa.id})
 				AND COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
 	</select>
 	
-	<resultMap id="map" type="SettingVFDTO">
+	<resultMap id="map" type="ModoTrabajoVFDTO">
 		<id column="COD_SETTING"
 		    property="id"/>
 		

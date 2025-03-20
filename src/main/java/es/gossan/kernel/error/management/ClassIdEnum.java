@@ -29,7 +29,7 @@ import es.gossan.kernel.app.it.verifactu.business.DetectarAnomaliasRegistroFactu
 import es.gossan.kernel.app.it.verifactu.business.EventosVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.ExcepcionesVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.RegistrosVFBusiness;
-import es.gossan.kernel.app.it.verifactu.business.SettingsVFBusiness;
+import es.gossan.kernel.app.it.verifactu.business.ModosTrabajoVFBusiness;
 import es.gossan.kernel.app.mk.business.ComercialMKBusiness;
 import es.gossan.kernel.app.mk.business.PaqueteServicioMKBusiness;
 import es.gossan.kernel.app.mk.business.PaquetesMKBusiness;
@@ -178,7 +178,7 @@ public enum ClassIdEnum implements IClassIdEnum {
     /**
      * Class: {@link SettingsBusiness}
      */
-    CLASS_0033("0033", SettingsVFBusiness.class.getName()),
+    CLASS_0033("0033", ModosTrabajoVFBusiness.class.getName()),
     /**
      * Class: {@link RegistrosVFBusiness}
      */

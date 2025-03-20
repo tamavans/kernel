@@ -258,11 +258,11 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_PROCESO = "es.gossan.gosbilling.integration.verifactu.registros.field.proceso";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_TIPO = "es.gossan.gosbilling.integration.verifactu.registros.field.tipo";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_XML = "es.gossan.gosbilling.integration.verifactu.registros.field.xml";
-    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_ENUM_MODO_TRABAJO = "es.gossan.gosbilling.integration.verifactu.settings.enum.modoTrabajo.";
-    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_EMPRESA = "es.gossan.gosbilling.integration.verifactu.settings.field.empresa";
-    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_FEC_DESDE = "es.gossan.gosbilling.integration.verifactu.settings.field.fecDesde";
-    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_FEC_HASTA = "es.gossan.gosbilling.integration.verifactu.settings.field.fecHasta";
-    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_MODO_TRABAJO = "es.gossan.gosbilling.integration.verifactu.settings.field.modoTrabajo";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODO_TRABAJO_ENUM = "es.gossan.gosbilling.integration.verifactu.modoTrabajoEnum.";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_FIELD_EMPRESA = "es.gossan.gosbilling.integration.verifactu.modosTrabajo.field.empresa";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_FIELD_FEC_DESDE = "es.gossan.gosbilling.integration.verifactu.modosTrabajo.field.fecDesde";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_FIELD_FEC_HASTA = "es.gossan.gosbilling.integration.verifactu.modosTrabajo.field.fecHasta";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_FIELD_MODO_TRABAJO = "es.gossan.gosbilling.integration.verifactu.modosTrabajo.field.modoTrabajo";
     public static final String ES_GOSSAN_GOSBILLING_INTRO_CARTERA_ORIGEN = "es.gossan.gosbilling.intro.caretera.origen_";
     public static final String ES_GOSSAN_GOSBILLING_INTRO_CARTERA_ORIGEN_SUBTIPO = "es.gossan.gosbilling.intro.caretera.origen.subtipo_";
     public static final String ES_GOSSAN_GOSBILLING_QUERY_TIPO_QUERY = "es.gossan.gosbilling.query.tipo.query_";
