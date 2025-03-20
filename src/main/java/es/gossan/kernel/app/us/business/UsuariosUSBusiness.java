@@ -1,23 +1,22 @@
 package es.gossan.kernel.app.us.business;
 
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger; import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import es.gossan.common.dto.app.us.UsuarioUSDTO;
-import es.gossan.kernel.app.us.mapper.UsuarioUSMapper;
+import es.gossan.kernel.app.us.mapper.UsuariosUSMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 
-public class RespaldoUsuariosBusiness extends AdapterBasicBusiness<UsuarioUSDTO, UsuarioUSMapper> implements IRespaldoUsuariosBusiness {
+public class UsuariosUSBusiness extends AdapterBasicBusiness<UsuarioUSDTO, UsuariosUSMapper> implements IUsuariosUSBusiness {
 
-    /**
-     * serial uid
-     */
     private static final long serialVersionUID = -1307132528575561239L;
 
-    private static final Logger logger = LoggerFactory.getLogger(RespaldoUsuariosBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(UsuariosUSBusiness.class);
 
     @Override
     public void init() {
+        // Nada que hacer
     }
 
     public void save(UsuarioUSDTO dto) {
