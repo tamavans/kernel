@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+ <!DOCTYPE configuration
+ PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+ "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+	<settings>
+		<setting name="cacheEnabled" value="false"/>
+		<!-- No es posible usar la caché al tener más de una aplicacione operando concurrentemente con la BD, be-gossan y gosbilling. -->
+		<setting name="lazyLoadingEnabled" value="true"/>
+		<setting name="multipleResultSetsEnabled" value="true"/>
+		<setting name="useColumnLabel" value="true"/>
+		<setting name="useGeneratedKeys" value="false"/>
+		<setting name="defaultExecutorType" value="SIMPLE"/>
+		<setting name="defaultStatementTimeout" value="100"/>
+		<setting name="safeRowBoundsEnabled" value="false"/>
+		<setting name="mapUnderscoreToCamelCase" value="false"/>
+		<setting name="localCacheScope" value="STATEMENT"/>
+		<!-- No es posible usar la caché a nivel de SESSION debido al más de una aplicacione operando concurrentemente con la BD, be-gossan y gosbilling. -->
+		<setting name="jdbcTypeForNull" value="OTHER"/>
+		<setting name="lazyLoadTriggerMethods" value="equals,clone,hashCode,toString"/>
+	</settings>
+	<typeAliases>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.AbonadosBIDTO" alias="AbonadosBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.AbonadosServicioBIDTO" alias="AbonadosServicioBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.CargosBIDTO" alias="CargosBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.CatImpositivaBIDTO" alias="CatImpositivaBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.CiclosBIDTO" alias="CiclosBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ClienteDescuentoTotalBIDTO" alias="ClienteDescuentoTotalBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO" alias="ClientesBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ConceptosBIDTO" alias="ConceptosBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ConceptosBIDTO" alias="ConceptosBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.DatosGeneralesBIDTO" alias="DatosGeneralesBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO" alias="EmpresaBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.FacturaAbonadoBIDTO" alias="FacturaAbonadoBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO" alias="FacturaBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO" alias="FacturaConceptoBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ImpuestoBIDTO" alias="ImpuestoBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.NumSerieBIDTO" alias="NumSerieBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.NumSerieFormatoBIDTO" alias="NumSerieFormatoBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.PeriodosBIDTO" alias="PeriodosBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionAbonadoBIDTO" alias="FacturaSimulacionAbonadoBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionBIDTO" alias="FacturaSimulacionBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionConceptoBIDTO" alias="FacturaSimulacionConceptoBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ViewFacturaBIDTO" alias="ViewFacturaBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ZonaImpositivaBIDTO" alias="ZonaImpositivaBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ZonaImpositivaProvinciaBIDTO" alias="ZonaImpositivaProvinciaBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadoArticuloCCDTO" alias="AbonadoArticuloCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadoAtributoCCDTO" alias="AbonadoAtributoCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadoConsumoMinimoCCDTO" alias="AbonadoConsumoMinimoCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadoGolixCCDTO" alias="AbonadoGolixCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadoGolixVoipCCDTO" alias="AbonadoGolixVoipCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadoObsCCDTO" alias="AbonadoObsCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadoPaqueteRelacionados" alias="AbonadoPaqueteRelacionados"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO" alias="AbonadosCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadosDescTarifCCDTO" alias="AbonadosDescTarifCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadoServicioCCDTO" alias="AbonadoServicioCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.PenalizacionAbonadoCCDTO" alias="PenalizacionAbonadoCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.abonados.PenalizacionCCDTO" alias="PenalizacionCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVAlmacenCCDTO" alias="IVAlmacenCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVArticulosCCDTO" alias="IVArticulosCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVCATArticulosCCDTO" alias="IVCATArticulosCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVCTOAbonadoCCDTO" alias="IVCTOAbonadoCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVCTOCCDTO" alias="IVCTOCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVCTOModeloCCDTO" alias="IVCTOModeloCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVCTOTipoInstalacionCCDTO" alias="IVCTOTipoInstalacionCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVOrdenesCCDTO" alias="IVOrdenesCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVOrdenListaCCDTO" alias="IVOrdenListaCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVProveedorCCDTO" alias="IVProveedorCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVStocksAtributosCCDTO" alias="IVStocksAtributosCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.almacen.IVStocksCCDTO" alias="IVStocksCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.callcenter.AccionAsignacionesCLDTO" alias="AccionAsignacionesCLDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.callcenter.AccionCLDTO" alias="AccionCLDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.callcenter.AsistenteAsignacionesCLDTO" alias="AsistenteAsignacionesCLDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.callcenter.AsistenteCLDTO" alias="AsistenteCLDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.callcenter.BlackListCLDTO" alias="BlackListCLDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.callcenter.PantallaCLDTO" alias="PantallaCLDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.clientes.AtributosDTO" alias="AtributosDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.clientes.CATClienteDTO" alias="CATClienteDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.clientes.ClienteAtributoCCDTO" alias="ClienteAtributoCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.clientes.ClienteBloqueoCCDTO" alias="ClienteBloqueoCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.clientes.ClienteCCDTO" alias="ClienteCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.clientes.ClienteFacturasCCDTO" alias="ClienteFacturasCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.clientes.DireccionClienteCCDTO" alias="DireccionClienteCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.clientes.GestionDocumentalCCDTO" alias="GestionDocumentalCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.clientes.GRPImpresionDTO" alias="GRPImpresionDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.clientes.TipoIdentificadorCCDTO" alias="TipoIdentificadorCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.log.LogCCDTO" alias="LogCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.cc.log.LogNotificacionCCDTO" alias="LogNotificacionCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cajas.ArqueosCODTO" alias="ArqueosCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cajas.CabecerasCajaCODTO" alias="CabecerasCajaCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cajas.CajaCODTO" alias="CajaCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cajas.CajasUsuariosCODTO" alias="CajasUsuariosCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cajas.ConceptosCajaCODTO" alias="ConceptosCajaCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cajas.MonedasCODTO" alias="MonedasCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cajas.OperacionesCajaCODTO" alias="OperacionesCajaCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.CanceladoCODTO" alias="CanceladoCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.CarteraCODTO" alias="CarteraCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.CollectionsCODTO" alias="CollectionsCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.ConceptosCODTO" alias="ConceptosCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.CtasPagosCODTO" alias="CtasPagosCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.DatosGeneralesCODTO" alias="DatosGeneralesCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.FormaPagoCODTO" alias="FormaPagoCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.IntroCarteraCODTO" alias="IntroCarteraCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.MotivosDevCODTO" alias="MotivosDevCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.PayLogCODTO" alias="PayLogCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.ReferenciasRemesaCODTO" alias="ReferenciasRemesaCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.co.cobros.RemesaCODTO" alias="RemesaCODTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.BancosGEDTO" alias="BancosGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.direccion.CallCallesCCDTO" alias="CallCallesCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.direccion.CallejeroCCDTO" alias="CallejeroCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.direccion.CodigoPostalGEDTO" alias="CodigoPostalGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.direccion.DireccionCCDTO" alias="DireccionCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.direccion.LocalidadGEDTO" alias="LocalidadGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.direccion.PaisGEDTO" alias="PaisGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.direccion.ProvinciaGEDTO" alias="ProvinciaGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.direccion.TipoCalleCCDTO" alias="TipoCalleCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.direccion.TipoDireccionCCDTO" alias="TipoDireccionCCDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.MotivosOperGEDTO" alias="MotivosOperGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.OperacionesLogGEDTO" alias="OperacionesLogGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.ProductoGEDTO" alias="ProductoGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.query.ActionGEDTO" alias="ActionGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.query.QueryActionsGEDTO" alias="QueryActionsGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.query.QueryGEDTO" alias="QueryGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.query.QueryProcessGEDTO" alias="QueryProcessGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.query.TipoQueryGEDTO" alias="TipoQueryGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.TecnologiaAtributoGEDTO" alias="TecnologiaAtributoGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.TecnologiaGEDTO" alias="TecnologiaGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ge.TipoImpresionGEDTO" alias="TipoImpresionGEDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.gs.param.ParamGSDTO" alias="ParamGSDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.it.seafile.ServicioSeafileDTO" alias="ServicioSeafileDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.it.verifactu.ComunicacionVFCriteriaDTO" alias="ComunicacionVFCriteriaDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.it.verifactu.ComunicacionVFDTO" alias="ComunicacionVFDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.it.verifactu.EventoVFDTO" alias="EventoVFDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.it.verifactu.ExcepcionVFDTO" alias="ExcepcionVFDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFDTO" alias="ModoTrabajoVFDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.it.verifactu.RegistroVFDTO" alias="RegistroVFDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.AgrupacionesDescuentosMKDTO" alias="AgrupacionesDescuentosMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.AgrupacionesMKDTO" alias="AgrupacionesMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.AgrupacionesMKDTO" alias="AgrupacionesMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.ComercialMKDTO" alias="ComercialMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.CuadrantesDescuentoMKDTO" alias="CuadrantesDescuentoMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.GRPServicioBIDTO" alias="GRPServicioBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.GRPServicioConceptoDTO" alias="GRPServicioConceptoDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.PaqueteAgrupacionesMKDTO" alias="PaqueteAgrupacionesMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.PaqueteCategoriaClienteMKDTO" alias="PaqueteCategoriaClienteMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.PaqueteDominioMKDTO" alias="PaqueteDominioMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.PaqueteGRPImpresionMKDTO" alias="PaqueteGRPImpresionMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.PaqueteIncidenciaMKDTO" alias="PaqueteIncidenciaMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.PaqueteRelacionMKDTO" alias="PaqueteRelacionMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.PaqueteServicioMKDTO" alias="PaqueteServicioMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.PaquetesMKDTO" alias="PaquetesMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.PlanComisionesMKDTO" alias="PlanComisionesMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.RangoComisionesMKDTO" alias="RangoComisionesMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.RegCuadranteDescuentoMKDTO" alias="RegCuadranteDescuentoMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.ServicioProvisionMKDTO" alias="ServicioProvisionMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.mk.comercial.ServiciosMKDTO" alias="ServiciosMKDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.AccionesProgramadasPRDTO" alias="AccionesProgramadasPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.aeat.Libro340PRDTO" alias="Libro340PRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.aeat.SIILogManualPRDTO" alias="SIILogManualPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.aeat.SistemasProvisionPRDTO" alias="SistemasProvisionPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.CalixPRDTO" alias="CalixPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ConceptoAteneaPRDTO" alias="ConceptoAteneaPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.EjecucionesPRDTO" alias="EjecucionesPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.FelixPRDTO" alias="FelixPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.FelixTemplatePRDTO" alias="FelixTemplatePRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.IPDLogPRDTO" alias="IPDLogPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.IPTVPRDTO" alias="IPTVPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.MikrokitConnPRDTO" alias="MikrokitConnPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ProvisionPRDTO" alias="ProvisionPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ServicioFinetworkPRDTO" alias="ServicioFinetworkPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ServicioGolixPRDTO" alias="ServicioGolixPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ServicioMasmovilExternalClientPRDTO" alias="ServicioMasmovilExternalClientPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ServicioMasMovilPRDTO" alias="ServicioMasMovilPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ServicioOpencablePRDTO" alias="ServicioOpencablePRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ServicioPTVFijoPRDTO" alias="ServicioPTVFijoPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ServicioPTVFtthPRDTO" alias="ServicioPTVFtthPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ServicioPTVMovilPRDTO" alias="ServicioPTVMovilPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ServicioPTVZapiPRDTO" alias="ServicioPTVZapiPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.pr.ServiciosAteneaPRDTO" alias="ServiciosAteneaPRDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.alarmas.AlarmasRADTO" alias="AlarmasRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.alarmas.ProvisionRADTO" alias="ProvisionRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.llamadas.AcumuladoRADTO" alias="AcumuladoRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.llamadas.AnomaliaRADTO" alias="AnomaliaRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.llamadas.BolsasMinutosRADTO" alias="BolsasMinutosRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.llamadas.CarrierRADTO" alias="CarrierRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.llamadas.CDRClaseRADTO" alias="CDRClaseRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.llamadas.DesFranHorAsocRADTO" alias="DesFranHorAsocRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.llamadas.LlamadaCableMovilRADTO" alias="LlamadaCableMovilRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.llamadas.LlamadaRADTO" alias="LlamadaRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.llamadas.TipLlamadaRADTO" alias="TipLlamadaRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.AsigImportesRADTO" alias="AsigImportesRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.BolsasMKRADTO" alias="BolsasMKRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.ClasTariOperRADTO" alias="ClasTariOperRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.DescuLlamadaMKRADTO" alias="DescuLlamadaMKRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.FracSegundoRADTO" alias="FracSegundoRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.FranConsumoRADTO" alias="FranConsumoRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.PatDescuLlamMKRADTO" alias="PatDescuLlamMKRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.PlanTarifRADTO" alias="PlanTarifRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.PTarifDTarifServiciosRADTO" alias="PTarifDTarifServiciosRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.RedondeoRADTO" alias="RedondeoRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.TipPlanTarifRADTO" alias="TipPlanTarifRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.TipValorMKRADTO" alias="TipValorMKRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.ra.tarificacion.VigenciaImportesRADTO" alias="VigenciaImportesRADTO"/>
+		<typeAlias type="es.gossan.common.dto.app.re.informes.BKInformesREDTO" alias="BKInformesREDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.re.informes.InformesREDTO" alias="InformesREDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.re.informes.LogReportDTO" alias="LogReportDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.re.informes.TipoInformeREDTO" alias="TipoInformeREDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.AsignacionesSPDTO" alias="AsignacionesSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.AsignacionesUsuariosSPDTO" alias="AsignacionesUsuariosSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.EstadosSPDTO" alias="EstadosSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.IncidenciasAsignacionesSPDTO" alias="IncidenciasAsignacionesSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.IncidenciasAtributosMastSPDTO" alias="IncidenciasAtributosMastSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.IncidenciasAtributosSPDTO" alias="IncidenciasAtributosSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.IncidenciasFirmasSPDTO" alias="IncidenciasFirmasSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.IncidenciasPasosSPDTO" alias="IncidenciasPasosSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.IncidenciasSPDTO" alias="IncidenciasSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.MensajesSPDTO" alias="MensajesSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.NotificacionesSPDTO" alias="NotificacionesSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.PDARertornoSPDTO" alias="PDARertornoSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.PlanIncAsignacionesSPDTO" alias="PlanIncAsignacionesSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.PlantillaIncidenciaSPDTO" alias="PlantillaIncidenciaSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.PlantillaSPDTO" alias="PlantillaSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.PrioridadesSPDTO" alias="PrioridadesSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.RelTipoResultadoSPDTO" alias="RelTipoResultadoSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.RelTipoTrabajoSPDTO" alias="RelTipoTrabajoSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.ResultadoFinalSPDTO" alias="ResultadoFinalSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.SubIncidenciaSPDTO" alias="SubIncidenciaSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.TiposSPDTO" alias="TiposSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.incidencias.TrabajosSPDTO" alias="TrabajosSPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.sp.pda.GeoPositionPDASPDTO" alias="GeoPositionPDASPDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.us.UsuarioUSDTO" alias="UsuarioUSDTO"/>
+		<typeAlias type="es.gossan.common.dto.mq.ListenerMQDTO" alias="ListenerMQDTO"/>
+		<typeAlias type="es.gossan.common.dto.mq.MessageMQDTO" alias="MessageMQDTO"/>
+		<typeAlias type="es.gossan.common.dto.mq.QueueMQDTO" alias="QueueMQDTO"/>
+		<typeAlias type="es.gossan.kernel.app.co.cobros.dto.CarteraUpdatePayInfoDTO" alias="CarteraUpdatePayInfoDTO"/>
+		<typeAlias type="es.gossan.kernel.clients.parlem.dto.ParlemCatalogPRDTO" alias="ParlemCatalogPRDTO"/>
+		<typeAlias type="es.gossan.kernel.clients.parlem.dto.ParlemPimServiciosPRDTO" alias="ParlemPimServiciosPRDTO"/>
+		<typeAlias type="es.gossan.kernel.versiones.dto.VersionesDTO" alias="VersionesDTO"/>
+	</typeAliases>
+	<typeHandlers>
+		<typeHandler javaType="Boolean" jdbcType="NUMERIC" handler="es.gossan.common.utils.jackson.BooleanToIntegerTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuComunicacionEstadoEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuComunicacionEstadoEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuRegistroEstadoEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuRegistroEstadoEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.co.cobros.FormaPagoCOCodN19Enum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.co.cobros.FormaPagoCOCodN19EnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.co.cobros.FormaPagoEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.co.cobros.FormaPagoEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.it.verifactu.ComunicacionVFEstadoEnum" jdbcType="VARCHAR" handler="es.gossan.common.dto.app.it.verifactu.ComunicacionVFEstadoEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.it.verifactu.EventoVFTipoEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.it.verifactu.EventoVFTipoEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.it.verifactu.ExcepcionVFTipoEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.it.verifactu.ExcepcionVFTipoEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.it.verifactu.RegistroVFEstadoEnum" jdbcType="VARCHAR" handler="es.gossan.common.dto.app.it.verifactu.RegistroVFEstadoEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.it.verifactu.RegistroVFTipoEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.it.verifactu.RegistroVFTipoEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.it.verifactu.VerifactuProcesoEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.it.verifactu.VerifactuProcesoEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.utils.dto.enums.IndAdelantadoEnum" jdbcType="NUMERIC" handler="es.gossan.common.utils.dto.enums.IndAdelantadoEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.utils.dto.enums.IndFacturacionEnum" jdbcType="NUMERIC" handler="es.gossan.common.utils.dto.enums.IndFacturacionEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.utils.dto.enums.TipoConceptoEnum" jdbcType="NUMERIC" handler="es.gossan.common.utils.dto.enums.TipoConceptoEnumTypeHandler"/>
+	</typeHandlers>
+</configuration>
