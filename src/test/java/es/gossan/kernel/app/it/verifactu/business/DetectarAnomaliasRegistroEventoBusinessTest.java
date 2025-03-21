@@ -17,9 +17,9 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
-import es.aeat.eventossif.RegistroEvento;
 import es.gossan.common.dto.app.it.verifactu.EventoVFDTO;
 import es.gossan.common.dto.app.it.verifactu.VerifactuProcesoEnum;
+import es.gossan.it.aeat.verifactu.eventossif.RegistroEvento;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;

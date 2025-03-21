@@ -7,12 +7,12 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.w3c.dom.Document;
 
-import es.aeat.eventossif.RegistroEvento;
 import es.gossan.common.dto.app.it.verifactu.EventoVFDTO;
 import es.gossan.common.dto.app.it.verifactu.VerifactuProcesoEnum;
 import es.gossan.helpers.xml.XMLUtils;
 import es.gossan.helpers.xml.signature.XmlSignature;
-import es.gossan.it.eaet.verifacu.GeneradorHuella;
+import es.gossan.it.aeat.verifactu.GeneradorHuella;
+import es.gossan.it.aeat.verifactu.eventossif.RegistroEvento;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
