@@ -28,8 +28,9 @@ import es.gossan.kernel.app.it.verifactu.business.DetectarAnomaliasRegistroEvent
 import es.gossan.kernel.app.it.verifactu.business.DetectarAnomaliasRegistroFacturacionBusiness;
 import es.gossan.kernel.app.it.verifactu.business.EventosVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.ExcepcionesVFBusiness;
-import es.gossan.kernel.app.it.verifactu.business.RegistrosVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.ModosTrabajoVFBusiness;
+import es.gossan.kernel.app.it.verifactu.business.RegistrosVFBusiness;
+import es.gossan.kernel.app.it.verifactu.business.SettingsVFBusiness;
 import es.gossan.kernel.app.mk.business.ComercialMKBusiness;
 import es.gossan.kernel.app.mk.business.PaqueteServicioMKBusiness;
 import es.gossan.kernel.app.mk.business.PaquetesMKBusiness;
@@ -218,6 +219,11 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link CajasCOBusiness}
      */
     CLASS_0042("0042", CajasCOBusiness.class.getName()),
+
+    /**
+     * Class: {@link SettingsVFBusiness}
+     */
+    CLASS_0043("0043", SettingsVFBusiness.class.getName()),
 
     // Importante!! Actualizar esta misma clase en el resto de proyectos (Gosbilling, be-gossan y kernel).
 

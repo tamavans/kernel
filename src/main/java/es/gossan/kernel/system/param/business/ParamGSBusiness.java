@@ -333,6 +333,20 @@ public class ParamGSBusiness extends AdapterBasicBusiness<ParamGSDTO, ParamGSMap
         cacheGSParamService.setParam(created);
     }
 
+    @Override
+    public void persistirValor(String parametro, String valor) throws BusinessException, RuleException, ApiException {
+        ParamGSDTO param = obtenerParametro(parametro);
+
+        if (param == null) {
+            param = new ParamGSDTO(parametro);
+            param.setValor(valor);
+            create(param);
+        } else {
+            param.setValor(valor);
+            modify(param);
+        }
+    }
+
     public void setCacheGSParamService(CacheGSParamService cacheGSParamService) {
         this.cacheGSParamService = cacheGSParamService;
     }

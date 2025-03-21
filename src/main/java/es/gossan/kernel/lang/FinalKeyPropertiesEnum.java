@@ -263,6 +263,13 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_FIELD_FEC_DESDE = "es.gossan.gosbilling.integration.verifactu.modosTrabajo.field.fecDesde";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_FIELD_FEC_HASTA = "es.gossan.gosbilling.integration.verifactu.modosTrabajo.field.fecHasta";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_FIELD_MODO_TRABAJO = "es.gossan.gosbilling.integration.verifactu.modosTrabajo.field.modoTrabajo";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_VERIFICABLES = "es.gossan.gosbilling.integration.verifactu.settings.field.urlValidarFacturasVerificables";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST = "es.gossan.gosbilling.integration.verifactu.settings.field.urlValidarFacturasVerificablesTest";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_NO_VERIFICABLES = "es.gossan.gosbilling.integration.verifactu.settings.field.urlValidarFacturasNoVerificables";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST = "es.gossan.gosbilling.integration.verifactu.settings.field.urlValidarFacturasNoVerificablesTest";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_RUTA = "es.gossan.gosbilling.integration.verifactu.settings.field.certificadoRuta";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_PASS = "es.gossan.gosbilling.integration.verifactu.settings.field.certificadoPass";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_NUMERO_INSTALACION = "es.gossan.gosbilling.integration.verifactu.settings.field.numeroInstalacion";
     public static final String ES_GOSSAN_GOSBILLING_INTRO_CARTERA_ORIGEN = "es.gossan.gosbilling.intro.caretera.origen_";
     public static final String ES_GOSSAN_GOSBILLING_INTRO_CARTERA_ORIGEN_SUBTIPO = "es.gossan.gosbilling.intro.caretera.origen.subtipo_";
     public static final String ES_GOSSAN_GOSBILLING_QUERY_TIPO_QUERY = "es.gossan.gosbilling.query.tipo.query_";
