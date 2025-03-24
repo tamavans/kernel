@@ -81,7 +81,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             if (StringUtils.isNumeric(valor))
                 setting.setEntornoPruebas(Double.parseDouble(valor) != 0);
             else
-                setting.setEntornoPruebas(false);
+                setting.setEntornoPruebas(true);
 
             setting.setUrlValidarFacturasVerificables(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES));
             setting.setUrlValidarFacturasVerificablesTest(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST));
@@ -142,5 +142,14 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
         if (StringUtils.isBlank(dto.getNumeroInstalacion()))
             throw new RuleException(ClassIdEnum.CLASS_0043, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_NUMERO_INSTALACION);
+
+        if (dto.getNumeroInstalacion().length() > SettingVFDTO.NUMERO_INSTALACION_SIZE)
+            throw new RuleException(ClassIdEnum.CLASS_0043, GenericErrorEnum.ERROR_0007,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_NUMERO_INSTALACION,
+                    dto.getNumeroInstalacion().length(), SettingVFDTO.NUMERO_INSTALACION_SIZE);
+
+        // Si estamos trabajando en el entorno de producción es obligatorio que se pinte el QR
+        if (!dto.getEntornoPruebas())
+            dto.setPintarQR(true);
     }
 }
