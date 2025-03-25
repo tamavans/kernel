@@ -16,20 +16,25 @@ import es.gossan.common.dto.app.ra.alarmas.AlarmasRADTO;
 import es.gossan.common.dto.app.ra.alarmas.TiposAlarmasEnum;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
-import es.gossan.kernel.app.st.personalizacion.validaciones.ValidarEntidades;
+import es.gossan.kernel.app.cc.clientes.mapper.ClienteCCMapper;
+import es.gossan.kernel.app.st.personalizacion.validaciones.IValidarEntidades;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
+import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class ValidarClienteOnly extends ValidarClienteImpl implements ValidarEntidades<ClienteCCDTO> {
+public class ValidarClienteOnly implements IValidarEntidades<ClienteCCDTO> {
+
+    private ClienteCCMapper clienteCCDAO;
+    private IUtilsMessages utilsMessages;
+    private IParamGSBusiness paramGSBusiness;
 
     @Override
     public void validar(ClienteCCDTO cliente) throws RuleException, BusinessException, ApiException {
-        super.validar(cliente);
-
         if (cliente != null) {
 
             String iban = StringUtils.trim(cliente.getTxtNumformatopago());
@@ -60,7 +65,7 @@ public class ValidarClienteOnly extends ValidarClienteImpl implements ValidarEnt
             if (!StringUtils.isBlank(cliente.getTxtUsuarioWeb())) {
                 Long valor;
                 try {
-                    valor = super.getDao().buscarWebUserUnico(cliente);
+                    valor = clienteCCDAO.buscarWebUserUnico(cliente);
                 } catch (Exception e) {
                     throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.VE_CLIENTE_ONLY_WEB_USU),
                             new Exception(UtilsEnum.instance.toStringObject(cliente), e)); // para q envie el mail.
@@ -98,7 +103,7 @@ public class ValidarClienteOnly extends ValidarClienteImpl implements ValidarEnt
                     boolean generarAlarma = false;
 
                     try {
-                        Integer count = super.getDao().existe(cliente);
+                        Integer count = clienteCCDAO.existe(cliente);
                         generarAlarma = count == null || count.intValue() == 0;
                     } catch (Exception ex) {
                         LoggerFactory.getLogger(ValidarClienteOnly.class).error(ex.getMessage(), ex);
@@ -119,10 +124,10 @@ public class ValidarClienteOnly extends ValidarClienteImpl implements ValidarEnt
                         a.setBoolEjecutadoEnum(AlarmaBoolEjecutadoEnum.SIN_PROCESAR);
                         a.setCodTipAlarma(TiposAlarmasEnum.NOTIFICACION.getValue());
 
-                        ParamGSDTO param = getParamGSBusiness().obtenerParametro(FinalParamGSEnum.ALARMA_AREA_CLIENTE_SUBJECT.getKey() + locale);
+                        ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ALARMA_AREA_CLIENTE_SUBJECT.getKey() + locale);
                         if (param != null && !StringUtils.isBlank(param.getValor())) {
                             a.setTxtSubject(param.getValor());
-                            param = getParamGSBusiness().obtenerParametro(FinalParamGSEnum.ALARMA_AREA_CLIENTE_BODY.getKey() + locale);
+                            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ALARMA_AREA_CLIENTE_BODY.getKey() + locale);
                             if (param != null && !StringUtils.isBlank(param.getValor())) {
                                 a.setTxtTexto(param.getValor());
                                 a.setTxtTexto(StringUtils.replace(a.getTxtTexto(), "|name|", cliente.getTxtNombre()));
@@ -140,5 +145,17 @@ public class ValidarClienteOnly extends ValidarClienteImpl implements ValidarEnt
 
             cliente.setIndFacturable(1);
         }
+    }
+
+    public void setClienteCCDAO(ClienteCCMapper clienteCCDAO) {
+        this.clienteCCDAO = clienteCCDAO;
+    }
+
+    public void setUtilsMessages(IUtilsMessages utilsMessages) {
+        this.utilsMessages = utilsMessages;
+    }
+
+    public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {
+        this.paramGSBusiness = paramGSBusiness;
     }
 }

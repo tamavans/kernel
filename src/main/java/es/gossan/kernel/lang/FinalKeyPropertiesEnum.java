@@ -1374,7 +1374,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String VE_CLIENTE_GENERICO_NACIONALIDAD_IDFISCAL = "es.gossan.gosbilling.cc.clientes.validacion.generico.nacionalidad.identificadorfiscal";
     public static final String VE_CLIENTE_GENERICO_NDVENC = "es.gossan.gosbilling.cc.clientes.validacion.generico.numDiasVenc";
     public static final String VE_CLIENTE_ONLY_IBAN_EXTRANFPGO = "es.gossan.gosbilling.cc.clientes.validacion.only.iban.extranjero.fpgo";
-    public static final String VE_CLIENTE_ONLY_NDVENC = "es.gossan.gosbilling.cc.clientes.validacion.only.numDiasVenc";
     public static final String VE_CLIENTE_ONLY_SERV_BONI = "es.gossan.gosbilling.cc.clientes.validacion.only.serv.boni";
     public static final String VE_CLIENTE_ONLY_WEB_PASS = "es.gossan.gosbilling.cc.clientes.validacion.only.web.pass";
     public static final String VE_CLIENTE_ONLY_WEB_PASS_OBL = "es.gossan.gosbilling.cc.clientes.validacion.only.web.pass_obl";

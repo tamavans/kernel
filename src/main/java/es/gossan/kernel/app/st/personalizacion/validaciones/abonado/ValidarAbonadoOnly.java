@@ -10,14 +10,14 @@ import es.gossan.common.dto.app.cc.abonados.AbonadoArticuloCCDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadoAtributoCCDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadoServicioCCDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
-import es.gossan.kernel.app.st.personalizacion.validaciones.ValidarEntidades;
+import es.gossan.kernel.app.st.personalizacion.validaciones.IValidarEntidades;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class ValidarAbonadoOnly implements ValidarEntidades<AbonadosCCDTO> {
+public class ValidarAbonadoOnly implements IValidarEntidades<AbonadosCCDTO> {
 
     private static final int ATRIBUTO_COMERCIAL = 12;
     private static final int SERVICIO_BONIFICACION = 31;

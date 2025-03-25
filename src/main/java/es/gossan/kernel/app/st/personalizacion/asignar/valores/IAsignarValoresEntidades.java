@@ -4,6 +4,6 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 
-public interface AsignarValoresEntidades<E> {
+public interface IAsignarValoresEntidades<E> {
     public void asignarValores(E dto) throws RuleException, BusinessException, ApiException;
 }

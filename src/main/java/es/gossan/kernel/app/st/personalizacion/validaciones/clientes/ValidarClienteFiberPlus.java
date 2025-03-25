@@ -5,20 +5,21 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
-import es.gossan.kernel.app.st.personalizacion.validaciones.ValidarEntidades;
+import es.gossan.kernel.app.st.personalizacion.validaciones.IValidarEntidades;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class ValidarClienteFiberPlus extends ValidarClienteImpl implements ValidarEntidades<ClienteCCDTO> {
+public class ValidarClienteFiberPlus implements IValidarEntidades<ClienteCCDTO> {
+
+    private IUtilsMessages utilsMessages;
 
     @Override
     public void validar(ClienteCCDTO cliente) throws RuleException, BusinessException, ApiException {
-        super.validar(cliente);
-
         if (cliente != null) {
 
             String iban = StringUtils.trim(cliente.getTxtNumformatopago());
@@ -56,6 +57,10 @@ public class ValidarClienteFiberPlus extends ValidarClienteImpl implements Valid
             cliente.setIndFacturable(1);
         }
 
+    }
+
+    public void setUtilsMessages(IUtilsMessages utilsMessages) {
+        this.utilsMessages = utilsMessages;
     }
 
 }

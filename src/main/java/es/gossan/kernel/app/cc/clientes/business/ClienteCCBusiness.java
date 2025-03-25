@@ -8,7 +8,6 @@ import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
 import java.util.Optional;
 
 import org.apache.commons.beanutils.BeanUtils;
@@ -36,7 +35,6 @@ import es.gossan.common.dto.app.co.cobros.CarteraCODTO;
 import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
 import es.gossan.common.dto.app.co.cobros.ReferenciasRemesaCODTO;
 import es.gossan.common.dto.app.ge.TipoImpresionGEDTO;
-import es.gossan.common.dto.app.ge.direccion.PaisGEDTO;
 import es.gossan.common.dto.app.ge.direccion.TipoDireccionCCDTO;
 import es.gossan.common.dto.app.ge.direccion.TipoDireccionEnum;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
@@ -71,7 +69,6 @@ import es.gossan.kernel.app.it.avatel.atenea.ICreateAteneaFactory;
 import es.gossan.kernel.app.it.intranet.business.IUserIntranetBusiness;
 import es.gossan.kernel.app.pr.IProvisionStatus;
 import es.gossan.kernel.app.ra.alarmas.business.IAlarmasRABusiness;
-import es.gossan.kernel.app.st.personalizacion.validaciones.ContextoValidacion;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.ISystemConfig;
@@ -141,7 +138,6 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
     private static final FSync<Long, ClienteCCDTO, ClienteCCDTO> modifySync = new FSync<>();
 
-    private transient ContextoValidacion contextoValidacion;
     private transient ISystemConfig systemConfig;
     private transient IContextApp contextApp;
     private transient GosSecurity gosSecurity;
@@ -160,6 +156,8 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     private ICarteraCOBusiness carteraCOBusiness;
     private transient IUserIntranetBusiness userIntranetBusiness;
     private IMessageMQBusiness messageMQBusiness;
+    private transient IValidarClienteCCBusiness validarClienteCCBusiness;
+    private transient IConfigureClienteCCBusiness configureClienteCCBusiness;
 
     @Override
     public void init() {
@@ -218,129 +216,9 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
         checkBirthDateIsValid(dto.getFecNacimiento());
 
-        if (dto.getCodSec() == null || dto.getCodSec().longValue() == 0) {
-            if (Boolean.TRUE.equals(dto.getModoCodigoCliente())) {
-                if (dto.getId() == null || dto.getId().longValue() < 0) {
-                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_EDITAR_CLIENTE_COD_OBLIGATORIO));
-                }
-            } else {
+        configureClienteCCBusiness.setUpForNew(dto);
 
-                Integer count = null;
-                try {
-                    count = getDao().existe(new ClienteCCDTO(dto.getId()));
-                } catch (Exception ex) {
-                    throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex.getMessage());
-                }
-                if (count != null && count.intValue() > 0) {
-                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_EDITAR_CLIENTE_COD_YA_EXISTE));
-                }
-
-                ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.CC_CLIENTE_SECUENCE);
-
-                if (param == null || StringUtils.isBlank(param.getValor())) {
-                    try {
-                        dto.setId(getDao().nextId());
-                    } catch (Exception e) {
-                        throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-                    }
-                } else {
-                    try {
-                        dto.setId(getDao().secuenceId());
-                    } catch (Exception e) {
-                        throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-                    }
-                }
-            }
-            dto.setCodSec(1l);
-            dto.setCodTipcliente(0l);
-            dto.setFecAlta(new Date());
-            dto.setFecDesde(new Date());
-            dto.setIndActuacion(0);// no se utiliza, da igual el valor
-            dto.setIndAlta(0);
-
-            if (dto.getIndFacturable() == null || dto.getIndFacturable().intValue() != 0) {
-                dto.setIndFacturable(1);
-            }
-
-            if (dto.getCodTipcliente() == null || !Objects.equals(dto.getCodTipcliente(), TipoHerenciaClienteEnum.CON_HIJOS.getValue())) {
-                dto.setCodTipcliente(TipoHerenciaClienteEnum.SIN_HIJOS.getValue());
-            }
-
-            if (dto.getDomain() != null) {
-                if (!gosSecurity.tienePermiso(GosPermisosEnum.ASIGNAR_DOMINIOS_CLIENTES)) {
-                    GosUserDTO user = contextApp.getUser();
-                    boolean encontrado = false;
-                    for (DomainDTO d : user.getDominios()) {
-                        if (d.getId().equals(dto.getDomain())) {
-                            encontrado = true;
-                            break;
-                        }
-                    }
-                    if (!encontrado) {
-                        throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_EDITAR_CLIENTE_DOMINIO_OBLIGATORIO));
-                    }
-                }
-            }
-
-            if (dto.getDomain() == null) {
-                GosUserDTO user = contextApp.getUser();
-                if (user.getDominios() != null && !user.getDominios().isEmpty()) {
-                    dto.setDomain(user.getDominios().get(0).getId());
-                    for (DomainDTO d : user.getDominios()) {
-                        if (d.getDf() != null && d.getDf().intValue() == 1) {
-                            dto.setDomain(d.getId());
-                            break;
-                        }
-                    }
-                } else {
-                    dto.setDomain(null);
-                }
-            }
-
-        }
-
-        if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19().getValue() > 0
-                && !StringUtils.isBlank(dto.getTxtNumformatopago())) {
-            dto.setTxtNumformatopago(StringUtils.upperCase(StringUtils.replace(dto.getTxtNumformatopago(), "-", "")));
-        }
-
-        contextoValidacion.obtenerValidadorCliente().validar(dto);
-
-        setUpCommon(dto);
-
-        // Valido si el usuario web es válido para la intranet
-        if (userIntranetBusiness.isActive() && StringUtils.isNoneBlank(dto.getTxtUsuarioWeb())
-                && userIntranetBusiness.find(new UserIntranetDTO(dto.getTxtUsuarioWeb())) != null) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_EDITAR_CLIENTE_USU_WEB_UNICO));
-        }
-
-        userIntranetBusiness.checkForNew(new UserIntranetDTO(dto.getTxtUsuarioWeb()));
-    }
-
-    private void setUpCommon(ClienteCCDTO dto) {
-        dto.setTxtEmail(StringUtils.lowerCase(StringUtils.trim(dto.getTxtEmail())));
-        dto.setTxtNombre(StringUtils.trim(dto.getTxtNombre()));
-        dto.setTxtApellido(StringUtils.trim(dto.getTxtApellido()));
-        dto.setTxtLastApellido(StringUtils.trim(dto.getTxtLastApellido()));
-        dto.setTxtIndfiscal(StringUtils.upperCase(StringUtils.trim(dto.getTxtIndfiscal())));
-        dto.setCodPassTokenSave(System.currentTimeMillis());
-
-        if (dto.getNacionalidad() == null || dto.getNacionalidad().getId() == null) {
-            dto.setNacionalidad(new PaisGEDTO(Constantes.Direcciones.PAIS_ESP));
-        }
-
-        if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19().getValue() > 0
-                && !StringUtils.isBlank(dto.getTxtNumformatopago())) {
-            dto.setTxtNumformatopago(StringUtils.upperCase(StringUtils.replace(dto.getTxtNumformatopago(), "-", "")));
-        }
-
-        if (dto.getDirecciones() != null && !dto.getDirecciones().isEmpty()) {
-            for (DireccionClienteCCDTO item : dto.getDirecciones()) {
-                if (item.getDireccion().getTipoDireccion().getId().longValue() == TipoDireccionEnum.FACTURACION.getValue()) {
-                    dto.setDireccion(item.getDireccion());
-                }
-            }
-        }
+        validarClienteCCBusiness.checkForNew(dto);
     }
 
     private void checkBirthDateIsValid(Date birthDate) throws RuleException {
@@ -557,79 +435,9 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
         checkBirthDateIsValid(dto.getFecNacimiento());
 
-        if (original.getCodPassToken() != null && !original.getCodPassToken().equals(dto.getCodPassToken())) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_OUTDATED_RECORD));
-        }
+        configureClienteCCBusiness.setUpForUpdate(dto, original);
 
-        if (!UtilsEnum.instance.equalsObject(original.getDomain(), dto.getDomain())
-                && !gosSecurity.tienePermiso(GosPermisosEnum.ASIGNAR_DOMINIOS_CLIENTES)) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-        }
-
-        if (!UtilsEnum.instance.equalsObject(original.getIndFacturable(), dto.getIndFacturable())
-                && !gosSecurity.tienePermiso(GosPermisosEnum.EDITAR_CLIENTE_FACTURABLE)) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-        }
-
-        contextoValidacion.obtenerValidadorCliente().validar(dto);
-
-        if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19().getValue() > 0
-                && !StringUtils.isBlank(dto.getTxtNumformatopago())) {
-            dto.setTxtNumformatopago(StringUtils.upperCase(StringUtils.replace(dto.getTxtNumformatopago(), "-", "")));
-        }
-
-        if (dto.getDirecciones() != null && !dto.getDirecciones().isEmpty()) {
-            for (DireccionClienteCCDTO item : dto.getDirecciones()) {
-                if (item.getDireccion().getTipoDireccion().getId().longValue() == TipoDireccionEnum.FACTURACION.getValue()) {
-                    dto.setDireccion(item.getDireccion());
-                }
-            }
-        }
-
-        setUpCommon(dto);
-
-        if (dto.getCodTipcliente() == null || dto.getCodTipcliente().longValue() < 0)
-            dto.setCodTipcliente(original.getCodTipcliente());
-
-        // Chema indica que no se permite editar el ciclo de un cliente, para modificarlo tienen que solicitarlo a soporte.
-        dto.setCiclo(original.getCiclo());
-
-        /*
-         * Si hay cargos pendiente de cobro asociado al cliente actualizamoos el txtNumformaPago de cartega con el txtNumformaPago del cliente.
-         * 
-         * En be-gossan se hace en el afterModify
-         */
-        if (dto.getFormapago() != null //
-                && dto.getFormapago().getCodN19() != null //
-                && dto.getFormapago().getCodN19().getValue() > 0 //
-                && original.getFormapago() != null //
-                && original.getFormapago().getCodN19() != null //
-                && StringUtils.isNoneBlank(dto.getTxtNumformatopago()) //
-                && StringUtils.isNotBlank(original.getTxtNumformatopago()) //
-                && (!dto.getFormapago().getId().equals(original.getFormapago().getId())
-                        || !dto.getTxtNumformatopago().equalsIgnoreCase(original.getTxtNumformatopago()))) {
-
-            CarteraCODTO cartera = null;
-
-            cartera = new CarteraCODTO();
-            cartera.setCodCliente(original.getId());
-            cartera.setIndFormapago(original.getFormapago().getId());
-            cartera.setTxtNumformatopago(original.getTxtNumformatopago());
-
-            carteraCOBusiness.changeFormaPago(new CarteraUpdatePayInfoDTO(cartera, dto.getFormapago()));
-            carteraCOBusiness.changeIBAN(new CarteraUpdatePayInfoDTO(cartera, dto.getTxtNumformatopago()));
-        }
-
-        // Valido si el usuario web es válido para la intranet
-        if (userIntranetBusiness.isActive() //
-                && !StringUtils.equals(original.getTxtUsuarioWeb(), dto.getTxtUsuarioWeb()) //
-                && StringUtils.isNotBlank(dto.getTxtUsuarioWeb()) //
-                && userIntranetBusiness.find(new UserIntranetDTO(dto.getTxtUsuarioWeb())) != null) {
-
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_EDITAR_CLIENTE_USU_WEB_UNICO));
-        }
-
-        userIntranetBusiness.checkForUpdate(new UserIntranetDTO(original.getTxtUsuarioWeb()), new UserIntranetDTO(dto.getTxtUsuarioWeb()));
+        validarClienteCCBusiness.checkForUpdate(dto, original);
     }
 
     @Override
@@ -722,8 +530,6 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
         /*
          * Si hay cargos pendiente de cobro asociado al cliente actualizamoos el txtNumformaPago de cartega con el txtNumformaPago del cliente.
-         * 
-         * En gosbilling se hace en el beforeModify
          */
         if (dto.getFormapago() != null //
                 && dto.getFormapago().getCodN19() != null //
@@ -1717,7 +1523,11 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         this.messageMQBusiness = messageMQBusiness;
     }
 
-    public void setContextoValidacion(ContextoValidacion contextoValidacion) {
-        this.contextoValidacion = contextoValidacion;
+    public void setValidarClienteCCBusiness(IValidarClienteCCBusiness validarClienteCCBusiness) {
+        this.validarClienteCCBusiness = validarClienteCCBusiness;
+    }
+
+    public void setConfigureClienteCCBusiness(IConfigureClienteCCBusiness configureClienteCCBusiness) {
+        this.configureClienteCCBusiness = configureClienteCCBusiness;
     }
 }

@@ -4,40 +4,41 @@ import java.util.Map;
 
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
-import es.gossan.kernel.app.st.personalizacion.asignar.valores.abonado.AsignarValoresAbonadoImpl;
+import es.gossan.kernel.app.st.personalizacion.asignar.valores.abonado.AsignarValoresAbonadoEmpty;
+import es.gossan.kernel.app.st.personalizacion.asignar.valores.clientes.AsignarValoresClienteEmpty;
 import es.gossan.kernel.core.utils.GosSystemEnum;
 
 public class ContextoAsignarValores {
-    private Map<String, AsignarValoresEntidades<ClienteCCDTO>> factoriesCliente;
-    private Map<String, AsignarValoresEntidades<AbonadosCCDTO>> factoriesAbonado;
+    private Map<String, IAsignarValoresEntidades<ClienteCCDTO>> factoriesCliente;
+    private Map<String, IAsignarValoresEntidades<AbonadosCCDTO>> factoriesAbonado;
 
-    public AsignarValoresEntidades<ClienteCCDTO> obtenerAsignadorValoresCliente() {
-        AsignarValoresEntidades<ClienteCCDTO> asignadorValores = null;
+    public IAsignarValoresEntidades<ClienteCCDTO> obtenerAsignadorValoresCliente() {
+        IAsignarValoresEntidades<ClienteCCDTO> asignadorValores = null;
         String cliente = GosSystemEnum.instance.value(GosSystemEnum.CLIENTE_ID);
         asignadorValores = factoriesCliente.get(cliente);
-        return (asignadorValores == null) ? factoriesCliente.get("generico") : asignadorValores;
+        return (asignadorValores == null) ? new AsignarValoresClienteEmpty() : asignadorValores;
     }
 
-    public AsignarValoresEntidades<AbonadosCCDTO> obtenerAsignadorValoresAbonado() {
-        AsignarValoresEntidades<AbonadosCCDTO> asignadorValores = null;
+    public IAsignarValoresEntidades<AbonadosCCDTO> obtenerAsignadorValoresAbonado() {
+        IAsignarValoresEntidades<AbonadosCCDTO> asignadorValores = null;
         String cliente = GosSystemEnum.instance.value(GosSystemEnum.CLIENTE_ID);
         asignadorValores = factoriesAbonado.get(cliente);
-        return (asignadorValores == null) ? new AsignarValoresAbonadoImpl() : asignadorValores;
+        return (asignadorValores == null) ? new AsignarValoresAbonadoEmpty() : asignadorValores;
     }
 
-    public Map<String, AsignarValoresEntidades<ClienteCCDTO>> getFactoriesCliente() {
+    public Map<String, IAsignarValoresEntidades<ClienteCCDTO>> getFactoriesCliente() {
         return factoriesCliente;
     }
 
-    public void setFactoriesCliente(Map<String, AsignarValoresEntidades<ClienteCCDTO>> factoriesCliente) {
+    public void setFactoriesCliente(Map<String, IAsignarValoresEntidades<ClienteCCDTO>> factoriesCliente) {
         this.factoriesCliente = factoriesCliente;
     }
 
-    public Map<String, AsignarValoresEntidades<AbonadosCCDTO>> getFactoriesAbonado() {
+    public Map<String, IAsignarValoresEntidades<AbonadosCCDTO>> getFactoriesAbonado() {
         return factoriesAbonado;
     }
 
-    public void setFactoriesAbonado(Map<String, AsignarValoresEntidades<AbonadosCCDTO>> factoriesAbonado) {
+    public void setFactoriesAbonado(Map<String, IAsignarValoresEntidades<AbonadosCCDTO>> factoriesAbonado) {
         this.factoriesAbonado = factoriesAbonado;
     }
 

@@ -13,7 +13,7 @@ import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.mk.comercial.PaquetesMKDTO;
 import es.gossan.kernel.app.mk.business.IPaquetesMKBusiness;
-import es.gossan.kernel.app.st.personalizacion.asignar.valores.AsignarValoresEntidades;
+import es.gossan.kernel.app.st.personalizacion.asignar.valores.IAsignarValoresEntidades;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
@@ -21,7 +21,7 @@ import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class AsignarValoresAbonadoOnly implements AsignarValoresEntidades<AbonadosCCDTO> {
+public class AsignarValoresAbonadoOnly implements IAsignarValoresEntidades<AbonadosCCDTO> {
 
     private IParamGSBusiness paramGSBusiness;
     private IPaquetesMKBusiness paquetesMKBusiness;
