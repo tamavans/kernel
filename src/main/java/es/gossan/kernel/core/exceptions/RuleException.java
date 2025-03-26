@@ -13,13 +13,6 @@ public class RuleException extends BusinessInternalException {
     private final String code;
     private final transient Object[] messageArgs;
 
-    public RuleException(String message, Throwable cause) {
-        super(message, cause);
-
-        code = null;
-        messageArgs = null;
-    }
-
     public RuleException(String message) {
         super(message);
 
@@ -27,15 +20,15 @@ public class RuleException extends BusinessInternalException {
         messageArgs = null;
     }
 
-    public RuleException(List<String> messages) {
-        super(messages);
+    public RuleException(String message, Throwable cause) {
+        super(message, cause);
 
         code = null;
         messageArgs = null;
     }
 
-    public RuleException(List<String> messages, String cause) {
-        super(messages, new Exception(cause));
+    public RuleException(List<String> messages) {
+        super(messages);
 
         code = null;
         messageArgs = null;
