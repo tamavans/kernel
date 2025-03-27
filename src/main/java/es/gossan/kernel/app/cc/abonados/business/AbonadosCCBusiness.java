@@ -327,6 +327,8 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
     protected void beforeCreate(AbonadosCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeCreate(dto);
 
+        setUpForNew(dto);
+
         contextoAsignarValores.obtenerAsignadorValoresAbonado().asignarValores(dto);
 
         validar(dto, null);
@@ -369,7 +371,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
             try {
                 logger.info("Obteniendo id...");
                 dto.setId(getDao().nextId());
-                logger.info("############# id: " + dto.getId() + " ###################");
+                logger.info("############# id: {} ###################", dto.getId());
                 dto.setCodSec(1l);
 
                 dto.setFecAlta(new Date());
@@ -490,7 +492,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
          * 
          * - q se instale -> codsec = 1 (no hay histórico antes de instalar) - no
          */
-        if (!dto.isModoCompatibilidad() && dto.getDescuentosTarif() != null && !dto.getDescuentosTarif().isEmpty()) {
+        if (!paramDescTarifCompatible() && dto.getDescuentosTarif() != null && !dto.getDescuentosTarif().isEmpty()) {
             for (AbonadosDescTarifCCDTO item : dto.getDescuentosTarif()) {
                 item.setAbonado(dto);
                 abonadosDescTarifCCBusiness.create(item);
@@ -541,7 +543,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         }
     }
 
-    private AbonadosBIDTO toAbonadoBI(AbonadosCCDTO dto, Integer indActuacion, boolean alta) {
+    private AbonadosBIDTO toAbonadoBI(AbonadosCCDTO dto, Integer indActuacion, boolean alta) throws BusinessException {
         AbonadosBIDTO bi = new AbonadosBIDTO(dto.getId());
 
         if (dto.getAgrupaciones() != null && dto.getAgrupaciones().getId() != null) {
@@ -568,7 +570,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         }
 
         // solo lo asignamos en el modo compatibilidad
-        if (dto.isModoCompatibilidad() //
+        if (paramDescTarifCompatible() //
                 && dto.getDescuentosTarif() != null //
                 && !dto.getDescuentosTarif().isEmpty() //
                 && dto.getDescuentosTarif().get(0) != null) {
@@ -596,14 +598,13 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
     protected void beforeModify(AbonadosCCDTO dto, AbonadosCCDTO original) throws RuleException, BusinessException, ApiException {
         super.beforeModify(dto, original);
 
+        setUpForUpdate(dto, original);
+
         contextoAsignarValores.obtenerAsignadorValoresAbonado().asignarValores(dto);
 
         validar(dto, original);
 
         contextoValidacion.obtenerValidadorAbonado().validar(dto);
-
-        ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.DESC_TARIF_COMPATIBLE);
-        dto.setModoCompatibilidad(param != null && !StringUtils.isBlank(param.getValor()) && "1".equalsIgnoreCase(param.getValor().trim()));
 
         // Si un abonado está en baja no es posible instalarlo
         if (original.getFecBaja() != null)
@@ -746,7 +747,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
             }
         }
 
-        if (!dto.isModoCompatibilidad()) {
+        if (!paramDescTarifCompatible()) {
             // si se instala lo creamos en modificarBIAbonado pero en los otros casos por aquí (por que el cod_sec es el del abonado y no el de
             if (dto.getFecInstalacion() == null || dto.getPlanTarifario() == null || dto.getPaquete() == null
                     || StringUtils.isBlank(dto.getPlanTarifario().getCodPlantarif()) || dto.getPaquete().getId() == null) {
@@ -992,9 +993,8 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                             AbonadosServicioBIDTO asbiOriginal = abonadosServicioBIBusiness.findCCMatch(asbiFindCCMatch);
 
                             if (asbiOriginal == null) {
-                                logger.info(String.format(
-                                        "Abonado Servicio BI no encontrado: %s. Se realiza la búsqueda por fecha de instalación del abonado.",
-                                        asbiFindCCMatch.toString()));
+                                logger.info("Abonado Servicio BI no encontrado: {}. Se realiza la búsqueda por fecha de instalación del abonado.",
+                                        asbiFindCCMatch);
                                 asbiFindCCMatch.setFecDesde(UtilsEnum.instance.limpiarFecha(dto.getFecInstalacion()));
                                 asbiOriginal = abonadosServicioBIBusiness.findCCMatch(asbiFindCCMatch);
                             }
@@ -1060,8 +1060,8 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                             AbonadosServicioBIDTO asbiOriginal = abonadosServicioBIBusiness.findCCMatch(asbiFindCCMatch);
 
                             if (asbiOriginal == null) {
-                                logger.info("Abonado Servicio BI no encontrado: " + asbiFindCCMatch.toString()
-                                        + ". Se realiza la búsqueda por fecha de instalación del abonado.");
+                                logger.info("Abonado Servicio BI no encontrado: {}. Se realiza la búsqueda por fecha de instalación del abonado.",
+                                        asbiFindCCMatch);
                                 asbiFindCCMatch.setFecDesde(UtilsEnum.instance.limpiarFecha(dto.getFecInstalacion()));
                                 asbiOriginal = abonadosServicioBIBusiness.findCCMatch(asbiFindCCMatch);
                             }
@@ -1142,7 +1142,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
 
                 instalarBIAbonado(dto);
 
-                if (!dto.isModoCompatibilidad()) {
+                if (!paramDescTarifCompatible()) {
                     // añadimos los descuentos tarifarios
                     AbonadosCCDTO abonado = new AbonadosCCDTO();
                     abonado.setCodSec(1l);
@@ -1196,7 +1196,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                     }
                     abonadosBIBusiness.modify(abdto);
 
-                    if (!dto.isModoCompatibilidad()) {
+                    if (!paramDescTarifCompatible()) {
                         // añadimos los descuentos tarifarios
                         AbonadosCCDTO abonado = new AbonadosCCDTO();
                         abonado.setId(dto.getId());
@@ -1427,8 +1427,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                 dto.setPenalizacion(penalizaciones.get(0));
             }
 
-            ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.DESC_TARIF_COMPATIBLE);
-            if (param != null && !StringUtils.isBlank(param.getValor()) && "1".equalsIgnoreCase(param.getValor().trim())) {
+            if (paramDescTarifCompatible()) {
                 AbonadosDescTarifCCDTO descuento = new AbonadosDescTarifCCDTO(new AbonadosCCDTO(dto.getId()), dto.getDescuentoTarifario());
                 dto.setDescuentosTarif(new ArrayList<>());
                 dto.getDescuentosTarif().add(descuento);
@@ -2463,17 +2462,15 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
     public List<String> descuentosAbonado(AbonadosCCDTO dto) throws BusinessException {
         List<String> list = null;
         if (!StringUtils.isBlank(dto.getPlanTarifario().getCodPlantarif())) {
-            ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.DESC_TARIF_COMPATIBLE);
             try {
-
-                if (param != null && !StringUtils.isBlank(param.getValor()) && "1".equalsIgnoreCase(param.getValor().trim())) {
+                if (paramDescTarifCompatible()) {
                     // compatible
                     list = getDao().descuentosAbonadoCompatible(dto);
                 } else {
                     // modo no compatible...
                     list = getDao().descuentosAbonado(dto);
                 }
-            } catch (Exception ex) {
+            } catch (SQLException | GossanMapperException ex) {
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
             }
         }
@@ -2947,21 +2944,8 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
 
     private void ordenarAbonadoServicios(List<AbonadoServicioCCDTO> listAbonadoServicio) {
         if (listAbonadoServicio != null && !listAbonadoServicio.isEmpty()) {
-            Collections.sort(listAbonadoServicio, new Comparator<AbonadoServicioCCDTO>() {
-
-                @Override
-                public int compare(AbonadoServicioCCDTO o1, AbonadoServicioCCDTO o2) {
-                    if (o1 == o2) {
-                        return 0;
-                    } else {
-                        if (o1.getServicio().getId().equals(o2.getServicio().getId())) {
-                            return o1.getFecDesde().compareTo(o2.getFecDesde());
-                        } else {
-                            return o1.getServicio().getId().compareTo(o2.getServicio().getId());
-                        }
-                    }
-                }
-            });
+            listAbonadoServicio
+                    .sort(Comparator.comparing((AbonadoServicioCCDTO a) -> a.getServicio().getId()).thenComparing(AbonadoServicioCCDTO::getFecDesde));
         }
     }
 
@@ -3153,6 +3137,29 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                 abonadoAtributoLoop.setAbonado(new AbonadosCCDTO(abonado.getId()));
                 abonadoAtributoCCBusiness.persistir(abonadoAtributoLoop);
             }
+        }
+    }
+
+    private boolean paramDescTarifCompatible() throws BusinessException {
+        ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.DESC_TARIF_COMPATIBLE);
+        return param != null && !StringUtils.isBlank(param.getValor()) && "1".equalsIgnoreCase(param.getValor().trim());
+    }
+
+    private void setUpForNew(AbonadosCCDTO dto) throws BusinessException {
+        setUpCommon(dto);
+    }
+
+    private void setUpForUpdate(AbonadosCCDTO dto, AbonadosCCDTO entityOriginal) throws BusinessException {
+        setUpCommon(dto);
+    }
+
+    private void setUpCommon(AbonadosCCDTO dto) throws BusinessException {
+        if (paramDescTarifCompatible()) {
+            if (dto.getDescuentosTarif() != null && !dto.getDescuentosTarif().isEmpty()) {
+                dto.setDescuentoTarifario(dto.getDescuentosTarif().get(0).getDescuento());
+            }
+        } else {
+            dto.setDescuentoTarifario(new PatDescuLlamMKRADTO());
         }
     }
 
