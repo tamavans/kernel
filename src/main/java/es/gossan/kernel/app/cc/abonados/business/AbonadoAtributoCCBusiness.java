@@ -112,8 +112,8 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
         try {
             dtoDb = new AbonadoAtributoCCDTO();
             dtoDb.setId(dto.getId());
-            dtoDb.getAtributo().setId(dto.getAtributo().getId());
-            dtoDb.getAbonado().setId(dto.getAbonado().getId());
+            dtoDb.setAtributo(dto.getAtributo());
+            dtoDb.setAbonado(dto.getAbonado());
             dtoDb = getDao().getById(dtoDb);
         } catch (Exception ex) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);

@@ -69,8 +69,8 @@ public class ClienteAtributoCCBusiness extends AdapterBasicBusiness<ClienteAtrib
         try {
             dtoDb = new ClienteAtributoCCDTO();
             dtoDb.setId(dto.getId());
-            dtoDb.getAtributo().setId(dto.getAtributo().getId());
-            dtoDb.getCliente().setId(dto.getCliente().getId());
+            dtoDb.setAtributo(dto.getAtributo());
+            dtoDb.setCliente(dto.getCliente());
             dtoDb = getDao().getById(dtoDb);
         } catch (Exception ex) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
