@@ -263,6 +263,11 @@ public class AbonadosBIBusiness extends AdapterBasicBusiness<AbonadosBIDTO, Abon
         }
     }
 
+    @Override
+    protected void afterFindById(AbonadosBIDTO dto) throws RuleException, BusinessException {
+        // No queremos que lance error si no hay resultado
+    }
+
     public void setAbonadosServicioBIBusiness(IAbonadosServicioBIBusiness abonadosServicioBIBusiness) {
         this.abonadosServicioBIBusiness = abonadosServicioBIBusiness;
     }
