@@ -1,0 +1,378 @@
+package es.gossan.kernel.app.it.verifactu.business;
+
+import java.io.IOException;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.TransformerException;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+import org.w3c.dom.Document;
+import org.xml.sax.SAXException;
+
+import es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO;
+import es.gossan.common.dto.app.it.verifactu.EventoVFDTO;
+import es.gossan.common.dto.app.it.verifactu.EventoVFTipoEnum;
+import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;
+import es.gossan.helpers.xml.XMLUtils;
+import es.gossan.helpers.xml.signature.XadesEpesEnvelopedSigner;
+import es.gossan.helpers.xml.signature.XadesEpesEnvelopedSigner.KeyStoreType;
+import es.gossan.it.aeat.verifactu.GeneradorHuella;
+import es.gossan.it.aeat.verifactu.SignaturePolicy;
+import es.gossan.it.aeat.verifactu.eventossif.DatosPropiosEventoType;
+import es.gossan.it.aeat.verifactu.eventossif.DeteccionAnomaliasRegEventoType;
+import es.gossan.it.aeat.verifactu.eventossif.DeteccionAnomaliasRegFacturacionType;
+import es.gossan.it.aeat.verifactu.eventossif.EncadenamientoType;
+import es.gossan.it.aeat.verifactu.eventossif.EventoType;
+import es.gossan.it.aeat.verifactu.eventossif.IDFacturaExpedidaType;
+import es.gossan.it.aeat.verifactu.eventossif.IDOtroType;
+import es.gossan.it.aeat.verifactu.eventossif.LanzamientoProcesoDeteccionAnomaliasRegEventoType;
+import es.gossan.it.aeat.verifactu.eventossif.LanzamientoProcesoDeteccionAnomaliasRegFacturacionType;
+import es.gossan.it.aeat.verifactu.eventossif.PersonaFisicaJuridicaESType;
+import es.gossan.it.aeat.verifactu.eventossif.RegEventoAntType;
+import es.gossan.it.aeat.verifactu.eventossif.RegEventoType;
+import es.gossan.it.aeat.verifactu.eventossif.RegistroEvento;
+import es.gossan.it.aeat.verifactu.eventossif.SiNoType;
+import es.gossan.it.aeat.verifactu.eventossif.SistemaInformaticoType;
+import es.gossan.it.aeat.verifactu.format.DateTimeFormat;
+import es.gossan.it.aeat.verifactu.suministrolr.RegistroFacturaType;
+import es.gossan.kernel.app.bi.facturacion.business.IEmpresaBIBusiness;
+import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.exceptions.BusinessErrorCode;
+import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.BusinessInternalException;
+import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.system.param.business.IParamGSBusiness;
+import jakarta.xml.bind.JAXBException;
+import xades4j.XAdES4jException;
+
+@Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
+public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVFBusiness {
+
+    private static final Logger logger = LoggerFactory.getLogger(VerificacionAnomaliasVFBusiness.class);
+
+    private static final String PARAM_CERTIFICADO_RUTA = "VERIFACTU_CERTIFICADO_RUTA";
+    private static final String PARAM_CERTIFICADO_PASS = "VERIFACTU_CERTIFICADO_PASS";
+    private static final String ID_VERSION = "1.0"; // Lista L15E de Verifactu, buscar y reemplazar cuando cambie
+    private static final String TIPO_HUELLA = "SHA256"; // Lista L12E de Verifactu
+
+    @Autowired
+    private IEventosVFBusiness eventosVFBusiness;
+    @Autowired
+    private IEmpresaBIBusiness empresaBIBusiness;
+    @Autowired
+    private IDetectarAnomaliasRegistroBusiness<EventoVFDTO> detectarAnomaliasRegistroEventoBusiness;
+    @Autowired
+    private IDetectarAnomaliasRegistroBusiness<RegistroVFDTO> detectarAnomaliasRegistroFacturacionBusiness;
+    @Autowired
+    private ISistemaInformaticoBusiness<SistemaInformaticoType> sistemaInformaticoBusiness;
+    @Autowired
+    private IParamGSBusiness paramGSBusiness;
+
+    @Override
+    public List<Entry<String, Boolean>> verificar(EventoVFDTO... eventosVF) throws BusinessException, RuleException, ApiException, JAXBException,
+            ParserConfigurationException, SAXException, IOException, XAdES4jException, TransformerException {
+
+        logger.info("--- VERIFICACION ANOMALIAS VF: INICIO del proceso de verificación de eventos ---");
+
+        if (eventosVF == null || eventosVF.length == 0) {
+            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "La lista de eventos no puede estar vacía");
+        }
+
+        List<EventoVFDTO> listEventosVF = List.of(eventosVF);
+        String totalProcesados = Integer.toString(listEventosVF.size());
+        EmpresaBIDTO empresa = empresaBIBusiness.findById(listEventosVF.get(0).getEmpresa());
+        List<Map.Entry<String, Boolean>> resultadosVerificacion = new ArrayList<>();
+
+        logger.info("--- VERIFICACION ANOMALIAS VF: Cantidad de eventos a verificar: " + totalProcesados);
+
+        crearEventoVerificacion(empresa, EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_EVENTOS,
+                setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegEvento(totalProcesados), null, null);
+
+        for (EventoVFDTO evento : listEventosVF) {
+
+            List<TipoAnomaliaEnum> anomaliasDetectadas = detectarAnomaliasRegistroEventoBusiness.verificar(evento);
+
+            for (TipoAnomaliaEnum tipo : TipoAnomaliaEnum.values()) {
+                if (esTipoAnomaliaNoVerificable(tipo)) {
+                    continue;
+                }
+
+                resultadosVerificacion.add(new AbstractMap.SimpleEntry<>(tipo.getDescripcion(), !anomaliasDetectadas.contains(tipo)));
+
+                if (anomaliasDetectadas.contains(tipo)) {
+                    crearEventoVerificacion(empresa, EventoVFTipoEnum.DETECCION_ANOMALIAS_EVENTOS,
+                            setDatosPropiosEventoDeteccionAnomaliasRegEvento(evento, tipo), evento.getId(), null);
+                }
+            }
+        }
+
+        logger.info("--- VERIFICACION ANOMALIAS VF: FIN del proceso de verificación de eventos ---");
+
+        return resultadosVerificacion;
+    }
+
+    private DatosPropiosEventoType setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegEvento(String totalProcesados) {
+        DatosPropiosEventoType datosPropiosEventoLanzamiento = new DatosPropiosEventoType();
+        datosPropiosEventoLanzamiento.setLanzamientoProcesoDeteccionAnomaliasRegEvento(new LanzamientoProcesoDeteccionAnomaliasRegEventoType());
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegEvento()
+                .setRealizadoProcesoSobreIntegridadFirmasRegEvento(SiNoType.S);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegEvento()
+                .setRealizadoProcesoSobreIntegridadHuellasRegEvento(SiNoType.S);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegEvento()
+                .setRealizadoProcesoSobreTrazabilidadCadenaRegEvento(SiNoType.S);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegEvento()
+                .setRealizadoProcesoSobreTrazabilidadFechasRegEvento(SiNoType.S);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegEvento()
+                .setNumeroDeRegistrosEventoProcesadosSobreIntegridadFirmas(totalProcesados);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegEvento()
+                .setNumeroDeRegistrosEventoProcesadosSobreIntegridadHuellas(totalProcesados);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegEvento()
+                .setNumeroDeRegistrosEventoProcesadosSobreTrazabilidadCadena(totalProcesados);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegEvento()
+                .setNumeroDeRegistrosEventoProcesadosSobreTrazabilidadFechas(totalProcesados);
+        return datosPropiosEventoLanzamiento;
+    }
+
+    private DatosPropiosEventoType setDatosPropiosEventoDeteccionAnomaliasRegEvento(EventoVFDTO evento, TipoAnomaliaEnum tipo) throws JAXBException {
+        DatosPropiosEventoType datosPropiosEventoDeteccion = new DatosPropiosEventoType();
+        DeteccionAnomaliasRegEventoType deteccionAnomaliasRegEventoType = new DeteccionAnomaliasRegEventoType();
+        deteccionAnomaliasRegEventoType.setTipoAnomalia(tipo.getValue());
+
+        RegistroEvento registroEvento = XMLUtils.convertStringToObject(evento.getXml(), RegistroEvento.class);
+        RegEventoType regEventoAnomalo = new RegEventoType();
+        regEventoAnomalo.setTipoEvento(registroEvento.getEvento().getTipoEvento());
+        regEventoAnomalo.setFechaHoraHusoEvento(registroEvento.getEvento().getFechaHoraHusoGenEvento());
+        regEventoAnomalo.setHuellaEvento(registroEvento.getEvento().getHuellaEvento());
+
+        deteccionAnomaliasRegEventoType.setRegEventoAnomalo(regEventoAnomalo);
+        datosPropiosEventoDeteccion.setDeteccionAnomaliasRegEvento(deteccionAnomaliasRegEventoType);
+        return datosPropiosEventoDeteccion;
+    }
+
+    @Override
+    public List<Entry<String, Boolean>> verificar(RegistroVFDTO... registrosVF) throws BusinessException, RuleException, ApiException, JAXBException,
+            ParserConfigurationException, SAXException, IOException, XAdES4jException, TransformerException {
+
+        logger.info("--- VERIFICACION ANOMALIAS VF: INICIO del proceso de verificación de registros ---");
+
+        if (registrosVF == null || registrosVF.length == 0) {
+            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "La lista de registros no puede estar vacía");
+        }
+
+        List<RegistroVFDTO> listRegistrosVF = List.of(registrosVF);
+        String totalProcesados = Integer.toString(listRegistrosVF.size());
+        EmpresaBIDTO empresa = empresaBIBusiness.findById(listRegistrosVF.get(0).getEmpresa());
+        List<Map.Entry<String, Boolean>> resultadosVerificacion = new ArrayList<>();
+
+        logger.info("VERIFICACION ANOMALIAS VF: Cantidad de registros a verificar: " + totalProcesados);
+
+        crearEventoVerificacion(empresa, EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_REGISTROS,
+                setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegFacturacion(totalProcesados), null, null);
+
+        for (RegistroVFDTO registro : listRegistrosVF) {
+
+            List<TipoAnomaliaEnum> anomaliasDetectadas = detectarAnomaliasRegistroFacturacionBusiness.verificar(registro);
+
+            for (TipoAnomaliaEnum tipo : TipoAnomaliaEnum.values()) {
+                if (esTipoAnomaliaNoVerificable(tipo)) {
+                    continue;
+                }
+
+                resultadosVerificacion.add(new AbstractMap.SimpleEntry<>(tipo.getDescripcion(), !anomaliasDetectadas.contains(tipo)));
+
+                if (anomaliasDetectadas.contains(tipo)) {
+                    crearEventoVerificacion(empresa, EventoVFTipoEnum.DETECCION_ANOMALIAS_REGISTROS,
+                            setDatosPropiosEventoDeteccionAnomaliasRegFacturacion(registro, tipo), null, registro.getId());
+                }
+            }
+        }
+
+        logger.info("--- VERIFICACION ANOMALIAS VF: FIN del proceso de verificación de registros ---");
+
+        return resultadosVerificacion;
+    }
+
+    private DatosPropiosEventoType setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegFacturacion(String totalProcesados) {
+        DatosPropiosEventoType datosPropiosEventoLanzamiento = new DatosPropiosEventoType();
+        datosPropiosEventoLanzamiento
+                .setLanzamientoProcesoDeteccionAnomaliasRegFacturacion(new LanzamientoProcesoDeteccionAnomaliasRegFacturacionType());
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegFacturacion()
+                .setRealizadoProcesoSobreIntegridadFirmasRegFacturacion(SiNoType.S);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegFacturacion()
+                .setRealizadoProcesoSobreIntegridadHuellasRegFacturacion(SiNoType.S);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegFacturacion()
+                .setRealizadoProcesoSobreTrazabilidadCadenaRegFacturacion(SiNoType.S);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegFacturacion()
+                .setRealizadoProcesoSobreTrazabilidadFechasRegFacturacion(SiNoType.S);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegFacturacion()
+                .setNumeroDeRegistrosFacturacionProcesadosSobreIntegridadFirmas(totalProcesados);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegFacturacion()
+                .setNumeroDeRegistrosFacturacionProcesadosSobreIntegridadHuellas(totalProcesados);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegFacturacion()
+                .setNumeroDeRegistrosFacturacionProcesadosSobreTrazabilidadCadena(totalProcesados);
+        datosPropiosEventoLanzamiento.getLanzamientoProcesoDeteccionAnomaliasRegFacturacion()
+                .setNumeroDeRegistrosFacturacionProcesadosSobreTrazabilidadFechas(totalProcesados);
+        return datosPropiosEventoLanzamiento;
+    }
+
+    private DatosPropiosEventoType setDatosPropiosEventoDeteccionAnomaliasRegFacturacion(RegistroVFDTO registro, TipoAnomaliaEnum tipo)
+            throws JAXBException {
+        DatosPropiosEventoType datosPropiosEventoDeteccion = new DatosPropiosEventoType();
+        DeteccionAnomaliasRegFacturacionType deteccionAnomaliasRegFacturacionType = new DeteccionAnomaliasRegFacturacionType();
+
+        deteccionAnomaliasRegFacturacionType.setTipoAnomalia(tipo.getValue());
+        datosPropiosEventoDeteccion.setDeteccionAnomaliasRegFacturacion(deteccionAnomaliasRegFacturacionType);
+
+        RegistroFacturaType registroFactura = XMLUtils.convertStringToObject(registro.getXml(), RegistroFacturaType.class);
+
+        if (registroFactura.getRegistroAlta() != null) {
+            IDFacturaExpedidaType regFacturaAnomalo = new IDFacturaExpedidaType();
+            regFacturaAnomalo.setIDEmisorFactura(registroFactura.getRegistroAlta().getIDFactura().getIDEmisorFactura());
+            regFacturaAnomalo.setNumSerieFactura(registroFactura.getRegistroAlta().getIDFactura().getNumSerieFactura());
+            regFacturaAnomalo.setFechaExpedicionFactura(registroFactura.getRegistroAlta().getIDFactura().getFechaExpedicionFactura());
+            deteccionAnomaliasRegFacturacionType.setRegistroFacturacionAnomalo(regFacturaAnomalo);
+        }
+
+        if (registroFactura.getRegistroAnulacion() != null) {
+            IDFacturaExpedidaType regFacturaAnomalo = new IDFacturaExpedidaType();
+            regFacturaAnomalo.setIDEmisorFactura(registroFactura.getRegistroAnulacion().getIDFactura().getIDEmisorFacturaAnulada());
+            regFacturaAnomalo.setNumSerieFactura(registroFactura.getRegistroAnulacion().getIDFactura().getNumSerieFacturaAnulada());
+            regFacturaAnomalo.setFechaExpedicionFactura(registroFactura.getRegistroAnulacion().getIDFactura().getFechaExpedicionFacturaAnulada());
+            deteccionAnomaliasRegFacturacionType.setRegistroFacturacionAnomalo(regFacturaAnomalo);
+        }
+
+        datosPropiosEventoDeteccion.setDeteccionAnomaliasRegFacturacion(deteccionAnomaliasRegFacturacionType);
+        return datosPropiosEventoDeteccion;
+    }
+
+    private boolean esTipoAnomaliaNoVerificable(TipoAnomaliaEnum tipo) {
+        return tipo == TipoAnomaliaEnum.INTEGRIDAD_OTROS || //
+                tipo == TipoAnomaliaEnum.TRAZABILIDAD_CADENA_REGISTRO_OTROS || //
+                tipo == TipoAnomaliaEnum.TRAZABILIDAD_CADENA_HUELLA_OTROS || //
+                tipo == TipoAnomaliaEnum.TRAZABILIDAD_CADENA_OTROS || //
+                tipo == TipoAnomaliaEnum.TRAZABILIDAD_FECHAS_OTROS || //
+                tipo == TipoAnomaliaEnum.TRAZABILIDAD_OTROS || //
+                tipo == TipoAnomaliaEnum.OTROS; //
+    }
+
+    private void crearEventoVerificacion(EmpresaBIDTO empresa, EventoVFTipoEnum tipoEvento, DatosPropiosEventoType datosPropiosEvento,
+            Long codEventoAnomalo, Long codRegistroAnomalo) throws BusinessException, RuleException, ApiException, JAXBException,
+            ParserConfigurationException, SAXException, IOException, XAdES4jException, TransformerException {
+
+        EventoVFDTO eventoAnterior = eventosVFBusiness.getLast(new EventoVFDTO());
+
+        EventoVFDTO eventoAnomalia = new EventoVFDTO();
+        eventoAnomalia.setFecha(new Date());
+        eventoAnomalia.setEmpresa(empresa);
+        eventoAnomalia.setProceso(null);
+        eventoAnomalia.setTipo(tipoEvento);
+        eventoAnomalia.setConAnomalias(tipoEvento != EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_EVENTOS
+                || tipoEvento != EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_REGISTROS);
+
+        RegistroEvento registroEvento = new RegistroEvento();
+        registroEvento.setIDVersion(ID_VERSION);
+        EventoType eventoType = new EventoType();
+        registroEvento.setEvento(eventoType);
+
+        eventoType.setSistemaInformatico(sistemaInformaticoBusiness.generar());
+        eventoType.getSistemaInformatico().setIDOtro(new IDOtroType());
+        eventoType.setFechaHoraHusoGenEvento(DateTimeFormat.format(new Date()));
+        eventoType.setTipoEvento(tipoEvento.getValueVerifactu());
+        eventoType.setDatosPropiosEvento(datosPropiosEvento);
+
+        eventoType.setObligadoEmision(generarDatosObligadoRemision(empresa));
+
+        eventoType.setEncadenamiento(generarDatosEncadenamiento(eventoAnterior));
+
+        eventoType.setTipoHuella(TIPO_HUELLA);
+        eventoType.setHuellaEvento(GeneradorHuella.calcularHuellaEvento(registroEvento));
+
+        eventoAnomalia.setXml(XMLUtils.convertDocumentToString(firmarXML(registroEvento)));
+
+        if (eventoAnterior != null) {
+            eventoAnomalia.setEventoAnterior(eventoAnterior);
+        }
+
+        if (codEventoAnomalo != null) {
+            eventoAnomalia.setCodEventoAnomalo(codEventoAnomalo);
+        }
+
+        if (codRegistroAnomalo != null) {
+            eventoAnomalia.setCodRegistroAnomalo(codRegistroAnomalo);
+        }
+
+        eventosVFBusiness.create(eventoAnomalia);
+
+        if (eventoAnterior != null) {
+            eventoAnterior.setEventoSiguiente(eventosVFBusiness.getLast(eventoAnomalia));
+            eventosVFBusiness.modify(eventoAnterior);
+        }
+
+        verificarEventoCreado(eventoAnomalia);
+
+    }
+
+    private PersonaFisicaJuridicaESType generarDatosObligadoRemision(EmpresaBIDTO empresa) {
+        PersonaFisicaJuridicaESType obligadoiRemision = new PersonaFisicaJuridicaESType();
+        obligadoiRemision.setNombreRazon(empresa.getName());
+        obligadoiRemision.setNIF(empresa.getCif().replace("ES", ""));
+        return obligadoiRemision;
+    }
+
+    private EncadenamientoType generarDatosEncadenamiento(EventoVFDTO eventoAnterior) throws JAXBException {
+        EncadenamientoType encadenamientoType = new EncadenamientoType();
+        RegEventoAntType regEventoAntType = new RegEventoAntType();
+
+        if (eventoAnterior != null) {
+            encadenamientoType.setPrimerEvento(SiNoType.N.value());
+
+            RegistroEvento registroEventoAnterior = XMLUtils.convertStringToObject(eventoAnterior.getXml(), RegistroEvento.class);
+            regEventoAntType.setTipoEvento(registroEventoAnterior.getEvento().getTipoEvento());
+            regEventoAntType.setFechaHoraHusoGenEvento(registroEventoAnterior.getEvento().getFechaHoraHusoGenEvento());
+            regEventoAntType.setHuellaEvento(registroEventoAnterior.getEvento().getHuellaEvento());
+
+        } else {
+            encadenamientoType.setPrimerEvento(SiNoType.S.value());
+        }
+
+        encadenamientoType.setEventoAnterior(regEventoAntType);
+        return encadenamientoType;
+    }
+
+    private Document firmarXML(RegistroEvento registroEvento)
+            throws JAXBException, ParserConfigurationException, SAXException, IOException, BusinessException, XAdES4jException {
+        Document xmlToSign = XMLUtils.convertObjecToDocument(registroEvento);
+        XadesEpesEnvelopedSigner xadesEpesEnvelopedSigner = new XadesEpesEnvelopedSigner(KeyStoreType.PKCS12,
+                paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_RUTA), paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_PASS),
+                SignaturePolicy.IDENTIFIER, SignaturePolicy.getDocumentStream(), SignaturePolicy.DOCUMENT_LOCATION_URL);
+        Document xmlSigned = xadesEpesEnvelopedSigner.sign(xmlToSign);
+        return xmlSigned;
+    }
+
+    private void verificarEventoCreado(EventoVFDTO eventoAnomalia) throws BusinessException, RuleException, ApiException {
+        List<TipoAnomaliaEnum> anomaliasDetectadas = detectarAnomaliasRegistroEventoBusiness.verificar(eventoAnomalia);
+        Integer totalAnomalias = 0;
+        for (TipoAnomaliaEnum tipo : TipoAnomaliaEnum.values()) {
+            if (esTipoAnomaliaNoVerificable(tipo)) {
+                continue;
+            }
+
+            if (anomaliasDetectadas.contains(tipo)) {
+                totalAnomalias += 1;
+            }
+        }
+
+        logger.info("--- VERIFICACION ANOMALIAS VF: Se ha creado un evento de tipo " + eventoAnomalia.getTipo().getValue() + " con " + totalAnomalias
+                + " anomalías.");
+    }
+}

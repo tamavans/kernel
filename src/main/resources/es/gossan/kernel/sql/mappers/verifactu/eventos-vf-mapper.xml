@@ -18,7 +18,9 @@
 			XML,
 			PROCESO,
 			COD_EVENTO_ANTERIOR,
-			COD_EVENTO_SIGUIENTE
+			COD_EVENTO_SIGUIENTE,
+			COD_EVENTO_ANOMALO,
+			COD_REGISTRO_ANOMALO
 		)
 		VALUES (
 			#{id,					jdbcType=NUMERIC},
@@ -29,7 +31,9 @@
 			#{xml					jdbcType=CLOB},
 			#{proceso,				jdbcType=NUMERIC},
 			#{eventoAnterior.id,	jdbcType=NUMERIC},
-			#{eventoSiguiente.id,	jdbcType=NUMERIC}
+			#{eventoSiguiente.id,	jdbcType=NUMERIC},
+			#{codEventoAnomalo,		jdbcType=NUMERIC},
+			#{codRegistroAnomalo,	jdbcType=NUMERIC}
 		)
 	</insert>
 	
@@ -43,7 +47,9 @@
 			XML						=#{xml					jdbcType=CLOB},
 			PROCESO					=#{proceso,				jdbcType=NUMERIC},
 			COD_EVENTO_ANTERIOR		=#{eventoAnterior.id,	jdbcType=NUMERIC},
-			COD_EVENTO_SIGUIENTE	=#{eventoSiguiente.id,	jdbcType=NUMERIC}
+			COD_EVENTO_SIGUIENTE	=#{eventoSiguiente.id,	jdbcType=NUMERIC},
+			COD_EVENTO_ANOMALO		=#{codEventoAnomalo,	jdbcType=NUMERIC},
+			COD_REGISTRO_ANOMALO	=#{codRegistroAnomalo,	jdbcType=NUMERIC}
 		<where>
 			COD_EVENTO = #{id}
 		</where>
@@ -59,7 +65,9 @@
 			XML,
 			PROCESO,
 			COD_EVENTO_ANTERIOR,
-			COD_EVENTO_SIGUIENTE
+			COD_EVENTO_SIGUIENTE,
+			COD_EVENTO_ANOMALO,
+			COD_REGISTRO_ANOMALO
 		FROM VF_EVENTOS 
 		<where>
 			<if test="empresa != null and empresa.id != null">
@@ -78,7 +86,9 @@
 			XML,
 			PROCESO,
 			COD_EVENTO_ANTERIOR,
-			COD_EVENTO_SIGUIENTE
+			COD_EVENTO_SIGUIENTE,
+			COD_EVENTO_ANOMALO,
+			COD_REGISTRO_ANOMALO
 		FROM VF_EVENTOS 
 		<where>
 			COD_EVENTO = #{id}
@@ -102,7 +112,9 @@
 			XML,
 			PROCESO,
 			COD_EVENTO_ANTERIOR,
-			COD_EVENTO_SIGUIENTE
+			COD_EVENTO_SIGUIENTE,
+			COD_EVENTO_ANOMALO,
+			COD_REGISTRO_ANOMALO
 		FROM VF_EVENTOS 
 	</select>
 	
@@ -116,7 +128,9 @@
 			XML,
 			PROCESO,
 			COD_EVENTO_ANTERIOR,
-			COD_EVENTO_SIGUIENTE
+			COD_EVENTO_SIGUIENTE,
+			COD_EVENTO_ANOMALO,
+			COD_REGISTRO_ANOMALO
 		FROM VF_EVENTOS 
 		<where>
 			<if test="empresa == null or empresa.id == null">
@@ -142,7 +156,9 @@
 	        XML,
 	        PROCESO,
 	        COD_EVENTO_ANTERIOR,
-	        COD_EVENTO_SIGUIENTE
+	        COD_EVENTO_SIGUIENTE,
+			COD_EVENTO_ANOMALO,
+			COD_REGISTRO_ANOMALO
 	    FROM VF_EVENTOS 
 	    <where>
 	        <if test="empresa == null or empresa.id == null">
@@ -173,6 +189,10 @@
 		        property="xml"/>
 		<result column="PROCESO"
 		        property="proceso"/>
+		<result column="COD_EVENTO_ANOMALO"
+		        property="codEventoAnomalo"/>
+		<result column="COD_REGISTRO_ANOMALO"
+		        property="codRegistroAnomalo"/>
 		
 		<association property="eventoAnterior"
 		             javaType="EventoVFDTO">
