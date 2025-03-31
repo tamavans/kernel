@@ -78,13 +78,13 @@
 				RESUELTA = #{resuelta}
 			</if>
 			<if test="tipo != null">
-				TIPO = #{tipo}
+				AND TIPO = #{tipo}
 			</if>
 			<if test="comunicacion != null and comunicacion.id != null">
-				COD_COMUNICACION = #{comunicacion.id}
+				AND COD_COMUNICACION = #{comunicacion.id}
 			</if>
 			<if test="empresa != null and empresa.id != null">
-				COD_EMPRESA = #{empresa.id}
+				AND COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
 	</select>

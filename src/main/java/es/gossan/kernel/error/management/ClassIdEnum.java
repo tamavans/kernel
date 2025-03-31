@@ -178,7 +178,7 @@ public enum ClassIdEnum implements IClassIdEnum {
      */
     CLASS_0032("0032", ComercialMKBusiness.class.getName()),
     /**
-     * Class: {@link SettingsBusiness}
+     * Class: {@link ModosTrabajoVFBusiness}
      */
     CLASS_0033("0033", ModosTrabajoVFBusiness.class.getName()),
     /**

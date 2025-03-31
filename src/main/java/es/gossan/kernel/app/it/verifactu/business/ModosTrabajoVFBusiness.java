@@ -1,14 +1,17 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFDTO;
 import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFEnum;
+import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.it.verifactu.mapper.ModosTrabajoVFMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -20,6 +23,7 @@ import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
+import es.gossan.kernel.error.management.IClassErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.util.FSync;
 
@@ -27,6 +31,47 @@ import es.gossan.kernel.system.util.FSync;
 public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDTO, ModosTrabajoVFMapper> implements IModosTrabajoVFBusiness {
 
     private static final long serialVersionUID = 4049284219019096571L;
+
+    private enum ClassErrorEnum implements IClassErrorEnum {
+
+        /**
+         * Description: No se ha podido obtener el modo de trabajo VeriFactu para la fecha %s
+         */
+        ERROR_1001("1001", "No se ha podido obtener el modo de trabajo VeriFactu para la fecha %s",
+                FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_MESSAGE_MODO_TRABAJO_EMPTY_FECHA), //
+
+        ;
+
+        private final String code;
+        private final String message;
+        private final String languageTag;
+
+        private ClassErrorEnum(String code, String message, String languageTag) {
+            this.code = code;
+            this.message = message;
+            this.languageTag = languageTag;
+        }
+
+        @Override
+        public String getMessage() {
+            return message;
+        }
+
+        @Override
+        public String getCode() {
+            return code;
+        }
+
+        @Override
+        public String toString() {
+            return code + ": " + message;
+        }
+
+        @Override
+        public String getLanguageTag() {
+            return languageTag;
+        }
+    }
 
     private static final FSync<Long, ModoTrabajoVFDTO, ModoTrabajoVFDTO> createSync = new FSync<>();
 
@@ -154,4 +199,42 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
         }
     }
 
+    /**
+     * @throws RuleException
+     *             Si no existe modo de trabajo para la fecha indicada y dicha fecha es posterior o igual 01/01/2026
+     */
+    @Override
+    public ModoTrabajoVFEnum modoTrabajoParaFecha(Date date) throws BusinessException, RuleException, ApiException {
+        List<ModoTrabajoVFDTO> listModoTrabajo = findAll(null);
+
+        // Ordenamos de mayor a menor fecDesde.
+        listModoTrabajo.sort((modoTrabajo1, modoTrabajo2) -> (modoTrabajo1.getFecDesde().compareTo(modoTrabajo2.getFecDesde())));
+
+        // Búscamos el registro cuya fecha esté entre [fecDesde,fecHasta).
+        ModoTrabajoVFDTO modoTrabajo = listModoTrabajo.stream().filter(modoTrabajoLoop -> {
+
+            if (modoTrabajoLoop.getFecHasta() == null) {
+                Calendar calendar = Calendar.getInstance();
+                calendar.set(4000, 0, 1);
+                modoTrabajoLoop.setFecHasta(calendar.getTime());
+            }
+
+            return (date.compareTo(modoTrabajoLoop.getFecDesde()) >= 0 && date.compareTo(modoTrabajoLoop.getFecHasta()) < 0);
+        }).findFirst().orElse(null);
+
+        // Si no existe ningún modo de trabajo el sistema no está trabajando con VeriFactu en la fecha de emisión de la factura.
+        if (modoTrabajo == null) {
+            // Todas las facturas emitidas desde del 01/01/2026 tienen que tener un modo de trabajo VeriFactu.
+            Calendar fecInicioVeriFactu = Calendar.getInstance();
+            fecInicioVeriFactu.set(2026, 0, 1);
+
+            if (date.compareTo(fecInicioVeriFactu.getTime()) >= 0)
+                throw new RuleException(ClassIdEnum.CLASS_0033, ClassErrorEnum.ERROR_1001,
+                        new SimpleDateFormat(Constantes.DateFormat.SHORT).format(date));
+            else
+                return null;
+        } else {
+            return modoTrabajo.getModoTrabajo();
+        }
+    }
 }

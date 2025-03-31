@@ -14,6 +14,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.TreeMap;
 
 import org.apache.commons.beanutils.BeanUtils;
@@ -35,6 +36,8 @@ import es.gossan.common.dto.app.bi.facturacion.FacturaAbonadoBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaSubvencioBIDTO;
+import es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuComunicacionEstadoEnum;
+import es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuRegistroEstadoEnum;
 import es.gossan.common.dto.app.bi.facturacion.ImpuestoBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.ModoFacturaEnum;
 import es.gossan.common.dto.app.bi.facturacion.TipoDocumentoEnum;
@@ -47,12 +50,14 @@ import es.gossan.common.dto.app.co.cobros.CodigoProcesoPagoEnum;
 import es.gossan.common.dto.app.co.cobros.CollectionsCODTO;
 import es.gossan.common.dto.app.co.cobros.ConceptoCobroEnum;
 import es.gossan.common.dto.app.co.cobros.DatosGeneralesCODTO;
+import es.gossan.common.dto.app.co.cobros.FormaPagoCOCodN19Enum;
 import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
 import es.gossan.common.dto.app.co.cobros.IntroCarteraCODTO;
 import es.gossan.common.dto.app.ge.direccion.DireccionCCDTO;
 import es.gossan.common.dto.app.ge.direccion.TipoDireccionEnum;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
+import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFEnum;
 import es.gossan.common.dto.app.mk.comercial.GRPServicioConceptoDTO;
 import es.gossan.common.dto.mq.ConstantesMQ;
 import es.gossan.common.dto.mq.MessageMQDTO;
@@ -76,6 +81,8 @@ import es.gossan.kernel.app.co.cobros.business.IDatosGeneralesCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IFormasPagoCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IIntroCarteraCOBusiness;
 import es.gossan.kernel.app.it.gosresources.GosResourcesConn;
+import es.gossan.kernel.app.it.verifactu.business.IExcepcionesVFBusiness;
+import es.gossan.kernel.app.it.verifactu.business.IModosTrabajoVFBusiness;
 import es.gossan.kernel.app.mk.business.IGRPServicioConceptoBusiness;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -180,6 +187,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     private IMessageMQBusiness messageMQBusiness;
     private transient IBonoSocialBIBusiness bonoSocialBIBusiness;
     private transient GosResourcesConn gosResourcesConn;
+    private IModosTrabajoVFBusiness modosTrabajoVFBusiness;
+    private IExcepcionesVFBusiness excepcionesVFBusiness;
 
     @Override
     public void init() {
@@ -2073,15 +2082,12 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     @Override
     public void actualizarPorDatosActuales(FacturaBIDTO dto) throws BusinessException, RuleException {
+        Objects.requireNonNull(dto, "dto");
+        Objects.requireNonNull(dto.getId(), "dto.id");
 
-        if (dto.getIndPacobros() == 1) {
+        if (dto.getIndPacobros() == 1)
             throw new RuleException(
                     utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_SI));
-        }
-
-        if (dto == null || dto.getId() == null) {
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT);
-        }
 
         try {
             getDao().actualizarPorDatosActuales(dto);
@@ -2227,54 +2233,41 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     @Override
     public void pasoACobros(FacturaBIDTO dto, Date fechaGeneracion) throws BusinessException, RuleException, ApiException {
-        logger.info(String.format("Paso a cobro [ %s ] Inicio", String.valueOf(Thread.currentThread().getId())));
-
-        if (dto == null) {
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT);
-        }
+        Objects.requireNonNull(dto, "dto");
 
         try {
             if (dto.getId() != null) {
                 if (!gosSecurity.tienePermiso(GosPermisosEnum.PASO_COBROS_FACTURA))
                     throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-                logger.info(String.format("Paso a cobro [ %s ] Factura: %s ", String.valueOf(Thread.currentThread().getId()),
-                        String.valueOf(dto.getId())));
+
                 pasarFacturaACobros(getDao().findHeader(dto), fechaGeneracion);
 
-                LogCCDTO logcc = new LogCCDTO();
-                logcc.setCodCliente(String.valueOf(dto.getCodCliente()));
-                logcc.setCodAbonado(null);
-                logcc.setTxtOperacion(ILogCCBusiness.OPERACION.PASO_COBRO.name());
-                logcc.setClass(FacturaBIBusiness.class);
-                logcc.setDescription("PASO A COBRO FACTURA  [" + dto.getId() + "]");
-                logCCBusiness.create(logcc);
             } else {
-                logger.info(String.format("Paso a cobro [ %s ] Periodo: %s ", String.valueOf(Thread.currentThread().getId()),
-                        String.valueOf(dto.getCodPeriodo())));
                 if (!gosSecurity.tienePermiso(GosPermisosEnum.PASO_COBRO))
                     throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-                if (dto.getCodPeriodo() != null) {
-                    synchronized (FacturaBIBusiness.class) {
-                        pasoACobrosCiclo(dto);
-                    }
+
+                synchronized (FacturaBIBusiness.class) {
+                    pasoACobrosCiclo(dto);
                 }
             }
         } catch (SQLException | GossanMapperException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
-        logger.info(String.format("Paso a cobro [ %s ] Fin", String.valueOf(Thread.currentThread().getId())));
     }
 
     /**
      * Pasa a cobro todas las facturas de un derminado ciclo.
      */
     private void pasoACobrosCiclo(FacturaBIDTO dto) throws SQLException, GossanMapperException, BusinessException, RuleException, ApiException {
+        Objects.requireNonNull(dto.getCodPeriodo(), "dto");
+        Objects.requireNonNull(dto.getCodPeriodo(), "dto.codPeriodo");
+
         LogCCDTO logcc = new LogCCDTO();
-        logcc.setCodCliente(dto.getCodCliente() != null ? String.valueOf(dto.getCodCliente()) : StringUtils.EMPTY);
+        logcc.setCodCliente(null);
         logcc.setCodAbonado(null);
         logcc.setTxtOperacion(ILogCCBusiness.OPERACION.PASO_COBRO.name());
         logcc.setClass(FacturaBIBusiness.class);
-        logcc.setDescription("INICIO PASO A COBRO PERIODO [" + dto.getCodPeriodo() + "]");
+        logcc.setDescription(String.format("INICIO PASO A COBRO ID [%s] PERIODO [%s]", Thread.currentThread().getId(), dto.getCodPeriodo()));
         logcc.setTxtDetalle(String.format("#periodo:%s#cliente:%s#codClienteDesde:%s#codClienteHasta:%s", dto.getCodPeriodo(),
                 dto.getCodCliente() != null ? dto.getCodCliente() : StringUtils.EMPTY,
                 dto.getCodClienteDesde() != null ? dto.getCodClienteDesde() : StringUtils.EMPTY,
@@ -2287,15 +2280,26 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         filter.setCodCliente(dto.getCodCliente());
         filter.setCodClienteDesde(dto.getCodClienteDesde());
         filter.setCodClienteHasta(dto.getCodClienteHasta());
+
         List<FacturaBIDTO> listadoFactura = getDao().obtenerFacturaPorPeriodo(filter);
+
         if (listadoFactura != null && !listadoFactura.isEmpty()) {
             for (FacturaBIDTO f : listadoFactura) {
-                pasarFacturaACobros(f, new Date());
+                try {
+                    pasarFacturaACobros(f, new Date());
+                } catch (Exception e) {
+                    logcc.setDescription(String.format("ERROR PASO A COBRO ID [%s] PERIODO [%s] FACTURA ID [%s] FACTURA NÚMERO [%s]",
+                            Thread.currentThread().getId(), dto.getCodPeriodo(), f.getId(), f.getNumFactura()));
+                    logcc.setTxtDetalle(e.getMessage());
+                    logCCBusiness.create(logcc);
+
+                    logger.error(logcc.getDescription(), e);
+                }
             }
         }
 
-        logcc.setTxtOperacion(ILogCCBusiness.OPERACION.PASO_COBRO.name());
-        logcc.setDescription("FIN PASO A COBRO PERIODO [" + dto.getCodPeriodo() + "]");
+        logcc.setTxtDetalle(null);
+        logcc.setDescription(String.format("FIN PASO A COBRO ID [%s] PERIODO [%s]", Thread.currentThread().getId(), dto.getCodPeriodo()));
         logCCBusiness.create(logcc);
     }
 
@@ -2393,11 +2397,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     /***
-     * a partir de una factura y el paso a cobro genera la deuda.
-     * 
-     * @param item
-     * @param factura
-     * @return
+     * A partir de una factura y el paso a cobro genera la deuda.
      */
     private CarteraCODTO crearCartera(IntroCarteraCODTO item, FacturaBIDTO factura, Date fechaGeneracion) {
         CarteraCODTO cartera = new CarteraCODTO();
@@ -2456,110 +2456,145 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     /**
      * Pasa una factura a cobro. Si no es un abono y se ha configurado la factura se pagará automáticamente, si no se paga se intenta amortizar.
      */
-    private void pasarFacturaACobros(FacturaBIDTO factura, Date fechaGeneracion) throws BusinessException, ApiException {
-        TipoDocumentoEnum tdoc = TipoDocumentoEnum.inverse(factura.getTipDocum());
+    private void pasarFacturaACobros(FacturaBIDTO factura, Date fechaGeneracion) throws BusinessException, ApiException, RuleException {
+        Objects.requireNonNull(factura, "factura");
+        Objects.requireNonNull(factura.getId(), "factura.id");
+        Objects.requireNonNull(factura.getCodCliente(), "factura.codCliente");
+        Objects.requireNonNull(factura.getNumFactura(), "factura.numFactura");
+        Objects.requireNonNull(factura.getFecVencimiento(), "factura.fecVencimiento");
+        Objects.requireNonNull(factura.getIndFormapago(), "factura.indFormapago");
+        Objects.requireNonNull(factura.getTotPagar(), "factura.totPagar");
+        Objects.requireNonNull(factura.getTipDocum(), "factura.tipDocum");
 
-        if ((factura.getIndPacobros() == null || factura.getIndPacobros().intValue() < 1)
-                && (tdoc.equals(TipoDocumentoEnum.INSTANTANEA) || tdoc.equals(TipoDocumentoEnum.CICLICA)
-                        || tdoc.equals(TipoDocumentoEnum.OTRA_LINEA_FACTURACION) || tdoc.equals(TipoDocumentoEnum.ABONO))) {
-            try {
-                CarteraCODTO cartera = moverFacturaACobros(factura, fechaGeneracion);
-                // no abono
-                if (!tdoc.equals(TipoDocumentoEnum.ABONO)) {
+        try {
+            TipoDocumentoEnum tipoDocumento = TipoDocumentoEnum.inverse(factura.getTipDocum());
 
-                    boolean pagoCobrado = false;
-                    List<DatosGeneralesCODTO> list = datosGeneralesCOBusiness.findAll(null);
-                    if (list != null && !list.isEmpty() && list.get(0).getIndPagoManualCobrado() != null
-                            && list.get(0).getIndPagoManualCobrado().intValue() == 1 && factura.getIndFormapago() != null) {
-                        FormaPagoCODTO fpago = formasPagoCOBusiness.findById(new FormaPagoCODTO(factura.getIndFormapago()));
+            // Si la factura está ya en cobro finalizamos el proceso
+            if (factura.getIndPacobros() != null && factura.getIndPacobros().intValue() >= 1)
+                return;
 
-                        if (fpago.getIndPagoCobrado() != null && fpago.getIndPagoCobrado().intValue() == 1 && fpago.getCodN19() != null
-                                && fpago.getCodN19().getValue() == 0) {
-                            pagoCobrado = true;
+            // Solo se pueden pasar a cobros las facturas inmediatas, cíclicas y abonos
+            if (tipoDocumento.equals(TipoDocumentoEnum.NOTA_DEBITO) //
+                    || tipoDocumento.equals(TipoDocumentoEnum.OTRA_LINEA_FACTURACION)//
+                    || tipoDocumento.equals(TipoDocumentoEnum.NO_FACTURABLE)//
+                    || tipoDocumento.equals(TipoDocumentoEnum.PROFORMA))
+                return;
 
-                            Double importePago;
-                            if (cartera.getTipDocum() != null && cartera.getTipDocum().longValue() == TipoDocumentoEnum.ABONO.getId()) {
-                                importePago = Math.abs(cartera.getImpHaber()) * -1;
-                            } else {
-                                importePago = cartera.getImpDebe();
-                            }
+            // Creamos el log
+            LogCCDTO logcc = new LogCCDTO();
+            logcc.setCodCliente(String.valueOf(factura.getCodCliente()));
+            logcc.setCodAbonado(null);
+            logcc.setTxtOperacion(ILogCCBusiness.OPERACION.PASO_COBRO.name());
+            logcc.setClass(FacturaBIBusiness.class);
+            logcc.setDescription(String.format("PASO A COBRO ID [%s] FACTURA ID [%s] FACTURA NÚMERO [%s]", Thread.currentThread().getId(),
+                    factura.getId(), factura.getNumFactura()));
+            logCCBusiness.create(logcc);
 
-                            pasarFacturaACobrosPago(cartera.getId(), //
-                                    cartera.getCodCliente(), //
-                                    cartera.getIndFormapago(), //
-                                    cartera.getTxtNumformatopago(), //
-                                    cartera.getTipDocum(), //
-                                    importePago, //
-                                    cartera.getFactura(), //
-                                    CodigoProcesoPagoEnum.PAGO_MANUAL);
-                        }
+            pasarFacturaACobrosVeriFactu(factura);
+
+            CarteraCODTO cartera = moverFacturaACobros(factura, fechaGeneracion);
+
+            // Si es un abono finalizamos aquí el proceso
+            if (tipoDocumento.equals(TipoDocumentoEnum.ABONO))
+                return;
+
+            boolean pagoCobrado = false;
+
+            // Damos la factura por pagada si el sistema está configurado para ello y la forma de pago no es bancaria
+            List<DatosGeneralesCODTO> list = datosGeneralesCOBusiness.findAll(null);
+            if (list != null //
+                    && !list.isEmpty() //
+                    && list.get(0).getIndPagoManualCobrado() != null //
+                    && list.get(0).getIndPagoManualCobrado().intValue() == 1) {
+
+                FormaPagoCODTO fpago = formasPagoCOBusiness.findById(new FormaPagoCODTO(factura.getIndFormapago()));
+
+                if (fpago.getIndPagoCobrado() != null //
+                        && fpago.getIndPagoCobrado().intValue() == 1 //
+                        && fpago.getCodN19() != null //
+                        && fpago.getCodN19() == FormaPagoCOCodN19Enum.NO_ES_N19) {
+
+                    pagoCobrado = true;
+
+                    Double importePago;
+
+                    if (cartera.getTipDocum() != null && cartera.getTipDocum().longValue() == TipoDocumentoEnum.ABONO.getId()) {
+                        importePago = Math.abs(cartera.getImpHaber()) * -1;
+                    } else {
+                        importePago = cartera.getImpDebe();
                     }
 
-                    if (!pagoCobrado) {
-                        ParamGSDTO paramSubvencionSerie = paramGSBusiness.obtenerParametro(FinalParamGSEnum.SUBVENCION_COD_SERIE);
-                        ParamGSDTO paramSubvencionSerieMetodoPagoPasoCobroPago = paramGSBusiness
-                                .obtenerParametro(FinalParamGSEnum.SUBVENCION_METODO_PAGO_PASO_COBRO_PAGO);
-
-                        if (paramSubvencionSerie != null //
-                                && paramSubvencionSerieMetodoPagoPasoCobroPago != null //
-                                && cartera.getFactura() != null//
-                                && cartera.getFactura().getNumSerieBIDTO() != null//
-                                && cartera.getFactura().getNumSerieBIDTO().getId() != null//
-                                && cartera.getFactura().getNumSerieBIDTO().getId() == Long.parseLong(paramSubvencionSerie.getValor())) {
-
-                            Double importePago;
-                            if (cartera.getTipDocum() != null && cartera.getTipDocum().longValue() == TipoDocumentoEnum.ABONO.getId()) {
-                                importePago = cartera.getFactura().getTotNeto() * -1;
-                            } else {
-                                importePago = cartera.getFactura().getTotNeto();
-                            }
-
-                            pasarFacturaACobrosPago(cartera.getId(), //
-                                    cartera.getCodCliente(), //
-                                    cartera.getIndFormapago(), //
-                                    cartera.getTxtNumformatopago(), //
-                                    cartera.getTipDocum(), //
-                                    importePago, //
-                                    cartera.getFactura(), //
-                                    CodigoProcesoPagoEnum.fromValue(Integer.parseInt(paramSubvencionSerieMetodoPagoPasoCobroPago.getValor())));
-                        }
-
-                        if (bonoSocialBIBusiness.tipoDocumentoPermitido(tdoc)) {
-
-                            BonoSocial bonoSocial = bonoSocialBIBusiness.getBonoSocial(cartera.getCodCliente());
-
-                            if (bonoSocial != null
-                                    && bonoSocial.esAplicable(new RangoFechas(factura.getFecVencimiento(), factura.getFecVencimiento()))) {
-
-                                pasarFacturaACobrosPago(cartera.getId(), //
-                                        cartera.getCodCliente(), //
-                                        cartera.getIndFormapago(), //
-                                        cartera.getTxtNumformatopago(), //
-                                        cartera.getTipDocum(), //
-                                        bonoSocial.calculaImporteSobreTotalAPagar(factura.getTotPagar()), //
-                                        cartera.getFactura(), //
-                                        bonoSocial.getCodigoProcesoPago());
-                            }
-                        }
-
-                        ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.DESACTIVAR_AMORTIZACION_EN_PAGO_MANUAL);
-                        if (param == null || !StringUtils.equals("1", param.getValor())) {
-                            CollectionsCODTO c = new CollectionsCODTO();
-                            c.setCodCliente(cartera.getCodCliente());
-                            c.setNumfactinterno(cartera.getFactura().getId());
-                            c.setNumFact(cartera.getFactura().getNumFactura());
-                            c.setTipDocum(factura.getTipDocum());
-                            c.setCodIntroCartera(cartera.getId());
-                            collectionCOBusiness.amortizar(c);
-                        }
-                    }
+                    pasarFacturaACobrosPago(cartera.getId(), //
+                            cartera.getCodCliente(), //
+                            cartera.getIndFormapago(), //
+                            cartera.getTxtNumformatopago(), //
+                            cartera.getTipDocum(), //
+                            importePago, //
+                            cartera.getFactura(), //
+                            CodigoProcesoPagoEnum.PAGO_MANUAL);
                 }
-            } catch (BonoSocialException | RuleException e) {
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
             }
 
-        }
+            if (!pagoCobrado) {
+                ParamGSDTO paramSubvencionSerie = paramGSBusiness.obtenerParametro(FinalParamGSEnum.SUBVENCION_COD_SERIE);
+                ParamGSDTO paramSubvencionSerieMetodoPagoPasoCobroPago = paramGSBusiness
+                        .obtenerParametro(FinalParamGSEnum.SUBVENCION_METODO_PAGO_PASO_COBRO_PAGO);
 
+                if (paramSubvencionSerie != null //
+                        && paramSubvencionSerieMetodoPagoPasoCobroPago != null //
+                        && cartera.getFactura() != null//
+                        && cartera.getFactura().getNumSerieBIDTO() != null//
+                        && cartera.getFactura().getNumSerieBIDTO().getId() != null//
+                        && cartera.getFactura().getNumSerieBIDTO().getId() == Long.parseLong(paramSubvencionSerie.getValor())) {
+
+                    Double importePago;
+                    if (cartera.getTipDocum() != null && cartera.getTipDocum().longValue() == TipoDocumentoEnum.ABONO.getId()) {
+                        importePago = cartera.getFactura().getTotNeto() * -1;
+                    } else {
+                        importePago = cartera.getFactura().getTotNeto();
+                    }
+
+                    pasarFacturaACobrosPago(cartera.getId(), //
+                            cartera.getCodCliente(), //
+                            cartera.getIndFormapago(), //
+                            cartera.getTxtNumformatopago(), //
+                            cartera.getTipDocum(), //
+                            importePago, //
+                            cartera.getFactura(), //
+                            CodigoProcesoPagoEnum.fromValue(Integer.parseInt(paramSubvencionSerieMetodoPagoPasoCobroPago.getValor())));
+                }
+
+                if (bonoSocialBIBusiness.tipoDocumentoPermitido(tipoDocumento)) {
+
+                    BonoSocial bonoSocial = bonoSocialBIBusiness.getBonoSocial(cartera.getCodCliente());
+
+                    if (bonoSocial != null && bonoSocial.esAplicable(new RangoFechas(factura.getFecVencimiento(), factura.getFecVencimiento()))) {
+
+                        pasarFacturaACobrosPago(cartera.getId(), //
+                                cartera.getCodCliente(), //
+                                cartera.getIndFormapago(), //
+                                cartera.getTxtNumformatopago(), //
+                                cartera.getTipDocum(), //
+                                bonoSocial.calculaImporteSobreTotalAPagar(factura.getTotPagar()), //
+                                cartera.getFactura(), //
+                                bonoSocial.getCodigoProcesoPago());
+                    }
+                }
+
+                ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.DESACTIVAR_AMORTIZACION_EN_PAGO_MANUAL);
+                if (param == null || !StringUtils.equals("1", param.getValor())) {
+                    CollectionsCODTO c = new CollectionsCODTO();
+                    c.setCodCliente(cartera.getCodCliente());
+                    c.setNumfactinterno(cartera.getFactura().getId());
+                    c.setNumFact(cartera.getFactura().getNumFactura());
+                    c.setTipDocum(factura.getTipDocum());
+                    c.setCodIntroCartera(cartera.getId());
+                    collectionCOBusiness.amortizar(c);
+                }
+            }
+        } catch (BonoSocialException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
     }
 
     private void pasarFacturaACobrosPago(Long codCartera, Long codCliente, Long indFormaPago, String txtNumformatopago, Long codTipDocum,
@@ -3114,6 +3149,84 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         }
     }
 
+    @Override
+    public void actualizarVerifactuRemisionEstado(FacturaBIDTO dto) throws RuleException, BusinessException, ApiException {
+        if (dto == null || dto.getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getVerifactuRemisionEstado() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, "verifactuRemisionEstado");
+
+        try {
+            getDao().actualizarVerifactuRemisionEstado(dto);
+        } catch (SQLException | GossanMapperException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
+    @Override
+    public void actualizarVerifactuRegistroEstado(FacturaBIDTO dto) throws RuleException, BusinessException, ApiException {
+        if (dto == null || dto.getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getVerifactuRegistroEstado() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, "verifactuRegistroEstado");
+
+        try {
+            getDao().actualizarVerifactuRegistroEstado(dto);
+        } catch (SQLException | GossanMapperException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
+    @Override
+    public void actualizarVerifactuRequerimientoEstado(FacturaBIDTO dto) throws RuleException, BusinessException, ApiException {
+        if (dto == null || dto.getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getVerifactuRequerimientoEstado() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, "verifactuRequerimientoEstado");
+
+        try {
+            getDao().actualizarVerifactuRequerimientoEstado(dto);
+        } catch (SQLException | GossanMapperException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
+    /**
+     * Aplica las propiedades necesarios para tratar la factura por VeriFactu.
+     */
+    private void pasarFacturaACobrosVeriFactu(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+        Objects.requireNonNull(dto, "dto");
+        Objects.requireNonNull(dto.getFecEmision(), "dto.fecEmision");
+        Objects.requireNonNull(dto.getNumSerieBIDTO(), "dto.numSerieBIDTO");
+
+        // Obtenemos el modo de trabajo para la fecha de emisión
+        ModoTrabajoVFEnum modoTrabajo = modosTrabajoVFBusiness.modoTrabajoParaFecha(dto.getFecEmision());
+
+        // Si no existe ningún modo de trabajo el sistema no está trabajando con VeriFactu en la fecha de emisión de la factura.
+        if (modoTrabajo == null)
+            return;
+
+        // Si la serie de la factura está bloquedada detenemos el proceso.
+        excepcionesVFBusiness.serieBloqueada(dto.getNumSerieBIDTO(), true);
+
+        switch (modoTrabajo) {
+            case NO_VERIFACTU:
+                dto.setVerifactuRegistroEstado(FacturaVerifactuRegistroEstadoEnum.PENDIENTE_REGISTRAR);
+                actualizarVerifactuRegistroEstado(dto);
+                break;
+            case VERIFACTU:
+                dto.setVerifactuRemisionEstado(FacturaVerifactuComunicacionEstadoEnum.PENDIENTE_REGISTRAR);
+                actualizarVerifactuRemisionEstado(dto);
+                break;
+            default:
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                        String.format(Constantes.BusinessExceptionCause.VALOR_X_NO_VALIDO_PARA_X, modoTrabajo, ModoTrabajoVFEnum.class));
+        }
+    }
+
     public static void setProcesoFacturacionOn(boolean procesoFacturacionOn) {
         FacturaBIBusiness.procesoFacturacionOn = procesoFacturacionOn;
     }
@@ -3220,5 +3333,13 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     public void setGosResourcesConn(GosResourcesConn gosResourcesConn) {
         this.gosResourcesConn = gosResourcesConn;
+    }
+
+    public void setModosTrabajoVFBusiness(IModosTrabajoVFBusiness modosTrabajoVFBusiness) {
+        this.modosTrabajoVFBusiness = modosTrabajoVFBusiness;
+    }
+
+    public void setExcepcionesVFBusiness(IExcepcionesVFBusiness excepcionesVFBusiness) {
+        this.excepcionesVFBusiness = excepcionesVFBusiness;
     }
 }

@@ -26,10 +26,7 @@
 			ACUM_DESCUENTO					=#{acumDescuento,					jdbcType=NUMERIC},
 			IND_MODIFICADA					=#{indModificada,					jdbcType=NUMERIC},
 			IND_M340						=#{indLibroIva,						jdbcType=NUMERIC},
-			TXT_OBS_FACTURA					=#{txtObsFactura,					jdbcType=VARCHAR},
-			VERIFACTU_REMISION_ESTADO		=#{verifactuRemisionEstado,			jdbcType=NUMERIC},
-			VERIFACTU_REGISTRO_ESTADO		=#{verifactuRegistroEstado,			jdbcType=NUMERIC},
-			VERIFACTU_REQUERIMIENTO_ESTADO	=#{verifactuRequerimientoEstado,	jdbcType=NUMERIC}
+			TXT_OBS_FACTURA					=#{txtObsFactura,					jdbcType=VARCHAR}
 		<where>
 			num_factinterno = #{id}
 		</where>
@@ -145,6 +142,39 @@
         </where>
     </update>
 
+	<update
+		id="actualizarVerifactuRemisionEstado"
+		parameterType="FacturaBIDTO">
+		UPDATE BI_FACTURA
+		SET
+		VERIFACTU_REMISION_ESTADO =#{verifactuRemisionEstado}
+		<where>
+			NUM_FACTINTERNO = #{id}
+		</where>
+	</update>
+
+	<update
+		id="actualizarVerifactuRegistroEstado"
+		parameterType="FacturaBIDTO">
+		UPDATE BI_FACTURA
+		SET
+		VERIFACTU_REGISTRO_ESTADO =#{verifactuRegistroEstado}
+		<where>
+			NUM_FACTINTERNO = #{id}
+		</where>
+	</update>
+
+	<update
+		id="actualizarVerifactuRequerimientoEstado"
+		parameterType="FacturaBIDTO">
+		UPDATE BI_FACTURA
+		SET
+		VERIFACTU_REQUERIMIENTO_ESTADO =#{verifactuRequerimientoEstado}
+		<where>
+			NUM_FACTINTERNO = #{id}
+		</where>
+	</update>
+
     <delete id="delete" parameterType="FacturaBIDTO">
         DELETE BI_FACTURA WHERE NUM_FACTINTERNO= #{id}
     </delete>
@@ -196,7 +226,10 @@
         f.IND_PACONTABLE,
         f.TXT_OBS_FACTURA,
         f.COD_NUM_SERIE,
-        f.COD_CTAFACTURACION
+        f.COD_CTAFACTURACION,
+        f.VERIFACTU_REMISION_ESTADO,
+        f.VERIFACTU_REGISTRO_ESTADO,
+        f.VERIFACTU_REQUERIMIENTO_ESTADO
         FROM BI_FACTURA f LEFT JOIN BI_FACTURA_CONCEPTO c ON (f.NUM_FACTINTERNO = c.NUM_FACTINTERNO)
         WHERE f.NUM_FACTINTERNO = #{id}
         ORDER BY c.IND_ORDEN
@@ -221,7 +254,10 @@
         flip.IND_FORMAPAGO,
         flip.TXT_OBS_FACTURA,
         flip.COD_NUM_SERIE,
-        flip.COD_CTAFACTURACION
+        flip.COD_CTAFACTURACION,
+        flip.VERIFACTU_REMISION_ESTADO,
+        flip.VERIFACTU_REGISTRO_ESTADO,
+        flip.VERIFACTU_REQUERIMIENTO_ESTADO
         FROM BI_FACTURA flip
         <where>
             <if test="numFactura != null">
@@ -301,7 +337,10 @@
         	f.IND_M340,
             f.IND_PACONTABLE,
             f.COD_NUM_SERIE,
-            f.COD_CTAFACTURACION
+            f.COD_CTAFACTURACION,
+            f.VERIFACTU_REMISION_ESTADO,
+            f.VERIFACTU_REGISTRO_ESTADO,
+            f.VERIFACTU_REQUERIMIENTO_ESTADO
         FROM BI_FACTURA f
         WHERE
             f.IND_PACOBROS = 0
@@ -341,7 +380,10 @@
         flip.IND_PACONTABLE,
         flip.TXT_OBS_FACTURA,
         flip.COD_NUM_SERIE,
-        flip.COD_CTAFACTURACION
+        flip.COD_CTAFACTURACION,
+        flip.VERIFACTU_REMISION_ESTADO,
+        flip.VERIFACTU_REGISTRO_ESTADO,
+        flip.VERIFACTU_REQUERIMIENTO_ESTADO
         FROM BI_FACTURA flip
         <where>
             <if test="numFactura != null">
@@ -449,7 +491,10 @@
         	f.NUM_FACTREF,
             f.TXT_OBS_FACTURA,
             f.COD_NUM_SERIE,
-            f.COD_CTAFACTURACION
+            f.COD_CTAFACTURACION,
+            f.VERIFACTU_REMISION_ESTADO,
+            f.VERIFACTU_REGISTRO_ESTADO,
+            f.VERIFACTU_REQUERIMIENTO_ESTADO
         FROM BI_FACTURA f
         WHERE f.NUM_FACTINTERNO = #{id}
     </select>
@@ -485,7 +530,10 @@
         f.IND_PACOBROS,
         f.IND_PACONTABLE,
         f.COD_NUM_SERIE,
-        f.COD_CTAFACTURACION
+        f.COD_CTAFACTURACION,
+        f.VERIFACTU_REMISION_ESTADO,
+        f.VERIFACTU_REGISTRO_ESTADO,
+        f.VERIFACTU_REQUERIMIENTO_ESTADO
         FROM BI_FACTURA f
         WHERE f.NUM_FACTREF = #{numFactref}
         AND f.TIP_DOCUM = 6
@@ -563,7 +611,10 @@
         f.IND_PACOBROS,
         f.IND_PACONTABLE,
         f.COD_NUM_SERIE,
-        f.COD_CTAFACTURACION
+        f.COD_CTAFACTURACION,
+        f.VERIFACTU_REMISION_ESTADO,
+        f.VERIFACTU_REGISTRO_ESTADO,
+        f.VERIFACTU_REQUERIMIENTO_ESTADO
         FROM BI_FACTURA f
         WHERE f.NUM_FACTINTERNO = ( select NUM_FACTREF 
                                     from bi_factura 
@@ -875,6 +926,9 @@
         <result column="TXT_CALLE" property="txtCalle" javaType="String" />
         <result column="COD_POSTAL" property="codPostal" javaType="String" />
         <result column="COD_CTAFACTURACION" property="codCtaFacturacion" javaType="Integer" />
+        <result column="VERIFACTU_REMISION_ESTADO" property="verifactuRemisionEstado" />
+        <result column="VERIFACTU_REGISTRO_ESTADO" property="verifactuRegistroEstado" />
+        <result column="VERIFACTU_REQUERIMIENTO_ESTADO" property="verifactuRequerimientoEstado" />
 
         <association property="localidad" javaType="LocalidadGEDTO">
             <result column="COD_LOCALIDAD" property="id" javaType="Long" />
@@ -902,7 +956,6 @@
     <resultMap type="FacturaBIDTO" id="mapperFactura340">
         <id column="NUM_FACTINTERNO" property="id" javaType="long" />
              
-		<!--         <result column="NUM_FACTINTERNO" property="id" javaType="Long" /> -->
         <result column="NUM_FACTURA" property="numFactura" javaType="String" />
         <result column="NUM_FACTREF" property="numFactref" javaType="Long" />
         <result column="TIP_DOCUM" property="tipDocum" javaType="Long" />

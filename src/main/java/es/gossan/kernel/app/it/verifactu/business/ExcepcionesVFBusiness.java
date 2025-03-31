@@ -1,5 +1,6 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -9,26 +10,74 @@ import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.gossan.common.dto.app.bi.facturacion.NumSerieBIDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFDTO;
+import es.gossan.common.dto.app.it.verifactu.ExcepcionVFTipoEnum;
 import es.gossan.common.utils.Constantes;
+import es.gossan.kernel.app.bi.facturacion.business.INumSerieBIBusiness;
 import es.gossan.kernel.app.it.verifactu.mapper.ExcepcionesVFMapper;
-import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.v2.AdapterBasicBusiness;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
+import es.gossan.kernel.error.management.IClassErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.util.FSync;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, ExcepcionesVFMapper> implements IExcepcionesVFBusiness {
+public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, ExcepcionVFDTO, ExcepcionesVFMapper>
+        implements IExcepcionesVFBusiness {
 
     private static final long serialVersionUID = 6130004863332792178L;
 
     private static final Logger logger = LoggerFactory.getLogger(ExcepcionesVFBusiness.class);
+
+    private enum ClassErrorEnum implements IClassErrorEnum {
+
+        /**
+         * Description: Serie %s bloqueada por existir incidencias con VeriFactu
+         */
+        ERROR_1001("1001", "Serie %s bloqueada por existir incidencias con VeriFactu",
+                FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_MESSAGE_SERIE_BLOQUEADA), //
+
+        ;
+
+        private final String code;
+        private final String message;
+        private final String languageTag;
+
+        private ClassErrorEnum(String code, String message, String languageTag) {
+            this.code = code;
+            this.message = message;
+            this.languageTag = languageTag;
+        }
+
+        @Override
+        public String getMessage() {
+            return message;
+        }
+
+        @Override
+        public String getCode() {
+            return code;
+        }
+
+        @Override
+        public String toString() {
+            return code + ": " + message;
+        }
+
+        @Override
+        public String getLanguageTag() {
+            return languageTag;
+        }
+    }
+
+    private INumSerieBIBusiness numSerieBIBusiness;
 
     private static final FSync<Long, ExcepcionVFDTO, ExcepcionVFDTO> updateSync = new FSync<>();
 
@@ -209,4 +258,42 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
 
         return find(excepcionFilter);
     }
+
+    /**
+     * @throws RuleException
+     *             Si la serie está bloquedada y el parámetro <code>throwException</code> es true.
+     */
+    @Override
+    public boolean serieBloqueada(NumSerieBIDTO numSerie, boolean throwException) throws BusinessException, RuleException, ApiException {
+        List<NumSerieBIDTO> listSeriesBloqueadas = new ArrayList<>();
+
+        // Las excepciones de tipo CERTIFICADO no permiten el paso a cobros.
+        ExcepcionVFDTO excepcionFilter = new ExcepcionVFDTO();
+
+        excepcionFilter.setResuelta(false);
+        excepcionFilter.setTipo(ExcepcionVFTipoEnum.CERTIFICADO);
+
+        List<ExcepcionVFDTO> listExcepcionCertificado = find(excepcionFilter);
+
+        if (listExcepcionCertificado != null && !listExcepcionCertificado.isEmpty()) {
+            List<NumSerieBIDTO> listNumSerie = numSerieBIBusiness.findAll(null);
+
+            listSeriesBloqueadas.addAll(listNumSerie.stream()
+                    .filter(numSerieLoop -> listExcepcionCertificado.stream()
+                            .filter(excepcionLoop -> excepcionLoop.getEmpresa().getId().equals(numSerieLoop.getEmpresa().getId())).count() > 0)
+                    .toList());
+        }
+
+        boolean serieBloqueada = listSeriesBloqueadas.stream().anyMatch(numSerieLoop -> numSerieLoop.getId().equals(numSerie.getId()));
+
+        if (serieBloqueada && throwException)
+            throw new RuleException(ClassIdEnum.CLASS_0037, ClassErrorEnum.ERROR_1001, StringUtils.defaultString(numSerie.getName()));
+
+        return serieBloqueada;
+    }
+
+    public void setNumSerieBIBusiness(INumSerieBIBusiness numSerieBIBusiness) {
+        this.numSerieBIBusiness = numSerieBIBusiness;
+    }
+
 }

@@ -112,4 +112,10 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
     void pararProceso() throws RuleException;
 
     void actualizarB2BrouterInvoiceId(FacturaBIDTO dto) throws RuleException, BusinessException;
+
+    void actualizarVerifactuRemisionEstado(FacturaBIDTO dto) throws RuleException, BusinessException, ApiException;
+
+    void actualizarVerifactuRegistroEstado(FacturaBIDTO dto) throws RuleException, BusinessException, ApiException;
+
+    void actualizarVerifactuRequerimientoEstado(FacturaBIDTO dto) throws RuleException, BusinessException, ApiException;
 }
