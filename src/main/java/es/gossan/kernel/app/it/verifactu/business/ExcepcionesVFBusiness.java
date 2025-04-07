@@ -154,13 +154,13 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
 
         int count = 0;
 
-        if (dto.getComunicacion() == null || dto.getComunicacion().getId() == null)
+        if (dto.getComunicacion() != null && dto.getComunicacion().getId() != null)
             count++;
 
-        if (dto.getRegistro() == null || dto.getRegistro().getId() == null)
+        if (dto.getRegistro() != null && dto.getRegistro().getId() != null)
             count++;
 
-        if (dto.getEvento() == null || dto.getEvento().getId() == null)
+        if (dto.getEvento() != null && dto.getEvento().getId() != null)
             count++;
 
         if (count > 1)
@@ -231,13 +231,13 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
 
         int count = 0;
 
-        if (dto.getComunicacion() == null || dto.getComunicacion().getId() == null)
+        if (dto.getComunicacion() != null && dto.getComunicacion().getId() != null)
             count++;
 
-        if (dto.getRegistro() == null || dto.getRegistro().getId() == null)
+        if (dto.getRegistro() != null && dto.getRegistro().getId() != null)
             count++;
 
-        if (dto.getEvento() == null || dto.getEvento().getId() == null)
+        if (dto.getEvento() != null && dto.getEvento().getId() != null)
             count++;
 
         if (count > 1)

@@ -232,7 +232,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_RESPUESTA_PROCESADA = "es.gossan.gosbilling.integration.verifactu.comunicaciones.field.respuestaProcesada.";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_ENUM_PROCESO = "es.gossan.gosbilling.integration.verifactu.enum.proceso.";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_ENUM_TIPO = "es.gossan.gosbilling.integration.verifactu.eventos.enum.tipo.";
-    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_CON_ANOMALIAS = "es.gossan.gosbilling.integration.verifactu.eventos.field.conAnomalias";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_EMPRESA = "es.gossan.gosbilling.integration.verifactu.eventos.field.empresa";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_FECHA = "es.gossan.gosbilling.integration.verifactu.eventos.field.fecha";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_PROCESO = "es.gossan.gosbilling.integration.verifactu.eventos.field.proceso";

@@ -39,7 +39,7 @@
 			#{estado,					jdbcType=VARCHAR},
 			#{codigoError,				jdbcType=NUMERIC},
 			#{descripcionError,			jdbcType=VARCHAR},
-			#{registroAnterior.id,		jdbcType=NUMERIC}
+			#{registroAnterior.id,		jdbcType=NUMERIC},
 			#{registroSiguiente.id,		jdbcType=NUMERIC}
 		)
 	</insert>
@@ -56,7 +56,7 @@
 			PROCESO					=#{proceso,					jdbcType=NUMERIC},
 			COD_COMUNICACION		=#{comunicacion.id,			jdbcType=NUMERIC},
 			ESTADO					=#{estado,					jdbcType=VARCHAR},
-			CODIGO_ERROR=			=#{codigoError,				jdbcType=NUMERIC},
+			CODIGO_ERROR			=#{codigoError,				jdbcType=NUMERIC},
 			DESCRIPCION_ERROR		=#{descripcionError,		jdbcType=VARCHAR},
 			COD_REGISTRO_ANTERIOR	=#{registroAnterior.id,		jdbcType=NUMERIC},
 			COD_REGISTRO_SIGUIENTE	=#{registroSiguiente.id,	jdbcType=NUMERIC}
@@ -71,7 +71,7 @@
 			FECHA,
 			COD_EMPRESA,
 			TIPO,
-			NUM_FACTINTERNO,
+			NUM_FACTINTERNO FACTURA_ID,
 			COD_REGISTRO_ANULACION,
 			XML,
 			PROCESO,
@@ -87,13 +87,13 @@
 				COD_EMPRESA = #{empresa.id}
 			</if>
 			<if test="proceso != null">
-				PROCESO = #{proceso}
+				AND PROCESO = #{proceso}
 			</if>
 			<if test="factura != null and factura.id != null">
-				NUM_FACTINTERNO = #{factura.id}
+				AND NUM_FACTINTERNO = #{factura.id}
 			</if>
 			<if test="comunicacion != null and comunicacion.id != null">
-				COD_COMUNICACION = #{comunicacion.id}
+				AND COD_COMUNICACION = #{comunicacion.id}
 			</if>
 		</where>
 	</select>
@@ -104,7 +104,7 @@
 			FECHA,
 			COD_EMPRESA,
 			TIPO,
-			NUM_FACTINTERNO,
+			NUM_FACTINTERNO FACTURA_ID,
 			COD_REGISTRO_ANULACION,
 			XML,
 			PROCESO,
@@ -133,7 +133,7 @@
 			FECHA,
 			COD_EMPRESA,
 			TIPO,
-			NUM_FACTINTERNO,
+			NUM_FACTINTERNO FACTURA_ID,
 			COD_REGISTRO_ANULACION,
 			XML,
 			PROCESO,
@@ -152,7 +152,7 @@
 			FECHA,
 			COD_EMPRESA,
 			TIPO,
-			NUM_FACTINTERNO,
+			NUM_FACTINTERNO FACTURA_ID,
 			COD_REGISTRO_ANULACION,
 			XML,
 			PROCESO,
@@ -169,9 +169,9 @@
 				                  FROM VF_REGISTROS)
 			</if>
 			<if test="empresa != null and empresa.id != null">
-				COD_REGISTRO = (SELECT MAX(COD_REGISTRO)
-				                  FROM VF_REGISTROS
-				                 WHERE COD_EMPRESA = #{empresa.id})
+				AND COD_REGISTRO = (SELECT MAX(COD_REGISTRO)
+				                      FROM VF_REGISTROS
+				                     WHERE COD_EMPRESA = #{empresa.id})
 				AND COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
@@ -183,7 +183,7 @@
 			FECHA,
 			COD_EMPRESA,
 			TIPO,
-			NUM_FACTINTERNO,
+			NUM_FACTINTERNO FACTURA_ID,
 			COD_REGISTRO_ANULACION,
 			XML,
 			PROCESO,
@@ -200,9 +200,9 @@
 				                  FROM VF_REGISTROS)
 			</if>
 			<if test="empresa != null and empresa.id != null">
-				COD_REGISTRO = (SELECT MIN(COD_REGISTRO)
-				                  FROM VF_REGISTROS
-				                 WHERE COD_EMPRESA = #{empresa.id})
+				AND COD_REGISTRO = (SELECT MIN(COD_REGISTRO)
+				                      FROM VF_REGISTROS
+				                     WHERE COD_EMPRESA = #{empresa.id})
 				AND COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
@@ -211,12 +211,12 @@
 	<select id="forComunicar" parameterType="RegistroVFDTO" resultMap="map">
 		SELECT *
 		FROM
-			SELECT
+			(SELECT
 				COD_REGISTRO,
 				FECHA,
 				COD_EMPRESA,
 				TIPO,
-				NUM_FACTINTERNO,
+				NUM_FACTINTERNO FACTURA_ID,
 				COD_REGISTRO_ANULACION,
 				XML,
 				PROCESO,
@@ -232,11 +232,46 @@
 				AND	COD_EMPRESA = #{empresa.id}
 				AND	PROCESO = #{proceso}
 			</where>
-			ORDER BY COR_REGISTRO ASC
+			ORDER BY COD_REGISTRO ASC)
 		<where>
 			<![CDATA[
 			ROWNUM <= 1000
 			]]>
+		</where>
+	</select>
+	
+	<select id="view" parameterType="RegistroVFDTO" resultMap="map">
+		SELECT
+			R.COD_REGISTRO,
+			R.FECHA,
+			R.COD_EMPRESA,
+			R.TIPO,
+			R.NUM_FACTINTERNO FACTURA_ID,
+			R.COD_REGISTRO_ANULACION,
+			R.XML,
+			R.PROCESO,
+			R.COD_COMUNICACION COMUNICACION_ID,
+			R.ESTADO,
+			R.CODIGO_ERROR,
+			R.DESCRIPCION_ERROR,
+			R.COD_REGISTRO_ANTERIOR,
+			R.COD_REGISTRO_SIGUIENTE,
+			F.NUM_FACTURA FACTURA_NUM_FACTURA
+		FROM           VF_REGISTROS R
+			INNER JOIN BI_FACTURA F ON R.NUM_FACTINTERNO = F.NUM_FACTINTERNO
+		<where>
+			<if test="empresa != null and empresa.id != null">
+				R.COD_EMPRESA = #{empresa.id}
+			</if>
+			<if test="proceso != null">
+				AND R.PROCESO = #{proceso}
+			</if>
+			<if test="factura != null and factura.id != null">
+				AND R.NUM_FACTINTERNO = #{factura.id}
+			</if>
+			<if test="comunicacion != null and comunicacion.id != null">
+				AND R.COD_COMUNICACION = #{comunicacion.id}
+			</if>
 		</where>
 	</select>
 	
@@ -268,10 +303,8 @@
 		</association>
 		
 		<association property="factura"
-		             javaType="FacturaBIDTO">
-		    <result column="NUM_FACTINTERNO"
-		            property="id"/>
-		</association>
+		             columnPrefix="FACTURA_"
+		             resultMap="es.gossan.kernel.app.bi.facturacion.mapper.FacturaBIMapper.mapperFactura" />
 		
 		<association property="registroAnterior"
 		             javaType="RegistroVFDTO">

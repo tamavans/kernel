@@ -147,4 +147,13 @@ public class RegistrosVFBusiness extends AdapterBasicBusiness<RegistroVFDTO, Reg
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
+
+    @Override
+    public List<RegistroVFDTO> view(RegistroVFDTO dto) throws BusinessException, RuleException, ApiException {
+        try {
+            return getDao().view(dto);
+        } catch (GossanMapperException | SQLException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
 }

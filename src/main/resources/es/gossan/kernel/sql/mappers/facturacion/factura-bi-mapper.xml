@@ -26,7 +26,10 @@
 			ACUM_DESCUENTO					=#{acumDescuento,					jdbcType=NUMERIC},
 			IND_MODIFICADA					=#{indModificada,					jdbcType=NUMERIC},
 			IND_M340						=#{indLibroIva,						jdbcType=NUMERIC},
-			TXT_OBS_FACTURA					=#{txtObsFactura,					jdbcType=VARCHAR}
+			TXT_OBS_FACTURA					=#{txtObsFactura,					jdbcType=VARCHAR},
+			VERIFACTU_REMISION_ESTADO		=#{verifactuRemisionEstado,			jdbcType=NUMERIC},
+			VERIFACTU_REGISTRO_ESTADO		=#{verifactuRegistroEstado,			jdbcType=NUMERIC},
+			VERIFACTU_REQUERIMIENTO_ESTADO	=#{verifactuRequerimientoEstado,	jdbcType=NUMERIC}
 		<where>
 			num_factinterno = #{id}
 		</where>
@@ -185,51 +188,53 @@
 
     <select id="getById" parameterType="FacturaBIDTO" resultMap="mapperFactura">
         SELECT
-        f.NUM_FACTINTERNO,
-        f.NUM_FACTURA,
-        f.TIP_DOCUM,
-        f.COD_CLIENTE,
-        f.FEC_EMISION,
-        f.FEC_VENCIMIENTO,
-        f.IND_IMPRESION,
-        f.TXT_INDFISCAL,
-        f.TXT_NOMBRE,
-        f.TXT_APELLIDO,
-        f.TXT_LAST_APELLIDO,
-        f.TXT_CALLE,
-        f.COD_LOCALIDAD,
-        f.TXT_LOCALIDAD,
-        f.COD_PROVINCIA,
-        f.TXT_PROVINCIA,
-        f.COD_PAIS,
-        f.TXT_PAIS,
-        f.COD_POSTAL,
-        f.IND_FORMAPAGO,
-        f.TXT_NUMFORMATOPAGO,
-        f.TOT_FACTURA,
-        f.TOT_NETO ,
-        f.TOT_PAGAR,
-        f.ACUM_IVA,
-        f.ACUM_DESCUENTO ,
-        f.IND_PACOBROS,
-        f.COD_CATIMPOSITIVA,
-        f.IND_M340,
-        c.COD_CONCEPTO,
-        c.DES_CONCEPTO,
-        c.IMP_FACTURABLE,
-        c.IMP_CONCEPTO,
-        c.TIP_CONCEPTO,
-        c.NUM_UNIDADES,
-        c.IND_DEBE,
-        c.IND_ORDEN,
-        c.COD_ABONADO,
-        f.IND_PACONTABLE,
-        f.TXT_OBS_FACTURA,
-        f.COD_NUM_SERIE,
-        f.COD_CTAFACTURACION,
-        f.VERIFACTU_REMISION_ESTADO,
-        f.VERIFACTU_REGISTRO_ESTADO,
-        f.VERIFACTU_REQUERIMIENTO_ESTADO
+            f.NUM_FACTINTERNO,
+            f.NUM_FACTURA,
+            f.TIP_DOCUM,
+            f.COD_CLIENTE,
+            f.FEC_EMISION,
+            f.FEC_VENCIMIENTO,
+            f.IND_IMPRESION,
+            f.TXT_INDFISCAL,
+            f.TXT_NOMBRE,
+            f.TXT_APELLIDO,
+            f.TXT_LAST_APELLIDO,
+            f.TXT_CALLE,
+            f.COD_LOCALIDAD,
+            f.TXT_LOCALIDAD,
+            f.COD_PROVINCIA,
+            f.TXT_PROVINCIA,
+            f.COD_PAIS,
+            f.TXT_PAIS,
+            f.COD_POSTAL,
+            f.IND_FORMAPAGO,
+            f.TXT_NUMFORMATOPAGO,
+            f.TOT_FACTURA,
+            f.TOT_NETO,
+            f.TOT_PAGAR,
+            f.ACUM_IVA,
+            f.ACUM_DESCUENTO,
+            f.IND_PACOBROS,
+            f.COD_CATIMPOSITIVA,
+            f.IND_M340,
+            f.IND_PACONTABLE,
+            f.TXT_OBS_FACTURA,
+            f.COD_NUM_SERIE,
+            f.COD_CTAFACTURACION,
+            f.VERIFACTU_REMISION_ESTADO,
+            f.VERIFACTU_REGISTRO_ESTADO,
+            f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.IND_MODIFICADA,
+            f.NUM_FACTREF,
+            c.COD_CONCEPTO,
+            c.DES_CONCEPTO,
+            c.IMP_FACTURABLE,
+            c.IMP_CONCEPTO,
+            c.TIP_CONCEPTO,
+            c.NUM_UNIDADES,
+            c.IND_DEBE,
+            c.IND_ORDEN,
+            c.COD_ABONADO
         FROM BI_FACTURA f LEFT JOIN BI_FACTURA_CONCEPTO c ON (f.NUM_FACTINTERNO = c.NUM_FACTINTERNO)
         WHERE f.NUM_FACTINTERNO = #{id}
         ORDER BY c.IND_ORDEN
@@ -237,70 +242,87 @@
 
     <select id="find" parameterType="FacturaBIDTO" resultMap="mapperFactura">
         SELECT
-        flip.NUM_FACTINTERNO,
-        flip.NUM_FACTURA,
-        flip.TIP_DOCUM,
-        flip.COD_CLIENTE,
-        flip.FEC_EMISION,
-        flip.FEC_VENCIMIENTO,
-        flip.TXT_NOMBRE,
-        flip.TXT_APELLIDO,
-        flip.TXT_LAST_APELLIDO,
-        flip.TOT_PAGAR,
-        flip.TOT_FACTURA,
-        flip.IND_PACOBROS,
-        flip.IND_PACONTABLE,
-        flip.IND_M340,
-        flip.IND_FORMAPAGO,
-        flip.TXT_OBS_FACTURA,
-        flip.COD_NUM_SERIE,
-        flip.COD_CTAFACTURACION,
-        flip.VERIFACTU_REMISION_ESTADO,
-        flip.VERIFACTU_REGISTRO_ESTADO,
-        flip.VERIFACTU_REQUERIMIENTO_ESTADO
-        FROM BI_FACTURA flip
+            f.NUM_FACTINTERNO,
+            f.NUM_FACTURA,
+            f.TIP_DOCUM,
+            f.COD_CLIENTE,
+            f.FEC_EMISION,
+            f.FEC_VENCIMIENTO,
+            f.IND_IMPRESION,
+            f.TXT_INDFISCAL,
+            f.TXT_NOMBRE,
+            f.TXT_APELLIDO,
+            f.TXT_LAST_APELLIDO,
+            f.TXT_CALLE,
+            f.COD_LOCALIDAD,
+            f.TXT_LOCALIDAD,
+            f.COD_PROVINCIA,
+            f.TXT_PROVINCIA,
+            f.COD_PAIS,
+            f.TXT_PAIS,
+            f.COD_POSTAL,
+            f.IND_FORMAPAGO,
+            f.TXT_NUMFORMATOPAGO,
+            f.TOT_FACTURA,
+            f.TOT_NETO,
+            f.TOT_PAGAR,
+            f.ACUM_IVA,
+            f.ACUM_DESCUENTO,
+            f.IND_PACOBROS,
+            f.COD_CATIMPOSITIVA,
+            f.IND_M340,
+            f.IND_PACONTABLE,
+            f.TXT_OBS_FACTURA,
+            f.COD_NUM_SERIE,
+            f.COD_CTAFACTURACION,
+            f.VERIFACTU_REMISION_ESTADO,
+            f.VERIFACTU_REGISTRO_ESTADO,
+            f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.IND_MODIFICADA,
+            f.NUM_FACTREF
+        FROM BI_FACTURA f
         <where>
             <if test="numFactura != null">
-                flip.NUM_FACTURA like #{numFactura}
+                f.NUM_FACTURA like #{numFactura}
             </if>
             <if test="codPeriodo != null">
-                AND flip.COD_PERIODO = #{codPeriodo}
+                AND f.COD_PERIODO = #{codPeriodo}
             </if>
             <if test="indFormapago != null">
-                AND flip.IND_FORMAPAGO = #{indFormapago}
+                AND f.IND_FORMAPAGO = #{indFormapago}
             </if>
             <if test="importeMin != null">
-                AND flip.TOT_FACTURA >= #{importeMin}
+                AND f.TOT_FACTURA >= #{importeMin}
             </if>
             <if test="importeMax != null">
-                AND #{importeMax} >= flip.TOT_FACTURA
+                AND #{importeMax} >= f.TOT_FACTURA
             </if>
             <if test="txtNombre != null">
-                AND flip.TXT_NOMBRE like #{txtNombre}
+                AND f.TXT_NOMBRE like #{txtNombre}
             </if>
             <if test="txtApellido != null">
-                AND flip.TXT_APELLIDO like #{txtApellido}
+                AND f.TXT_APELLIDO like #{txtApellido}
             </if>
             <if test="txtLastApellido != null">
-                AND flip.TXT_LAST_APELLIDO like #{txtLastApellido}
+                AND f.TXT_LAST_APELLIDO like #{txtLastApellido}
             </if>
             <if test="indPacobros != null">
-                AND flip.IND_PACOBROS = #{indPacobros}
+                AND f.IND_PACOBROS = #{indPacobros}
             </if>
             <if test="codCliente != null">
-                AND flip.COD_CLIENTE = #{codCliente}
+                AND f.COD_CLIENTE = #{codCliente}
             </if>
             <if test="numSerieBIDTO != null and numSerieBIDTO.id != null">
-                AND flip.COD_NUM_SERIE = #{numSerieBIDTO.id}
+                AND f.COD_NUM_SERIE = #{numSerieBIDTO.id}
             </if>
             <if test="verifactuRemisionEstado != null">
-                AND flip.VERIFACTU_REMISION_ESTADO = #{verifactuRemisionEstado}
+                AND f.VERIFACTU_REMISION_ESTADO = #{verifactuRemisionEstado}
             </if>
             <if test="verifactuRegistroEstado != null">
-                AND flip.VERIFACTU_REGISTRO_ESTADO = #{verifactuRegistroEstado}
+                AND f.VERIFACTU_REGISTRO_ESTADO = #{verifactuRegistroEstado}
             </if>
             <if test="verifactuRequerimientoEstado != null">
-                AND flip.VERIFACTU_REQUERIMIENTO_ESTADO = #{verifactuRequerimientoEstado}
+                AND f.VERIFACTU_REQUERIMIENTO_ESTADO = #{verifactuRequerimientoEstado}
             </if>
         </where>
     </select>
@@ -329,18 +351,22 @@
             f.IND_FORMAPAGO,
             f.TXT_NUMFORMATOPAGO,
             f.TOT_FACTURA,
-            f.TOT_NETO ,
+            f.TOT_NETO,
             f.TOT_PAGAR,
             f.ACUM_IVA,
-            f.ACUM_DESCUENTO ,
+            f.ACUM_DESCUENTO,
             f.IND_PACOBROS,
-        	f.IND_M340,
+            f.COD_CATIMPOSITIVA,
+            f.IND_M340,
             f.IND_PACONTABLE,
+            f.TXT_OBS_FACTURA,
             f.COD_NUM_SERIE,
             f.COD_CTAFACTURACION,
             f.VERIFACTU_REMISION_ESTADO,
             f.VERIFACTU_REGISTRO_ESTADO,
-            f.VERIFACTU_REQUERIMIENTO_ESTADO
+            f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.IND_MODIFICADA,
+            f.NUM_FACTREF
         FROM BI_FACTURA f
         WHERE
             f.IND_PACOBROS = 0
@@ -364,81 +390,99 @@
         AND COD_ORIGEN_INTRO > 1 AND IND_DESAPLICADO=0 AND ROWNUM =1),-1) IND_CANCELADA
         FROM (
         SELECT
-        flip.NUM_FACTINTERNO,
-        flip.NUM_FACTURA,
-        flip.TIP_DOCUM,
-        flip.COD_CLIENTE,
-        flip.FEC_EMISION,
-        flip.FEC_VENCIMIENTO,
-        flip.TXT_NOMBRE,
-        flip.TXT_APELLIDO,
-        flip.TXT_LAST_APELLIDO,
-        flip.TOT_PAGAR,
-        flip.TOT_FACTURA,
-        flip.IND_PACOBROS,
-        flip.IND_M340,
-        flip.IND_PACONTABLE,
-        flip.TXT_OBS_FACTURA,
-        flip.COD_NUM_SERIE,
-        flip.COD_CTAFACTURACION,
-        flip.VERIFACTU_REMISION_ESTADO,
-        flip.VERIFACTU_REGISTRO_ESTADO,
-        flip.VERIFACTU_REQUERIMIENTO_ESTADO
-        FROM BI_FACTURA flip
+            f.NUM_FACTINTERNO,
+            f.NUM_FACTURA,
+            f.TIP_DOCUM,
+            f.COD_CLIENTE,
+            f.FEC_EMISION,
+            f.FEC_VENCIMIENTO,
+            f.IND_IMPRESION,
+            f.TXT_INDFISCAL,
+            f.TXT_NOMBRE,
+            f.TXT_APELLIDO,
+            f.TXT_LAST_APELLIDO,
+            f.TXT_CALLE,
+            f.COD_LOCALIDAD,
+            f.TXT_LOCALIDAD,
+            f.COD_PROVINCIA,
+            f.TXT_PROVINCIA,
+            f.COD_PAIS,
+            f.TXT_PAIS,
+            f.COD_POSTAL,
+            f.IND_FORMAPAGO,
+            f.TXT_NUMFORMATOPAGO,
+            f.TOT_FACTURA,
+            f.TOT_NETO,
+            f.TOT_PAGAR,
+            f.ACUM_IVA,
+            f.ACUM_DESCUENTO,
+            f.IND_PACOBROS,
+            f.COD_CATIMPOSITIVA,
+            f.IND_M340,
+            f.IND_PACONTABLE,
+            f.TXT_OBS_FACTURA,
+            f.COD_NUM_SERIE,
+            f.COD_CTAFACTURACION,
+            f.VERIFACTU_REMISION_ESTADO,
+            f.VERIFACTU_REGISTRO_ESTADO,
+            f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.IND_MODIFICADA,
+            f.NUM_FACTREF
+        FROM BI_FACTURA f
         <where>
             <if test="numFactura != null">
-                flip.NUM_FACTURA like #{numFactura}
+                f.NUM_FACTURA like #{numFactura}
             </if>
             <if test="codPeriodo != null">
-                AND flip.COD_PERIODO = #{codPeriodo}
+                AND f.COD_PERIODO = #{codPeriodo}
             </if>
             <if test="indFormapago != null">
-                AND flip.IND_FORMAPAGO = #{indFormapago}
+                AND f.IND_FORMAPAGO = #{indFormapago}
             </if>
             <if test="estado != null and estado == 2">
                 <!-- pagadas -->
                 AND EXISTS (SELECT B.NUM_FACTINTERNO FROM CO_INTRO_CARTERA B WHERE B.NUM_FACTINTERNO =
-                flip.NUM_FACTINTERNO AND COD_ORIGEN_INTRO > 1 AND IND_DESAPLICADO=0)
+                f.NUM_FACTINTERNO AND COD_ORIGEN_INTRO > 1 AND IND_DESAPLICADO=0)
             </if>
             <if test="estado != null and estado == 3">
                 <!-- no pagadas -->
-                AND EXISTS (SELECT B.NUM_FACTINTERNO FROM CO_CARTERA B WHERE B.NUM_FACTINTERNO = flip.NUM_FACTINTERNO )
+                AND EXISTS (SELECT B.NUM_FACTINTERNO FROM CO_CARTERA B WHERE B.NUM_FACTINTERNO = f.NUM_FACTINTERNO )
             </if>
 			<if test="estado != null and estado == 4">
-                AND flip.IND_PACOBROS = 0
+                AND f.IND_PACOBROS = 0
             </if>
             <if test="importeMin != null">
-                AND flip.TOT_FACTURA >= #{importeMin}
+                AND f.TOT_FACTURA >= #{importeMin}
             </if>
             <if test="importeMax != null">
-                AND #{importeMax} >= flip.TOT_FACTURA
+                AND #{importeMax} >= f.TOT_FACTURA
             </if>
             <if test="fecEmisionDesde != null">
-                AND flip.FEC_EMISION >= #{fecEmisionDesde}
+                AND f.FEC_EMISION >= #{fecEmisionDesde}
             </if>
             <if test="fecEmisionHasta != null">
-                AND #{fecEmisionHasta} >= flip.FEC_EMISION
+                AND #{fecEmisionHasta} >= f.FEC_EMISION
             </if>
             <if test="fecVencimientoDesde != null">
-                AND flip.FEC_VENCIMIENTO >= #{fecVencimientoDesde}
+                AND f.FEC_VENCIMIENTO >= #{fecVencimientoDesde}
             </if>
             <if test="fecVencimientoHasta != null">
-                AND #{fecVencimientoHasta} >= flip.FEC_VENCIMIENTO
+                AND #{fecVencimientoHasta} >= f.FEC_VENCIMIENTO
             </if>
             <if test="txtNombre != null">
-                AND flip.TXT_NOMBRE like #{txtNombre}
+                AND f.TXT_NOMBRE like #{txtNombre}
             </if>
             <if test="txtApellido != null">
-                AND flip.TXT_APELLIDO like #{txtApellido}
+                AND f.TXT_APELLIDO like #{txtApellido}
             </if>
             <if test="txtLastApellido != null">
-                AND flip.TXT_LAST_APELLIDO like #{txtLastApellido}
+                AND f.TXT_LAST_APELLIDO like #{txtLastApellido}
             </if>
             <if test="listadoDominio != null and listadoDominio.size()>0">
-                    AND flip.cod_cliente IN (
+                    AND f.cod_cliente IN (
                         select scli.cod_cliente
                         from cc_clientes scli
-                        where scli.cod_cliente  = flip.cod_cliente
+                        where scli.cod_cliente  = f.cod_cliente
                             and scli.cod_empresa in 
                                     <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
                                                  #{item.id}
@@ -446,7 +490,7 @@
                     )
             </if>
         </where>
-        ORDER BY flip.FEC_EMISION DESC
+        ORDER BY f.FEC_EMISION DESC
         ) f
         <where>
           <![CDATA[
@@ -457,83 +501,88 @@
 
     <select id="findHeader" parameterType="FacturaBIDTO" resultMap="mapperFactura">
         SELECT
-	        f.NUM_FACTINTERNO,
-	        f.NUM_FACTURA,
-	        f.TIP_DOCUM,
-	        f.COD_CLIENTE,
-	        f.FEC_EMISION,
-	        f.FEC_VENCIMIENTO,
-	        f.IND_IMPRESION,
-	        f.TXT_INDFISCAL,
-	        f.TXT_NOMBRE,
-	        f.TXT_APELLIDO,
-	        f.TXT_LAST_APELLIDO,
-	        f.TXT_CALLE,
-	        f.COD_LOCALIDAD,
-	        f.TXT_LOCALIDAD,
-	        f.COD_PROVINCIA,
-	        f.TXT_PROVINCIA,
-	        f.COD_PAIS,
-	        f.TXT_PAIS,
-	        f.COD_POSTAL,
-        	f.COD_CATIMPOSITIVA,
-	        f.IND_FORMAPAGO,
-	        f.TXT_NUMFORMATOPAGO,
-	        f.TOT_FACTURA,
-	        f.TOT_NETO ,
-	        f.TOT_PAGAR,
-	        f.ACUM_IVA,
-	        f.ACUM_DESCUENTO ,
-	        f.IND_M340,
-	        f.IND_PACOBROS,
-	        f.IND_PACONTABLE,
-	        f.COD_PERIODO,
-        	f.NUM_FACTREF,
+            f.NUM_FACTINTERNO,
+            f.NUM_FACTURA,
+            f.TIP_DOCUM,
+            f.COD_CLIENTE,
+            f.FEC_EMISION,
+            f.FEC_VENCIMIENTO,
+            f.IND_IMPRESION,
+            f.TXT_INDFISCAL,
+            f.TXT_NOMBRE,
+            f.TXT_APELLIDO,
+            f.TXT_LAST_APELLIDO,
+            f.TXT_CALLE,
+            f.COD_LOCALIDAD,
+            f.TXT_LOCALIDAD,
+            f.COD_PROVINCIA,
+            f.TXT_PROVINCIA,
+            f.COD_PAIS,
+            f.TXT_PAIS,
+            f.COD_POSTAL,
+            f.IND_FORMAPAGO,
+            f.TXT_NUMFORMATOPAGO,
+            f.TOT_FACTURA,
+            f.TOT_NETO,
+            f.TOT_PAGAR,
+            f.ACUM_IVA,
+            f.ACUM_DESCUENTO,
+            f.IND_PACOBROS,
+            f.COD_CATIMPOSITIVA,
+            f.IND_M340,
+            f.IND_PACONTABLE,
             f.TXT_OBS_FACTURA,
             f.COD_NUM_SERIE,
             f.COD_CTAFACTURACION,
             f.VERIFACTU_REMISION_ESTADO,
             f.VERIFACTU_REGISTRO_ESTADO,
-            f.VERIFACTU_REQUERIMIENTO_ESTADO
+            f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.IND_MODIFICADA,
+            f.NUM_FACTREF
         FROM BI_FACTURA f
         WHERE f.NUM_FACTINTERNO = #{id}
     </select>
 
     <select id="obtenerAbonos" parameterType="FacturaBIDTO" resultMap="mapperFactura">
         SELECT
-        f.NUM_FACTINTERNO,
-        f.NUM_FACTURA,
-        f.TIP_DOCUM,
-        f.COD_CLIENTE,
-        f.FEC_EMISION,
-        f.FEC_VENCIMIENTO,
-        f.IND_IMPRESION,
-        f.TXT_INDFISCAL,
-        f.TXT_NOMBRE,
-        f.TXT_APELLIDO,
-        f.TXT_LAST_APELLIDO,
-        f.TXT_CALLE,
-        f.COD_LOCALIDAD,
-        f.TXT_LOCALIDAD,
-        f.COD_PROVINCIA,
-        f.TXT_PROVINCIA,
-        f.COD_PAIS,
-        f.TXT_PAIS,
-        f.COD_POSTAL,
-        f.IND_FORMAPAGO,
-        f.TXT_NUMFORMATOPAGO,
-        f.TOT_FACTURA,
-        f.TOT_NETO ,
-        f.TOT_PAGAR,
-        f.ACUM_IVA,
-        f.ACUM_DESCUENTO ,
-        f.IND_PACOBROS,
-        f.IND_PACONTABLE,
-        f.COD_NUM_SERIE,
-        f.COD_CTAFACTURACION,
-        f.VERIFACTU_REMISION_ESTADO,
-        f.VERIFACTU_REGISTRO_ESTADO,
-        f.VERIFACTU_REQUERIMIENTO_ESTADO
+            f.NUM_FACTINTERNO,
+            f.NUM_FACTURA,
+            f.TIP_DOCUM,
+            f.COD_CLIENTE,
+            f.FEC_EMISION,
+            f.FEC_VENCIMIENTO,
+            f.IND_IMPRESION,
+            f.TXT_INDFISCAL,
+            f.TXT_NOMBRE,
+            f.TXT_APELLIDO,
+            f.TXT_LAST_APELLIDO,
+            f.TXT_CALLE,
+            f.COD_LOCALIDAD,
+            f.TXT_LOCALIDAD,
+            f.COD_PROVINCIA,
+            f.TXT_PROVINCIA,
+            f.COD_PAIS,
+            f.TXT_PAIS,
+            f.COD_POSTAL,
+            f.IND_FORMAPAGO,
+            f.TXT_NUMFORMATOPAGO,
+            f.TOT_FACTURA,
+            f.TOT_NETO,
+            f.TOT_PAGAR,
+            f.ACUM_IVA,
+            f.ACUM_DESCUENTO,
+            f.IND_PACOBROS,
+            f.COD_CATIMPOSITIVA,
+            f.IND_M340,
+            f.IND_PACONTABLE,
+            f.TXT_OBS_FACTURA,
+            f.COD_NUM_SERIE,
+            f.COD_CTAFACTURACION,
+            f.VERIFACTU_REMISION_ESTADO,
+            f.VERIFACTU_REGISTRO_ESTADO,
+            f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.IND_MODIFICADA,
+            f.NUM_FACTREF
         FROM BI_FACTURA f
         WHERE f.NUM_FACTREF = #{numFactref}
         AND f.TIP_DOCUM = 6
@@ -582,39 +631,44 @@
 
     <select id="obtenerFacturaDelAbono" parameterType="FacturaBIDTO" resultMap="mapperFactura">
         SELECT
-        f.NUM_FACTINTERNO,
-        f.NUM_FACTURA,
-        f.TIP_DOCUM,
-        f.COD_CLIENTE,
-        f.FEC_EMISION,
-        f.FEC_VENCIMIENTO,
-        f.IND_IMPRESION,
-        f.TXT_INDFISCAL,
-        f.TXT_NOMBRE,
-        f.TXT_APELLIDO,
-        f.TXT_LAST_APELLIDO,
-        f.TXT_CALLE,
-        f.COD_LOCALIDAD,
-        f.TXT_LOCALIDAD,
-        f.COD_PROVINCIA,
-        f.TXT_PROVINCIA,
-        f.COD_PAIS,
-        f.TXT_PAIS,
-        f.COD_POSTAL,
-        f.IND_FORMAPAGO,
-        f.TXT_NUMFORMATOPAGO,
-        f.TOT_FACTURA,
-        f.TOT_NETO ,
-        f.TOT_PAGAR,
-        f.ACUM_IVA,
-        f.ACUM_DESCUENTO ,
-        f.IND_PACOBROS,
-        f.IND_PACONTABLE,
-        f.COD_NUM_SERIE,
-        f.COD_CTAFACTURACION,
-        f.VERIFACTU_REMISION_ESTADO,
-        f.VERIFACTU_REGISTRO_ESTADO,
-        f.VERIFACTU_REQUERIMIENTO_ESTADO
+            f.NUM_FACTINTERNO,
+            f.NUM_FACTURA,
+            f.TIP_DOCUM,
+            f.COD_CLIENTE,
+            f.FEC_EMISION,
+            f.FEC_VENCIMIENTO,
+            f.IND_IMPRESION,
+            f.TXT_INDFISCAL,
+            f.TXT_NOMBRE,
+            f.TXT_APELLIDO,
+            f.TXT_LAST_APELLIDO,
+            f.TXT_CALLE,
+            f.COD_LOCALIDAD,
+            f.TXT_LOCALIDAD,
+            f.COD_PROVINCIA,
+            f.TXT_PROVINCIA,
+            f.COD_PAIS,
+            f.TXT_PAIS,
+            f.COD_POSTAL,
+            f.IND_FORMAPAGO,
+            f.TXT_NUMFORMATOPAGO,
+            f.TOT_FACTURA,
+            f.TOT_NETO,
+            f.TOT_PAGAR,
+            f.ACUM_IVA,
+            f.ACUM_DESCUENTO,
+            f.IND_PACOBROS,
+            f.COD_CATIMPOSITIVA,
+            f.IND_M340,
+            f.IND_PACONTABLE,
+            f.TXT_OBS_FACTURA,
+            f.COD_NUM_SERIE,
+            f.COD_CTAFACTURACION,
+            f.VERIFACTU_REMISION_ESTADO,
+            f.VERIFACTU_REGISTRO_ESTADO,
+            f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.IND_MODIFICADA,
+            f.NUM_FACTREF
         FROM BI_FACTURA f
         WHERE f.NUM_FACTINTERNO = ( select NUM_FACTREF 
                                     from bi_factura 
@@ -727,25 +781,48 @@
     </select>
     
     <select id="facturasFormatoM340" parameterType="FacturaBIDTO" resultMap="mapperFactura340">
-        SELECT f.NUM_FACTINTERNO, 
-              f.NUM_FACTURA, 
-              f.NUM_FACTREF,
-              f.FEC_EMISION, 
-              f.FEC_VENCIMIENTO, 
-              f.TXT_INDFISCAL,
-              f.TXT_NOMBRE,
-              f.TXT_APELLIDO,
-              f.TXT_LAST_APELLIDO,
-              f.TXT_PAIS,
-              f.TIP_DOCUM, 
-              f.TOT_NETO, 
-              f.ACUM_IVA,
-              f.TOT_FACTURA,
-              f.COD_LOCALIDAD,
-              f.COD_PAIS,
-              p.COD_ISO,
-              c.cod_cliente,
-              c.COD_TIPINDFISCAL
+        SELECT
+            f.NUM_FACTINTERNO,
+            f.NUM_FACTURA,
+            f.TIP_DOCUM,
+            f.COD_CLIENTE,
+            f.FEC_EMISION,
+            f.FEC_VENCIMIENTO,
+            f.IND_IMPRESION,
+            f.TXT_INDFISCAL,
+            f.TXT_NOMBRE,
+            f.TXT_APELLIDO,
+            f.TXT_LAST_APELLIDO,
+            f.TXT_CALLE,
+            f.COD_LOCALIDAD,
+            f.TXT_LOCALIDAD,
+            f.COD_PROVINCIA,
+            f.TXT_PROVINCIA,
+            f.COD_PAIS,
+            f.TXT_PAIS,
+            f.COD_POSTAL,
+            f.IND_FORMAPAGO,
+            f.TXT_NUMFORMATOPAGO,
+            f.TOT_FACTURA,
+            f.TOT_NETO,
+            f.TOT_PAGAR,
+            f.ACUM_IVA,
+            f.ACUM_DESCUENTO,
+            f.IND_PACOBROS,
+            f.COD_CATIMPOSITIVA,
+            f.IND_M340,
+            f.IND_PACONTABLE,
+            f.TXT_OBS_FACTURA,
+            f.COD_NUM_SERIE,
+            f.COD_CTAFACTURACION,
+            f.VERIFACTU_REMISION_ESTADO,
+            f.VERIFACTU_REGISTRO_ESTADO,
+            f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.IND_MODIFICADA,
+            f.NUM_FACTREF,
+            p.COD_ISO,
+            c.cod_cliente,
+            c.COD_TIPINDFISCAL
         FROM BI_FACTURA f inner join cc_clientes c on c.cod_cliente = f.cod_cliente
                 inner join ge_pais p on f.cod_pais = p.cod_pais
         WHERE TIP_DOCUM IN (2, 5,6) 
@@ -759,28 +836,50 @@
     </select>
 
 	<select  id="facturasFormatoSII" parameterType="FacturaBIDTO" resultMap="mapperFactura340" fetchSize="1000">
-		SELECT f.NUM_FACTINTERNO, 
-              f.NUM_FACTURA, 
-              f.NUM_FACTREF,
-              f.FEC_EMISION, 
-              f.FEC_VENCIMIENTO, 
-              f.TXT_INDFISCAL,
-              f.TXT_NOMBRE,
-              f.TXT_APELLIDO,
-              f.TXT_LAST_APELLIDO,
-              f.TXT_PAIS,
-              f.TIP_DOCUM, 
-              f.TOT_NETO, 
-              f.ACUM_IVA,
-              f.TOT_FACTURA,
-              f.COD_LOCALIDAD,
-              f.COD_PAIS,
-              f.COD_NUM_SERIE,
-              p.COD_ISO as NAC_COD_ISO,
-              c.cod_cliente,
-              c.COD_TIPINDFISCAL,
-              c.IND_CENSADO,
-              c.COD_NACIONALIDAD
+		SELECT
+            f.NUM_FACTINTERNO,
+            f.NUM_FACTURA,
+            f.TIP_DOCUM,
+            f.COD_CLIENTE,
+            f.FEC_EMISION,
+            f.FEC_VENCIMIENTO,
+            f.IND_IMPRESION,
+            f.TXT_INDFISCAL,
+            f.TXT_NOMBRE,
+            f.TXT_APELLIDO,
+            f.TXT_LAST_APELLIDO,
+            f.TXT_CALLE,
+            f.COD_LOCALIDAD,
+            f.TXT_LOCALIDAD,
+            f.COD_PROVINCIA,
+            f.TXT_PROVINCIA,
+            f.COD_PAIS,
+            f.TXT_PAIS,
+            f.COD_POSTAL,
+            f.IND_FORMAPAGO,
+            f.TXT_NUMFORMATOPAGO,
+            f.TOT_FACTURA,
+            f.TOT_NETO,
+            f.TOT_PAGAR,
+            f.ACUM_IVA,
+            f.ACUM_DESCUENTO,
+            f.IND_PACOBROS,
+            f.COD_CATIMPOSITIVA,
+            f.IND_M340,
+            f.IND_PACONTABLE,
+            f.TXT_OBS_FACTURA,
+            f.COD_NUM_SERIE,
+            f.COD_CTAFACTURACION,
+            f.VERIFACTU_REMISION_ESTADO,
+            f.VERIFACTU_REGISTRO_ESTADO,
+            f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.IND_MODIFICADA,
+            f.NUM_FACTREF,
+            p.COD_ISO as NAC_COD_ISO,
+            c.cod_cliente,
+            c.COD_TIPINDFISCAL,
+            c.IND_CENSADO,
+            c.COD_NACIONALIDAD
         FROM BI_FACTURA f inner join cc_clientes c on c.cod_cliente = f.cod_cliente
                 left join ge_pais p on c.cod_nacionalidad = p.cod_pais
         WHERE TIP_DOCUM IN (2, 5,6)
@@ -929,6 +1028,7 @@
         <result column="VERIFACTU_REMISION_ESTADO" property="verifactuRemisionEstado" />
         <result column="VERIFACTU_REGISTRO_ESTADO" property="verifactuRegistroEstado" />
         <result column="VERIFACTU_REQUERIMIENTO_ESTADO" property="verifactuRequerimientoEstado" />
+        <result column="IND_MODIFICADA" property="indModificada" />
 
         <association property="localidad" javaType="LocalidadGEDTO">
             <result column="COD_LOCALIDAD" property="id" javaType="Long" />

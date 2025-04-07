@@ -176,7 +176,7 @@
 		<where>
 			    COD_EMPRESA = #{empresa.id}
 			AND RESPUESTA_PROCESADA = #{respuestaProcesada}
-			AND ESTADO
+			AND ESTADO IN
 			<foreach item="item" collection="estados" open="(" separator="," close=")">
 				#{item}
 			</foreach>

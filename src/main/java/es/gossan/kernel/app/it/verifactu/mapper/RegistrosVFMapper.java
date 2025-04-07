@@ -42,4 +42,13 @@ public interface RegistrosVFMapper extends BaseMapperInterface<RegistroVFDTO> {
      */
     Long getNextSequenceValue() throws GossanMapperException, SQLException;
 
+    /**
+     * Lista de registro para mostrar en pantalla con información adicional de las propiedades de tipo objecto.
+     * 
+     * @param dto
+     *            Registro para filtrar el resultado
+     * @return Lista de registros.
+     */
+    List<RegistroVFDTO> view(RegistroVFDTO dto) throws GossanMapperException, SQLException;
+
 }
