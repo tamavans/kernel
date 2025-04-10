@@ -79,8 +79,29 @@ public interface IBasicBusiness<E extends BasicDTO, F extends BasicDTO> extends 
      *             Si la operación no cumple con las reglas de negocio.
      * @throws ApiException
      *             Si ocurre un error en la lógica de negocio que puede ser reportado a los clientes del API.
+     * @throws ApiException
+     *             Si no se encuentra la entidad.
      */
     E findById(E dto) throws BusinessException, RuleException, ApiException;
+
+    /**
+     * Busca una entidad por su identificador.
+     *
+     * @param dto
+     *            DTO a buscar, obligatorio informar el id.
+     * @param throwExceptionWhenResponseIsEmpty
+     *            Establece si se lanzará una excepción si DTO es nulo.
+     * @return La entidad correspondiente si se encuentra en el sistema.
+     * @throws BusinessException
+     *             Si ocurre un error en la lógica de negocio.
+     * @throws RuleException
+     *             Si la operación no cumple con las reglas de negocio.
+     * @throws ApiException
+     *             Si ocurre un error en la lógica de negocio que puede ser reportado a los clientes del API.
+     * @throws ApiException
+     *             Si throwExceptionWhenResponseIsEmpty y no se encuentra la entidad.
+     */
+    E findById(E dto, boolean throwExceptionWhenResponseIsEmpty) throws BusinessException, RuleException, ApiException;
 
     /**
      * Recupera todas las entidades disponibles en el sistema.

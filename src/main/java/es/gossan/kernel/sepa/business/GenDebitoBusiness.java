@@ -318,7 +318,7 @@ public class GenDebitoBusiness implements Serializable, IGenDebitoBusiness {
                                     }
                                 }
                             } else {
-                                mandato = this.referenciasRemesaCOBusiness.findById(new ReferenciasRemesaCODTO(cartera.getCodCliente()));
+                                mandato = this.referenciasRemesaCOBusiness.findById(new ReferenciasRemesaCODTO(cartera.getCodCliente()), false);
                             }
 
                             if (mandato != null) {

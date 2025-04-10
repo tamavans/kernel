@@ -30,8 +30,4 @@ public class CallejeroCCBusiness extends AdapterBasicBusiness<CallejeroCCDTO, Ca
         }
     }
 
-    @Override
-    protected void afterFindById(CallejeroCCDTO dto) throws RuleException, BusinessException {
-        // No hacemos nada
-    }
 }

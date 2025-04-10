@@ -20,6 +20,8 @@ public interface IBasicBusiness<E extends BasicDTO, DAO extends BaseMapperInterf
 
     E findById(E dto) throws BusinessException, RuleException, ApiException;
 
+    E findById(E dto, boolean throwExceptionWhenResponseIsEmpty) throws BusinessException, RuleException, ApiException;
+
     List<E> findAll(E dto) throws BusinessException, RuleException, ApiException;
 
     List<E> find(E dto) throws BusinessException, RuleException, ApiException;

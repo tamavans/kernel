@@ -202,15 +202,10 @@ public class DireccionCCBusiness extends AdapterBasicBusiness<DireccionCCDTO, Di
         }
 
         // Verificamos que la localidad existe.
-        try {
-            dto.setLocalidad(localidadGEBusiness.findById(dto.getLocalidad()));
-        } catch (RuleException e) {
-            if (e.getMessage().equals(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_NO_ENCONTRADO))) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_TOWN_VAL_NOT_EXISTS));
-            } else {
-                throw e;
-            }
-        }
+        dto.setLocalidad(localidadGEBusiness.findById(dto.getLocalidad(), false));
+
+        if (dto.getLocalidad() == null)
+            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_TOWN_VAL_NOT_EXISTS));
     }
 
     /**

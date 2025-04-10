@@ -513,7 +513,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
             if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19().getValue() > 0) {
                 ReferenciasRemesaCODTO rrco = new ReferenciasRemesaCODTO();
                 rrco.setCodCliente(dto.getId());
-                rrco = referenciasRemesaCOBusiness.findById(rrco);
+                rrco = referenciasRemesaCOBusiness.findById(rrco, false);
                 if (rrco == null) {
                     rrco = new ReferenciasRemesaCODTO();
                     rrco.setCodCliente(dto.getId());
@@ -649,7 +649,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     protected void afterFindById(ClienteCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.afterFindById(dto);
 
-        if (dto != null && dto.getId() != null) {
+        if (dto != null) {
             dto.setDirecciones(direccionClienteCCBusiness.find(new DireccionClienteCCDTO(dto, null)));
             dto.setAtributos(clienteAtributoCCBusiness.obtenerAtributosCliente(new ClienteAtributoCCDTO().setClienteObject(dto)));
         }

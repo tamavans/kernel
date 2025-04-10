@@ -133,11 +133,6 @@ public class ClienteAtributoCCBusiness extends AdapterBasicBusiness<ClienteAtrib
         return resultado;
     }
 
-    @Override
-    protected void afterFindById(ClienteAtributoCCDTO dto) throws RuleException, BusinessException {
-        // No queremos lanzar ningún error si el resultado es nulo
-    }
-
     public List<ClienteAtributoCCDTO> obtenerHistoricoAtributosCliente(ClienteAtributoCCDTO dto) throws BusinessException {
         List<ClienteAtributoCCDTO> list = null;
 

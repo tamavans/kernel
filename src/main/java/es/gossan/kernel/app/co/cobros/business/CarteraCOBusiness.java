@@ -451,11 +451,6 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     }
 
     @Override
-    protected void afterFindById(CarteraCODTO dto) throws RuleException, BusinessException {
-        // No hacemos nada
-    }
-
-    @Override
     public void cambiarSistemaPago(CarteraCODTO dto) throws BusinessException, RuleException, ApiException {
 
         FormaPagoCODTO formapago = formasPagoCOBusiness.findById(new FormaPagoCODTO(dto.getIndFormapago()));

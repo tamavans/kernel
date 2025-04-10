@@ -112,13 +112,6 @@ public class LocalidadGEBusiness extends AdapterBasicBusiness<LocalidadGEDTO, Lo
         }
     }
 
-    @Override
-    protected void afterFindById(LocalidadGEDTO dto) throws RuleException, BusinessException {
-        if (dto == null) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_TOWN_VAL_NOT_EXISTS));
-        }
-    }
-
     private void validaciones(LocalidadGEDTO dto) throws RuleException, BusinessException {
         List<LocalidadGEDTO> list = null;
 

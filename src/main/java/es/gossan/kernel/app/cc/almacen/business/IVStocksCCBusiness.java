@@ -97,7 +97,10 @@ public class IVStocksCCBusiness extends AdapterBasicBusiness<IVStocksCCDTO, IVSt
 
     @Override
     protected void afterFindById(IVStocksCCDTO dto) throws RuleException, BusinessException, ApiException {
-        dto.setAtributos(ivStocksAtributosCCBusiness.findWithAbonado(new IVStocksAtributosCCDTO(dto)));
+        super.afterFindById(dto);
+
+        if (dto != null)
+            dto.setAtributos(ivStocksAtributosCCBusiness.findWithAbonado(new IVStocksAtributosCCDTO(dto)));
     }
 
     @Override

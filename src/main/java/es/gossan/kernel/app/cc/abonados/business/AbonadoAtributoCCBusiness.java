@@ -135,11 +135,6 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
         }
     }
 
-    @Override
-    protected void afterFindById(AbonadoAtributoCCDTO dto) throws RuleException, BusinessException {
-        // No queremos lanzar ningún error si el resultado es nulo
-    }
-
     public List<AbonadoAtributoCCDTO> obtenerAtributosAbonado(AbonadoAtributoCCDTO dto) throws BusinessException, RuleException {
         List<AbonadoAtributoCCDTO> resultado = null;
         try {

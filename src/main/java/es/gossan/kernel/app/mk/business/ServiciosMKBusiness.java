@@ -467,11 +467,6 @@ public class ServiciosMKBusiness extends AdapterBasicBusiness<ServiciosMKDTO, Se
     }
 
     @Override
-    protected void afterFindById(ServiciosMKDTO dto) throws RuleException, BusinessException, ApiException {
-        super.afterFindById(dto);
-    }
-
-    @Override
     public List<ServiciosMKDTO> obtenerServiciosVigentes(ServiciosMKDTO dto) throws BusinessException, ApiException {
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0001);

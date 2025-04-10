@@ -95,8 +95,6 @@ public abstract class AdapterBasicBusiness<E extends BasicDTO, DAO extends BaseM
 
     @Override
     protected void afterFindById(E dto) throws RuleException, BusinessException, ApiException {
-        if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0004, "");
     }
 
     @Override

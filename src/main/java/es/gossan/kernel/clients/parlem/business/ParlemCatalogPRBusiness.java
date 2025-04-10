@@ -45,9 +45,4 @@ public class ParlemCatalogPRBusiness extends AdapterBasicBusiness<ParlemCatalogP
                     "No se informado el catalogId en la consulta al dao: " + getDao().getClass().getName());
         }
     }
-
-    @Override
-    protected void afterFindById(ParlemCatalogPRDTO dto) throws RuleException, BusinessException {
-        // No hacemos nada
-    }
 }

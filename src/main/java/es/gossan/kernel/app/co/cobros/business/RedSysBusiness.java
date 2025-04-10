@@ -558,7 +558,7 @@ public class RedSysBusiness implements IRedSysBusiness {
         CarteraCODTO cartera = null;
 
         // 2 buscamos la deuda en cartera
-        cartera = carteraCOBusiness.findById(new CarteraCODTO(codCartera));
+        cartera = carteraCOBusiness.findById(new CarteraCODTO(codCartera), false);
         if (cartera == null)
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_REDSYS_DEUDA_NO_ENCONTRADA));
 

@@ -296,7 +296,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                             }
 
                             // 1 comprobar que exista
-                            cartera = carteraCOBusiness.findById(new CarteraCODTO().setCodIntroCartera(deudaCancelada.getCodIntroCartera()));
+                            cartera = carteraCOBusiness.findById(new CarteraCODTO().setCodIntroCartera(deudaCancelada.getCodIntroCartera()), false);
 
                             if (cartera != null && cartera.getId() != null) {
                                 // caso existe: hacemos un update de la suma
@@ -370,7 +370,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
 
                                 IntroCarteraCODTO movPago = new IntroCarteraCODTO();
                                 movPago.setCodIntroCartera(dtoSync.getCodIntroCartera());
-                                movPago = introCarteraCOBusiness.findById(movPago);
+                                movPago = introCarteraCOBusiness.findById(movPago, false);
 
                                 String titular = titular(cliente);
 
@@ -403,10 +403,11 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                 }
 
                                 // buscamos el abono en cartera.
-                                cartera = carteraCOBusiness.findById(new CarteraCODTO().setCodIntroCartera(abonoCancelado.getCodIntroCartera()));
+                                cartera = carteraCOBusiness.findById(new CarteraCODTO().setCodIntroCartera(abonoCancelado.getCodIntroCartera()),
+                                        false);
                                 if (cartera == null) {
                                     if (intro.getCodRefCartera() != null) {
-                                        cartera = carteraCOBusiness.findById(new CarteraCODTO().setCodIntroCartera(intro.getCodRefCartera()));
+                                        cartera = carteraCOBusiness.findById(new CarteraCODTO().setCodIntroCartera(intro.getCodRefCartera()), false);
                                     }
                                     if (cartera == null && abonoCancelado.getNumFacInterno() != null && abonoCancelado.getNumFacInterno() != 0) {
                                         List<CarteraCODTO> tmpList = carteraCOBusiness
@@ -661,7 +662,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
 
                     dto.setCodProceso(CodigoProcesoPagoEnum.AMORTIZACION.getValue());
 
-                    deuda = carteraCOBusiness.findById(new CarteraCODTO().setCodIntroCartera(dto.getCodIntroCartera()));
+                    deuda = carteraCOBusiness.findById(new CarteraCODTO().setCodIntroCartera(dto.getCodIntroCartera()), false);
 
                     // comprobar que es un deuda en cartera
                     if (deuda != null && deuda.getImpDebe() != null && deuda.getImpDebe() > 0) {
@@ -988,7 +989,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                     Long codigoRefinanciacion = carteraCOBusiness.obtenerIdentificadorRefinanciacion();
 
                     for (CarteraCODTO c : dto.getDeuda()) {
-                        c = carteraCOBusiness.findById(c);
+                        c = carteraCOBusiness.findById(c, false);
                         if (c == null)
                             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_FAIL));
 
@@ -1114,7 +1115,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                 IntroCarteraCODTO introCartera = null;
 
                 logger.info("### Buscando deuda...");
-                CarteraCODTO cartera = carteraCOBusiness.findById(new CarteraCODTO().setIdObject(dtoSync.getCodIntroCartera()));
+                CarteraCODTO cartera = carteraCOBusiness.findById(new CarteraCODTO().setIdObject(dtoSync.getCodIntroCartera()), false);
 
                 if (cartera != null) {
 

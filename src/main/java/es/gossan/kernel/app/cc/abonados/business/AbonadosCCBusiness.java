@@ -1135,7 +1135,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         boolean instalado = false;
         if (AbonadoCCUtils.debePasarBI(dto)) {
 
-            AbonadosBIDTO abdto = abonadosBIBusiness.findById(new AbonadosBIDTO(dto.getId()));
+            AbonadosBIDTO abdto = abonadosBIBusiness.findById(new AbonadosBIDTO(dto.getId()), false);
 
             // No existe, lo creamos
             if (abdto == null || abdto.getId() == null) {
@@ -1421,7 +1421,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
     protected void afterFindById(AbonadosCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.afterFindById(dto);
 
-        if (dto != null && dto.getId() != null) {
+        if (dto != null) {
             List<PenalizacionAbonadoCCDTO> penalizaciones = penalizacionAbonadoCCBusiness.find(new PenalizacionAbonadoCCDTO(dto.getId()));
             if (penalizaciones != null && !penalizaciones.isEmpty()) {
                 dto.setPenalizacion(penalizaciones.get(0));

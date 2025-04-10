@@ -281,6 +281,7 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
     protected void afterFindById(EmpresaBIDTO dto) throws RuleException, BusinessException, ApiException {
         super.afterFindById(dto);
 
-        decryptCertificadoPass(dto);
+        if (dto != null)
+            decryptCertificadoPass(dto);
     }
 }

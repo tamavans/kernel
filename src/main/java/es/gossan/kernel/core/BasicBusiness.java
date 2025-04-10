@@ -17,6 +17,8 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 
 /**
  * 
@@ -129,6 +131,11 @@ public abstract class BasicBusiness<E extends BasicDTO, DAO extends BaseMapperIn
      */
     @Override
     public E findById(E dto) throws BusinessException, RuleException, ApiException {
+        return findById(dto, true);
+    }
+
+    @Override
+    public E findById(E dto, boolean throwExceptionWhenResponseIsEmpty) throws BusinessException, RuleException, ApiException {
         E find = null;
 
         beforeFindById(dto);
@@ -138,6 +145,9 @@ public abstract class BasicBusiness<E extends BasicDTO, DAO extends BaseMapperIn
         } catch (BusinessInternalException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
+
+        if (throwExceptionWhenResponseIsEmpty && dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0004, "");
 
         securityFindId(find);
         afterFindById(find);

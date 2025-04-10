@@ -1,4 +1,4 @@
-package es.gossan.kernel.core.spring.factory;
+package es.gossan.kernel.config.factories;
 
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.databind.DeserializationFeature;

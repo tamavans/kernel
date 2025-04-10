@@ -67,11 +67,6 @@ public class ReferenciasRemesaCOBusiness extends AdapterBasicBusiness<Referencia
     }
 
     @Override
-    protected void afterFindById(ReferenciasRemesaCODTO dto) throws RuleException, BusinessException {
-        // No hacemos nada
-    }
-
-    @Override
     public void actualizarCuenta(ReferenciasRemesaCODTO dto) throws BusinessException {
         if (dto == null || dto.getCodCliente() == null || StringUtils.isBlank(dto.getTxtCtaAct())) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);

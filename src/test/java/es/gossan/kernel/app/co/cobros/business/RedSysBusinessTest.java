@@ -10,20 +10,16 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 
-import es.gossan.kernel.app.co.cobros.business.ICarteraCOBusiness;
-import es.gossan.kernel.app.co.cobros.business.ICollectionCOBusiness;
-import es.gossan.kernel.app.co.cobros.business.IPayLogCOBusiness;
-import es.gossan.kernel.app.co.cobros.business.RedSysBusiness;
-import es.gossan.kernel.core.exceptions.ApiException;
-import es.gossan.kernel.core.exceptions.BusinessException;
-import es.gossan.kernel.core.exceptions.RuleException;
-import es.gossan.kernel.core.utils.IUtilsMessages;
-import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import es.gossan.common.dto.app.co.cobros.CarteraCODTO;
 import es.gossan.common.dto.app.co.cobros.CollectionsCODTO;
 import es.gossan.common.dto.app.co.cobros.PayLogCODTO;
 import es.gossan.common.dto.app.co.cobros.RedSysResponseDTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
+import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.utils.IUtilsMessages;
+import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 @RunWith(MockitoJUnitRunner.class)
 public class RedSysBusinessTest {
@@ -61,7 +57,7 @@ public class RedSysBusinessTest {
         carteraResponse.setCodClienteObject(1l);
         carteraResponse.setImpSaldo(1d);
         carteraResponse.setId(1l);
-        given(carteraCOBusiness.findById(new CarteraCODTO(1l))).willReturn(carteraResponse);
+        given(carteraCOBusiness.findById(new CarteraCODTO(1l), false)).willReturn(carteraResponse);
 
         given(collectionCOBusiness.vfnPagos(any(CollectionsCODTO.class))).willReturn((long) 0);
 

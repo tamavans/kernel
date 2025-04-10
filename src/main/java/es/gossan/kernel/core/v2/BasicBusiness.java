@@ -17,6 +17,8 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 
 /**
  * Clase base que implementa operaciones de negocio comunes sobre entidades DTO. Proporciona métodos genéricos para crear, modificar, eliminar y
@@ -133,6 +135,11 @@ public abstract class BasicBusiness<E extends BasicDTO, F extends BasicDTO, D ex
 
     @Override
     public E findById(E dto) throws BusinessException, RuleException, ApiException {
+        return findById(dto, true);
+    }
+
+    @Override
+    public E findById(E dto, boolean throwExceptionWhenResponseIsEmpty) throws BusinessException, RuleException, ApiException {
         E find = null;
 
         beforeFindById(dto);
@@ -142,6 +149,9 @@ public abstract class BasicBusiness<E extends BasicDTO, F extends BasicDTO, D ex
         } catch (BusinessInternalException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
+
+        if (throwExceptionWhenResponseIsEmpty && dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0004, "");
 
         securityFindId(find);
         afterFindById(find);
@@ -528,8 +538,6 @@ public abstract class BasicBusiness<E extends BasicDTO, F extends BasicDTO, D ex
      *             Si ocurre un error en la lógica de negocio.
      * @throws ApiException
      *             Si ocurre un error en la lógica de negocio que puede ser reportado a los clientes del API.
-     * @throws ApiException
-     *             Si el DTO es nulo.
      */
     protected abstract void afterFindById(E dto) throws RuleException, BusinessException, ApiException;
 
