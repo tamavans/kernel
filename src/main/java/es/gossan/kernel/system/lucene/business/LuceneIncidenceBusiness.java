@@ -38,7 +38,6 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.ContextLoader;
 
-import es.gossan.kernel.app.sp.incidencias.business.IIncidenciasPasosSPBusiness;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.sp.incidencias.IncidenciasPasosSPDTO;
@@ -46,6 +45,7 @@ import es.gossan.common.dto.lucene.IncidenciaFieldsLuceneDocument;
 import es.gossan.common.dto.lucene.IndexAllStatusDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
+import es.gossan.kernel.app.sp.incidencias.business.IIncidenciasPasosSPBusiness;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
@@ -101,30 +101,28 @@ public class LuceneIncidenceBusiness implements ILuceneIncidenceBusiness {
             }
         }
 
-        if (activeLucene) {
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ACTIVE_LUCENE_SEARCH_INCIDENCE);
-            activeSearch = param != null && !StringUtils.isBlank(param.getValor());
+        param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ACTIVE_LUCENE_SEARCH_INCIDENCE);
+        activeSearch = param != null && !StringUtils.isBlank(param.getValor());
 
-            /*
-             * Necesitamos almacenar la autentificación para establecerla al contexto de ejecución del hilo para que esté disponible en los business
-             */
-            authentication = SecurityContextHolder.getContext().getAuthentication();
+        /*
+         * Necesitamos almacenar la autentificación para establecerla al contexto de ejecución del hilo para que esté disponible en los business
+         */
+        authentication = SecurityContextHolder.getContext().getAuthentication();
 
-            applicationMapPreKey = LuceneIncidenceBusiness.class.getName() + "." + contextApp.getProfile() + ".";
+        applicationMapPreKey = LuceneIncidenceBusiness.class.getName() + "." + contextApp.getProfile() + ".";
 
-            synchronized (LuceneIncidenceBusiness.class) {
-                if (contextApp.getAttribute(applicationMapPreKey + KEY_APPLICATION_INDEX_ALL_STATUS) == null) {
-                    contextApp.setAttribute(applicationMapPreKey + KEY_APPLICATION_INDEX_ALL_STATUS, new IndexAllStatusDTO());
-                }
-
-                indexAllStatus = (IndexAllStatusDTO) contextApp.getAttribute(applicationMapPreKey + KEY_APPLICATION_INDEX_ALL_STATUS);
-
-                if (contextApp.getAttribute(applicationMapPreKey + KEY_APPLICATION_EXECUTOR) == null) {
-                    contextApp.setAttribute(applicationMapPreKey + KEY_APPLICATION_EXECUTOR, Executors.newSingleThreadExecutor());
-                }
-
-                executor = (Executor) contextApp.getAttribute(applicationMapPreKey + KEY_APPLICATION_EXECUTOR);
+        synchronized (LuceneIncidenceBusiness.class) {
+            if (contextApp.getAttribute(applicationMapPreKey + KEY_APPLICATION_INDEX_ALL_STATUS) == null) {
+                contextApp.setAttribute(applicationMapPreKey + KEY_APPLICATION_INDEX_ALL_STATUS, new IndexAllStatusDTO());
             }
+
+            indexAllStatus = (IndexAllStatusDTO) contextApp.getAttribute(applicationMapPreKey + KEY_APPLICATION_INDEX_ALL_STATUS);
+
+            if (contextApp.getAttribute(applicationMapPreKey + KEY_APPLICATION_EXECUTOR) == null) {
+                contextApp.setAttribute(applicationMapPreKey + KEY_APPLICATION_EXECUTOR, Executors.newSingleThreadExecutor());
+            }
+
+            executor = (Executor) contextApp.getAttribute(applicationMapPreKey + KEY_APPLICATION_EXECUTOR);
         }
     }
 
