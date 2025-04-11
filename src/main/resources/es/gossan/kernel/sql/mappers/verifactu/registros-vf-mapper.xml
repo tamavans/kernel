@@ -65,7 +65,7 @@
 		</where>
 	</update>
 	
-	<select id="find" parameterType="RegistroVFDTO" resultMap="map">
+	<select id="find" parameterType="RegistroVFCriteriaDTO" resultMap="map">
 		SELECT
 			COD_REGISTRO,
 			FECHA,
@@ -83,6 +83,12 @@
 			COD_REGISTRO_SIGUIENTE
 		FROM VF_REGISTROS 
 		<where>
+	        <if test="fecDesde != null">
+                AND FECHA >= #{fecDesde}
+            </if>
+            <if test="fecHasta != null">
+                AND #{fecHasta} >= FECHA
+            </if>
 			<if test="empresa != null and empresa.id != null">
 				COD_EMPRESA = #{empresa.id}
 			</if>

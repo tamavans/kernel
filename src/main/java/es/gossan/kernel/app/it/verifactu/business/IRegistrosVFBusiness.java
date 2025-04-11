@@ -4,14 +4,14 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import es.gossan.common.dto.app.it.verifactu.RegistroVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;
-import es.gossan.kernel.app.it.verifactu.mapper.RegistrosVFMapper;
-import es.gossan.kernel.core.IBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.v2.IBasicBusiness;
 
-public interface IRegistrosVFBusiness extends IBasicBusiness<RegistroVFDTO, RegistrosVFMapper> {
+public interface IRegistrosVFBusiness extends IBasicBusiness<RegistroVFDTO, RegistroVFCriteriaDTO> {
 
     /**
      * @param dto

@@ -5,11 +5,12 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import es.gossan.common.dto.app.it.verifactu.RegistroVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;
-import es.gossan.kernel.core.BaseMapperInterface;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
+import es.gossan.kernel.core.v2.BaseMapperInterface;
 
-public interface RegistrosVFMapper extends BaseMapperInterface<RegistroVFDTO> {
+public interface RegistrosVFMapper extends BaseMapperInterface<RegistroVFDTO, RegistroVFCriteriaDTO> {
 
     /**
      * @param dto

@@ -6,22 +6,23 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.gossan.common.dto.app.it.verifactu.EventoVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.EventoVFDTO;
 import es.gossan.kernel.app.it.verifactu.mapper.EventosVFMapper;
-import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.v2.AdapterBasicBusiness;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.util.FSync;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class EventosVFBusiness extends AdapterBasicBusiness<EventoVFDTO, EventosVFMapper> implements IEventosVFBusiness {
+public class EventosVFBusiness extends AdapterBasicBusiness<EventoVFDTO, EventoVFCriteriaDTO, EventosVFMapper> implements IEventosVFBusiness {
 
     private static final long serialVersionUID = 4049284219019096571L;
 

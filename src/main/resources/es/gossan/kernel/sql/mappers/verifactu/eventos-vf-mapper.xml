@@ -52,7 +52,7 @@
 		</where>
 	</update>
 	
-	<select id="find" parameterType="EventoVFDTO" resultMap="map">
+	<select id="find" parameterType="EventoVFCriteriaDTO" resultMap="map">
 		SELECT
 			COD_EVENTO,
 			FECHA,
@@ -66,10 +66,16 @@
 			COD_REGISTRO_ANOMALO
 		FROM VF_EVENTOS 
 		<where>
-			<if test="empresa != null and empresa.id != null">
+	        <if test="fecDesde != null">
+                AND FECHA >= #{fecDesde}
+            </if>
+            <if test="fecHasta != null">
+                AND #{fecHasta} >= FECHA
+            </if>
+	    	<if test="empresa != null and empresa.id != null">
 				COD_EMPRESA = #{empresa.id}
 			</if>
-		</where>
+	    </where>
 	</select>
 	
 	<select id="getById" parameterType="EventoVFDTO" resultMap="map">

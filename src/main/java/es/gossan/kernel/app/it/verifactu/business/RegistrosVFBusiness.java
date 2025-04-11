@@ -7,22 +7,24 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.gossan.common.dto.app.it.verifactu.RegistroVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;
 import es.gossan.kernel.app.it.verifactu.mapper.RegistrosVFMapper;
-import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.v2.AdapterBasicBusiness;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.util.FSync;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class RegistrosVFBusiness extends AdapterBasicBusiness<RegistroVFDTO, RegistrosVFMapper> implements IRegistrosVFBusiness {
+public class RegistrosVFBusiness extends AdapterBasicBusiness<RegistroVFDTO, RegistroVFCriteriaDTO, RegistrosVFMapper>
+        implements IRegistrosVFBusiness {
 
     private static final long serialVersionUID = 4049284219019096571L;
 

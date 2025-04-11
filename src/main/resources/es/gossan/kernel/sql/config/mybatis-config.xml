@@ -130,9 +130,11 @@
 		<typeAlias type="es.gossan.common.dto.app.it.seafile.ServicioSeafileDTO" alias="ServicioSeafileDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.it.verifactu.ComunicacionVFCriteriaDTO" alias="ComunicacionVFCriteriaDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.it.verifactu.ComunicacionVFDTO" alias="ComunicacionVFDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.it.verifactu.EventoVFCriteriaDTO" alias="EventoVFCriteriaDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.it.verifactu.EventoVFDTO" alias="EventoVFDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.it.verifactu.ExcepcionVFDTO" alias="ExcepcionVFDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFDTO" alias="ModoTrabajoVFDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.it.verifactu.RegistroVFCriteriaDTO" alias="RegistroVFCriteriaDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.it.verifactu.RegistroVFDTO" alias="RegistroVFDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.mk.comercial.AgrupacionesDescuentosMKDTO" alias="AgrupacionesDescuentosMKDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.mk.comercial.AgrupacionesMKDTO" alias="AgrupacionesMKDTO"/>
