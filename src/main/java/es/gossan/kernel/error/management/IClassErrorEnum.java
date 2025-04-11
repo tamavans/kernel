@@ -1,6 +1,6 @@
 package es.gossan.kernel.error.management;
 
-import javax.annotation.Nullable;
+import org.springframework.lang.Nullable;
 
 public interface IClassErrorEnum {
 

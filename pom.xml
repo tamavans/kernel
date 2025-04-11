@@ -54,7 +54,6 @@
 		<okhttp-version>2.7.5</okhttp-version>
 		<jackson-version>2.15.4</jackson-version>
 		<jakarta.xml.bind-api-version>4.0.2</jakarta.xml.bind-api-version>
-		<jsr305-version>3.0.2</jsr305-version>
 		<helpers-version>2.2.0</helpers-version>
 		<stripe-java-version>20.109.0</stripe-java-version>
 		<aeat-sii-version>2.1.0</aeat-sii-version>
@@ -307,11 +306,13 @@
 			<artifactId>helpers</artifactId>
 			<version>${helpers-version}</version>
 		</dependency>
+		<!-- for remove 3.1 2025-04-11
 		<dependency>
 			<groupId>com.google.code.findbugs</groupId>
 			<artifactId>jsr305</artifactId>
-			<version>${jsr305-version}</version>
+			<version>3.0.2</version>
 		</dependency>
+		-->
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-tx</artifactId>

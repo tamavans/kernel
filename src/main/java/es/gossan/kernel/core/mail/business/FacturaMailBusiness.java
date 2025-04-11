@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import javax.annotation.Nullable;
+import org.springframework.lang.Nullable;
 import javax.sql.DataSource;
 import javax.xml.parsers.ParserConfigurationException;
 

@@ -3,7 +3,7 @@ package es.gossan.kernel.app.it.verifactu.mapper;
 import java.sql.SQLException;
 import java.util.List;
 
-import javax.annotation.Nullable;
+import org.springframework.lang.Nullable;
 
 import es.gossan.common.dto.app.it.verifactu.RegistroVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;

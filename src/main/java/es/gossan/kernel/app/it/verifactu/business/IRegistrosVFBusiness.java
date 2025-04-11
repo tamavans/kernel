@@ -2,7 +2,7 @@ package es.gossan.kernel.app.it.verifactu.business;
 
 import java.util.List;
 
-import javax.annotation.Nullable;
+import org.springframework.lang.Nullable;
 
 import es.gossan.common.dto.app.it.verifactu.RegistroVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;

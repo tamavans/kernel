@@ -1,6 +1,6 @@
 package es.gossan.kernel.core;
 
-import javax.annotation.Nullable;
+import org.springframework.lang.Nullable;
 
 public interface ISystemConfig {
 

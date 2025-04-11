@@ -2,7 +2,7 @@ package es.gossan.kernel.app.it.verifactu.business;
 
 import java.util.Date;
 
-import javax.annotation.Nullable;
+import org.springframework.lang.Nullable;
 
 import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFDTO;
 import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFEnum;
