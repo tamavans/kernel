@@ -976,7 +976,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                     FormaPagoCODTO formapago = formasPagoCOBusiness.findById(new FormaPagoCODTO(dto.getCodFormaPago()));
                     if (formapago == null) {
                         throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                                utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_BUSINESS_CARTERA_FIELD_FORMA_PAGO)));
+                                utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMAS_PAGO_NAME_SINGULAR)));
                     }
 
                     if (formapago.getCodBancoN19() != null && formapago.getCodN19().getValue() > 0 && !IbanUtil.isValid(dto.getTxtFormaPago())) {

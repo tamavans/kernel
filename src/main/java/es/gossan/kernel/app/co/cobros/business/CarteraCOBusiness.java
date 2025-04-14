@@ -452,18 +452,74 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
 
     @Override
     public void cambiarSistemaPago(CarteraCODTO dto) throws BusinessException, RuleException, ApiException {
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002, "id");
+
+        if (dto.getFecGeneracion() == null)
+            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_FEC_GENERACION);
+
+        if (dto.getIndFormapago() == null)
+            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMAS_PAGO_NAME_SINGULAR);
 
         FormaPagoCODTO formapago = formasPagoCOBusiness.findById(new FormaPagoCODTO(dto.getIndFormapago()));
-        if (formapago == null) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_BUSINESS_CARTERA_FIELD_FORMA_PAGO)));
+
+        switch (formapago.getIndTipo()) {
+            case DEFECTO:
+                if (formapago.getCodBancoN19() != null && formapago.getCodN19().getValue() > 0) { // Es bancaria
+                    if (StringUtils.isBlank(dto.getTxtNumformatopago()))
+                        throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                                FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
+
+                    if (!IbanUtil.isValid(dto.getTxtNumformatopago()))
+                        throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0012,
+                                FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
+
+                    if (StringUtils.isBlank(dto.getTxtTitular()))
+                        throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                                FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_TITULAR);
+                } else {
+                    dto.setTxtNumformatopago(null);
+                    dto.setTxtTitular(null);
+                }
+                break;
+            case DOMICILIACION:
+                if (StringUtils.isBlank(dto.getTxtNumformatopago()))
+                    throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
+
+                if (!IbanUtil.isValid(dto.getTxtNumformatopago()))
+                    throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0012,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
+
+                if (StringUtils.isBlank(dto.getTxtTitular()))
+                    throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_TITULAR);
+                break;
+            case TARJETA:
+                if (StringUtils.isBlank(dto.getTxtNumformatopago()))
+                    throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
+
+                dto.setTxtTitular(null);
+                break;
+            default:
+                dto.setTxtNumformatopago(null);
+                dto.setTxtTitular(null);
         }
 
-        if (formapago.getCodBancoN19() != null && formapago.getCodN19().getValue() > 0 && !IbanUtil.isValid(dto.getTxtNumformatopago())) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "NCC"));
-        }
+        CarteraCODTO dtoBD = findById(dto);
 
-        this.modify(dto);
+        dtoBD.setFecGeneracion(dto.getFecGeneracion());
+        dtoBD.setIndFormapago(dto.getIndFormapago());
+        dtoBD.setTxtNumformatopago(dto.getTxtNumformatopago());
+        dtoBD.setTxtTitular(dto.getTxtTitular());
+
+        modify(dtoBD);
 
         if (dto.getFactura() != null && dto.getFactura().getId() != null) {
             IntroCarteraCODTO intro = new IntroCarteraCODTO();

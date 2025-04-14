@@ -400,7 +400,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_BUSINESS_CALIX_VALID_L2_TELEF = "es.gossan.provision.calix.validacion.linea2.telef";
     public static final String MESSAGE_BUSINESS_CALIX_VALID_PORT = "es.gossan.provision.calix.validacion.port";
     public static final String MESSAGE_BUSINESS_CALIX_VALID_SN = "es.gossan.provision.calix.validacion.sn";
-    public static final String MESSAGE_BUSINESS_CARTERA_FIELD_FORMA_PAGO = "es.gossan.gosbilling.bi.gestion.cobros.popup.cambiar.sistema.pago.field.forma.pago";
     public static final String MESSAGE_BUSINESS_INCIDENCIA_AVISO_ESTADO_FINAL = "es.gossan.gosbilling.sp.incidencias.aviso.estado.final";
     public static final String MESSAGE_BUSINESS_INCIDENCIA_AVISO_MODIFICADA = "es.gossan.gosbilling.sp.incidencias.aviso.message";
     public static final String MESSAGE_BUSINESS_KRILL_REQ_MAC = "es.gossan.provision.krill.ont.validar.mac";
@@ -1380,4 +1379,13 @@ public final class FinalKeyPropertiesEnum {
     public static final String VE_CLIENTE_ONLY_WEB_PASS_OBL = "es.gossan.gosbilling.cc.clientes.validacion.only.web.pass_obl";
     public static final String VE_CLIENTE_ONLY_WEB_USU = "es.gossan.gosbilling.cc.clientes.validacion.only.web.usu";
     public static final String VE_CONEXION_ALEA_XEMA = "es.gossan.gosbilling.cc.abonados.alea.error.carga";
+    public static final String ES_GOSSAN_GOSBILLING_CO_FORMAS_PAGO_NAME_SINGULAR = "es.gossan.gosbilling.co.formasPago.name.singular";
+    public static final String ES_GOSSAN_GOSBILLING_CO_FORMAS_PAGO_NAME_PLURAR = "es.gossan.gosbilling.co.formasPago.name.plurar";
+    public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_NAME_SINGULAR = "es.gossan.gosbilling.co.carteras.name.singular";
+    public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_NAME_PLURAR = "es.gossan.gosbilling.co.carteras.name.plurar";
+    public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_FEC_GENERACION = "es.gossan.gosbilling.co.carteras.field.fecGeneracion";
+    public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_FEC_VENCIMIENTO = "es.gossan.gosbilling.co.carteras.field.fecVencimiento";
+    public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_TITULAR = "es.gossan.gosbilling.co.carteras.field.txtTitular";
+    public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN = "es.gossan.gosbilling.co.carteras.field.txtNumformatopago.iban";
+    public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_TARJETA = "es.gossan.gosbilling.co.carteras.field.txtNumformatopago.tarjeta";
 }
