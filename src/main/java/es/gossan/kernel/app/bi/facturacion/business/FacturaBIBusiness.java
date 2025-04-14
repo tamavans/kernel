@@ -1829,7 +1829,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                                 .findById(new IntroCarteraCODTO().setCodIntroCarteraObject(pagoCancel.getCodIntroCartera()));
                         CarteraCODTO cartera = null;
 
-                        cartera = carteraCOBusiness.findById(new CarteraCODTO().setCodIntroCartera(pagoCancel.getCodIntroCartera()), false);
+                        cartera = carteraCOBusiness.findById(new CarteraCODTO().setIdObject(pagoCancel.getCodIntroCartera()), false);
                         if (cartera != null && cartera.getId() != null) {
                             if (abono.getImpHaber() != null && abono.getImpHaber().doubleValue() > 0) {
                                 if (cartera.getImpDebe() != null && cartera.getImpDebe().doubleValue() > 0) {
