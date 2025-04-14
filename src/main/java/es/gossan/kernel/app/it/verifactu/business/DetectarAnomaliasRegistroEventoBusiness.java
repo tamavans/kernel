@@ -64,10 +64,7 @@ public class DetectarAnomaliasRegistroEventoBusiness implements IDetectarAnomali
         if (evento.getXml() == null || evento.getXml().trim().isEmpty())
             throw new ApiException(ClassIdEnum.CLASS_0041, GenericErrorEnum.ERROR_0002, XML);
 
-        if (evento.getProceso() == null || evento.getProceso().getValue() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0041, GenericErrorEnum.ERROR_0002, PROCESO);
-
-        if (VerifactuProcesoEnum.fromValue(evento.getProceso().getValue()) == VerifactuProcesoEnum.REMISION) {
+        if (evento.getProceso() != null && VerifactuProcesoEnum.fromValue(evento.getProceso().getValue()) == VerifactuProcesoEnum.REMISION) {
             return true;
         }
 

@@ -94,10 +94,6 @@ public class EventosVFBusiness extends AdapterBasicBusiness<EventoVFDTO, EventoV
         if (StringUtils.isBlank(dto.getXml()))
             throw new RuleException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_XML);
-
-        if (dto.getProceso() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_PROCESO);
     }
 
     @Override

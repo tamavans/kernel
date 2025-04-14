@@ -144,19 +144,6 @@ public class DetectarAnomaliasRegistroEventoBusinessTest {
     }
 
     @Test
-    public void integridadFirma_ProcesoObligatorio() throws Exception {
-        final EventoVFDTO evento = new EventoVFDTO();
-        evento.setXml(XmlTestConstants.EVENTO_XML_VALIDO);
-
-        Throwable error = Assertions.catchThrowable(() -> detectarAnomaliasRegistroEventoBusiness.integridadFirma(evento));
-
-        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
-        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(PROCESO);
-        Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0041.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
-    }
-
-    @Test
     public void integridadFirma_ShouldReturnTrueIfProcesoRemision() throws Exception {
         final EventoVFDTO evento = new EventoVFDTO();
         evento.setXml(XmlTestConstants.EVENTO_XML_VALIDO);
