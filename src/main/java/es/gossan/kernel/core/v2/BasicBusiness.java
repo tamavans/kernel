@@ -150,8 +150,8 @@ public abstract class BasicBusiness<E extends BasicDTO, F extends BasicDTO, D ex
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
 
-        if (throwExceptionWhenResponseIsEmpty && dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0004, "");
+        if (throwExceptionWhenResponseIsEmpty && find == null)
+            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0004, dto.getClass().getSimpleName() + "=" + dto.getId());
 
         securityFindId(find);
         afterFindById(find);
