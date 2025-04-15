@@ -102,11 +102,19 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
 
         logger.info("Número de eventos a verificar: {}", totalProcesados);
 
-        // TODO El proceso de este registro no está claro, en eventosVF podría venir eventos de diferentes procesos
-        crearEventoVerificacion(empresa, VerifactuProcesoEnum.REMISION, EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_EVENTOS,
+        crearEventoVerificacion(empresa, null, EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_EVENTOS,
                 setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegEvento(totalProcesados), null, null);
 
         for (EventoVFDTO evento : listEventosVF) {
+
+            // Tenemos que tener en cuenta que creará como mínimo un evento de verificación al arrancar el proceso,
+            // Por lo que el evento a verificar ya no será el último y debe tener trazabilidad con el siguiente
+            EventoVFDTO ultimoEvento = eventosVFBusiness.getLast(new EventoVFDTO());
+            if (ultimoEvento != null //
+                    && !ultimoEvento.equals(evento) //
+                    && ultimoEvento.getTipo() == EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_EVENTOS) {
+                evento.setEventoSiguiente(ultimoEvento);
+            }
 
             List<TipoAnomaliaEnum> anomaliasDetectadas = detectarAnomaliasRegistroEventoBusiness.verificar(evento);
 
@@ -183,8 +191,7 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
 
         logger.info("Número de registros a verificar: {}", totalProcesados);
 
-        // TODO El proceso de este registro no está claro, en registrosVF podría venir registros de diferentes procesos
-        crearEventoVerificacion(empresa, VerifactuProcesoEnum.REGISTRO, EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_REGISTROS,
+        crearEventoVerificacion(empresa, null, EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_REGISTROS,
                 setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegFacturacion(totalProcesados), null, null);
 
         for (RegistroVFDTO registro : listRegistrosVF) {
