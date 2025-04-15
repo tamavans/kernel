@@ -979,12 +979,6 @@
           	</if>
         </where>
     </select>
-	
-	<select id="existe" parameterType="FacturaBIDTO" resultType="Long">
-        SELECT COUNT (*)
-          FROM BI_FACTURA
-         WHERE NUM_FACTINTERNO = #{id}
-    </select>
 
     <resultMap type="FacturaBIDTO" id="mapperFactura">
         <id column="NUM_FACTINTERNO" property="id" javaType="long" />

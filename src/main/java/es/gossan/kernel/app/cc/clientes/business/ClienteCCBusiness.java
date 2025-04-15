@@ -894,9 +894,6 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
         ClienteCCDTO dtoBD = findById(new ClienteCCDTO(dto.getId()));
 
-        if (dtoBD == null)
-            throw new ApiException(ClassIdEnum.CLASS_0005, GenericErrorEnum.ERROR_0004, ID);
-
         if (dtoBD.getFecBaja() == null)
             throw new ApiException(ClassIdEnum.CLASS_0005, ClassErrorEnum.ERROR_1001);
 

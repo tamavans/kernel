@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import org.springframework.lang.Nullable;
 import javax.sql.DataSource;
 import javax.xml.parsers.ParserConfigurationException;
 
@@ -28,6 +27,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.lang.Nullable;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.xml.sax.SAXException;
@@ -216,7 +216,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
                 throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0002, "xmlProfesoImpresion");
 
             if (!new File(xmlProfesoImpresion).exists())
-                throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0004, xmlProfesoImpresion);
+                throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0004, "xmlProfesoImpresion", xmlProfesoImpresion);
 
             if (codPeriodo == null)
                 throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0002, "codPeriodo");

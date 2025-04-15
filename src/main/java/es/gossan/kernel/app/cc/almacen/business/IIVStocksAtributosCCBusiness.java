@@ -25,5 +25,16 @@ public interface IIVStocksAtributosCCBusiness extends IBasicBusiness<IVStocksAtr
 
     List<IVStocksAtributosCCDTO> updateCodAbonado(IVStocksAtributosCCDTO filtro, Long codAbonado) throws BusinessException, ApiException;
 
-    IVStocksAtributosCCDTO updateTxtAtributo(IVStocksAtributosCCDTO filtro, String txtAtributo) throws BusinessException, ApiException, RuleException;
+    /**
+     * Actualiza el txtAtributo asociado a un almacén, artículo, codSeq y atributo.
+     * 
+     * @param dto
+     *            Registro a actualizar.
+     * @return Registro actualizado.
+     * @throws ApiException
+     *             Si no encuentra ningún registro a actualizar.
+     * @throws BusinessException
+     *             Si encuentra más de un registro a actualizar.
+     */
+    IVStocksAtributosCCDTO updateTxtAtributo(IVStocksAtributosCCDTO dto) throws BusinessException, ApiException, RuleException;
 }

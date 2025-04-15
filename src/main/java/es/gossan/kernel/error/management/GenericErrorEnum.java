@@ -19,7 +19,7 @@ public enum GenericErrorEnum implements IClassErrorEnum {
     /**
      * Description: Recurso %s no encontrado
      */
-    ERROR_0004("0004", "Recurso %s no encontrado"), //
+    ERROR_0004("0004", "Recurso %s con valor %s no encontrado"), //
     /**
      * Description: El valor del campo %s no puede ser menor que 1
      */
@@ -37,9 +37,9 @@ public enum GenericErrorEnum implements IClassErrorEnum {
      */
     ERROR_0008("0008", "El campo %s debe ser mayor que %d"), //
     /**
-     * Description: Recurso %s con valor %s no encontrado
+     * Description:
      */
-    ERROR_0009("0009", "Recurso %s con valor %s no encontrado"), //
+    // ERROR_0009("0009", ""), //
     /**
      * Description: El parámetro %s es nulo
      */

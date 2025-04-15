@@ -91,9 +91,6 @@ public class IVOrdenesCCBusiness extends AdapterBasicBusiness<IVOrdenesCCDTO, IV
     private static final String ARTICULOS = "articulos";
     private static final String COD_ORIGEN = "codOrigen";
     private static final String COD_DESTINO = "codDestino";
-    private static final String PROVEEDOR = "proveedor";
-    private static final String ALMACEN = "almacen";
-    private static final String CLIENTE = "cliente";
 
     private transient GosSecurity gosSecurity;
     private IIVAlmacenCCBusiness ivAlmacenCCBusiness;
@@ -206,27 +203,17 @@ public class IVOrdenesCCBusiness extends AdapterBasicBusiness<IVOrdenesCCDTO, IV
 
         if (dto.getIndOrden().intValue() == TipoOrdenesEnum.PROVEEDOR_ALMACEN.getValue()) {
 
-            IVProveedorCCDTO origen = ivProveedorCCBusiness.findById(new IVProveedorCCDTO(dto.getCodOrigen()));
-
-            if (origen == null)
-                throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0004, PROVEEDOR);
-
-            IVAlmacenCCDTO destino = ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodDestino()));
-
-            if (destino == null)
-                throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0004, ALMACEN);
+            // Realizamos la búsqueda para asegurar que existe el proveedor.
+            ivProveedorCCBusiness.findById(new IVProveedorCCDTO(dto.getCodOrigen()));
+            // Realizamos la búsqueda para asegurar que existe el almacen.
+            ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodDestino()));
 
         } else if (dto.getIndOrden().intValue() == TipoOrdenesEnum.ALMACEN_ALMACEN.getValue()) {
 
-            IVAlmacenCCDTO origen = ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodOrigen()));
-
-            if (origen == null)
-                throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0004, ALMACEN);
-
-            IVAlmacenCCDTO destino = ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodDestino()));
-
-            if (destino == null)
-                throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0004, ALMACEN);
+            // Realizamos la búsqueda para asegurar que existe el almacen.
+            ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodOrigen()));
+            // Realizamos la búsqueda para asegurar que existe el almacen.
+            ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodDestino()));
 
             // comprobar: No se pueden mover más articulos de los disponibles en el almacen origen.
             // MAP articulo - cantidad
@@ -265,15 +252,10 @@ public class IVOrdenesCCBusiness extends AdapterBasicBusiness<IVOrdenesCCDTO, IV
 
         } else if (dto.getIndOrden().intValue() == TipoOrdenesEnum.ALMACEN_CLIENTE.getValue()) {
 
-            IVAlmacenCCDTO origen = ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodOrigen()));
-
-            if (origen == null)
-                throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0004, ALMACEN);
-
-            ClienteCCDTO destino = clienteCCBusiness.findById(new ClienteCCDTO(dto.getCodDestino()));
-
-            if (destino == null)
-                throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0004, CLIENTE);
+            // Realizamos la búsqueda para asegurar que existe el almacen.
+            ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodOrigen()));
+            // Realizamos la búsqueda para asegurar que existe el cliente.
+            clienteCCBusiness.findById(new ClienteCCDTO(dto.getCodDestino()));
 
             Map<Long, Double> cantidades = new HashMap<>(); // articulo, cantidad.
 
@@ -312,22 +294,16 @@ public class IVOrdenesCCBusiness extends AdapterBasicBusiness<IVOrdenesCCDTO, IV
 
         } else if (dto.getIndOrden().intValue() == TipoOrdenesEnum.CLIENTE_ALMACEN.getValue()) {
 
-            ClienteCCDTO origen = clienteCCBusiness.findById(new ClienteCCDTO(dto.getCodOrigen()));
-
-            if (origen == null)
-                throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0004, CLIENTE);
-
-            IVAlmacenCCDTO destino = ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodDestino()));
-
-            if (destino == null)
-                throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0004, ALMACEN);
+            // Realizamos la búsqueda para asegurar que existe el cliente.
+            clienteCCBusiness.findById(new ClienteCCDTO(dto.getCodOrigen()));
+            // Realizamos la búsqueda para asegurar que existe el almacen.
+            ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodDestino()));
 
         } else if (dto.getIndOrden().intValue() == TipoOrdenesEnum.ALMACEN_BASURA.getValue()) {
 
-            IVAlmacenCCDTO origen = ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodOrigen()));
+            // Realizamos la búsqueda para asegurar que existe el almacen.
+            ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodOrigen()));
 
-            if (origen == null)
-                throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0004, ALMACEN);
         }
 
         cerrarOrden(dto);

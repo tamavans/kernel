@@ -513,8 +513,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                 throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0008, CONCEPTOS_ABONO, 0);
         }
 
-        if (!existe(dto))
-            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0004, "id");
+        // Hacemos la búsqueda por id para garantizar que la factura existe.
+        findById(dto);
 
         Map<Long, FacturaConceptoBIDTO> mapConceptosOriginalesPorIndOrden = new HashMap<>();
 
@@ -527,10 +527,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             FacturaConceptoBIDTO facturaConceptoOriginal = mapConceptosOriginalesPorIndOrden.get(facturaConceptoLoop.getIndOrden());
 
             if (facturaConceptoOriginal == null)
-                throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0009, CONCEPTOS_IND_ORDEN, facturaConceptoLoop.getIndOrden());
-
-            if (!mapConceptosOriginalesPorIndOrden.containsKey(facturaConceptoLoop.getIndOrden()))
-                throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0009, CONCEPTOS_IND_ORDEN, facturaConceptoLoop.getIndOrden());
+                throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0004, FacturaConceptoBIDTO.class.getSimpleName(),
+                        facturaConceptoLoop.toString());
 
             if (facturaConceptoOriginal.getTipConcepto().longValue() != TipoConceptoEnum.CARGOS.getValue())
                 throw new ApiException(ClassIdEnum.CLASS_0014, ClassErrorEnum.ERROR_1001);
@@ -2708,15 +2706,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     public boolean isActiveProcCobro() {
         synchronized (lockProcesosPasoCobrosActivos) {
             return procesoPasoCobrosOn;
-        }
-    }
-
-    private boolean existe(FacturaBIDTO dto) throws BusinessException {
-        try {
-            Long existe = getDao().existe(dto);
-            return existe != null && existe > 0;
-        } catch (GossanMapperException | SQLException e) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
 

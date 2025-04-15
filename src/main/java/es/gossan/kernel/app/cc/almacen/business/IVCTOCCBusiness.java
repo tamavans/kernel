@@ -63,9 +63,7 @@ public class IVCTOCCBusiness extends AdapterBasicBusiness<IVCTOCCDTO, IVCTOCCMap
         super.afterCreate(dto, created);
 
         IVCTOModeloCCDTO modelo = ivCTOModeloCCBusiness.findById(dto.getModelo());
-        if (modelo == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0010, GenericErrorEnum.ERROR_0004, MODELO);
-        }
+
         IVCTOAbonadoCCDTO ctoAbonado = null;
         for (int i = 1; i <= modelo.getNumPuertos(); i++) {
             ctoAbonado = new IVCTOAbonadoCCDTO();

@@ -772,7 +772,7 @@ public class IVStocksAtributosCCBusinessTest {
 
         final String expectedMessage = String.format(GenericErrorEnum.ERROR_0002.getMessage(), TXT_ATRIBUTO);
 
-        Throwable error = Assertions.catchThrowable(() -> iVStocksAtributosCCBusiness.updateTxtAtributo(filter, null));
+        Throwable error = Assertions.catchThrowable(() -> iVStocksAtributosCCBusiness.updateTxtAtributo(filter));
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(expectedMessage);
         Assertions.assertThat(((ApiException) error).getCode())

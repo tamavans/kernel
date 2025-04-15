@@ -43,10 +43,9 @@ public class IVStocksAtributosCCBusiness extends AdapterBasicBusiness<IVStocksAt
     private static final String STOCK_ALMACEN_ID = "stock.almacen.id";
     private static final String NEW_COD_ALMACEN = "newCodAlmacen";
     private static final String NEW_COD_SEQ = "newCodSeq";
-    private static final String COD_SEQ = "CodSeq";
+    private static final String COD_SEQ = "codSeq";
     private static final String COD_ABONADO = "codAbonado";
     private static final String COD_ATRIBUTO = "codAtributo";
-    private static final String TXT_ATRIBUTO = "txtAtributo";
     private static final String ORDEN_VACIA_SOLO_PARA_ELEMENTOS_ELIMINADOS = "Orden vacía sólo para elementos eliminados";
 
     public enum ClassErrorEnum implements IClassErrorEnum {
@@ -86,8 +85,8 @@ public class IVStocksAtributosCCBusiness extends AdapterBasicBusiness<IVStocksAt
         }
     }
 
-    private IVOrdenesCCMapper ivOrdenesCCDAO;
-    private IVOrdenListaCCMapper ivOrdenListaCCDAO;
+    private transient IVOrdenesCCMapper ivOrdenesCCDAO;
+    private transient IVOrdenListaCCMapper ivOrdenListaCCDAO;
 
     @Override
     public void init() {
@@ -546,34 +545,54 @@ public class IVStocksAtributosCCBusiness extends AdapterBasicBusiness<IVStocksAt
     }
 
     @Override
-    public IVStocksAtributosCCDTO updateTxtAtributo(IVStocksAtributosCCDTO filtro, String txtAtributo)
-            throws BusinessException, ApiException, RuleException {
-
-        if (txtAtributo == null)
-            throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0002, TXT_ATRIBUTO);
-
+    public IVStocksAtributosCCDTO updateTxtAtributo(IVStocksAtributosCCDTO dto) throws BusinessException, ApiException, RuleException {
         try {
+            if (dto == null)
+                throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0001);
+
+            if (dto.getStock() == null)
+                throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0002, STOCK);
+
+            if (dto.getStock().getAlmacen() == null)
+                throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0002, STOCK_ALMACEN);
+
+            if (dto.getStock().getAlmacen().getId() == null)
+                throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0002, STOCK_ALMACEN_ID);
+
+            if (dto.getStock().getArticulo() == null)
+                throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0002, STOCK_ARTICULO);
+
+            if (dto.getStock().getArticulo().getId() == null)
+                throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0002, STOCK_ARTICULO_ID);
+
+            if (dto.getCodSeq() == null)
+                throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0002, COD_SEQ);
+
+            if (dto.getCodAtributo() == null)
+                throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0002, COD_ATRIBUTO);
+
+            IVStocksAtributosCCDTO filtro = new IVStocksAtributosCCDTO();
+            filtro.setStock(new IVStocksCCDTO(dto.getStock().getAlmacen().getId(), dto.getStock().getArticulo().getId()));
+            filtro.setCodSeq(dto.getCodSeq());
+            filtro.setCodAtributo(dto.getCodAtributo());
+
             List<IVStocksAtributosCCDTO> result = this.find(filtro);
 
-            if (result.isEmpty()) {
-                throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0004, "");
-            }
+            if (result.isEmpty())
+                throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0004, IVStocksAtributosCCDTO.class.getSimpleName(),
+                        filtro.toString());
 
-            if (result.size() > 1) {
+            if (result.size() > 1)
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
                         "Se ha encontrado más de un registro para el siguiente filtro" + filtro.toString());
-            }
 
-            IVStocksAtributosCCDTO dto = result.get(0);
-            dto.setTxtAtributo(txtAtributo);
+            IVStocksAtributosCCDTO dtoBD = result.get(0);
+            dtoBD.setTxtAtributo(dto.getTxtAtributo());
 
-            List<IVStocksAtributosCCDTO> search = this.find(dto);
-            if (!search.isEmpty()) {
-                throw new ApiException(ClassIdEnum.CLASS_0003, ClassErrorEnum.ERROR_1001, txtAtributo);
-            }
+            if (!this.find(dtoBD).isEmpty())
+                throw new ApiException(ClassIdEnum.CLASS_0003, ClassErrorEnum.ERROR_1001, dto.getTxtAtributo());
 
-            return this.modify(dto);
-
+            return this.modify(dtoBD);
         } catch (BusinessException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
