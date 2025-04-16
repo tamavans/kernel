@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.cc.log.LogCCDTO;
 import es.gossan.common.dto.app.co.cobros.CarteraCODTO;
+import es.gossan.common.dto.app.co.cobros.FormaPagoCOCodN19Enum;
 import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
 import es.gossan.common.dto.app.co.cobros.IntroCarteraCODTO;
 import es.gossan.common.dto.app.sp.incidencias.IncidenciasPasosSPDTO;
@@ -456,31 +457,31 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
             throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002, "id");
+            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, "id");
 
         if (dto.getFecGeneracion() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_FEC_GENERACION);
 
         if (dto.getIndFormapago() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMAS_PAGO_NAME_SINGULAR);
 
         FormaPagoCODTO formapago = formasPagoCOBusiness.findById(new FormaPagoCODTO(dto.getIndFormapago()));
 
         switch (formapago.getIndTipo()) {
             case DEFECTO:
-                if (formapago.getCodBancoN19() != null && formapago.getCodN19().getValue() > 0) { // Es bancaria
+                if (formapago.getCodBancoN19() != null && formapago.getCodN19() != FormaPagoCOCodN19Enum.NO_ES_N19) { // Es bancaria
                     if (StringUtils.isBlank(dto.getTxtNumformatopago()))
-                        throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                        throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
                                 FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
 
                     if (!IbanUtil.isValid(dto.getTxtNumformatopago()))
-                        throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0012,
+                        throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0012,
                                 FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
 
                     if (StringUtils.isBlank(dto.getTxtTitular()))
-                        throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                        throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
                                 FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_TITULAR);
                 } else {
                     dto.setTxtNumformatopago(null);
@@ -489,20 +490,20 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
                 break;
             case DOMICILIACION:
                 if (StringUtils.isBlank(dto.getTxtNumformatopago()))
-                    throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                    throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
 
                 if (!IbanUtil.isValid(dto.getTxtNumformatopago()))
-                    throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0012,
+                    throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0012,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
 
                 if (StringUtils.isBlank(dto.getTxtTitular()))
-                    throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                    throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_TITULAR);
                 break;
             case TARJETA:
                 if (StringUtils.isBlank(dto.getTxtNumformatopago()))
-                    throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+                    throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
 
                 dto.setTxtTitular(null);
