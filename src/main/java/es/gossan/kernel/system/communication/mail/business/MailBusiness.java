@@ -87,6 +87,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
     public static final String TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR_NOTIFICACION = PATH_RESOURCES_TEMPLATE + "/envio_mail_buscador_notificacion.vm";
     public static final String TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE = PATH_RESOURCES_TEMPLATE + "/notificacion_cliente.vm";
     public static final String TEMPLATE_RESOURCES_SEGUIMIENTO_INTERNO = PATH_RESOURCES_TEMPLATE + "/seguimiento_interno.vm";
+    public static final String TEMPLATE_RESOURCES_RAW = PATH_RESOURCES_TEMPLATE + "/raw.vm";
 
     private transient IConfigMailBusiness configMailBusiness;
     private transient VelocityEngine velocityEngineDisk;
