@@ -17,7 +17,7 @@ public enum GenericErrorEnum implements IClassErrorEnum {
      */
     ERROR_0003("0003", "El campo %s tiene un valor que no existe"), //
     /**
-     * Description: Recurso %s no encontrado
+     * Description: Recurso %s con valor %s no encontrado
      */
     ERROR_0004("0004", "Recurso %s con valor %s no encontrado"), //
     /**
