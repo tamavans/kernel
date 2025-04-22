@@ -1148,7 +1148,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_PROC_PASO_COBROS_VAL_PERIODO = "El campo Ciclos y Periodos es obligatorio";
     public static final String MESSAGE_PROCESO_BUSCADOR_FACTURAS_ENVIO = "es.gossan.gosbilling.buscar.facturas.validar.mail.envio";
     public static final String MESSAGE_PROCESO_BUSCADOR_FACTURAS_ERROR_ENVIO = "es.gossan.gosbilling.buscar.facturas.validar.mail.error";
-    public static final String MESSAGE_PROCESO_ENVIO_MAIL_CLIENTE_BUSCADOR_INFO = "es.gossan.gosbilling.proceso.envio.correo.buscador.mensaje.final";
     public static final String MESSAGE_PROCESO_ENVIO_MAIL_CLIENTE_BUSCADOR_VALIDAR_ASUNTO = "es.gossan.gosbilling.proceso.envio.correo.buscador.field.asunto.validar";
     public static final String MESSAGE_PROCESO_ENVIO_MAIL_CLIENTE_BUSCADOR_VALIDAR_MENSAJE = "es.gossan.gosbilling.proceso.envio.correo.buscador.field.cuerpo.validar";
     public static final String MESSAGE_PROCESO_ENVIO_MAIL_CLIENTE_BUSCADOR_VALIDAR_NOTIF = "es.gossan.gosbilling.proceso.envio.correo.buscador.field.mailNotif.validar";

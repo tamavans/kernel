@@ -1,60 +1,62 @@
 <!doctype html>
-	<html
-		lang="es"
-		xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-		xmlns:th="http://www.thymeleaf.org">
-	<head>
-		<title>Gossan</title>
-		<meta charset="utf-8">
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	</head>
-	<body>
-		<section>
-			<div>
-				<div>
-					<div>
-						#foreach( $item in $listLogItem )
-							<div>
-								<label>${item.label}</label>
-								<span>${item.value}</span>
-							</div>
-						#end
-					</div>
-					<br>
-					<br>
-					<div>
-						<table>
-							<thead>
-								<tr>
-									<th>Destino</th>
-									<th>Fecha y hora</th>
-									<th>Resultado</th>
-								</tr>
-							</thead>
-							<tbody>
-								#foreach( $item in $listLogItemSend )
-									<tr>
-										<td>${item.destiny}</td>
-										<td>${item.date}</td>
-										<td>${item.result}</td>
-									</tr>
-								#end
-							</tbody>
-						</table>
-					</div>
-				</div>
-			</div>
-		</section>
-		<br>
-		<br>
-		<footer>
-			<div>
-				<div>
-					<p>Copyright © Gossan. Todos los derechos reservados.</p>
-				</div>
-			</div>
-		</footer>
-	</body>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gossan - Notificación de envío</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0; padding:0; background-color:#f4f6f9; font-family:Arial, sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f6f9; padding:20px;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+          <tr>
+            <td style="padding:20px;">
+              <h2 style="margin-top:0; color:#333333; border-bottom:2px solid #eeeeee; padding-bottom:10px;">Resumen de Envío</h2>
+              #foreach( $item in $listLogItem )
+                <div style="margin-bottom:10px;">
+                  <strong style="color:#555555;">${item.label}:</strong>
+                  <span>${item.value}</span>
+                </div>
+              #end
+
+              <!-- Cuerpo del mensaje con HTML embebido -->
+              <div style="margin-top:30px; background-color:#f9f9f9; border-left:4px solid #007bff; padding:15px; color:#333333;">
+                <strong>Mensaje enviado:</strong><br>
+                <!-- Aquí se inserta HTML puro (ya formateado), sin escapar -->
+                <!-- Sustituye esto por th:utext="${messageBody}" si usas Thymeleaf -->
+                ${messageBody}
+              </div>
+
+              <h2 style="margin-top:40px; color:#333333; border-bottom:2px solid #eeeeee; padding-bottom:10px;">Detalle de Envíos</h2>
+              <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse; margin-top:10px;">
+                <thead>
+                  <tr style="background-color:#007bff; color:#ffffff;">
+                    <th style="padding:10px; text-align:left;">Destino</th>
+                    <th style="padding:10px; text-align:left;">Fecha y hora</th>
+                    <th style="padding:10px; text-align:left;">Resultado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  #foreach( $item in $listLogItemSend )
+                    <tr style="background-color:#fdfdfd;">
+                      <td style="padding:10px; border:1px solid #dddddd;">${item.destiny}</td>
+                      <td style="padding:10px; border:1px solid #dddddd;">${item.date}</td>
+                      <td style="padding:10px; border:1px solid #dddddd;">${item.result}</td>
+                    </tr>
+                  #end
+                </tbody>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="background-color:#f0f0f0; padding:15px; color:#777777; font-size:12px;">
+              © Gossan. Todos los derechos reservados.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
 </html>
