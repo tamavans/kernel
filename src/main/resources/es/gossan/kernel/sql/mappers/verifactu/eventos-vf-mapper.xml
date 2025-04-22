@@ -73,7 +73,7 @@
                 AND #{fecHasta} >= FECHA
             </if>
 	    	<if test="empresa != null and empresa.id != null">
-				COD_EMPRESA = #{empresa.id}
+				AND COD_EMPRESA = #{empresa.id}
 			</if>
 	    </where>
 	</select>

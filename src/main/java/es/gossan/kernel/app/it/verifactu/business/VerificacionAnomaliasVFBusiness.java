@@ -5,7 +5,6 @@ import java.util.AbstractMap;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import java.util.Map.Entry;
 
 import javax.xml.parsers.ParserConfigurationException;
@@ -87,34 +86,37 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
     }
 
     @Override
-    public List<Entry<String, Boolean>> verificar(EventoVFDTO... eventosVF) throws BusinessException, RuleException, ApiException, JAXBException,
-            ParserConfigurationException, SAXException, IOException, XAdES4jException, TransformerException {
+    public void generarEventoInicial(EventoVFDTO... eventos) throws BusinessException, RuleException, ApiException {
+        try {
+            logger.info("--- VERIFICACION ANOMALIAS VF: INICIO del proceso de verificación de eventos ---");
 
-        logger.info("--- VERIFICACION ANOMALIAS VF: INICIO del proceso de verificación de eventos ---");
-
-        if (eventosVF == null || eventosVF.length == 0)
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "La lista de eventos no puede estar vacía");
-
-        List<EventoVFDTO> listEventosVF = List.of(eventosVF);
-        String totalProcesados = Integer.toString(listEventosVF.size());
-        EmpresaBIDTO empresa = empresaBIBusiness.findById(listEventosVF.get(0).getEmpresa());
-        List<Map.Entry<String, Boolean>> resultadosVerificacion = new ArrayList<>();
-
-        logger.info("Número de eventos a verificar: {}", totalProcesados);
-
-        crearEventoVerificacion(empresa, null, EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_EVENTOS,
-                setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegEvento(totalProcesados), null, null);
-
-        for (EventoVFDTO evento : listEventosVF) {
-
-            // Tenemos que tener en cuenta que creará como mínimo un evento de verificación al arrancar el proceso,
-            // Por lo que el evento a verificar ya no será el último y debe tener trazabilidad con el siguiente
-            EventoVFDTO ultimoEvento = eventosVFBusiness.getLast(new EventoVFDTO());
-            if (ultimoEvento != null //
-                    && !ultimoEvento.equals(evento) //
-                    && ultimoEvento.getTipo() == EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_EVENTOS) {
-                evento.setEventoSiguiente(ultimoEvento);
+            if (eventos == null || eventos.length == 0) {
+                logger.info("--- INFO: la lista de eventos está vacía ---");
+                return;
             }
+
+            List<EventoVFDTO> listEventosVF = List.of(eventos);
+            String totalProcesados = Integer.toString(listEventosVF.size());
+            EmpresaBIDTO empresa = empresaBIBusiness.findById(listEventosVF.get(0).getEmpresa());
+
+            logger.info("Número de eventos a verificar: {}", totalProcesados);
+
+            crearEventoVerificacion(empresa, null, EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_EVENTOS,
+                    setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegEvento(totalProcesados), null, null);
+        } catch (BusinessException | RuleException | ApiException | JAXBException | ParserConfigurationException | SAXException | IOException
+                | XAdES4jException | TransformerException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
+    @Override
+    public List<Entry<String, Boolean>> verificar(EventoVFDTO evento) throws BusinessException, RuleException, ApiException {
+        try {
+            if (evento == null || evento.getId() == null)
+                throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "--- ERROR: El evento a verificar puede ser nulo");
+
+            EmpresaBIDTO empresa = empresaBIBusiness.findById(evento.getEmpresa());
+            List<Entry<String, Boolean>> resultadosVerificacion = new ArrayList<>();
 
             List<TipoAnomaliaEnum> anomaliasDetectadas = detectarAnomaliasRegistroEventoBusiness.verificar(evento);
 
@@ -130,11 +132,16 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
                             setDatosPropiosEventoDeteccionAnomaliasRegEvento(evento, tipo), evento.getId(), null);
                 }
             }
+
+            logger.info("--- VERIFICACION ANOMALIAS VF: FIN del proceso de verificación del evento {} ---", //
+                    evento.getId());
+
+            return resultadosVerificacion;
+
+        } catch (BusinessException | RuleException | ApiException | JAXBException | ParserConfigurationException | SAXException | IOException
+                | XAdES4jException | TransformerException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
-
-        logger.info("--- VERIFICACION ANOMALIAS VF: FIN del proceso de verificación de eventos ---");
-
-        return resultadosVerificacion;
     }
 
     private DatosPropiosEventoType setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegEvento(String totalProcesados) {
@@ -176,25 +183,37 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
     }
 
     @Override
-    public List<Entry<String, Boolean>> verificar(RegistroVFDTO... registrosVF) throws BusinessException, RuleException, ApiException, JAXBException,
-            ParserConfigurationException, SAXException, IOException, XAdES4jException, TransformerException {
+    public void generarEventoInicial(RegistroVFDTO... registros) throws BusinessException, RuleException, ApiException {
+        try {
+            logger.info("--- VERIFICACION ANOMALIAS VF: INICIO del proceso de verificación de registros ---");
 
-        logger.info("--- VERIFICACION ANOMALIAS VF: INICIO del proceso de verificación de registros ---");
+            if (registros == null || registros.length == 0) {
+                logger.info("--- INFO: la lista de registros está vacía ---");
+                return;
+            }
 
-        if (registrosVF == null || registrosVF.length == 0)
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "La lista de registros no puede estar vacía");
+            List<RegistroVFDTO> listRegistrosVF = List.of(registros);
+            String totalProcesados = Integer.toString(listRegistrosVF.size());
+            EmpresaBIDTO empresa = empresaBIBusiness.findById(listRegistrosVF.get(0).getEmpresa());
 
-        List<RegistroVFDTO> listRegistrosVF = List.of(registrosVF);
-        String totalProcesados = Integer.toString(listRegistrosVF.size());
-        EmpresaBIDTO empresa = empresaBIBusiness.findById(listRegistrosVF.get(0).getEmpresa());
-        List<Map.Entry<String, Boolean>> resultadosVerificacion = new ArrayList<>();
+            logger.info("Número de registros a verificar: {}", totalProcesados);
 
-        logger.info("Número de registros a verificar: {}", totalProcesados);
+            crearEventoVerificacion(empresa, null, EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_REGISTROS,
+                    setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegFacturacion(totalProcesados), null, null);
+        } catch (BusinessException | RuleException | ApiException | JAXBException | ParserConfigurationException | SAXException | IOException
+                | XAdES4jException | TransformerException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
 
-        crearEventoVerificacion(empresa, null, EventoVFTipoEnum.LANZAMIENTO_PROCESO_DETECCION_ANOMALIAS_REGISTROS,
-                setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegFacturacion(totalProcesados), null, null);
+    @Override
+    public List<Entry<String, Boolean>> verificar(RegistroVFDTO registro) throws BusinessException, RuleException, ApiException {
+        try {
+            if (registro == null || registro.getId() == null)
+                throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "--- ERROR: El registro a verificar puede ser nulo");
 
-        for (RegistroVFDTO registro : listRegistrosVF) {
+            EmpresaBIDTO empresa = empresaBIBusiness.findById(registro.getEmpresa());
+            List<Entry<String, Boolean>> resultadosVerificacion = new ArrayList<>();
 
             List<TipoAnomaliaEnum> anomaliasDetectadas = detectarAnomaliasRegistroFacturacionBusiness.verificar(registro);
 
@@ -206,15 +225,20 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
                 resultadosVerificacion.add(new AbstractMap.SimpleEntry<>(tipo.getDescripcion(), !anomaliasDetectadas.contains(tipo)));
 
                 if (anomaliasDetectadas.contains(tipo)) {
+
                     crearEventoVerificacion(empresa, registro.getProceso(), EventoVFTipoEnum.DETECCION_ANOMALIAS_REGISTROS,
                             setDatosPropiosEventoDeteccionAnomaliasRegFacturacion(registro, tipo), null, registro.getId());
                 }
             }
+
+            logger.info("--- VERIFICACION ANOMALIAS VF: FIN del proceso de verificación del evento {} ---", //
+                    registro.getId());
+
+            return resultadosVerificacion;
+        } catch (BusinessException | RuleException | ApiException | JAXBException | ParserConfigurationException | SAXException | IOException
+                | XAdES4jException | TransformerException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
-
-        logger.info("--- VERIFICACION ANOMALIAS VF: FIN del proceso de verificación de registros ---");
-
-        return resultadosVerificacion;
     }
 
     private DatosPropiosEventoType setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegFacturacion(String totalProcesados) {
@@ -313,6 +337,7 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
         eventoAnomalia.setXml(XMLUtils.convertDocumentToString(firmarXML(registroEvento)));
 
         if (eventoAnterior != null) {
+            eventoAnterior.setEventoSiguiente(eventoAnomalia);
             eventoAnomalia.setEventoAnterior(eventoAnterior);
         }
 
@@ -385,6 +410,6 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
             }
         }
 
-        logger.info("Creado evento tipo {} con {} anomalías.", eventoAnomalia.getTipo().getValue(), totalAnomalias);
+        logger.info("Creado evento de verificación tipo {} con {} anomalías.", eventoAnomalia.getTipo().getValue(), totalAnomalias);
     }
 }
