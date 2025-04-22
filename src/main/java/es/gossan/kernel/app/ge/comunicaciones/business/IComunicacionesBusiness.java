@@ -1,6 +1,5 @@
 package es.gossan.kernel.app.ge.comunicaciones.business;
 
-import es.gossan.common.dto.app.co.cobros.CarteraCODTO;
 import es.gossan.common.dto.app.ge.comunicaciones.ComunicacionesDTO;
 import es.gossan.common.dto.app.ge.comunicaciones.EnviarAlarmasDTO;
 import es.gossan.common.dto.app.ge.comunicaciones.EnviarCorreosBuscadorDTO;
@@ -16,8 +15,6 @@ public interface IComunicacionesBusiness {
     long generarComunicacionesDevoluciones() throws BusinessException, RuleException, ApiException;
 
     long avanzarIncidenciasEnBloque(ComunicacionesDTO dto) throws BusinessException;
-
-    void notificarPago(CarteraCODTO cartera);
 
     void enviarCorreosConsulta(EnviarCorreosConsultaDTO dto);
 

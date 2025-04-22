@@ -19,7 +19,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.ContextLoader;
 
 import es.gossan.common.dto.app.bi.facturacion.PeriodosBIDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
@@ -94,6 +93,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
     private IMailBusiness mailBusiness;
     private ISMSFacade smsFacade;
     private IUtilsMessages utilsMessages;
+    private IAbonadosCCBusiness abonadosCCBusiness;
 
     private static boolean procesoEnvioAlarmasOn = false;
 
@@ -464,135 +464,6 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
         return contador;
     }
 
-    /**
-     * <p>
-     * El parametro que controla el funcionamiento de las notificaciones es RED_SYS_NOTIFICACION_PAGO_RECIBIDO_COD_TRABAJOS_INCIDENCIA_NOTIFICAR.
-     * </p>
-     * 
-     * <p>
-     * Funcionamiento:
-     * </p>
-     * 
-     * <lu>
-     * 
-     * <li>Si no existe se notificará todos los pagos.</li>
-     * 
-     * <li>Si existe y el pago no tiene asociada una incidencia no se notifica el pago.</li>
-     * 
-     * <li>Si existe, el pago tiene asociada una incidencia y está cerrada no se notifica el pago.</li>
-     * 
-     * <li>Si existe, el pago tiene asociada una incidencia, no está cerrada y no está en los trabajos indicados en el parámetro se cierra la
-     * incidencia y no se notifica el pago.</li>
-     * 
-     * <li>Si existe, el pago tiene asociada una incidencia, no está cerrada y está en los trabajos indicados en el parámetro se notifica el
-     * pago.</li>
-     * 
-     * </lu>
-     */
-    @Override
-    public void notificarPago(CarteraCODTO cartera) {
-        try {
-            if (cartera == null)
-                return;
-
-            if (cartera.getFactura() == null || cartera.getFactura().getId() == null)
-                return;
-
-            ParamGSDTO param = null;
-            String asunto = null;
-            String mails = null;
-            String urlClienteGossan = null;
-            String codigoTrabajosIncidenciaNotificar = null;
-            MailDTO mail = new MailDTO();
-            Map<String, String> params = new HashMap<>();
-            boolean notificar = true;
-
-            // Si no existe el parámetro con los mail de destino consideramos que no se quiere utilizar la funcionalidad
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.NOTIFICACION_PAGO_MAILS);
-            if (param == null || StringUtils.isEmpty(param.getValor())) {
-                return;
-            } else {
-                mails = param.getValor();
-            }
-
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.NOTIFICACION_PAGO_ASUNTO);
-            if (param != null && !StringUtils.isEmpty(param.getValor())) {
-                asunto = param.getValor();
-            } else {
-                logger.info("Falta el parámetro {}", FinalParamGSEnum.NOTIFICACION_PAGO_ASUNTO.name());
-                return;
-            }
-
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.NOTIFICACION_PAGO_URL_CLIENTE_GOSSAN);
-            if (param != null && !StringUtils.isEmpty(param.getValor())) {
-                urlClienteGossan = param.getValor();
-            } else {
-                logger.info("Falta el parámetro {}", FinalParamGSEnum.NOTIFICACION_PAGO_URL_CLIENTE_GOSSAN.name());
-                return;
-            }
-
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.NOTIFICACION_PAGO_COD_TRABAJOS_INCIDENCIA_NOTIFICAR);
-            if (param != null && !StringUtils.isEmpty(param.getValor())) {
-                codigoTrabajosIncidenciaNotificar = param.getValor();
-            }
-
-            // Verifico los diferentes estado en los que se tiene que parar el proceso de notificación
-            if (codigoTrabajosIncidenciaNotificar != null) {
-                notificar = false;
-
-                IntroCarteraCODTO introCartera = new IntroCarteraCODTO();
-                introCartera.setFactura(cartera.getFactura());
-                List<IntroCarteraCODTO> listIntroCartera = introCarteraCOBusiness.obtenerCodIncidencias(introCartera);
-
-                if (listIntroCartera != null && !listIntroCartera.isEmpty()) {
-
-                    for (IntroCarteraCODTO iIntroCartera : listIntroCartera) {
-
-                        IncidenciasPasosSPDTO incidenciasPasos = incidenciasPasosSPBusiness
-                                .findById(new IncidenciasPasosSPDTO(iIntroCartera.getCodIncidencia()));
-
-                        if (Arrays.asList(UtilsEnum.instance.tokenizer(codigoTrabajosIncidenciaNotificar))
-                                .contains(incidenciasPasos.getTrabajo().getId().toString())) {
-                            notificar = true;
-                        }
-                    }
-                }
-            }
-
-            if (notificar) {
-                mail.setSubject(asunto);
-                mail.setTemplate(MailBusiness.TEMPLATE_DISK_CLIENT_NOTIFICACION_PAGO);
-                mail.setMails(new ArrayList<>());
-
-                for (String m : UtilsEnum.instance.tokenizer(mails)) {
-                    if (EmailValidator.instance.validarMail(m)) {
-                        mail.getMails().add(m);
-                    }
-                }
-
-                if (!mail.getMails().isEmpty()) {
-                    ClienteCCDTO cliente = clienteCCBusiness.findById(new ClienteCCDTO(cartera.getCodCliente()));
-
-                    params.put("codCliente", cliente.getId().toString());
-                    params.put("cliente", cliente.getName());
-                    params.put("numFactura", cartera.getFactura().getNumFactura());
-                    params.put("impFactura", cartera.getImpSaldo().toString());
-                    params.put("email", StringUtils.isBlank(cliente.getTxtEmail()) ? "" : cliente.getTxtEmail());
-                    params.put("telefono1", StringUtils.isBlank(cliente.getTxtNumtelf1()) ? "" : cliente.getTxtNumtelf1());
-                    params.put("telefono2", StringUtils.isBlank(cliente.getTxtNumtelf2()) ? "" : cliente.getTxtNumtelf2());
-                    params.put("urlCliente", new StringBuilder(urlClienteGossan).append(cliente.getId()).toString());
-
-                    mail.setParamsTemplate(params);
-
-                    mailBusiness.config();
-                    mailBusiness.sendMail(mail);
-                }
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-        }
-    }
-
     private Long setDelay(String value) {
         try {
             return Long.parseLong(value);
@@ -642,7 +513,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                         mdto.setTemplate(template);
                         mdto.setSubject(dto.getAsunto());
 
-                        String[] listMail = StringUtils.split(StringUtils.replace(mailCliente, ",", ";"), ";");
+                        String[] listMail = UtilsEnum.instance.tokenizer(mailCliente);
                         if (listMail != null && listMail.length > 0) {
                             mdto.setMails(new ArrayList<>());
                             for (String sm : listMail) {
@@ -721,8 +592,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
                                 if (!StringUtils.isBlank(alarma.getTxtDirmail())) {
                                     if (StringUtils.containsIgnoreCase(alarma.getTxtDirmail(), Constantes.Alarmas.PREFIJO_MAILTO)) {
-                                        String[] mails = StringUtils
-                                                .split(StringUtils.replace(StringUtils.substring(alarma.getTxtDirmail(), 7), ",", ";"), ";");
+                                        String[] mails = UtilsEnum.instance.tokenizer(StringUtils.substring(alarma.getTxtDirmail(), 7));
                                         if (mails != null && mails.length > 0) {
                                             Map<String, String> paramsTemplate = new HashMap<>();
                                             paramsTemplate.put(Constantes.Mail.Body.Alarmas.EMPRESA, empresa);
@@ -751,8 +621,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                                         }
                                     } else {
                                         if (StringUtils.containsIgnoreCase(alarma.getTxtDirmail(), Constantes.Alarmas.PREFIJO_SMSTO)) {
-                                            String[] sms = StringUtils
-                                                    .split(StringUtils.substring(StringUtils.replace(alarma.getTxtDirmail(), ";", ","), 6), ",");
+                                            String[] sms = UtilsEnum.instance.tokenizer(StringUtils.substring(alarma.getTxtDirmail(), 6));
                                             if (sms != null && sms.length > 0) {
                                                 SMSDTO ele = new SMSDTO();
                                                 ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.COM_SMS_CERTIFICADO);
@@ -930,16 +799,6 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
         }
 
         if (clientes != null && !clientes.isEmpty()) {
-            ParamGSDTO pdto = null;
-            try {
-                pdto = paramGSBusiness.obtenerParametro(FinalParamGSEnum.SMS_BUSCADOR_ADD_ABONADO);
-            } catch (Exception ex) {
-                pdto = null;
-            }
-            boolean anadirAbonados = pdto != null && !StringUtils.isBlank(pdto.getValor());
-
-            List<String> telefono = null;
-            String aux = null;
             for (ClienteCCDTO item : clientes) {
                 // usar un mapa con los codigos de clientes procesados. para los abonados
                 try {
@@ -947,37 +806,9 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                         UtilsEnum.instance.sleep(delay);
                     }
 
-                    telefono = new ArrayList<>();
-                    aux = "";
-                    if (!StringUtils.isEmpty(item.getTxtNumtelf1())) {
-                        aux = StringUtils.trim(item.getTxtNumtelf1());
-                    }
-                    if (!StringUtils.isEmpty(item.getTxtNumtelf2())) {
-                        aux += ";" + StringUtils.trim(item.getTxtNumtelf2());
-                    }
+                    List<String> telefono = telefonosCliente(item);
 
-                    aux = StringUtils.replace(StringUtils.replace(aux, " ", ""), "-", "");
-                    if (!StringUtils.isBlank(aux)) {
-                        String[] st = StringUtils.split(StringUtils.replace(aux, ",", ";"), ";");
-                        for (String ele : st) {
-                            ele = StringUtils.trim(ele);
-                            if (UtilsEnum.instance.esTelefonoMovil(ele)) {
-                                telefono.add(ele);
-                                break;
-                            }
-                        }
-                    }
-
-                    if (anadirAbonados) {
-                        // No es posible realizar la inyección con Spring ya que se producen una referencia circular
-                        IAbonadosCCBusiness abonadosCCBusiness = ContextLoader.getCurrentWebApplicationContext()
-                                .getBean(Constantes.ContextObjectName.ABONADO_BUSINESS, IAbonadosCCBusiness.class);
-                        List<String> abonadosTelefonos = abonadosCCBusiness.obtenerAbonadosTelefonos(new AbonadosCCDTO().setClienteObject(item));
-                        if (abonadosTelefonos != null) {
-                            for (String t : abonadosTelefonos)
-                                telefono.add(t);
-                        }
-                    }
+                    telefono.addAll(telefonosAbonados(item));
 
                     if (!telefono.isEmpty()) {
                         SMSDTO sms = new SMSDTO();
@@ -1000,9 +831,6 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
         if (dto.getFiltroAbonado() != null) {
             dto.getFiltroAbonado().setLimiteQuery(null);
             try {
-                // No es posible realizar la inyección con Spring ya que se producen una referencia circular
-                IAbonadosCCBusiness abonadosCCBusiness = ContextLoader.getCurrentWebApplicationContext()
-                        .getBean(Constantes.ContextObjectName.ABONADO_BUSINESS, IAbonadosCCBusiness.class);
                 abonados = abonadosCCBusiness.threadFindGranular(dto.getFiltroAbonado());
             } catch (Exception ex) {
                 abonados = null;
@@ -1012,8 +840,6 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
         Map<Long, Boolean> notificados = new HashMap<>();
         if (abonados != null && !abonados.isEmpty()) {
-            String aux = "";
-            List<String> telefono = null;
             for (AbonadosCCDTO item : abonados) {
                 if (item.getCliente() != null && item.getCliente().getId() != null
                         && (!StringUtils.isBlank(item.getCliente().getTxtNumtelf1()) || !StringUtils.isBlank(item.getCliente().getTxtNumtelf2()))
@@ -1024,27 +850,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                             UtilsEnum.instance.sleep(delay);
                         }
 
-                        telefono = new ArrayList<>();
-                        aux = "";
-                        if (!StringUtils.isEmpty(item.getCliente().getTxtNumtelf1())) {
-                            aux = StringUtils.trim(item.getCliente().getTxtNumtelf1());
-                        }
-                        if (!StringUtils.isEmpty(item.getCliente().getTxtNumtelf2())) {
-                            aux += ";" + StringUtils.trim(item.getCliente().getTxtNumtelf2());
-                        }
-
-                        aux = StringUtils.replace(StringUtils.replace(aux, " ", ""), "-", "");
-                        if (!StringUtils.isBlank(aux)) {
-                            String[] st = StringUtils.split(StringUtils.replace(aux, ",", ";"), ";");
-                            for (String ele : st) {
-                                ele = StringUtils.trim(ele);
-
-                                if (UtilsEnum.instance.esTelefonoMovil(ele)) {
-                                    telefono.add(ele);
-                                    break;
-                                }
-                            }
-                        }
+                        List<String> telefono = telefonosCliente(item.getCliente());
 
                         if (!telefono.isEmpty()) {
                             SMSDTO sms = new SMSDTO();
@@ -1165,9 +971,6 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
         if (dto.getFiltroAbonado() != null) {
             dto.getFiltroAbonado().setLimiteQuery(null);
             try {
-                // No es posible realizar la inyección con Spring ya que se producen una referencia circular
-                IAbonadosCCBusiness abonadosCCBusiness = ContextLoader.getCurrentWebApplicationContext()
-                        .getBean(Constantes.ContextObjectName.ABONADO_BUSINESS, IAbonadosCCBusiness.class);
                 abonados = abonadosCCBusiness.threadFindGranular(dto.getFiltroAbonado());
             } catch (Exception ex) {
                 abonados = null;
@@ -1192,7 +995,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                         mdto.setTemplate(template);
                         mdto.setSubject(dto.getAsunto());
 
-                        String[] listMail = StringUtils.split(StringUtils.replace(item.getCliente().getTxtEmail(), ",", ";"), ";");
+                        String[] listMail = UtilsEnum.instance.tokenizer(item.getCliente().getTxtEmail());
                         if (listMail != null && listMail.length > 0) {
                             mdto.setMails(new ArrayList<>());
                             for (String sm : listMail) {
@@ -1257,6 +1060,58 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
         }
     }
 
+    /**
+     * @return Lista de teléfonos asignados al cliente.
+     */
+    private List<String> telefonosCliente(ClienteCCDTO cliente) {
+        List<String> listTelefono = new ArrayList<>();
+
+        String aux = "";
+
+        if (!StringUtils.isEmpty(cliente.getTxtNumtelf1())) {
+            aux = StringUtils.trim(cliente.getTxtNumtelf1());
+        }
+
+        if (!StringUtils.isEmpty(cliente.getTxtNumtelf2())) {
+            aux += ";" + StringUtils.trim(cliente.getTxtNumtelf2());
+        }
+
+        aux = StringUtils.replace(StringUtils.replace(aux, " ", ""), "-", "");
+
+        if (!StringUtils.isBlank(aux)) {
+
+            String[] st = UtilsEnum.instance.tokenizer(aux);
+
+            for (String ele : st) {
+                ele = StringUtils.trim(ele);
+
+                if (UtilsEnum.instance.esTelefonoMovil(ele)) {
+                    listTelefono.add(ele);
+                    break;
+                }
+            }
+        }
+
+        return listTelefono;
+    }
+
+    /**
+     * @return Lista de teléfonos asociados a abonados.
+     */
+    private List<String> telefonosAbonados(ClienteCCDTO cliente) throws BusinessException {
+        List<String> listTelefono = new ArrayList<>();
+
+        if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.SMS_BUSCADOR_ADD_ABONADO))) {
+            List<String> abonadosTelefonos = abonadosCCBusiness.obtenerAbonadosTelefonos(new AbonadosCCDTO().setClienteObject(cliente));
+            if (abonadosTelefonos != null) {
+                for (String t : abonadosTelefonos)
+                    listTelefono.add(t);
+            }
+        }
+
+        return listTelefono;
+    }
+
     public void setContextApp(IContextApp contextApp) {
         this.contextApp = contextApp;
     }
@@ -1311,5 +1166,9 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
     public static void setProcesoEnvioAlarmasOn(boolean procesoEnvioAlarmasOn) {
         ComunicacionesBusiness.procesoEnvioAlarmasOn = procesoEnvioAlarmasOn;
+    }
+
+    public void setAbonadosCCBusiness(IAbonadosCCBusiness abonadosCCBusiness) {
+        this.abonadosCCBusiness = abonadosCCBusiness;
     }
 }

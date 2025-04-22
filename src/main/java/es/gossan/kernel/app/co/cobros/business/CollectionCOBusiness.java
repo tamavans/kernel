@@ -3,11 +3,14 @@ package es.gossan.kernel.app.co.cobros.business;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import org.apache.commons.lang3.SerializationUtils;
@@ -44,6 +47,7 @@ import es.gossan.common.dto.app.co.cobros.OperacionConceptosCajaEnum;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.sp.incidencias.IncidenciasPasosSPDTO;
+import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.dto.mq.ConstantesMQ;
 import es.gossan.common.dto.mq.MessageMQDTO;
 import es.gossan.common.dto.mq.QueueMQDTO;
@@ -52,13 +56,13 @@ import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.common.utils.security.GosPermisosEnum;
+import es.gossan.common.utils.validate.EmailValidator;
 import es.gossan.kernel.app.cc.clientes.business.IClienteBloqueoCCBusiness;
 import es.gossan.kernel.app.cc.clientes.business.IClienteCCBusiness;
 import es.gossan.kernel.app.cc.log.business.ILogCCBusiness;
 import es.gossan.kernel.app.co.cajas.business.ICabecerasCajaCOBusiness;
 import es.gossan.kernel.app.co.cajas.business.ICajasCOBusiness;
 import es.gossan.kernel.app.co.cajas.business.IOperacionesCajaCOBusiness;
-import es.gossan.kernel.app.ge.comunicaciones.business.IComunicacionesBusiness;
 import es.gossan.kernel.app.sp.incidencias.business.IIncidenciasPasosSPBusiness;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -74,6 +78,8 @@ import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.mq.business.IMessageMQBusiness;
 import es.gossan.kernel.security.GosSecurity;
 import es.gossan.kernel.security.dto.GosUserDTO;
+import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
+import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import es.gossan.kernel.system.util.FSync;
 
@@ -99,9 +105,9 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
     private IFormasPagoCOBusiness formasPagoCOBusiness;
     private IParamGSBusiness paramGSBusiness;
     private IMessageMQBusiness messageMQBusiness;
-    private IComunicacionesBusiness comunicacionesBusiness;
     private ICajasCOBusiness cajasCOBusiness;
     private IUtilsMessages utilsMessages;
+    private IMailBusiness mailBusiness;
 
     public void init() {
         // No hacemos nada
@@ -1242,7 +1248,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                             && dtoSync.getCodProceso().intValue() != CodigoProcesoPagoEnum.PAGO_BANCARIO.getValue()//
                             && dtoSync.getCodProceso().intValue() != CodigoProcesoPagoEnum.NO_ESPECIFICADO.getValue()) {
 
-                        comunicacionesBusiness.notificarPago(cartera);
+                        notificarPago(cartera);
                     }
 
                     this.createMessagePago(carteraOriginal, introCartera);
@@ -1506,6 +1512,134 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
         }
     }
 
+    /**
+     * <p>
+     * El parametro que controla el funcionamiento de las notificaciones es RED_SYS_NOTIFICACION_PAGO_RECIBIDO_COD_TRABAJOS_INCIDENCIA_NOTIFICAR.
+     * </p>
+     * 
+     * <p>
+     * Funcionamiento:
+     * </p>
+     * 
+     * <lu>
+     * 
+     * <li>Si no existe se notificará todos los pagos.</li>
+     * 
+     * <li>Si existe y el pago no tiene asociada una incidencia no se notifica el pago.</li>
+     * 
+     * <li>Si existe, el pago tiene asociada una incidencia y está cerrada no se notifica el pago.</li>
+     * 
+     * <li>Si existe, el pago tiene asociada una incidencia, no está cerrada y no está en los trabajos indicados en el parámetro se cierra la
+     * incidencia y no se notifica el pago.</li>
+     * 
+     * <li>Si existe, el pago tiene asociada una incidencia, no está cerrada y está en los trabajos indicados en el parámetro se notifica el
+     * pago.</li>
+     * 
+     * </lu>
+     */
+    private void notificarPago(CarteraCODTO cartera) {
+        try {
+            if (cartera == null)
+                return;
+
+            if (cartera.getFactura() == null || cartera.getFactura().getId() == null)
+                return;
+
+            ParamGSDTO param = null;
+            String asunto = null;
+            String mails = null;
+            String urlClienteGossan = null;
+            String codigoTrabajosIncidenciaNotificar = null;
+            MailDTO mail = new MailDTO();
+            Map<String, String> params = new HashMap<>();
+            boolean notificar = true;
+
+            // Si no existe el parámetro con los mail de destino consideramos que no se quiere utilizar la funcionalidad
+            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.NOTIFICACION_PAGO_MAILS);
+            if (param == null || StringUtils.isEmpty(param.getValor())) {
+                return;
+            } else {
+                mails = param.getValor();
+            }
+
+            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.NOTIFICACION_PAGO_ASUNTO);
+            if (param != null && !StringUtils.isEmpty(param.getValor())) {
+                asunto = param.getValor();
+            } else {
+                logger.info("Falta el parámetro {}", FinalParamGSEnum.NOTIFICACION_PAGO_ASUNTO.name());
+                return;
+            }
+
+            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.NOTIFICACION_PAGO_URL_CLIENTE_GOSSAN);
+            if (param != null && !StringUtils.isEmpty(param.getValor())) {
+                urlClienteGossan = param.getValor();
+            } else {
+                logger.info("Falta el parámetro {}", FinalParamGSEnum.NOTIFICACION_PAGO_URL_CLIENTE_GOSSAN.name());
+                return;
+            }
+
+            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.NOTIFICACION_PAGO_COD_TRABAJOS_INCIDENCIA_NOTIFICAR);
+            if (param != null && !StringUtils.isEmpty(param.getValor())) {
+                codigoTrabajosIncidenciaNotificar = param.getValor();
+            }
+
+            // Verifico los diferentes estado en los que se tiene que parar el proceso de notificación
+            if (codigoTrabajosIncidenciaNotificar != null) {
+                notificar = false;
+
+                IntroCarteraCODTO introCartera = new IntroCarteraCODTO();
+                introCartera.setFactura(cartera.getFactura());
+                List<IntroCarteraCODTO> listIntroCartera = introCarteraCOBusiness.obtenerCodIncidencias(introCartera);
+
+                if (listIntroCartera != null && !listIntroCartera.isEmpty()) {
+
+                    for (IntroCarteraCODTO iIntroCartera : listIntroCartera) {
+
+                        IncidenciasPasosSPDTO incidenciasPasos = incidenciasPasosSPBusiness
+                                .findById(new IncidenciasPasosSPDTO(iIntroCartera.getCodIncidencia()));
+
+                        if (Arrays.asList(UtilsEnum.instance.tokenizer(codigoTrabajosIncidenciaNotificar))
+                                .contains(incidenciasPasos.getTrabajo().getId().toString())) {
+                            notificar = true;
+                        }
+                    }
+                }
+            }
+
+            if (notificar) {
+                mail.setSubject(asunto);
+                mail.setTemplate(MailBusiness.TEMPLATE_DISK_CLIENT_NOTIFICACION_PAGO);
+                mail.setMails(new ArrayList<>());
+
+                for (String m : UtilsEnum.instance.tokenizer(mails)) {
+                    if (EmailValidator.instance.validarMail(m)) {
+                        mail.getMails().add(m);
+                    }
+                }
+
+                if (!mail.getMails().isEmpty()) {
+                    ClienteCCDTO cliente = clienteCCBusiness.findById(new ClienteCCDTO(cartera.getCodCliente()));
+
+                    params.put("codCliente", cliente.getId().toString());
+                    params.put("cliente", cliente.getName());
+                    params.put("numFactura", cartera.getFactura().getNumFactura());
+                    params.put("impFactura", cartera.getImpSaldo().toString());
+                    params.put("email", StringUtils.isBlank(cliente.getTxtEmail()) ? "" : cliente.getTxtEmail());
+                    params.put("telefono1", StringUtils.isBlank(cliente.getTxtNumtelf1()) ? "" : cliente.getTxtNumtelf1());
+                    params.put("telefono2", StringUtils.isBlank(cliente.getTxtNumtelf2()) ? "" : cliente.getTxtNumtelf2());
+                    params.put("urlCliente", new StringBuilder(urlClienteGossan).append(cliente.getId()).toString());
+
+                    mail.setParamsTemplate(params);
+
+                    mailBusiness.config();
+                    mailBusiness.sendMail(mail);
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
+    }
+
     public void setContextApp(IContextApp contextApp) {
         this.contextApp = contextApp;
     }
@@ -1562,15 +1696,15 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
         this.messageMQBusiness = messageMQBusiness;
     }
 
-    public void setComunicacionesBusiness(IComunicacionesBusiness comunicacionesBusiness) {
-        this.comunicacionesBusiness = comunicacionesBusiness;
-    }
-
     public void setCajasCOBusiness(ICajasCOBusiness cajasCOBusiness) {
         this.cajasCOBusiness = cajasCOBusiness;
     }
 
     public void setUtilsMessages(IUtilsMessages utilsMessages) {
         this.utilsMessages = utilsMessages;
+    }
+
+    public void setMailBusiness(IMailBusiness mailBusiness) {
+        this.mailBusiness = mailBusiness;
     }
 }
