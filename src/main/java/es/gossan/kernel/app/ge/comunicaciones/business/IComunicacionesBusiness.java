@@ -24,7 +24,7 @@ public interface IComunicacionesBusiness {
 
     void enviarSmsConsulta(EnviarSmsConsultaDTO dto);
 
-    void enviarSmsBuscador(EnviarSmsBuscadorDTO dto);
+    void enviarSmsBuscador(EnviarSmsBuscadorDTO dto) throws BusinessException, ApiException, RuleException;
 
-    void enviarCorreosBuscador(EnviarCorreosBuscadorDTO dto);
+    void enviarCorreosBuscador(EnviarCorreosBuscadorDTO dto) throws BusinessException, ApiException, RuleException;
 }

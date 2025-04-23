@@ -47,7 +47,7 @@ import es.gossan.common.dto.app.sp.incidencias.PDARertornoSPDTO;
 import es.gossan.common.dto.app.sp.incidencias.SubIncidenciaSPDTO;
 import es.gossan.common.dto.app.sp.incidencias.TiposSPDTO;
 import es.gossan.common.dto.core.StreamDTO;
-import es.gossan.common.dto.mail.AttachementDTO;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
@@ -414,13 +414,13 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
             }
 
             if (notif != null && !StringUtils.isBlank(notif.getPlantilla())) {
-                mdto.setTemplate(notif.getPlantilla());
+                mdto.setTemplate(new FileDTO(notif.getPlantilla()));
             } else {
                 param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.TEMPLATE_MAIL_ENVIO_NOTIFICACION);
                 if (param != null && !StringUtils.isBlank(param.getValor())) {
-                    mdto.setTemplate(param.getValor());
+                    mdto.setTemplate(new FileDTO(param.getValor()));
                 } else {
-                    mdto.setTemplate(MailBusiness.TEMPLATE_DISK_ENVIO_NOTIFICACION_GENERICO_INCIDENCIA);
+                    mdto.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_ENVIO_NOTIFICACION_GENERICO_INCIDENCIA));
                 }
             }
 
@@ -558,7 +558,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
                     map.put(Constantes.Mail.Body.Incidencias.FACTURA, String.valueOf(dto.getIncidencia().getFactura().getNumFactura()));
                 }
 
-                AttachementDTO attach = new AttachementDTO();
+                FileDTO attach = new FileDTO();
                 attach.setName("I" + dto.getIncidencia().getId() + ".pdf");
 
                 if (notif != null) {
@@ -590,7 +590,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
                     mailBusiness.sendMail(mdto);
 
                     if (!StringUtils.isBlank(envioServiceTonic)) {
-                        mdto.setTemplate(envioServiceTonic);
+                        mdto.setTemplate(new FileDTO(envioServiceTonic));
                         mdto.setBccmails(new ArrayList<>());
                         mdto.setCcmails(Arrays.asList(mailServiceTonic));
 

@@ -1,5 +1,6 @@
 package es.gossan.kernel.system.communication.mail.business;
 
+import java.io.StringWriter;
 import java.net.ConnectException;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -9,6 +10,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.velocity.VelocityContext;
 import org.apache.velocity.app.VelocityEngine;
 import org.apache.velocity.spring.VelocityEngineUtils;
 import org.slf4j.Logger;
@@ -19,8 +21,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.mail.javamail.MimeMessagePreparator;
 
-import es.gossan.common.dto.mail.AttachementDTO;
-import es.gossan.common.dto.mail.InLineDTO;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
@@ -63,14 +64,11 @@ public class MailSender implements IMailSender {
     public void sendMailAsync(MailDTO dto) throws MailGosException {
         validate(dto);
 
-        executor.execute(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    submit(dto, configMimeMessagePreparator(dto));
-                } catch (Exception ex) {
-                    logger.error(ex.getMessage(), ex);
-                }
+        executor.execute(() -> {
+            try {
+                submit(dto, configMimeMessagePreparator(dto));
+            } catch (Exception ex) {
+                logger.error(ex.getMessage(), ex);
             }
         });
     }
@@ -79,7 +77,7 @@ public class MailSender implements IMailSender {
         if (dto == null)
             throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0001);
 
-        if (StringUtils.isBlank(dto.getTemplate()))
+        if (dto.getTemplate() == null || StringUtils.isBlank(dto.getTemplate().getName()))
             throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "template");
 
         if ((dto.getMails() == null || dto.getMails().isEmpty()) //
@@ -121,7 +119,7 @@ public class MailSender implements IMailSender {
 
                 // Adjuntos
                 if (dto.getAttachements() != null) {
-                    for (AttachementDTO item : dto.getAttachements()) {
+                    for (FileDTO item : dto.getAttachements()) {
                         if (!StringUtils.isBlank(item.getName()) && item.getData() != null) {
                             message.addAttachment(item.getName(), new ByteArrayResource(item.getData()));
                         }
@@ -138,35 +136,46 @@ public class MailSender implements IMailSender {
                 if (dto.getBccmails() != null && !dto.getBccmails().isEmpty())
                     message.setBcc(dto.getBccmails().toArray(new String[dto.getBccmails().size()]));
 
-                // Map that contains model names as keys and model objects as values for velocity
-                Map<String, Object> model = new HashMap<>();
-
-                if (dto.getParamsTemplate() != null) {
-                    for (Entry<String, ?> entryValue : dto.getParamsTemplate().entrySet()) {
-                        model.put(entryValue.getKey(), entryValue.getValue());
-                    }
-                }
-
-                // Determinamos que VelocityEngine tenemos utilizar, Dick o Resources
-                VelocityEngine velocityEngine;
-
-                if (dto.getTemplate().contains(pathResourcesTemplate)) {
-                    velocityEngine = velocityEngineResources;
-                } else {
-                    velocityEngine = velocityEngineDisk;
-                }
-
                 // Generar el correo a partir de la plantilla.
-                message.setText(VelocityEngineUtils.mergeTemplateIntoString(velocityEngine, dto.getTemplate(), StandardCharsets.UTF_8.name(), model),
-                        true);
+                message.setText(mergeTemplateIntoString(dto), true);
 
                 if (dto.getInline() != null) {
-                    for (InLineDTO inLineLoop : dto.getInline()) {
-                        message.addInline(inLineLoop.getId(), new ByteArrayDataSource(inLineLoop.getData(), inLineLoop.getType()));
+                    for (FileDTO inLineLoop : dto.getInline()) {
+                        message.addInline(inLineLoop.getName(), new ByteArrayDataSource(inLineLoop.getData(), inLineLoop.getType()));
                     }
                 }
             }
         };
+    }
+
+    public String mergeTemplateIntoString(MailDTO dto) {
+        // Determinamos que VelocityEngine tenemos utilizar, Dick o Resources
+        VelocityEngine velocityEngine;
+
+        if (dto.getTemplate().getName().contains(pathResourcesTemplate)) {
+            velocityEngine = velocityEngineResources;
+        } else {
+            velocityEngine = velocityEngineDisk;
+        }
+
+        // Map that contains model names as keys and model objects as values for velocity
+        Map<String, Object> model = new HashMap<>();
+
+        if (dto.getParamsTemplate() != null) {
+            for (Entry<String, ?> entryValue : dto.getParamsTemplate().entrySet()) {
+                model.put(entryValue.getKey(), entryValue.getValue());
+            }
+        }
+
+        if (dto.getTemplate().getData() == null) {
+            return VelocityEngineUtils.mergeTemplateIntoString(velocityEngine, dto.getTemplate().getName(), StandardCharsets.UTF_8.name(), model);
+        } else {
+            StringWriter writer = new StringWriter();
+
+            velocityEngine.evaluate(new VelocityContext(model), writer, dto.getTemplate().getName(), new String(dto.getTemplate().getData()));
+
+            return writer.toString();
+        }
     }
 
     private void submit(MailDTO dto, MimeMessagePreparator mimeMessagePreparator) {

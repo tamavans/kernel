@@ -19,6 +19,7 @@ import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.pr.ProvisionEnum;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.it.atenea.AteneaDataException;
@@ -188,7 +189,7 @@ public class ChangeSubscriberAteneaBusiness implements IChangeSubscriberAteneaBu
                     MailDTO mailConfig = new MailDTO();
                     mailConfig.setSubject(mailSubject.getValor());
                     mailConfig.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(mailFrom.getValor())));
-                    mailConfig.setTemplate(MailBusiness.TEMPLATE_DISK_NOTIFICACION_GENERICO);
+                    mailConfig.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_NOTIFICACION_GENERICO));
 
                     Map<String, Object> data = new HashMap<>();
                     Map<String, String> values = new HashMap<>();

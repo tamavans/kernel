@@ -40,6 +40,7 @@ import es.gossan.common.dto.app.co.cobros.RemesaCODTO;
 import es.gossan.common.dto.app.ge.BancosGEDTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.common.utils.formatters.GosFormatter;
@@ -614,7 +615,7 @@ public class GenDebitoBusiness implements Serializable, IGenDebitoBusiness {
 
                                 mailDto.setSubject("Proceso SEPA finalizado");
                                 mailDto.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(dto.getCorreoNotificacion())));
-                                mailDto.setTemplate(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE);
+                                mailDto.setTemplate(new FileDTO(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE));
                                 mailDto.setParamsTemplate(paramsTemplate);
 
                                 mailBusiness.config();

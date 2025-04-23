@@ -20,13 +20,15 @@
                 </div>
               #end
 
-              <!-- Cuerpo del mensaje con HTML embebido -->
-              <div style="margin-top:30px; background-color:#f9f9f9; border-left:4px solid #007bff; padding:15px; color:#333333;">
-                <strong>Mensaje enviado:</strong><br>
-                <!-- Aquí se inserta HTML puro (ya formateado), sin escapar -->
-                <!-- Sustituye esto por th:utext="${messageBody}" si usas Thymeleaf -->
-                ${messageBody}
-              </div>
+              #if( $messageBody )
+                <!-- Cuerpo del mensaje con HTML embebido -->
+                <div style="margin-top:30px; background-color:#f9f9f9; border-left:4px solid #007bff; padding:15px; color:#333333;">
+                  <strong>Mensaje enviado:</strong><br>
+                  <!-- Aquí se inserta HTML puro (ya formateado), sin escapar -->
+                  <!-- Sustituye esto por th:utext="${messageBody}" si usas Thymeleaf -->
+                  ${messageBody}
+                </div>
+              #end
 
               <h2 style="margin-top:40px; color:#333333; border-bottom:2px solid #eeeeee; padding-bottom:10px;">Detalle de Envíos</h2>
               <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse; margin-top:10px;">

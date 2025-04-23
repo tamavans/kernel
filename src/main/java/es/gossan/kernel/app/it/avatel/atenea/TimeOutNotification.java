@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
@@ -49,7 +50,7 @@ public class TimeOutNotification implements ITimeOutNotification {
         MailDTO mailConfig = new MailDTO();
         mailConfig.setSubject(paramSubject.getValor());
         mailConfig.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(paramMail.getValor())));
-        mailConfig.setTemplate(MailBusiness.TEMPLATE_DISK_NOTIFICACION_GENERICO);
+        mailConfig.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_NOTIFICACION_GENERICO));
 
         Map<String, Object> data = new HashMap<>();
         Map<String, String> values = new HashMap<>();

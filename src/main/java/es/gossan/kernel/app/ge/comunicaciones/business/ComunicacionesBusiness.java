@@ -30,7 +30,6 @@ import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.cc.sms.SMSDTO;
 import es.gossan.common.dto.app.co.cobros.CarteraCODTO;
 import es.gossan.common.dto.app.co.cobros.IntroCarteraCODTO;
-import es.gossan.common.dto.app.ge.comunicaciones.AdjuntoDTO;
 import es.gossan.common.dto.app.ge.comunicaciones.ComunicacionesDTO;
 import es.gossan.common.dto.app.ge.comunicaciones.EnviarAlarmasDTO;
 import es.gossan.common.dto.app.ge.comunicaciones.EnviarCorreosBuscadorDTO;
@@ -46,7 +45,7 @@ import es.gossan.common.dto.app.sp.incidencias.IncidenciasPasosSPDTO;
 import es.gossan.common.dto.app.sp.incidencias.MensajesSPDTO;
 import es.gossan.common.dto.app.sp.incidencias.TiposSPDTO;
 import es.gossan.common.dto.app.sp.incidencias.TrabajosSPDTO;
-import es.gossan.common.dto.mail.AttachementDTO;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
@@ -69,6 +68,8 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
 import es.gossan.kernel.system.communication.mail.business.MailBusiness;
@@ -483,7 +484,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
         long delay = delayMail();
 
-        String template = findTemplateMailEnvioBuscador();
+        FileDTO template = findTemplateMailEnvioBuscador();
 
         MailDTO mdto;
         boolean error;
@@ -509,15 +510,12 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                     mdto.setSubject(dto.getAsunto());
                     mdto.setMails(mailsCliente(mailCliente));
                     mdto.setParamsTemplate(param);
+                    mdto.setAttachements(new ArrayList<>());
 
                     if (dto.getAdjuntos() != null && !dto.getAdjuntos().isEmpty()) {
-                        List<AttachementDTO> atdto = new ArrayList<>();
-
-                        for (AdjuntoDTO e : dto.getAdjuntos()) {
-                            atdto.add(new AttachementDTO(e.getName(), e.getData()));
+                        for (FileDTO file : dto.getAdjuntos()) {
+                            mdto.getAttachements().add(file);
                         }
-
-                        mdto.setAttachements(atdto);
                     }
 
                     mailBusiness.config();
@@ -542,6 +540,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                 dto.getTextoNotificacion(), //
                 dto.getCuerpo(), //
                 dto.getAdjuntos(), //
+                template, //
                 listLogItemSend);
     }
 
@@ -591,9 +590,9 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
                                             ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.TEMPLATE_MAIL_ENVIO_ALARMA);
                                             if (param != null && !StringUtils.isBlank(param.getValor())) {
-                                                mdto.setTemplate(param.getValor());
+                                                mdto.setTemplate(new FileDTO(param.getValor()));
                                             } else {
-                                                mdto.setTemplate(MailBusiness.TEMPLATE_DISK_ENVIO_ALARMA_GENERICO);
+                                                mdto.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_ENVIO_ALARMA_GENERICO));
                                             }
 
                                             mdto.setParamsTemplate(paramsTemplate);
@@ -749,6 +748,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                 dto.getTextoNotificacion(), //
                 dto.getTexto(), //
                 null, //
+                null, //
                 listLogItemSend);
     }
 
@@ -775,19 +775,21 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
     }
 
     @Override
-    public void enviarSmsBuscador(EnviarSmsBuscadorDTO dto) {
-        try {
-            enviarSmsBuscadorCliente(dto);
+    public void enviarSmsBuscador(EnviarSmsBuscadorDTO dto) throws BusinessException, ApiException, RuleException {
+        enviarSmsBuscadorCliente(dto);
 
-            enviarSmsBuscadorAbonado(dto);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-        }
+        enviarSmsBuscadorAbonado(dto);
     }
 
-    public void enviarSmsBuscadorCliente(EnviarSmsBuscadorDTO dto) throws BusinessException {
+    public void enviarSmsBuscadorCliente(EnviarSmsBuscadorDTO dto) throws BusinessException, ApiException, RuleException {
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0001);
+
         if (dto.getFiltroCliente() == null)
             return;
+
+        if (StringUtils.isBlank(dto.getTexto()))
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "texto");
 
         List<LogItemSend> listLogItemSend = new ArrayList<>();
 
@@ -848,12 +850,19 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                 dto.getTextoNotificacion(), //
                 dto.getTexto(), //
                 null, //
+                null, //
                 listLogItemSend);
     }
 
-    public void enviarSmsBuscadorAbonado(EnviarSmsBuscadorDTO dto) throws BusinessException {
+    public void enviarSmsBuscadorAbonado(EnviarSmsBuscadorDTO dto) throws BusinessException, ApiException, RuleException {
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0001);
+
         if (dto.getFiltroAbonado() == null)
             return;
+
+        if (StringUtils.isBlank(dto.getTexto()))
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "texto");
 
         List<LogItemSend> listLogItemSend = new ArrayList<>();
 
@@ -924,23 +933,32 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                 dto.getTextoNotificacion(), //
                 dto.getTexto(), //
                 null, //
+                null, //
                 listLogItemSend);
     }
 
     @Override
-    public void enviarCorreosBuscador(EnviarCorreosBuscadorDTO dto) {
-        try {
-            enviarCorreosBuscadorCliente(dto);
+    public void enviarCorreosBuscador(EnviarCorreosBuscadorDTO dto) throws BusinessException, ApiException, RuleException {
+        enviarCorreosBuscadorCliente(dto);
 
-            enviarCorreosBuscadorAbonado(dto);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-        }
+        enviarCorreosBuscadorAbonado(dto);
     }
 
-    private void enviarCorreosBuscadorCliente(EnviarCorreosBuscadorDTO dto) throws BusinessException {
+    private void enviarCorreosBuscadorCliente(EnviarCorreosBuscadorDTO dto) throws BusinessException, ApiException, RuleException {
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0001);
+
         if (dto.getFiltroCliente() == null)
             return;
+
+        if (StringUtils.isBlank(dto.getAsunto()))
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "asunto");
+
+        if (StringUtils.isBlank(dto.getCuerpo()))
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "cuerpo");
+
+        if (dto.getPlantilla() != null && StringUtils.isBlank(dto.getPlantilla().getName()))
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "plantilla.name");
 
         Map<String, String> param = new HashMap<>();
         param.put("body", dto.getCuerpo());
@@ -951,7 +969,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
         long delay = delayMail();
 
-        String template = findTemplateMailEnvioBuscador();
+        FileDTO template = dto.getPlantilla() != null ? dto.getPlantilla() : findTemplateMailEnvioBuscador();
 
         dto.getFiltroCliente().setLimiteResultados(null);
 
@@ -973,15 +991,12 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                         mdto.setSubject(dto.getAsunto());
                         mdto.setMails(mailsCliente(item.getTxtEmail()));
                         mdto.setParamsTemplate(param);
+                        mdto.setAttachements(new ArrayList<>());
 
                         if (dto.getAdjuntos() != null && !dto.getAdjuntos().isEmpty()) {
-                            List<AttachementDTO> atdto = new ArrayList<>();
-
-                            for (AdjuntoDTO e : dto.getAdjuntos()) {
-                                atdto.add(new AttachementDTO(e.getName(), e.getData()));
+                            for (FileDTO file : dto.getAdjuntos()) {
+                                mdto.getAttachements().add(file);
                             }
-
-                            mdto.setAttachements(atdto);
                         }
 
                         mailBusiness.config();
@@ -1007,12 +1022,25 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                 dto.getTextoNotificacion(), //
                 dto.getCuerpo(), //
                 dto.getAdjuntos(), //
+                template, //
                 listLogItemSend);
     }
 
-    private void enviarCorreosBuscadorAbonado(EnviarCorreosBuscadorDTO dto) throws BusinessException {
+    private void enviarCorreosBuscadorAbonado(EnviarCorreosBuscadorDTO dto) throws BusinessException, ApiException, RuleException {
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0001);
+
         if (dto.getFiltroAbonado() == null)
             return;
+
+        if (StringUtils.isBlank(dto.getAsunto()))
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "asunto");
+
+        if (StringUtils.isBlank(dto.getCuerpo()))
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "cuerpo");
+
+        if (dto.getPlantilla() != null && StringUtils.isBlank(dto.getPlantilla().getName()))
+            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "plantilla.name");
 
         Map<String, String> param = new HashMap<>();
         param.put("body", dto.getCuerpo());
@@ -1023,7 +1051,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
         long delay = delayMail();
 
-        String template = findTemplateMailEnvioBuscador();
+        FileDTO template = dto.getPlantilla() != null ? dto.getPlantilla() : findTemplateMailEnvioBuscador();
 
         dto.getFiltroAbonado().setLimiteQuery(null);
 
@@ -1053,15 +1081,12 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                         mdto.setSubject(dto.getAsunto());
                         mdto.setMails(mailsCliente(item.getCliente().getTxtEmail()));
                         mdto.setParamsTemplate(param);
+                        mdto.setAttachements(new ArrayList<>());
 
                         if (dto.getAdjuntos() != null && !dto.getAdjuntos().isEmpty()) {
-                            List<AttachementDTO> atdto = new ArrayList<>();
-
-                            for (AdjuntoDTO e : dto.getAdjuntos()) {
-                                atdto.add(new AttachementDTO(e.getName(), e.getData()));
+                            for (FileDTO file : dto.getAdjuntos()) {
+                                mdto.getAttachements().add(file);
                             }
-
-                            mdto.setAttachements(atdto);
                         }
 
                         mailBusiness.config();
@@ -1087,6 +1112,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                 dto.getTextoNotificacion(), //
                 dto.getCuerpo(), //
                 dto.getAdjuntos(), //
+                template, //
                 listLogItemSend);
     }
 
@@ -1098,7 +1124,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
             MailDTO mail = new MailDTO();
 
-            mail.setTemplate(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_PROCESO_FINALIZADO);
+            mail.setTemplate(new FileDTO(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_PROCESO_FINALIZADO));
             mail.setSubject(asunto);
             mail.setMails(Arrays.asList(mailNotificacion));
             mail.setParamsTemplate(valores);
@@ -1117,7 +1143,8 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
             String nombreProceso, //
             String detalleProceso, //
             String mensajeEnviado, //
-            List<AdjuntoDTO> adjuntosEnviados, //
+            List<FileDTO> adjuntosEnviados, //
+            FileDTO plantillaEnviada, //
             List<LogItemSend> listLogItemSend) {
 
         if (!StringUtils.isBlank(mailNotificacion)) {
@@ -1134,19 +1161,20 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
             MailDTO mail = new MailDTO();
 
-            mail.setTemplate(MailBusiness.TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR_NOTIFICACION);
+            mail.setTemplate(new FileDTO(MailBusiness.TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR_NOTIFICACION));
             mail.setSubject(asunto);
             mail.setMails(Arrays.asList(mailNotificacion));
             mail.setParamsTemplate(valores);
+            mail.setAttachements(new ArrayList<>());
 
             if (adjuntosEnviados != null && !adjuntosEnviados.isEmpty()) {
-                List<AttachementDTO> atdto = new ArrayList<>();
-
-                for (AdjuntoDTO e : adjuntosEnviados) {
-                    atdto.add(new AttachementDTO(e.getName(), e.getData()));
+                for (FileDTO file : adjuntosEnviados) {
+                    mail.getAttachements().add(file);
                 }
+            }
 
-                mail.setAttachements(atdto);
+            if (plantillaEnviada != null && plantillaEnviada.getData() != null && plantillaEnviada.getData().length > 0) {
+                mail.getAttachements().add(plantillaEnviada);
             }
 
             try {
@@ -1229,7 +1257,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
         return delay;
     }
 
-    private String findTemplateMailEnvioBuscador() {
+    private FileDTO findTemplateMailEnvioBuscador() {
         String template = MailBusiness.TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR;
 
         try {
@@ -1240,7 +1268,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
             logger.error(e.getMessage(), e);
         }
 
-        return template;
+        return new FileDTO(template);
     }
 
     /**
@@ -1322,4 +1350,5 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
     public void setAbonadosCCBusiness(IAbonadosCCBusiness abonadosCCBusiness) {
         this.abonadosCCBusiness = abonadosCCBusiness;
     }
+
 }

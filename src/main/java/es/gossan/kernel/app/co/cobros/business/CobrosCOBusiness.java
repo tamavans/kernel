@@ -17,6 +17,7 @@ import es.gossan.common.dto.app.co.cobros.CollectionsCODTO;
 import es.gossan.common.dto.app.co.cobros.FormaPagoCODTO;
 import es.gossan.common.dto.app.co.cobros.FormaPagoEnum;
 import es.gossan.common.dto.app.co.cobros.ResponseCobroCODTO;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.validate.EmailValidator;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -127,7 +128,7 @@ public class CobrosCOBusiness implements ICobrosCOBusiness {
             }
 
             mail = new MailDTO();
-            mail.setTemplate(MailBusiness.TEMPLATE_DISK_NOTIFICACION_CLIENTE);
+            mail.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_NOTIFICACION_CLIENTE));
             mail.setSubject("Proceso cargos en tarjeta finalizado");
 
             listMail = StringUtils.split(StringUtils.replace(emails, ",", ";"), ";");

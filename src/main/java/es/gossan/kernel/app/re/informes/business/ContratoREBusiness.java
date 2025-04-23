@@ -62,7 +62,7 @@ import es.gossan.common.dto.app.re.informes.ReportingDTO;
 import es.gossan.common.dto.app.re.informes.SignatureDTO;
 import es.gossan.common.dto.app.re.informes.TipoReportingEnum;
 import es.gossan.common.dto.core.StreamDTO;
-import es.gossan.common.dto.mail.AttachementDTO;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
@@ -300,9 +300,9 @@ public class ContratoREBusiness implements IContratoREBusiness {
         MailDTO mdto = new MailDTO();
         ParamGSDTO p = paramGSBusiness.obtenerParametro(FinalParamGSEnum.TEMPLATE_MAIL_ENVIO_GESTOR_DOCUMENTAL);
         if (p != null && !StringUtils.isBlank(p.getValor())) {
-            mdto.setTemplate(p.getValor());
+            mdto.setTemplate(new FileDTO(p.getValor()));
         } else {
-            mdto.setTemplate(MailBusiness.TEMPLATE_DISK_ENVIO_GESTOR_DOCUMENTAL);
+            mdto.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_ENVIO_GESTOR_DOCUMENTAL));
         }
         mdto.setSubject(mailRequest.getSubject());
 
@@ -316,7 +316,7 @@ public class ContratoREBusiness implements IContratoREBusiness {
             }
         }
 
-        AttachementDTO adjunto = new AttachementDTO();
+        FileDTO adjunto = new FileDTO();
         adjunto.setName(mailRequest.getStream().getName());
         adjunto.setData(mailRequest.getStream().getStream());
 

@@ -71,7 +71,6 @@ public class MailBusiness implements IMailBusiness, Serializable {
     public static final String TEMPLATE_DISK_ENVIO_NOTIFICACION_GENERICO_INCIDENCIA = "envio_notificacion_generico.vm"; // Utilizado por el gestor
                                                                                                                         // de incidencias.
     public static final String TEMPLATE_DISK_ENVIO_GESTOR_DOCUMENTAL = "envio_gestor_documental.vm";
-    public static final String TEMPLATE_DISK_ENVIO_MAIL_BUSCADOR = "envio_mail_buscador.vm";
     public static final String TEMPLATE_DISK_ENVIO_MAIL_EMPTY = "envio_mail_empty.vm";
     public static final String TEMPLATE_DISK_NOTIFICACION_CLIENTE = "notificacion_cliente.vm";
     public static final String TEMPLATE_DISK_CLIENT_NOTIFICACION_PAGO = "notificacion_pago.vm";
@@ -87,7 +86,6 @@ public class MailBusiness implements IMailBusiness, Serializable {
     public static final String TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR_NOTIFICACION = PATH_RESOURCES_TEMPLATE + "/envio_mail_buscador_notificacion.vm";
     public static final String TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE = PATH_RESOURCES_TEMPLATE + "/notificacion_cliente.vm";
     public static final String TEMPLATE_RESOURCES_SEGUIMIENTO_INTERNO = PATH_RESOURCES_TEMPLATE + "/seguimiento_interno.vm";
-    public static final String TEMPLATE_RESOURCES_RAW = PATH_RESOURCES_TEMPLATE + "/raw.vm";
 
     private transient IConfigMailBusiness configMailBusiness;
     private transient VelocityEngine velocityEngineDisk;

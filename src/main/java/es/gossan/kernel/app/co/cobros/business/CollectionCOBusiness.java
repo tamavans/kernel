@@ -47,6 +47,7 @@ import es.gossan.common.dto.app.co.cobros.OperacionConceptosCajaEnum;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.sp.incidencias.IncidenciasPasosSPDTO;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.dto.mq.ConstantesMQ;
 import es.gossan.common.dto.mq.MessageMQDTO;
@@ -1608,7 +1609,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
 
             if (notificar) {
                 mail.setSubject(asunto);
-                mail.setTemplate(MailBusiness.TEMPLATE_DISK_CLIENT_NOTIFICACION_PAGO);
+                mail.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_CLIENT_NOTIFICACION_PAGO));
                 mail.setMails(new ArrayList<>());
 
                 for (String m : UtilsEnum.instance.tokenizer(mails)) {

@@ -36,6 +36,7 @@ import es.gossan.common.dto.app.co.cobros.GenDebitoDTO;
 import es.gossan.common.dto.app.co.cobros.RemesaCODTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.cc.clientes.business.IClienteCCBusiness;
@@ -329,7 +330,7 @@ public class GenDebitoStripeBusiness implements IGenDebitoBusiness {
 
             mailDto.setSubject("Proceso Stripe finalizado");
             mailDto.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(dto.getCorreoNotificacion())));
-            mailDto.setTemplate(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE);
+            mailDto.setTemplate(new FileDTO(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE));
             mailDto.setParamsTemplate(mapMail);
 
             try {

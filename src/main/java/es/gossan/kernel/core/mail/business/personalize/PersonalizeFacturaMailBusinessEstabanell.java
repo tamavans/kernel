@@ -14,12 +14,12 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import es.gossan.kernel.app.bi.facturacion.business.IFacturaBIBusiness;
 import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO;
-import es.gossan.common.dto.mail.InLineDTO;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.kernel.app.bi.facturacion.business.IClientesBIBusiness;
+import es.gossan.kernel.app.bi.facturacion.business.IFacturaBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.IFacturaConceptoBIBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
@@ -104,11 +104,11 @@ public class PersonalizeFacturaMailBusinessEstabanell implements IPersonalizeFac
     }
 
     @Override
-    public void updateInLine(List<InLineDTO> listInLine) throws BusinessException, RuleException, ApiException {
+    public void updateInLine(List<FileDTO> listInLine) throws BusinessException, RuleException, ApiException {
         try {
-            listInLine.add(new InLineDTO("logo", Files.readAllBytes(Paths.get("/home/gossan/resources/impresion/MAIL/logoEstabanell.png"))));
-            listInLine.add(new InLineDTO("PUAM_Cat", Files.readAllBytes(Paths.get("/home/gossan/resources/impresion/MAIL/PUAM_Cat.png"))));
-            listInLine.add(new InLineDTO("PUAM_Cast", Files.readAllBytes(Paths.get("/home/gossan/resources/impresion/MAIL/PUAM_Cast.png"))));
+            listInLine.add(new FileDTO("logo", Files.readAllBytes(Paths.get("/home/gossan/resources/impresion/MAIL/logoEstabanell.png"))));
+            listInLine.add(new FileDTO("PUAM_Cat", Files.readAllBytes(Paths.get("/home/gossan/resources/impresion/MAIL/PUAM_Cat.png"))));
+            listInLine.add(new FileDTO("PUAM_Cast", Files.readAllBytes(Paths.get("/home/gossan/resources/impresion/MAIL/PUAM_Cast.png"))));
         } catch (IOException e) {
             logger.error(e.getMessage(), e);
         }

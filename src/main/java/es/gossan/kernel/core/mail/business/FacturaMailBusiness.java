@@ -39,8 +39,7 @@ import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.re.informes.PIConfigDTO;
-import es.gossan.common.dto.mail.AttachementDTO;
-import es.gossan.common.dto.mail.InLineDTO;
+import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.enumerados.facturas.impresion.OrigenPeticionEnum;
 import es.gossan.common.utils.Constantes;
@@ -322,7 +321,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
 
                 String fechaEmisionConFormato = formatParamFechaEmision.format(factura.getFecEmision());
 
-                AttachementDTO adjunto = attachement(configMail, fechaEmisionConFormato, factura.getId(), factura.getNumFactura());
+                FileDTO adjunto = attachement(configMail, fechaEmisionConFormato, factura.getId(), factura.getNumFactura());
 
                 if (adjunto != null) {
 
@@ -391,17 +390,17 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
             return new Locale(Constantes.DEFAULT_LOCALE_LANG, Constantes.DEFAULT_LOCALE_COUNTRY);
     }
 
-    private String templateForLocale(String pTemplate, Locale pLocale) {
+    private FileDTO templateForLocale(String pTemplate, Locale pLocale) {
         String[] templateNameExtension = null;
 
         if (Constantes.DEFAULT_LOCALE_LANG.equalsIgnoreCase(pLocale.getLanguage())
                 && Constantes.DEFAULT_LOCALE_COUNTRY.equalsIgnoreCase(pLocale.getCountry())) {
-            return pTemplate;
+            return new FileDTO(pTemplate);
         } else {
             templateNameExtension = pTemplate.split("\\.");
 
-            return templateNameExtension[0] + "_" + pLocale.getLanguage().toLowerCase() + "_" + pLocale.getCountry().toUpperCase() + "."
-                    + templateNameExtension[1];
+            return new FileDTO(templateNameExtension[0] + "_" + pLocale.getLanguage().toLowerCase() + "_" + pLocale.getCountry().toUpperCase() + "."
+                    + templateNameExtension[1]);
         }
     }
 
@@ -674,7 +673,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
 
                 mailDto.setSubject("Proceso Envio Impresion Finalizado");
                 mailDto.setMails(Arrays.asList(emailNotificacion));
-                mailDto.setTemplate(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE);
+                mailDto.setTemplate(new FileDTO(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE));
                 mailDto.setParamsTemplate(paramsTemplate);
 
                 mailBusiness.config();
@@ -720,9 +719,9 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
      * @return Adjunto con la factura a enviar al cliente. Si no se ha podido obtener la factura se devuelve el null.
      */
     @Nullable
-    private AttachementDTO attachement(@Nullable ConfigMailDTO configMail, String fechaEmisionConFormato, Long codFactura, String numFactura) {
+    private FileDTO attachement(@Nullable ConfigMailDTO configMail, String fechaEmisionConFormato, Long codFactura, String numFactura) {
         byte[] billData;
-        AttachementDTO attachement = null;
+        FileDTO attachement = null;
 
         if (configMail != null && configMail.getConfig().containsKey(Constantes.Mail.Config.Facturas.ORIGEN_PETICION)) {
             billData = gosResourcesConn.printBill(
@@ -733,7 +732,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
         }
 
         if (billData.length > 0) {
-            attachement = new AttachementDTO();
+            attachement = new FileDTO();
             attachement.setName(nameAttachement(fechaEmisionConFormato, codFactura, numFactura));
             attachement.setData(billData);
         }
@@ -803,9 +802,9 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
         return paramsTemplate;
     }
 
-    private List<InLineDTO> inLine(IPersonalizeFacturaMailBusiness procesoImpresionFacturaPersonalize)
+    private List<FileDTO> inLine(IPersonalizeFacturaMailBusiness procesoImpresionFacturaPersonalize)
             throws BusinessException, RuleException, ApiException {
-        List<InLineDTO> listInLine = new ArrayList<>();
+        List<FileDTO> listInLine = new ArrayList<>();
 
         procesoImpresionFacturaPersonalize.updateInLine(listInLine);
 
