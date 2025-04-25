@@ -96,8 +96,8 @@ public class ActionAteneaSubscriberBusiness implements IActionAteneaSubscriberBu
     }
 
     private AbonadoAtributoCCDTO getOrder(AbonadosCCDTO subscriber) throws BusinessException, RuleException, ApiException {
-        return abonadoAtributoCCBusiness
-                .findById(new AbonadoAtributoCCDTO(new AbonadosCCDTO(subscriber.getId()), new AtributosDTO(Constantes.ATRIBUTO_MOVIL_ORDEN_ID)));
+        return abonadoAtributoCCBusiness.findById(
+                new AbonadoAtributoCCDTO(new AbonadosCCDTO(subscriber.getId()), new AtributosDTO(Constantes.ATRIBUTO_MOVIL_ORDEN_ID)), false);
     }
 
     private void dismissSubscriber(AbonadosCCDTO subscriber) throws RuleException, BusinessException, ApiException {
