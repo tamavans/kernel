@@ -108,10 +108,10 @@ public class RegistrosVFBusiness extends AdapterBasicBusiness<RegistroVFDTO, Reg
             throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_PROCESO);
 
-        if (StringUtils.isNotBlank(dto.getDescripcionError()) && dto.getDescripcionError().length() > RegistroVFDTO.DESCRIPCION_ERROR_SIZE)
+        if (StringUtils.isNotBlank(dto.getDescripcionError()) && dto.getDescripcionError().length() > RegistroVFDTO.DESCRIPCION_MAX_SIZE)
             throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0007,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_DESCRIPCION_ERROR,
-                    dto.getDescripcionError().length(), RegistroVFDTO.DESCRIPCION_ERROR_SIZE);
+                    dto.getDescripcionError().length(), RegistroVFDTO.DESCRIPCION_MAX_SIZE);
     }
 
     @Override
