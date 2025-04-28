@@ -103,9 +103,7 @@
         <result column="IND_PACOBROS" property="indPacobros" javaType="Integer" />
         <result column="IND_PACONTABLE" property="indPacontable" javaType="Integer" />
         <result column="IND_IMPRESION" property="indImpresion" javaType="Integer" />
-        <result column="FEC_DESDEF" property="fecDesdef" javaType="Date" />
-        <result column="FEC_HASTAF" property="fecHastaf" javaType="Date" />
-        <result column="TXT_INDFISCAL" property="txtIndfiscal" javaType="String" />
+		<result column="TXT_INDFISCAL" property="txtIndfiscal" javaType="String" />
         <result column="TXT_NOMBRE" property="txtNombre" javaType="String" />
         <result column="TXT_APELLIDO" property="txtApellido" javaType="String" />
         <result column="TXT_LAST_APELLIDO" property="txtLastApellido" javaType="String" />
