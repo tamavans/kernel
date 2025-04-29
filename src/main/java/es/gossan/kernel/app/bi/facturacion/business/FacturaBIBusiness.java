@@ -67,7 +67,6 @@ import es.gossan.common.dto.security.DomainDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.common.utils.dto.enums.TipoConceptoEnum;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.common.utils.security.GosPermisosEnum;
 import es.gossan.kernel.app.bi.facturacion.mapper.FacturaBIMapper;
 import es.gossan.kernel.app.bi.process.business.IProcessBusiness;
@@ -659,7 +658,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                     // 2º Redondea el importe del impuesto asociado al importe neto asociado al PrcImpuesto.
                     // 3º Redondea el importe neto asociado al PrcImpuesto.
                     // 4º Suma el impote neto asociado al PrcImpuesto redondeado con el importe del impuesto asociado al PrcImpueto redondeado.
-                    totalImpuesto = (Math.round(totalImpuesto * 100) / 100d) + (Math.round(totalImpuesto * impuestoLoop.getPrcImpuesto()) / 100d);
+                    totalImpuesto = UtilsEnum.instance.redondear(totalImpuesto, 2)
+                            + (Math.round(totalImpuesto * impuestoLoop.getPrcImpuesto()) / 100d);
                     importeAbonado += totalImpuesto;
                 }
             }
@@ -689,10 +689,10 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         FacturaBIDTO factura = findHeader(dto);
 
-        importeAbonado = (double) Math.round(importeAbonado * 100) / 100;
-        factura.setTotFactura((double) Math.round(factura.getTotFactura() * 100) / 100);
+        importeAbonado = UtilsEnum.instance.redondear(importeAbonado, 2);
+        factura.setTotFactura(UtilsEnum.instance.redondear(factura.getTotFactura(), 2));
         if (importeAbonado > factura.getTotFactura()) {
-            DecimalFormat df = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
+            DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_ABONO_CANTIDAD_ABONADA_SUP_FACTURADA,
                     df.format(importeAbonado), df.format(factura.getTotFactura())));
         }
@@ -756,8 +756,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                 // Realizo la verificación para los conceptos con importe a abonar mayor que cero
                 if (entry.getValue() > 0) {
                     importeYaAbonado = crearAbonoValidarImportePorConceptoImporteYaAbonado(entry.getKey(), listAbonos);
-                    if ((double) Math.round((importeYaAbonado + entry.getValue()) * 100000)
-                            / 100000 > (double) Math.round(importeOriginalPorConcepto.get(entry.getKey()) * 100000) / 100000) {
+                    if (UtilsEnum.instance.redondear((importeYaAbonado + entry.getValue()), 5) > UtilsEnum.instance
+                            .redondear(importeOriginalPorConcepto.get(entry.getKey()), 5)) {
                         messages.add(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_ABONO_IMPORTE_ABONADO_SUP_CONCEPTO,
                                 descripcionPorConcepto.get(entry.getKey()).toString(),
                                 df.format(importeOriginalPorConcepto.get(entry.getKey()) - importeYaAbonado)));
@@ -1596,12 +1596,12 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         logcc.setClass(FacturaBIBusiness.class);
 
         if (dto.getIndPacontable() != null && dto.getIndPacontable().intValue() == 2) {
-            DecimalFormat df = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
+            DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
             logcc.setDescription(" [" + dto.getId() + "] " + " - MODIFICACION DE FACTURA EN CONTABILIDAD. IMP_ANT/ IMP_ACT: "
                     + (totFacturaViejo != null ? df.format(totFacturaViejo) : null) + " / "
                     + (dto.getTotFactura() != null ? df.format(dto.getTotFactura()) : null));
         } else {
-            DecimalFormat df = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
+            DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
             logcc.setDescription(" [" + dto.getId() + "] " + " -  IMP_ANT/ IMP_ACT: " + (totFacturaViejo != null ? df.format(totFacturaViejo) : null)
                     + " / " + (dto.getTotFactura() != null ? df.format(dto.getTotFactura()) : null));
         }
@@ -1731,7 +1731,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     private void aplicarBonoSocialAFactura(BonoSocial bonoSocial, FacturaBIDTO factura, boolean listarSubvenciones) {
         if (bonoSocialIsAplicableAFactura(bonoSocial, factura)) {
-            factura.setTotPagar(Math.round((factura.getTotPagar() - bonoSocial.calculaImporteSobreTotalAPagar(factura.getTotPagar())) * 100) / 100d);
+            factura.setTotPagar(
+                    UtilsEnum.instance.redondear((factura.getTotPagar() - bonoSocial.calculaImporteSobreTotalAPagar(factura.getTotPagar())), 2));
 
             if (listarSubvenciones) {
                 factura.setSubvenciones(new ArrayList<>());
@@ -2191,8 +2192,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                 }
 
                 if (!pasoCobro && abono.getNumFactref() != null && deudaFacturaOrigen != null) {
-                    pasoCobro = Math.abs(Math.round(deudaFacturaOrigen.getImpDebe() * GosFormatter.Numerics.Redondeo.DOS_DECIMALES)) >= Math
-                            .abs(Math.round(abono.getTotFactura() * GosFormatter.Numerics.Redondeo.DOS_DECIMALES));
+                    pasoCobro = Math.abs(Math.round(deudaFacturaOrigen.getImpDebe() * 100)) >= Math.abs(Math.round(abono.getTotFactura() * 100));
                 }
 
                 if (pasoCobro) {
@@ -2354,19 +2354,16 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         intro.setFecIntro(new Date());
         if (factura.getTipDocum().longValue() == TipoDocumentoEnum.ABONO.getId()) {
             intro.setImpDebe(0d);
-            intro.setImpHaber((double) Math.round(Math.abs(factura.getTotFactura()) * GosFormatter.Numerics.Redondeo.DOS_DECIMALES)
-                    / GosFormatter.Numerics.Redondeo.DOS_DECIMALES);
+            intro.setImpHaber(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
             intro.setImpImporte(intro.getImpHaber());
         } else {
             if (factura.getTotFactura() >= 0) {
-                intro.setImpDebe((double) Math.round(Math.abs(factura.getTotFactura()) * GosFormatter.Numerics.Redondeo.DOS_DECIMALES)
-                        / GosFormatter.Numerics.Redondeo.DOS_DECIMALES);
+                intro.setImpDebe(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
                 intro.setImpHaber(0d);
                 intro.setImpImporte(intro.getImpDebe());
             } else {
                 intro.setImpDebe(0d);
-                intro.setImpHaber((double) Math.round(Math.abs(factura.getTotFactura()) * GosFormatter.Numerics.Redondeo.DOS_DECIMALES)
-                        / GosFormatter.Numerics.Redondeo.DOS_DECIMALES);
+                intro.setImpHaber(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
                 intro.setImpImporte(intro.getImpHaber());
             }
         }
@@ -2409,21 +2406,18 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         if (factura.getTipDocum().longValue() == TipoDocumentoEnum.ABONO.getId()) {
             cartera.setCodConcepto(ConceptoCobroEnum.ABONO.getValue());
             cartera.setImpDebe(0d);
-            cartera.setImpHaber((double) Math.round(Math.abs(factura.getTotFactura()) * GosFormatter.Numerics.Redondeo.DOS_DECIMALES)
-                    / GosFormatter.Numerics.Redondeo.DOS_DECIMALES);
+            cartera.setImpHaber(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
             cartera.setImpSaldo(cartera.getImpHaber());
         } else {
             if (factura.getTotFactura() >= 0) {
                 cartera.setCodConcepto(ConceptoCobroEnum.CARGO.getValue());
-                cartera.setImpDebe((double) Math.round(Math.abs(factura.getTotFactura()) * GosFormatter.Numerics.Redondeo.DOS_DECIMALES)
-                        / GosFormatter.Numerics.Redondeo.DOS_DECIMALES);
+                cartera.setImpDebe(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
                 cartera.setImpHaber(0d);
                 cartera.setImpSaldo(cartera.getImpDebe());
             } else {
                 cartera.setCodConcepto(ConceptoCobroEnum.ABONO.getValue());
                 cartera.setImpDebe(0d);
-                cartera.setImpHaber((double) Math.round(Math.abs(factura.getTotFactura()) * GosFormatter.Numerics.Redondeo.DOS_DECIMALES)
-                        / GosFormatter.Numerics.Redondeo.DOS_DECIMALES);
+                cartera.setImpHaber(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
                 cartera.setImpSaldo(cartera.getImpHaber());
             }
         }

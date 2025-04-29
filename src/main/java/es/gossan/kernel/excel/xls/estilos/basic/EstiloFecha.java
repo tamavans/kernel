@@ -12,7 +12,7 @@ public class EstiloFecha extends EstiloCeldaDecorador {
     public HSSFCell aplicarEstilos(HSSFCell celda) {
         celda = this.getComponent().aplicarEstilos(celda);
         CellStyle estilo = celda.getCellStyle();
-        estilo.setDataFormat(celda.getSheet().getWorkbook().createDataFormat().getFormat(Constantes.DateFormat.SHORT));
+        estilo.setDataFormat(celda.getSheet().getWorkbook().createDataFormat().getFormat(Constantes.DateFormat.EU_DATE));
         celda.setCellStyle(estilo);
         return celda;
     }

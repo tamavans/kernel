@@ -13,7 +13,6 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.mk.comercial.PaqueteServicioMKDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.kernel.app.mk.mapper.PaqueteServicioMKMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -146,7 +145,7 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
 
         if (dto.getFecDesde() == null) {
             try {
-                dto.setFecDesde(new SimpleDateFormat(Constantes.DateFormat.SHORT).parse("01/01/" + (new GregorianCalendar()).get(Calendar.YEAR)));
+                dto.setFecDesde(new SimpleDateFormat(Constantes.DateFormat.EU_DATE).parse("01/01/" + (new GregorianCalendar()).get(Calendar.YEAR)));
             } catch (Exception ex) {
                 dto.setFecDesde(new Date());
             }
@@ -174,13 +173,13 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
     private void validarFechas(PaqueteServicioMKDTO dto, PaqueteServicioMKDTO item) throws ApiException {
         if (item.getFecHasta() == null) {
             SimpleDateFormat sdf = new SimpleDateFormat(utilsMessages.getMessage(FinalKeyPropertiesEnum.CORE_GENERIC_DATE_FORMAT_SHORT));
-            DecimalFormat df = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
+            DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
             throw new ApiException(ClassIdEnum.CLASS_0024, ClassErrorEnum.ERROR_1001, // Hay un servicio vigente desde {0} con un coste {1}
                     sdf.format(item.getFecDesde()), df.format(item.getImpPrecio()), item.getServicio().getName());
         }
         if (UtilsEnum.instance.compararFechas(dto.getFecDesde(), item.getFecHasta()) <= 0) {
             SimpleDateFormat sdf = new SimpleDateFormat(utilsMessages.getMessage(FinalKeyPropertiesEnum.CORE_GENERIC_DATE_FORMAT_SHORT));
-            DecimalFormat df = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
+            DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
             throw new ApiException(ClassIdEnum.CLASS_0024, ClassErrorEnum.ERROR_1002, // hay un servicio vigente hasta {0} con un coste {1}.
                                                                                       // La fecha debe ser posterior a la fecha {2}
                     sdf.format(item.getFecDesde()), df.format(item.getImpPrecio()), item.getServicio().getName());
@@ -237,7 +236,7 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
 
         if (item != null && item.getFecHasta() != null && UtilsEnum.instance.compararFechas(dto.getFecDesde(), item.getFecHasta()) <= 0) {
             SimpleDateFormat sdf = new SimpleDateFormat(utilsMessages.getMessage(FinalKeyPropertiesEnum.CORE_GENERIC_DATE_FORMAT_SHORT));
-            DecimalFormat df = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
+            DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
             throw new ApiException(ClassIdEnum.CLASS_0024, ClassErrorEnum.ERROR_1002, sdf.format(item.getFecHasta()), df.format(item.getImpPrecio()),
                     dto.getServicio().getName());
         }

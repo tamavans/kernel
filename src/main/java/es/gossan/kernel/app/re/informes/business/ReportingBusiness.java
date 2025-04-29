@@ -103,7 +103,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
     public ReportingDTO obtenerParametros(ReportingDTO dto) throws BusinessException, ApiException {
         InputStream is = null;
         File file = null;
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
         boolean valido = false;
 
         List<PeriodosBIDTO> listPeriodos = null;

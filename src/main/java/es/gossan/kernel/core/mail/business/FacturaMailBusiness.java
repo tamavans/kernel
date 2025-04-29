@@ -264,7 +264,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
                         fileLog = param.getValor() + "envio_manual";
                         fileLog += "_" + username;
                         tokenInfo = " - Usuario: [" + username + "] Esquema: [" + connectionProfileName + "] Hora: ["
-                                + new SimpleDateFormat(Constantes.DateFormat.SHORT_PLUS_TIME).format(new Date()) + "]";
+                                + new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME).format(new Date()) + "]";
                     }
                 }
             }
@@ -547,7 +547,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
                     printWriterLog.println(" ");
                     printWriterLog.println("Usuario: " + username);
                     printWriterLog.println("Esquema: " + connectionProfileName);
-                    printWriterLog.println("Hora de Inicio: " + (new SimpleDateFormat(Constantes.DateFormat.SHORT_PLUS_TIME).format(new Date())));
+                    printWriterLog.println("Hora de Inicio: " + (new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME).format(new Date())));
                     printWriterLog.println("LT: " + System.currentTimeMillis());
                     printWriterLog.println(SEPARADOR);
                     printWriterLog.println(" ");
@@ -617,7 +617,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
         if (printWriterLog != null && StringUtils.isBlank(tokenInfo)) {
             printWriterLog.println(SEPARADOR);
             printWriterLog.println("");
-            printWriterLog.println("Hora de Fin: " + (new SimpleDateFormat(Constantes.DateFormat.SHORT_PLUS_TIME).format(new Date())));
+            printWriterLog.println("Hora de Fin: " + (new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME).format(new Date())));
             printWriterLog.println("LT: " + System.currentTimeMillis());
             printWriterLog.println(SEPARADOR);
             printWriterLog.println(" ");

@@ -173,7 +173,7 @@ public class LuceneIncidenceBusiness implements ILuceneIncidenceBusiness {
 
                             while (!isIndexAllStop() && fechaProcesar.getTime().compareTo(minFecIntroduccion) >= 0) {
                                 logger.info("Index all incidence: Processing "
-                                        + new SimpleDateFormat(Constantes.DateFormat.SHORT).format(fechaProcesar.getTime()));
+                                        + new SimpleDateFormat(Constantes.DateFormat.EU_DATE).format(fechaProcesar.getTime()));
 
                                 IncidenciasPasosSPDTO incidenciasPasosFind = new IncidenciasPasosSPDTO();
 

@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.cc.clientes.AtributosDTO;
 import es.gossan.common.dto.core.ItemDTO;
-import es.gossan.common.utils.formatters.GosFormatter;
+import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.cc.atributos.mapper.AtributosMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -83,7 +83,7 @@ public class AtributosBusiness extends AdapterBasicBusiness<AtributosDTO, Atribu
     private void validateAtributeCC(AtributosDTO dto) throws RuleException, BusinessException {
         List<ItemDTO<String>> valoresCombo = null;
         Boolean valorComboEncontrado = false;
-        SimpleDateFormat sdfDDMMYYYY = new SimpleDateFormat(GosFormatter.Date.DATE_FORMAT);
+        SimpleDateFormat sdfDDMMYYYY = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
 
         if (StringUtils.isBlank(dto.getName())) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_ATRIBUTOS_CC_VAL_NAME));

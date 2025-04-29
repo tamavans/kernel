@@ -52,7 +52,6 @@ import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.common.utils.formatters.DireccionFormatter;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.common.utils.security.GosPermisosEnum;
 import es.gossan.common.utils.validate.EmailValidator;
 import es.gossan.kernel.app.cc.clientes.business.IClienteAtributoCCBusiness;
@@ -392,7 +391,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
 
         if (notif != null || !StringUtils.isBlank(parteTrabajo)) {
             String sep = ": ";
-            SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.DATE_FORMAT);
+            SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
             MailDTO mdto = new MailDTO();
             Map<String, String> map = new HashMap<>();
 

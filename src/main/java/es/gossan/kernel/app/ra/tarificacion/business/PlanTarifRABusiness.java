@@ -157,7 +157,7 @@ public class PlanTarifRABusiness extends AdapterBasicBusiness<PlanTarifRADTO, Pl
     public byte[] exportarPlanTarifarioToByteArray(PlanTarifRADTO dto) throws BusinessException, ApiException {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         PrintWriter pwriter = new PrintWriter(baos);
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
         DecimalFormat df = new DecimalFormat("#,###,##0.0000");
 
         procesarExportacionPlanTarifario(dto, (codigo, item, fecha) -> volcarDatos(pwriter, codigo, item, fecha, sdf, df));

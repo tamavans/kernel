@@ -55,7 +55,6 @@ import es.gossan.common.dto.mq.QueueMQDTO;
 import es.gossan.common.dto.mq.messages.MessagePagoManualDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.common.utils.security.GosPermisosEnum;
 import es.gossan.common.utils.validate.EmailValidator;
 import es.gossan.kernel.app.cc.clientes.business.IClienteBloqueoCCBusiness;
@@ -1021,7 +1020,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                     intro.setFecDesaplicacion(null);
                     intro.setFecIntro(new Date());
                     intro.setTipDocum(TipoDocumentoEnum.NO_FACTURABLE.getId());
-                    intro.setImpDebe((double) Math.round((total / dto.getNumMeses()) * 100) / 100);
+                    intro.setImpDebe(UtilsEnum.instance.redondear((total / dto.getNumMeses()), 2));
                     intro.setImpHaber(0d);
                     intro.setImpImporte(intro.getImpDebe());
                     intro.setIndContable(null);
@@ -1055,7 +1054,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                     for (int i = 0; i < dto.getNumMeses(); i++) {
 
                         if (i == dto.getNumMeses() - 1) {
-                            intro.setImpDebe((double) Math.round((total - (intro.getImpDebe() * (dto.getNumMeses() - 1))) * 100) / 100);
+                            intro.setImpDebe(UtilsEnum.instance.redondear((total - (intro.getImpDebe() * (dto.getNumMeses() - 1))), 2));
                             intro.setImpImporte(intro.getImpDebe());
                             cartera.setImpDebe(intro.getImpDebe());
                             cartera.setImpSaldo(intro.getImpDebe());
@@ -1156,15 +1155,12 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                     double sobrante = 0;
 
                     // 1 Actualizamos Cartera
-                    dtoSync.setImporte((double) Math.round(Math.abs(dtoSync.getImporte()) * GosFormatter.Numerics.Redondeo.DOS_DECIMALES)
-                            / GosFormatter.Numerics.Redondeo.DOS_DECIMALES);
-                    cartera.setImpSaldo((double) Math.round(Math.abs(
-                            (cartera.getImpDebe() != null ? cartera.getImpDebe() : 0d) - (cartera.getImpHaber() != null ? cartera.getImpHaber() : 0d))
-                            * GosFormatter.Numerics.Redondeo.DOS_DECIMALES) / GosFormatter.Numerics.Redondeo.DOS_DECIMALES);
+                    dtoSync.setImporte(UtilsEnum.instance.redondear(Math.abs(dtoSync.getImporte()), 2));
+                    cartera.setImpSaldo((double) UtilsEnum.instance.redondear(Math.abs((cartera.getImpDebe() != null ? cartera.getImpDebe() : 0d)
+                            - (cartera.getImpHaber() != null ? cartera.getImpHaber() : 0d)), 2));
 
                     if (dtoSync.getImporte() > cartera.getImpSaldo()) {
-                        sobrante = (double) Math.round((dtoSync.getImporte() - cartera.getImpSaldo()) * GosFormatter.Numerics.Redondeo.DOS_DECIMALES)
-                                / GosFormatter.Numerics.Redondeo.DOS_DECIMALES;
+                        sobrante = UtilsEnum.instance.redondear((dtoSync.getImporte() - cartera.getImpSaldo()), 2);
                         dtoSync.setImporte(cartera.getImpSaldo());
                     }
 

@@ -141,7 +141,7 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
 
     private Date toDate(String dateAsString) throws BonoSocialException {
         try {
-            SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT);
+            SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
             return sdf.parse(dateAsString);
         } catch (Exception e) {
             logger.info("toDate " + dateAsString, e);

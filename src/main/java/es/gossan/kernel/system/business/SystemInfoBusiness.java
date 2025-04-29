@@ -20,7 +20,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import es.gossan.kernel.app.ge.query.business.IQueryGEBusiness;
 import es.gossan.common.dto.app.bi.facturacion.PeriodosBIDTO;
 import es.gossan.common.dto.app.ge.query.QueryGEDTO;
 import es.gossan.common.dto.app.ge.query.QueryInfoDTO;
@@ -29,9 +28,10 @@ import es.gossan.common.dto.system.ColumnModel;
 import es.gossan.common.dto.system.DiskDTO;
 import es.gossan.common.dto.system.DiskStatusEnum;
 import es.gossan.common.dto.system.SystemInfoDTO;
-import es.gossan.common.utils.formatters.GosFormatter;
+import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.formatters.PeriodosFormatter;
 import es.gossan.kernel.app.bi.facturacion.business.IPeriodosBIBusiness;
+import es.gossan.kernel.app.ge.query.business.IQueryGEBusiness;
 import es.gossan.kernel.app.ge.query.business.QueryExecute;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -70,7 +70,7 @@ public class SystemInfoBusiness implements ISystemInfoBusiness {
             String[] contenido = null;
             DiskDTO item = null;
             Double porcentaje = null;
-            DecimalFormat dfmt = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
+            DecimalFormat dfmt = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
 
             while ((salida = breader.readLine()) != null) {
 
@@ -131,7 +131,7 @@ public class SystemInfoBusiness implements ISystemInfoBusiness {
                 ResultSet rs = st.executeQuery(VIEW_TABLESPACES)) {
 
             DiskDTO item = null;
-            DecimalFormat dfmt = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
+            DecimalFormat dfmt = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
             double total = 0d;
             double ocupado = 0d;
 

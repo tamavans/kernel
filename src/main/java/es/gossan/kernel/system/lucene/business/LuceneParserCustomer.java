@@ -25,7 +25,7 @@ public enum LuceneParserCustomer {
 
     private static Logger logger = LoggerFactory.getLogger(LuceneParserCustomer.class);
 
-    private SimpleDateFormat dateFormat = new SimpleDateFormat(Constantes.DateFormat.SHORT);
+    private SimpleDateFormat dateFormat = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
 
     public Document documentFrom(ClienteCCDTO customer) {
 

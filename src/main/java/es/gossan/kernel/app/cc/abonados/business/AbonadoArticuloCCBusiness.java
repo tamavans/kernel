@@ -23,8 +23,8 @@ import es.gossan.common.dto.app.cc.almacen.TipoOrdenesEnum;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.sp.incidencias.EstadosSPDTO;
+import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.formatters.ArticulosFormatter;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.kernel.app.bi.facturacion.business.IPeriodosBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.simulacion.business.ICargosBIBusiness;
 import es.gossan.kernel.app.cc.abonados.mapper.AbonadoArticuloCCMapper;
@@ -747,7 +747,7 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
             throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0010, ERROR_TIPO);
 
         IVOrdenesCCDTO orden = new IVOrdenesCCDTO();
-        SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.EXTEND_DATE_FORMAT);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
 
         orden.setArticulos(new ArrayList<>());
         orden.setCodOrigen(origen);

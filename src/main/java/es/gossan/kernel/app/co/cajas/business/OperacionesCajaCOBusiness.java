@@ -94,7 +94,7 @@ public class OperacionesCajaCOBusiness extends AdapterBasicBusiness<OperacionesC
             cabecera = cabecerasCajaCOBusiness.findById(dto.getCabecera());
             if (cabecera.getFecCierre() == null
                     && UtilsEnum.instance.limpiarFecha(cabecera.getFecApertura()).before(UtilsEnum.instance.limpiarFecha(new Date()))) {
-                SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT);
+                SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_OPERACIONES_CAJA_VALIDACION_CIERRE_DIARIO,
                         sdf.format(cabecera.getFecApertura())));
             }

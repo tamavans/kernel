@@ -27,8 +27,8 @@ import es.gossan.common.dto.app.sp.incidencias.EstadosSPDTO;
 import es.gossan.common.dto.mq.ConstantesMQ;
 import es.gossan.common.dto.mq.MessageMQDTO;
 import es.gossan.common.dto.mq.QueueMQDTO;
+import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.common.utils.formatters.PeriodosFormatter;
 import es.gossan.kernel.app.bi.facturacion.business.IClientesBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.IPeriodosBIBusiness;
@@ -117,7 +117,7 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
 
         if (dto.getCodArticulo() != null && dto.getCodAlmacen() != null) {
             IVOrdenesCCDTO orden = new IVOrdenesCCDTO(null,
-                    "Generada Automáticamente ~ CE " + new SimpleDateFormat(GosFormatter.Date.EXTEND_DATE_FORMAT).format(new Date()));
+                    "Generada Automáticamente ~ CE " + new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME).format(new Date()));
             orden.setCodOrigen(dto.getCodAlmacen());
             orden.setCodDestino(dto.getCodCliente());
             orden.setIndOrden(TipoOrdenesEnum.ALMACEN_CLIENTE.getValue());
@@ -186,7 +186,7 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
 
         if (dto.getCodArticulo() != null && dto.getCodAlmacen() != null) {
             IVOrdenesCCDTO orden = new IVOrdenesCCDTO(null,
-                    "Generada Automáticamente ~ CE " + new SimpleDateFormat(GosFormatter.Date.EXTEND_DATE_FORMAT).format(new Date()));
+                    "Generada Automáticamente ~ CE " + new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME).format(new Date()));
             orden.setCodDestino(dto.getCodAlmacen());
             orden.setCodOrigen(dto.getCodCliente());
             orden.setIndOrden(TipoOrdenesEnum.CLIENTE_ALMACEN.getValue());

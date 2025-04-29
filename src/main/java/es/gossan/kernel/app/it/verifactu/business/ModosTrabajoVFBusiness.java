@@ -230,7 +230,7 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
 
             if (date.compareTo(fecInicioVeriFactu.getTime()) >= 0)
                 throw new RuleException(ClassIdEnum.CLASS_0033, ClassErrorEnum.ERROR_1001,
-                        new SimpleDateFormat(Constantes.DateFormat.SHORT).format(date));
+                        new SimpleDateFormat(Constantes.DateFormat.EU_DATE).format(date));
             else
                 return null;
         } else {

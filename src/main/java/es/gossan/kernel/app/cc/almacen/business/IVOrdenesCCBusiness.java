@@ -20,7 +20,7 @@ import es.gossan.common.dto.app.cc.almacen.IVStocksCCDTO;
 import es.gossan.common.dto.app.cc.almacen.TipoOrdenesEnum;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.sp.incidencias.EstadosSPDTO;
-import es.gossan.common.utils.formatters.GosFormatter;
+import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.security.GosPermisosEnum;
 import es.gossan.kernel.app.cc.almacen.mapper.IVOrdenesCCMapper;
 import es.gossan.kernel.app.cc.clientes.business.IClienteCCBusiness;
@@ -281,7 +281,7 @@ public class IVOrdenesCCBusiness extends AdapterBasicBusiness<IVOrdenesCCDTO, IV
                 if (total == null || total < item.getValue()) {
 
                     // El almacen ({0}) no dispone de sufcientes existencias ({1}) para el artículo ({2})
-                    DecimalFormat df = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
+                    DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
                     IVAlmacenCCDTO almacen = new IVAlmacenCCDTO(dto.getCodOrigen());
                     almacen = ivAlmacenCCBusiness.findById(almacen);
                     IVArticulosCCDTO articulo = new IVArticulosCCDTO(item.getKey(), null);

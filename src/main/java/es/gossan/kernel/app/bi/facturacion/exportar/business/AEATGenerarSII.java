@@ -20,6 +20,7 @@ import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.TipoDocumentoEnum;
 import es.gossan.common.dto.app.cc.clientes.TipoIdentificacionEnum;
+import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.dto.enums.TipoConceptoEnum;
 import es.gossan.it.aeat.sii.suministroinformacion.ClaveTipoComunicacionType;
 import es.gossan.it.aeat.sii.suministroinformacion.ClaveTipoFacturaType;
@@ -59,7 +60,7 @@ public class AEATGenerarSII implements IAEATGenerarSII {
         this.facturaConceptoBIBusiness = facturaConceptoBIBusiness;
         this.facturaBIBusiness = facturaBIBusiness;
 
-        siiNumberFormat = new DecimalFormat("#0.00");
+        siiNumberFormat = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
         sdfYear = new SimpleDateFormat("yyyy");
         sdfMonth = new SimpleDateFormat("MM");
         sdfDate = new SimpleDateFormat("dd-MM-yyyy");

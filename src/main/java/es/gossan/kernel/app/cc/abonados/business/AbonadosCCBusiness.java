@@ -82,7 +82,6 @@ import es.gossan.common.dto.security.DomainDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.common.utils.formatters.DireccionFormatter;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.common.utils.security.GosPermisosEnum;
 import es.gossan.it.atenea.AteneaDataException;
 import es.gossan.it.atenea.AteneaServiceFactory;
@@ -435,7 +434,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         fechaLimite = fechaMenorRALLamadas(dto);
         // comparamos que la fecha de instalacion no sea inferior a la fecha indicada.
         if (fechaLimite != null && UtilsEnum.instance.limpiarFecha(dto.getFecInstalacion()).after(UtilsEnum.instance.limpiarFecha(fechaLimite))) {
-            SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.DATE_FORMAT);
+            SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_ABONADO_FEC_INS, sdf.format(fechaLimite)));
         }
     }
@@ -635,7 +634,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                 dto.setHistorico(false);
                 dto.setFechaOperacion(null);
             } else if (UtilsEnum.instance.compararFechas(fecDesde, dto.getFechaOperacion()) >= 0) {
-                SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.DATE_FORMAT);
+                SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
                 throw new RuleException(
                         utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_ABONADO_FEC_DESDE_OPERACION, sdf.format(dto.getFecDesde())));
             }
@@ -1542,12 +1541,12 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         boolean borradoDirecto = false;// para aquellos abonados con fecha superior al año 4000
         try {
             if (abonado.getFecDesde() == null || UtilsEnum.instance.compararFechas(abonado.getFecDesde(),
-                    new SimpleDateFormat(GosFormatter.Date.DATE_FORMAT).parse("01/01/4000")) < 0) {
+                    new SimpleDateFormat(Constantes.DateFormat.EU_DATE).parse("01/01/4000")) < 0) {
                 // recuperamos el máximo codsec vigente
                 Long codSecVigente = getDao().consultaAbonadoVigenteFecBaja(abonado);
                 if (codSecVigente == null) {
                     throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_ABONADO_VALIDAR_FEC_BAJA_VIGENCIA,
-                            new SimpleDateFormat(GosFormatter.Date.DATE_FORMAT).format(abonado.getFecBaja())));
+                            new SimpleDateFormat(Constantes.DateFormat.EU_DATE).format(abonado.getFecBaja())));
                 }
                 abonado.setCodSec(codSecVigente);
             } else {
@@ -2082,7 +2081,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         // no se pueden permitir rehabilitación el mismo día genera problemas al facturar
         if (UtilsEnum.instance.compararFechas(origen.getFecBaja(), fecOperacion) >= 0) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_ABONADO_REHABILITAR_VALIDA_FECHA,
-                    new SimpleDateFormat(GosFormatter.Date.DATE_FORMAT).format(origen.getFecBaja())));
+                    new SimpleDateFormat(Constantes.DateFormat.EU_DATE).format(origen.getFecBaja())));
         }
 
         if (existeTxtTerminal(origen)) {
@@ -2952,7 +2951,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
     private void validarSolapeAbonadoServicio(List<AbonadoServicioCCDTO> listAbonadoServicio) throws ApiException {
         if (listAbonadoServicio != null && !listAbonadoServicio.isEmpty()) {
             StringBuilder error = new StringBuilder();
-            SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.EXTEND_DATE_FORMAT);
+            SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
 
             for (int vIndex1 = 0; vIndex1 < listAbonadoServicio.size(); vIndex1++) {
 

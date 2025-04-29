@@ -38,6 +38,7 @@ import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
+import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.cc.clientes.business.IClienteCCBusiness;
 import es.gossan.kernel.app.co.cobros.business.ICarteraCOBusiness;
@@ -118,7 +119,7 @@ public class GenDebitoStripeBusiness implements IGenDebitoBusiness {
         long time = System.currentTimeMillis();
         SimpleDateFormat formatoFechaLarga = new SimpleDateFormat("yyyyMMddHHmmss");
         SimpleDateFormat formatoFechaEnRemesa = new SimpleDateFormat("yyyyMMdd");
-        DecimalFormat df = new DecimalFormat("#0.00");
+        DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
 
         List<Path> remesasFiles = new ArrayList<>();
 

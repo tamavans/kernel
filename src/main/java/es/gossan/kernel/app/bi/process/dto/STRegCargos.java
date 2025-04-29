@@ -6,7 +6,7 @@ import java.util.Date;
 
 import org.apache.commons.lang3.StringUtils;
 
-import es.gossan.common.utils.formatters.GosFormatter;
+import es.gossan.common.utils.Constantes;
 
 public class STRegCargos {
 
@@ -104,8 +104,8 @@ public class STRegCargos {
     }
 
     public String toString() {
-        SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.INVOICE);
-        DecimalFormat df = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FINE_FORMATO);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.ISO_TIMESTAMP);
+        DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_FIVE_PLACES);
         StringBuilder sbuild = new StringBuilder();
 
         sbuild.append("|C|").append(codCocepto != null //

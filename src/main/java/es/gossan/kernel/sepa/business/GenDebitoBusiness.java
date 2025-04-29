@@ -42,8 +42,8 @@ import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
+import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.kernel.app.bi.facturacion.business.IFacturaBIBusiness;
 import es.gossan.kernel.app.co.cobros.business.ICarteraCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.ICollectionCOBusiness;
@@ -98,7 +98,7 @@ public class GenDebitoBusiness implements Serializable, IGenDebitoBusiness {
     private boolean tipDocum8;
 
     private DecimalFormat formatoCodigoVerificacionIDSEPA = new DecimalFormat("00");
-    private SimpleDateFormat formatoFechaFactura = new SimpleDateFormat(GosFormatter.Date.DATE_FORMAT);
+    private SimpleDateFormat formatoFechaFactura = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
     private Map<String, String> bancos = null;
     private Set<String> noUEAccounts = Collections.emptySet();
 

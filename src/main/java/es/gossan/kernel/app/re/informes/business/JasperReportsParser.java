@@ -32,7 +32,6 @@ import es.gossan.common.dto.app.re.informes.FieldTypeParser;
 import es.gossan.common.dto.app.re.informes.TipoReportingEnum;
 import es.gossan.common.dto.core.ItemDTO;
 import es.gossan.common.utils.Constantes;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
@@ -53,7 +52,7 @@ public class JasperReportsParser implements IReportingParser {
     private static final String JASPER_MESSAGE = "es.gosbilling.jasper.";
     private InputStream istream;
     private IUtilsMessages utilsMessages;
-    private SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT);
+    private SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
 
     public JasperReportsParser(InputStream is, IUtilsMessages utilsMessages) {
         this.istream = is;
@@ -80,7 +79,7 @@ public class JasperReportsParser implements IReportingParser {
             NodeList elementos = doc.getDocumentElement().getElementsByTagName("parameter");
             Node node = null;
             Node label = null;
-            DecimalFormat decimalFormat = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
+            DecimalFormat decimalFormat = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
 
             if (elementos != null && elementos.getLength() > 0) {
 

@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
-import es.gossan.common.utils.formatters.GosFormatter;
+import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.bi.process.dto.DatoSocket;
 import es.gossan.kernel.app.bi.process.dto.ProcessDTO;
 import es.gossan.kernel.app.bi.process.dto.STRegCargos;
@@ -195,7 +195,7 @@ public class ProcessBusiness implements IProcessBusiness {
                     ? string //
                     : PARAMETRO_VACIO;
         } else if (dato instanceof Date date) {
-            param = new SimpleDateFormat(GosFormatter.Date.INVOICE).format(date);
+            param = new SimpleDateFormat(Constantes.DateFormat.ISO_TIMESTAMP).format(date);
         } else if (dato instanceof Boolean booleano) {
             param = booleano.equals(true) ? "1" : "0";
         } else {

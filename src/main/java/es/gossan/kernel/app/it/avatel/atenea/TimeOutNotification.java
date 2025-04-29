@@ -54,7 +54,7 @@ public class TimeOutNotification implements ITimeOutNotification {
 
         Map<String, Object> data = new HashMap<>();
         Map<String, String> values = new HashMap<>();
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT_PLUS_TIME);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
         data.put("title",
                 "Timeout ATENEA : Se ha recibido un timeout por parte de ATENEA a las " + sdf.format(new Date()) + " en la siguiente solicitud");
         data.put("values", values);

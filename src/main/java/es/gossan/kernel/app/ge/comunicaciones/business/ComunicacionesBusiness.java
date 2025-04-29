@@ -49,7 +49,6 @@ import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.common.utils.validate.EmailValidator;
 import es.gossan.kernel.app.cc.abonados.business.IAbonadosCCBusiness;
 import es.gossan.kernel.app.cc.clientes.business.IClienteAtributoCCBusiness;
@@ -338,7 +337,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
     }
 
     private String parseoIncidenciaTxtSMS(String txtSMS, IncidenciasPasosSPDTO incidenciaPasos) throws BusinessException, ApiException {
-        DecimalFormat fdc = new DecimalFormat(GosFormatter.Numerics.DEF_DECIMAL_FORMATO);
+        DecimalFormat fdc = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
 
         if (StringUtils.indexOf(txtSMS, "|ACUMDEUDA|") >= 0) {
             CarteraCODTO co = new CarteraCODTO();
@@ -385,7 +384,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
     }
 
     private String parseoGeneralTxtSMS(String txtSMS) {
-        SimpleDateFormat sdf = new SimpleDateFormat(GosFormatter.Date.DATE_FORMAT);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
         GregorianCalendar gc = null;
         if (StringUtils.indexOf(txtSMS, "|FECHA|") >= 0) {
             gc = new GregorianCalendar();
@@ -480,7 +479,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
         List<LogItemSend> listLogItemSend = new ArrayList<>();
 
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT_PLUS_TIME);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
 
         long delay = delayMail();
 
@@ -691,7 +690,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
         List<LogItemSend> listLogItemSend = new ArrayList<>();
 
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT_PLUS_TIME);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
 
         boolean error;
 
@@ -793,7 +792,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
         List<LogItemSend> listLogItemSend = new ArrayList<>();
 
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT_PLUS_TIME);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
 
         boolean error;
 
@@ -866,7 +865,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
         List<LogItemSend> listLogItemSend = new ArrayList<>();
 
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT_PLUS_TIME);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
 
         boolean error;
 
@@ -965,7 +964,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
         List<LogItemSend> listLogItemSend = new ArrayList<>();
 
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT_PLUS_TIME);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
 
         long delay = delayMail();
 
@@ -1047,7 +1046,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
         List<LogItemSend> listLogItemSend = new ArrayList<>();
 
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.SHORT_PLUS_TIME);
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
 
         long delay = delayMail();
 

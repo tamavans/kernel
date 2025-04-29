@@ -25,7 +25,6 @@ import es.gossan.common.dto.app.mk.comercial.PaquetesMKDTO;
 import es.gossan.common.dto.app.pr.ServiciosAteneaPRDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
-import es.gossan.common.utils.formatters.GosFormatter;
 import es.gossan.it.atenea.model.customer.AteneaDocumentType;
 import es.gossan.it.atenea.model.customer.CustomerType;
 import es.gossan.it.atenea.model.line.create.AteneaTimeZone;
@@ -258,7 +257,7 @@ public class RetryCreateLineAteneaBusiness implements IRetryCreateLineAteneaBusi
             String portDate = attributes.get(Constantes.Atributos.Telefonia.MOVIL_FEC_PORTABILIDAD);
             if (!StringUtils.isBlank(portDate)) {
                 try {
-                    line.getPortability().setChangeWindow(new SimpleDateFormat(GosFormatter.Date.DATE_FORMAT).parse(portDate));
+                    line.getPortability().setChangeWindow(new SimpleDateFormat(Constantes.DateFormat.EU_DATE).parse(portDate));
                 } catch (ParseException pe) {
                     throw new RuleException(FinalKeyPropertiesEnum.MESSAGES_ATENEA_VALIDA_BAD_WINDOW_CHANGE, pe);
                 }
