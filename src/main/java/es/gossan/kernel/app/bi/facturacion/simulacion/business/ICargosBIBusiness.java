@@ -3,6 +3,8 @@ package es.gossan.kernel.app.bi.facturacion.simulacion.business;
 import java.util.List;
 
 import es.gossan.common.dto.app.bi.facturacion.CargosBIDTO;
+import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
+import es.gossan.common.dto.app.bi.facturacion.PeriodosBIDTO;
 import es.gossan.kernel.app.bi.facturacion.mapper.CargosBIMapper;
 import es.gossan.kernel.core.IBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -16,7 +18,9 @@ public interface ICargosBIBusiness extends IBasicBusiness<CargosBIDTO, CargosBIM
     /**
      * Elimina los cargos causado por la baja del abonado.
      */
-    void rehabilitarAbonadoCargos(CargosBIDTO dto) throws BusinessException;
+    void rehabilitarAbonadoCargos(CargosBIDTO dto) throws BusinessException, ApiException;
 
-    void cambiarAbonadoCliente(CargosBIDTO dto) throws BusinessException;
+    void cambiarAbonadoCliente(CargosBIDTO dto) throws BusinessException, ApiException;
+
+    List<PeriodosBIDTO> periodosDisponibles(ClientesBIDTO cliente) throws BusinessException, RuleException, ApiException;
 }

@@ -1388,4 +1388,17 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_TITULAR = "es.gossan.gosbilling.co.carteras.field.txtTitular";
     public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN = "es.gossan.gosbilling.co.carteras.field.txtNumformatopago.iban";
     public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_TARJETA = "es.gossan.gosbilling.co.carteras.field.txtNumformatopago.tarjeta";
+    public static final String ES_GOSSAN_GOSBILLING_BI_CARGOS_NAME_SINGULAR = "es.gossan.gosbilling.bi.cargos.name.singular";
+    public static final String ES_GOSSAN_GOSBILLING_BI_CARGOS_NAME_PLUGAR = "es.gossan.gosbilling.bi.cargos.name.plugar";
+    public static final String ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_FECCARGOS = "es.gossan.gosbilling.bi.cargos.field.fecCargos";
+    public static final String ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_IMPCARGO = "es.gossan.gosbilling.bi.cargos.field.impCargo";
+    public static final String ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_NUMUNIDADES = "es.gossan.gosbilling.bi.cargos.field.numUnidades";
+    public static final String ES_GOSSAN_GOSBILLING_CC_CLIENTES_NAME_SINGULAR = "es.gossan.gosbilling.cc.clientes.name.singular";
+    public static final String ES_GOSSAN_GOSBILLING_CC_CLIENTES_NAME_PLURAL = "es.gossan.gosbilling.cc.clientes.name.plural";
+    public static final String ES_GOSSAN_GOSBILLING_BI_PERIODOS_NAME_SINGULAR = "es.gossan.gosbilling.bi.periodos.name.singular";
+    public static final String ES_GOSSAN_GOSBILLING_BI_PERIODOS_NAME_PLURAL = "es.gossan.gosbilling.bi.periodos.name.plural";
+    public static final String ES_GOSSAN_GOSBILLING_BI_CONCEPTOS_NAME_SINGULAR = "es.gossan.gosbilling.bi.conceptos.name.singular";
+    public static final String ES_GOSSAN_GOSBILLING_BI_CONCEPTOS_NAME_PLURAR = "es.gossan.gosbilling.bi.conceptos.name.plural";
+    public static final String ES_GOSSAN_GOSBILLING_CC_ABONADOS_NAME_SINGULAR = "es.gossan.gosbilling.cc.abonados.name.singular";
+    public static final String ES_GOSSAN_GOSBILLING_CC_ABONADOS_NAME_PLURAL = "es.gossan.gosbilling.cc.abonados.name.plural";
 }

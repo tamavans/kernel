@@ -42,6 +42,8 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.mq.business.IMessageMQBusiness;
 import es.gossan.kernel.security.dto.GosUserDTO;
@@ -51,7 +53,7 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
 
     private static final long serialVersionUID = -5611199036653450248L;
 
-    private IContextApp contextApp;
+    private transient IContextApp contextApp;
     private ILogCCBusiness logCCBusiness;
     private IIVOrdenesCCBusiness ivOrdenesCCBusiness;
     private IClientesBIBusiness clientesBIBusiness;
@@ -66,8 +68,10 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
     @Override
     protected void beforeCreate(CargosBIDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeCreate(dto);
+
+        inicializar(dto);
+
         validateCargo(dto);
-        preparedCargo(dto);
 
         ClientesBIDTO cliente = new ClientesBIDTO(dto.getCodCliente());
         cliente.setCodPeriodo(dto.getPeriodo().getId());
@@ -103,6 +107,7 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
     @Override
     protected void afterCreate(CargosBIDTO dto, CargosBIDTO created) throws RuleException, BusinessException, ApiException {
         super.afterCreate(dto, created);
+
         LogCCDTO item = new LogCCDTO();
         item.setCodAbonado(dto.getCodAbonado() != null ? String.valueOf(dto.getCodAbonado()) : null);
         item.setCodCliente(dto.getCodCliente() != null ? String.valueOf(dto.getCodCliente()) : null);
@@ -150,9 +155,10 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
     @Override
     protected void beforeModify(CargosBIDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeModify(dto);
-        validateCargo(dto);
-        preparedCargo(dto);
 
+        inicializar(dto);
+
+        validateCargo(dto);
     }
 
     @Override
@@ -217,10 +223,14 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
     }
 
     @Override
-    public void rehabilitarAbonadoCargos(CargosBIDTO dto) throws BusinessException {
-        if (dto == null || dto.getCodAbonado() == null) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Faltan parametros");
-        }
+    public void rehabilitarAbonadoCargos(CargosBIDTO dto) throws BusinessException, ApiException {
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getCodAbonado() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_ABONADOS_NAME_SINGULAR);
+
         try {
             getDao().rehabilitarAbonadoCargos(dto);
         } catch (Exception ex) {
@@ -229,10 +239,18 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
     }
 
     @Override
-    public void cambiarAbonadoCliente(CargosBIDTO dto) throws BusinessException {
-        if (dto == null || dto.getCodCliente() == null || dto.getCodAbonado() == null) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Faltan parametros");
-        }
+    public void cambiarAbonadoCliente(CargosBIDTO dto) throws BusinessException, ApiException {
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getCodCliente() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_CLIENTES_NAME_SINGULAR);
+
+        if (dto.getCodAbonado() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_ABONADOS_NAME_SINGULAR);
+
         try {
             getDao().cambiarAbonadoCliente(dto);
         } catch (Exception ex) {
@@ -242,11 +260,10 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
 
     @Override
     public void createAll(List<CargosBIDTO> newCargos) throws BusinessException, RuleException, ApiException {
-
         if (newCargos != null && !newCargos.isEmpty()) {
             for (CargosBIDTO cargo : newCargos) {
+                inicializar(cargo);
                 validateCargo(cargo);
-                preparedCargo(cargo);
                 try {
                     doCreate(cargo);
                 } catch (BusinessInternalException e) {
@@ -257,70 +274,84 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
         log4CreateAll(newCargos);
     }
 
-    private void validateCargo(CargosBIDTO dto) throws RuleException {
-        if (dto.getCodCliente() == null || dto.getCodCliente() < 0) {
-            throw new RuleException("El cliente es obligatorio");
-        }
+    private void validateCargo(CargosBIDTO dto) throws ApiException, BusinessException, RuleException {
+        if (dto.getFecCargos() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_FECCARGOS);
 
-        if (dto.getConcepto() == null || dto.getConcepto().getId() == null) {
-            throw new RuleException("El concepto es obligatorio");
-        }
+        if (dto.getCodCliente() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_CLIENTES_NAME_SINGULAR);
 
-        if (dto.getPeriodo() == null || dto.getPeriodo().getId() == null) {
-            throw new RuleException("El periodo es obligatorio");
-        }
+        if (dto.getConcepto() == null || dto.getConcepto().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CONCEPTOS_NAME_SINGULAR);
 
-        if (dto.getImpCargo() == null || dto.getImpCargo() < 0) {
-            throw new RuleException("El importe es obligatorio y debe ser mayor que o igual a 0 ");
-        }
+        if (dto.getPeriodo() == null || dto.getPeriodo().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_PERIODOS_NAME_SINGULAR);
 
-        if (dto.getNumUnidades() == null || dto.getNumUnidades() < 0) {
-            throw new RuleException("El número de unidades es obligatorio y debe ser mayor que o igual a 0 ");
-        }
+        if (dto.getImpCargo() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_IMPCARGO);
+
+        if (dto.getImpCargo() < 0)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0012,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_IMPCARGO);
+
+        if (dto.getNumUnidades() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_NUMUNIDADES);
+
+        if (dto.getNumUnidades() <= 0)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0012,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_NUMUNIDADES);
+
+        ClientesBIDTO clienteBI = clientesBIBusiness.findById(new ClientesBIDTO(dto.getCodCliente()));
+        if (clienteBI == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0012,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_CLIENTES_NAME_SINGULAR);
+
+        List<PeriodosBIDTO> periodosDisponibles = periodosDisponibles(clienteBI);
+
+        if (periodosDisponibles.stream().filter(periodo -> periodo.getId().equals(dto.getPeriodo().getId())).count() == 0)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0012,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_PERIODOS_NAME_SINGULAR);
     }
 
-    private void preparedCargo(CargosBIDTO dto) {
-
+    private void inicializar(CargosBIDTO dto) {
         GosUserDTO user = contextApp.getUser();
-        if (user != null) {
-            dto.setNomUsuarora(user.getUsername());
-        }
-        if (dto.getNumFactinterno() == null) {
-            dto.setNumFactinterno(0l);
-        }
 
-        if (dto.getConcepto() != null && StringUtils.equalsIgnoreCase(dto.getConcepto().getName(), dto.getTxtConcepto())) {
-            dto.setTxtConcepto("");
-        }
+        if (user != null)
+            dto.setNomUsuarora(user.getUsername());
+
+        if (dto.getNumFactinterno() == null)
+            dto.setNumFactinterno(0l);
+
+        if (dto.getConcepto() != null && StringUtils.equalsIgnoreCase(dto.getConcepto().getName(), dto.getTxtConcepto()))
+            dto.setTxtConcepto(null);
 
         // el facturador necesita que sea un menos -1.
-        if (dto.getCodAbonado() == null || dto.getCodAbonado().longValue() == 0) {
+        if (dto.getCodAbonado() == null || dto.getCodAbonado() == 0)
             dto.setCodAbonado(-1l);
-        }
 
-        if (dto.getNumCargo() == null) {
+        if (dto.getNumCargo() == null)
             dto.setNumCargo(1l);
-        }
 
-        if (dto.getIndDebe() == null) {
+        if (dto.getIndDebe() == null)
             dto.setIndDebe(1);
-        }
 
-        if (dto.getCodModulo() == null) {
+        if (dto.getCodModulo() == null)
             dto.setCodModulo(1l);
-        }
 
-        if (dto.getNumUnidades() == null) {
+        if (dto.getNumUnidades() == null)
             dto.setNumUnidades(1d);
-        }
 
-        if (dto.getIndFacturable() == null) {
+        if (dto.getIndFacturable() == null)
             dto.setIndFacturable(1);
-        }
 
-        if (dto.getFecCargos() == null) {
+        if (dto.getFecCargos() == null)
             dto.setFecCargos(new Date());
-        }
     }
 
     private void log4CreateAll(List<CargosBIDTO> listado) throws RuleException, BusinessException, ApiException {
@@ -347,6 +378,57 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
         ObjectMapper mapper = new ObjectMapper();
         mapper.setSerializationInclusion(Include.NON_NULL);
         return mapper.writeValueAsString(dto);
+    }
+
+    /**
+     * @return Listado de periodos a los que se puede asociar un cargo extra de un cliente.
+     * @throws ApiException
+     *             Si clientes es {@code null}.
+     * @throws ApiException
+     *             Si cliente.id es {@code null}.
+     * @throws ApiException
+     *             Si cliente.ciclo.id es {@code null}.
+     */
+    @Override
+    public List<PeriodosBIDTO> periodosDisponibles(ClientesBIDTO cliente) throws BusinessException, RuleException, ApiException {
+        if (cliente == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0001);
+
+        if (cliente.getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002, "cliente.id");
+
+        if (cliente.getCiclo() == null && cliente.getCiclo().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002, "cliente.ciclo.id");
+
+        List<PeriodosBIDTO> periodos = new ArrayList<>();
+
+        PeriodosBIDTO filtroPeriodos = new PeriodosBIDTO();
+
+        filtroPeriodos.setCodCiclo(cliente.getCiclo().getId());
+        filtroPeriodos.setIndMostrar(1);
+        filtroPeriodos.setFechaLimite(periodosBIBusiness.fechaLimiteMostrarPeriodosCombo());
+
+        List<PeriodosBIDTO> periodosActivos = periodosBIBusiness.find(filtroPeriodos);
+
+        filtroPeriodos = new PeriodosBIDTO();
+        filtroPeriodos.setCodCliente(cliente.getId());
+
+        PeriodosBIDTO siguientePeriodoCliente = periodosBIBusiness.obtenerSiguientePeriodoAFacturarCliente(filtroPeriodos);
+
+        if (siguientePeriodoCliente == null)
+            siguientePeriodoCliente = periodosBIBusiness.obtenerSiguientePeriodoCliente(filtroPeriodos);
+
+        if (periodosActivos != null && !periodosActivos.isEmpty() && siguientePeriodoCliente != null) {
+
+            for (PeriodosBIDTO periodosActivoLoop : periodosActivos) {
+
+                if (periodosActivoLoop.getReverseId() >= siguientePeriodoCliente.getReverseId()) {
+                    periodos.add(periodosActivoLoop);
+                }
+            }
+        }
+
+        return periodos;
     }
 
     public void setContextApp(IContextApp contextApp) {
