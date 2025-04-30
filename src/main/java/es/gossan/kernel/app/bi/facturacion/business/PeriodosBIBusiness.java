@@ -24,6 +24,8 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.utils.IUtilsMessages;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
@@ -497,8 +499,13 @@ public class PeriodosBIBusiness extends AdapterBasicBusiness<PeriodosBIDTO, Peri
         return UtilsEnum.instance.limpiarFecha(gc.getTime());
     }
 
-    public IParamGSBusiness getParamGSBusiness() {
-        return paramGSBusiness;
+    /**
+     * Devuelve el texto a mostrar para un periodo.
+     */
+    public static final String formato(PeriodosBIDTO dto, IUtilsMessages utilsMessages) {
+        SimpleDateFormat sdf = new SimpleDateFormat(utilsMessages.getMessage(FinalKeyPropertiesEnum.CORE_GENERIC_DATE_FORMAT_SHORT));
+        return utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_CORE_GENERIC_CICLO_PERIODO, String.valueOf(dto.getCodCiclo()),
+                sdf.format(dto.getFecDesde()), sdf.format(dto.getFecHasta()));
     }
 
     public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {

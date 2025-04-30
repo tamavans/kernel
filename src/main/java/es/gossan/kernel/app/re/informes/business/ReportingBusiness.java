@@ -6,16 +6,15 @@ import java.io.InputStream;
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.lang.Nullable;
 import javax.sql.DataSource;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.lang.Nullable;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,6 +41,7 @@ import es.gossan.common.dto.security.DomainDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.bi.facturacion.business.IPeriodosBIBusiness;
+import es.gossan.kernel.app.bi.facturacion.business.PeriodosBIBusiness;
 import es.gossan.kernel.app.cc.atributos.business.ICATClienteBusiness;
 import es.gossan.kernel.app.cc.atributos.business.IGRPImpresionBusiness;
 import es.gossan.kernel.app.co.cajas.business.ICajasCOBusiness;
@@ -103,7 +103,6 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
     public ReportingDTO obtenerParametros(ReportingDTO dto) throws BusinessException, ApiException {
         InputStream is = null;
         File file = null;
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
         boolean valido = false;
 
         List<PeriodosBIDTO> listPeriodos = null;
@@ -187,10 +186,7 @@ public class ReportingBusiness implements IReportingBusiness, Serializable {
 
                                         if (listPeriodos != null && !listPeriodos.isEmpty()) {
                                             for (PeriodosBIDTO item : listPeriodos) {
-                                                periodos.add(new ItemDTO<>(item.getId(),
-                                                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_CORE_GENERIC_CICLO_PERIODO,
-                                                                String.valueOf(item.getCodCiclo()), sdf.format(item.getFecDesde()),
-                                                                sdf.format(item.getFecHasta()))));
+                                                periodos.add(new ItemDTO<>(item.getId(), PeriodosBIBusiness.formato(item, utilsMessages)));
                                             }
                                         }
                                     }
