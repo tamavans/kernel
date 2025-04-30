@@ -21,7 +21,10 @@
             IND_PACONTABLE,
             COD_CLIENTE,
             TXT_OBS_FACTURA,
-            IND_M340
+            IND_M340,
+            VERIFACTU_REMISION_ESTADO,
+            VERIFACTU_REGISTRO_ESTADO,
+            VERIFACTU_REQUERIMIENTO_ESTADO
         FROM (
         
         SELECT
@@ -39,7 +42,10 @@
             IND_PACONTABLE,
             COD_CLIENTE,
             TXT_OBS_FACTURA,
-            IND_M340
+            IND_M340,
+            VERIFACTU_REMISION_ESTADO,
+            VERIFACTU_REGISTRO_ESTADO,
+            VERIFACTU_REQUERIMIENTO_ESTADO
         FROM BI_FACTURA
         WHERE 
             COD_CLIENTE = #{codCliente}
@@ -59,7 +65,10 @@
             IND_PACONTABLE,
             COD_CLIENTE,
             TXT_OBS_FACTURA,
-            IND_M340
+            IND_M340,
+            NULL AS VERIFACTU_REMISION_ESTADO,
+		    NULL AS VERIFACTU_REGISTRO_ESTADO,
+		    NULL AS VERIFACTU_REQUERIMIENTO_ESTADO
         FROM BI_FACTURA_SIMULACION
         WHERE 
             COD_CLIENTE = #{codCliente}
@@ -118,5 +127,8 @@
         <result column="TXT_FICHERO_CONTA" property="txtFicheroConta" javaType="String" />
         <result column="TIPO_FACTURA" property="tipoFactura" javaType="Integer" />
         <result column="IND_M340" property="indM340" javaType="Integer" />
+        <result column="VERIFACTU_REMISION_ESTADO" property="verifactuRemisionEstado" />
+        <result column="VERIFACTU_REGISTRO_ESTADO" property="verifactuRegistroEstado" />
+        <result column="VERIFACTU_REQUERIMIENTO_ESTADO" property="verifactuRequerimientoEstado" />
     </resultMap>
 </mapper>
