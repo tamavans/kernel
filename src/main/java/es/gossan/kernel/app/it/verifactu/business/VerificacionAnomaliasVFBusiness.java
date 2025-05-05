@@ -115,6 +115,10 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
             if (evento == null || evento.getId() == null)
                 throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "--- ERROR: El evento a verificar puede ser nulo");
 
+            if (evento.getEventoSiguiente() == null && !esUltimoEvento(evento)) {
+                evento = eventosVFBusiness.findById(evento);
+            }
+
             EmpresaBIDTO empresa = empresaBIBusiness.findById(evento.getEmpresa());
             List<Entry<String, Boolean>> resultadosVerificacion = new ArrayList<>();
 
@@ -142,6 +146,11 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
                 | XAdES4jException | TransformerException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
+    }
+
+    private boolean esUltimoEvento(EventoVFDTO evento) throws BusinessException, RuleException, ApiException {
+        EventoVFDTO ultimoEvento = eventosVFBusiness.getLast(evento);
+        return ultimoEvento != null && ultimoEvento.getId().equals(evento.getId());
     }
 
     private DatosPropiosEventoType setDatosPropiosEventoLanzamientoDeteccionAnomaliasRegEvento(String totalProcesados) {
@@ -336,11 +345,6 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
 
         eventoAnomalia.setXml(XMLUtils.convertDocumentToString(firmarXML(registroEvento)));
 
-        if (eventoAnterior != null) {
-            eventoAnterior.setEventoSiguiente(eventoAnomalia);
-            eventoAnomalia.setEventoAnterior(eventoAnterior);
-        }
-
         if (codEventoAnomalo != null) {
             eventoAnomalia.setCodEventoAnomalo(codEventoAnomalo);
         }
@@ -349,10 +353,14 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
             eventoAnomalia.setCodRegistroAnomalo(codRegistroAnomalo);
         }
 
+        if (eventoAnterior != null) {
+            eventoAnomalia.setEventoAnterior(eventoAnterior);
+        }
+
         eventosVFBusiness.create(eventoAnomalia);
 
         if (eventoAnterior != null) {
-            eventoAnterior.setEventoSiguiente(eventosVFBusiness.getLast(eventoAnomalia));
+            eventoAnterior.setEventoSiguiente(eventosVFBusiness.findById(eventoAnomalia));
             eventosVFBusiness.modify(eventoAnterior);
         }
 
