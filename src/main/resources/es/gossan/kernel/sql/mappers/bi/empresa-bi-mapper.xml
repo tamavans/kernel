@@ -42,17 +42,17 @@
 		    #{fax,					javaType=String,	jdbcType=VARCHAR},
 		    #{personaContacto,		javaType=String,	jdbcType=VARCHAR},
 		    #{logo,					javaType=String,	jdbcType=VARCHAR},
-		    #{txtTipoResidencia,	javaType=String,	jdbcType=VARCHAR},
+		    #{tipoResidencia,							jdbcType=VARCHAR},
 		    #{nombreCorporativo,	javaType=String,	jdbcType=VARCHAR},
 		    #{calle,				javaType=String,	jdbcType=VARCHAR},
 		    #{codigoPostal,			javaType=String,	jdbcType=VARCHAR},
 		    #{provincia,			javaType=String,	jdbcType=VARCHAR},
 		    #{localidad,			javaType=String,	jdbcType=VARCHAR},
 		    #{pais,					javaType=String,	jdbcType=VARCHAR},
-		    #{txtTipoPersona,		javaType=String,	jdbcType=VARCHAR},
+		    #{tipoPersona,								jdbcType=VARCHAR},
 		    #{txtXmlConfigMail,		javaType=String,	jdbcType=VARCHAR},
-		    #{certificadoRuta,	                        jdbcType=VARCHAR},
-		    #{certificadoPass,	                        jdbcType=VARCHAR}
+		    #{certificadoRuta,							jdbcType=VARCHAR},
+		    #{certificadoPass,							jdbcType=VARCHAR}
 		)
 	</insert>
 	
@@ -68,14 +68,14 @@
 		    TXT_FAX = 					#{fax,					javaType=String,	jdbcType=VARCHAR},
 		    TXT_PERSONA_CONTACTO = 		#{personaContacto,		javaType=String,	jdbcType=VARCHAR},
 		    LOGO = 						#{logo,					javaType=String,	jdbcType=VARCHAR},
-		    TXT_TIPO_RESIDENCIA = 		#{txtTipoResidencia,	javaType=String,	jdbcType=VARCHAR},
+		    TXT_TIPO_RESIDENCIA = 		#{tipoResidencia,							jdbcType=VARCHAR},
 		    TXT_NOMBRE_CORPORATIVO = 	#{nombreCorporativo,	javaType=String,	jdbcType=VARCHAR},
 		    TXT_CALLE = 				#{calle,				javaType=String,	jdbcType=VARCHAR},
 		    TXT_CODIGO_POSTAL = 		#{codigoPostal,			javaType=String,	jdbcType=VARCHAR},
 		    TXT_PROVINCIA = 			#{provincia,			javaType=String,	jdbcType=VARCHAR},
 		    TXT_LOCALIDAD = 			#{localidad,			javaType=String,	jdbcType=VARCHAR},
 		    TXT_PAIS = 					#{pais,					javaType=String,	jdbcType=VARCHAR},
-		    TXT_TIPO_PERSONA = 			#{txtTipoPersona,		javaType=String,	jdbcType=VARCHAR},
+		    TXT_TIPO_PERSONA = 			#{tipoPersona,								jdbcType=VARCHAR},
 		    TXT_XML_CONFIG_MAIL = 		#{txtXmlConfigMail,		javaType=String,	jdbcType=VARCHAR},
 		    CERTIFICADO_RUTA =			#{certificadoRuta,							jdbcType=VARCHAR},
 		    CENTIFICADO_PASS =			#{certificadoPass,							jdbcType=VARCHAR}
@@ -213,14 +213,16 @@
         <result column="TXT_FAX"                property="fax"                  javaType="String"/>
         <result column="TXT_PERSONA_CONTACTO"   property="personaContacto"      javaType="String"/>
         <result column="LOGO"                	property="logo"                 javaType="String"/>
-        <result column="TXT_TIPO_RESIDENCIA"    property="txtTipoResidencia"    javaType="String"/>
+		<result column="TXT_TIPO_RESIDENCIA"
+		        property="tipoResidencia"/>
         <result column="TXT_NOMBRE_CORPORATIVO" property="nombreCorporativo"    javaType="String"/>
         <result column="TXT_CALLE"              property="calle"                javaType="String"/>
         <result column="TXT_CODIGO_POSTAL"      property="codigoPostal"         javaType="String"/>
         <result column="TXT_PROVINCIA"          property="provincia"            javaType="String"/>
         <result column="TXT_LOCALIDAD"          property="localidad"            javaType="String"/>
         <result column="TXT_PAIS"               property="pais"                 javaType="String"/>
-        <result column="TXT_TIPO_PERSONA"       property="txtTipoPersona"       javaType="String"/>
+		<result column="TXT_TIPO_PERSONA"
+		        property="tipoPersona"/>
         <result column="TXT_XML_CONFIG_MAIL"    property="txtXmlConfigMail"     javaType="String"/>
 		<result column="CERTIFICADO_RUTA"
 		        property="certificadoRuta"/>

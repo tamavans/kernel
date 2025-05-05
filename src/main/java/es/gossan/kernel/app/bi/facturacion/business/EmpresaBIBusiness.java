@@ -29,7 +29,6 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
     private static final long serialVersionUID = 6369479330993314307L;
 
     private static final String CIF_ES = "ES";
-    private static final int MAX_LENGTH_1 = 1;
     private static final int MAX_LENGTH_10 = 10;
     private static final int MAX_LENGTH_20 = 20;
     private static final int MAX_LENGTH_200 = 200;
@@ -117,11 +116,6 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
                         String.valueOf(MAX_LENGTH_200)));
             }
 
-            if (dto.getTipoResidencia() == null) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_TIPO_RESIDENCIA)));
-            }
-
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getNombreCorporativo())) > MAX_LENGTH_200) {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
                         utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_NOMBRE_CORPORATIVO), String.valueOf(stringLength),
@@ -132,12 +126,6 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
                         utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_CALLE), String.valueOf(stringLength),
                         String.valueOf(MAX_LENGTH_200)));
-            }
-
-            if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getTxtTipoPersona())) > MAX_LENGTH_1) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_TIPO_RESIDENCIA), String.valueOf(stringLength),
-                        String.valueOf(MAX_LENGTH_1)));
             }
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getCodigoPostal())) > MAX_LENGTH_10) {
@@ -168,17 +156,6 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
                         utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_CONFIGURACION_MAIL), String.valueOf(stringLength),
                         String.valueOf(MAX_LENGTH_500)));
-            }
-
-            if (dto.getTipoPersona() == null) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_TIPO_PERSONA)));
-            }
-
-            if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getTxtTipoResidencia())) > MAX_LENGTH_20) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_TIPO_PERSONA), String.valueOf(stringLength),
-                        String.valueOf(MAX_LENGTH_20)));
             }
 
             if (StringUtils.isNotBlank(dto.getCertificadoRuta()) && dto.getCertificadoRuta().length() > EmpresaBIDTO.CERTIFICADO_RUTA_SIZE)
