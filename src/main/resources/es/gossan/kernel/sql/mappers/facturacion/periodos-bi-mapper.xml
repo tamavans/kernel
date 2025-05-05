@@ -366,7 +366,7 @@
                     select cod_periodo, FEC_DESDE, FEC_HASTA 
                     from bi_periodos
                     WHERE 
-                      to_date(to_char(fec_hasta,'DD/MM/YYYY'),'DD/MM/YYYY') >= NVL((SELECT MAX (FEC_HASTA) FROM BI_CLIENTES WHERE COD_CLIENTE = #{codCliente} AND IND_FACTURADO = 1), to_date(to_char(sysdate,'DD/MM/YYYY'),'DD/MM/YYYY'))
+                      to_date(to_char(fec_hasta,'DD/MM/YYYY'),'DD/MM/YYYY') >= NVL((SELECT MAX (FEC_HASTA) FROM BI_CLIENTES WHERE COD_CLIENTE = #{codCliente} AND IND_FACTURADO = 1), to_date('01/01/1900','DD/MM/YYYY'))
                       and cod_periodo  in (  select cod_periodo
                                                 FROM BI_CLIENTES
                                                 where cod_cliente = #{codCliente}
