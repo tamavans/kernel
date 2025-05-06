@@ -62,7 +62,8 @@
 	<update id="cambiarAbonadoCliente" parameterType="AbonadosBIDTO">
 		UPDATE BI_ABONADOS
 		   SET COD_CLIENTE = #{codCliente},
-		       COD_CICLO = #{codCiclo}
+		       COD_CICLO = #{codCiclo},
+		       COD_CTAFACTURABLE = 1
 		 WHERE COD_ABONADO = #{id}
 	</update>
 

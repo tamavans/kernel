@@ -196,7 +196,8 @@
 	<update id="cambiarAbonadoCliente" parameterType="AbonadosCCDTO">
 		UPDATE CC_ABONADOS
 		   SET COD_CLIENTE = #{cliente.id},
-		       COD_CICLO = #{ciclo.id}
+		       COD_CICLO = #{ciclo.id},
+		       COD_CTAFACTURABLE = 1
 		 WHERE COD_ABONADO = #{id}
 	</update>
 
