@@ -62,15 +62,6 @@
         WHERE COD_INTRO_CARTERA = #{id}
     </update>
     
-    <update id="updateDevolucion" parameterType="CarteraCODTO">
-        UPDATE CO_CARTERA
-        <set>
-             IMP_DEBE = #{impDebe,  javaType=Double, jdbcType=NUMERIC},
-             IMP_SALDO = #{impSaldo,  javaType=Double, jdbcType=NUMERIC}
-        </set>
-        WHERE COD_INTRO_CARTERA = #{id}
-    </update>
-    
     <update id="updateImporte" parameterType="CarteraCODTO">
         UPDATE CO_CARTERA
         <set>

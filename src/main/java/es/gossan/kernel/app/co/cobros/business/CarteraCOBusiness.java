@@ -177,20 +177,6 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     }
 
     @Override
-    public void updateDevolucion(CarteraCODTO dto) throws BusinessException, ApiException {
-        if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
-        if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, ID);
-
-        try {
-            getDao().updateDevolucion(dto);
-        } catch (Exception e) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-        }
-    }
-
-    @Override
     public void deleteByIntroCartera(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);

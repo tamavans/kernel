@@ -1867,7 +1867,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                                 }
                             }
 
-                            carteraCOBusiness.updateDevolucion(cartera);
+                            carteraCOBusiness.updateImporte(cartera);
                         } else {
 
                             cartera = new CarteraCODTO();

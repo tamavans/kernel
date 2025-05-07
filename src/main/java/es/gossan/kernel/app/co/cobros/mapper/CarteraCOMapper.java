@@ -34,8 +34,6 @@ public interface CarteraCOMapper extends BaseMapperInterface<CarteraCODTO> {
 
     Double obtenerImporteClienteCartera(CarteraCODTO dto) throws SQLException, GossanMapperException;
 
-    void updateDevolucion(CarteraCODTO dto) throws SQLException, GossanMapperException;
-
     void deleteByIntroCartera(CarteraCODTO dto) throws SQLException, GossanMapperException;
 
     void updateCambioFactura(CarteraCODTO dto) throws SQLException, GossanMapperException;

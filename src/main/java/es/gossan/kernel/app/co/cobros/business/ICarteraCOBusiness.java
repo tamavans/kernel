@@ -28,8 +28,6 @@ public interface ICarteraCOBusiness extends IBasicBusiness<CarteraCODTO, Cartera
 
     Double obtenerImporteClienteCartera(CarteraCODTO dto) throws BusinessException, ApiException;
 
-    void updateDevolucion(CarteraCODTO dto) throws BusinessException, ApiException;
-
     void deleteByIntroCartera(CarteraCODTO dto) throws BusinessException, ApiException;
 
     void updateCambioFactura(CarteraCODTO dto) throws BusinessException, ApiException;
