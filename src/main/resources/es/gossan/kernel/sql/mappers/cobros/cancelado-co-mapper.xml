@@ -145,7 +145,6 @@
         <result column="COD_CONCEPTO" property="codConcepto" javaType="long" />
         <result column="IMP_DEBE" property="impDebe" javaType="Double" />
         <result column="IMP_HABER" property="impHaber" javaType="Double" />
-        <result column="IMP_SALDO" property="impSaldo" javaType="Double" />
         <result column="FEC_EFECTIVIDAD" property="fecEfectividad" javaType="Date" />
         <result column="FEC_ANTIGUEDAD" property="fecAntiguedad" javaType="Date" />
         <result column="FEC_VENCIMIENTO" property="fecVencimiento" javaType="Date" />

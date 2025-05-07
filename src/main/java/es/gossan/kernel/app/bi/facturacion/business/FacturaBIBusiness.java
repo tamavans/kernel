@@ -1866,7 +1866,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                                     }
                                 }
                             }
-                            cartera.setImpSaldo(null);
+
                             carteraCOBusiness.updateDevolucion(cartera);
                         } else {
 
@@ -1885,7 +1885,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                             cartera.setFecEfectividad(new Date());
                             cartera.setImpDebe(pagoCancel.getImpDebe() != null ? pagoCancel.getImpDebe() : 0d);
                             cartera.setImpHaber(0d);
-                            cartera.setImpSaldo(cartera.getImpDebe());
                             cartera.setIndFormapago(pasoAcobros.getIndFormapago());
                             cartera.setIndRemesaExpres(null);
                             cartera.setTipDocum(pasoAcobros.getTipDocum());
@@ -2411,18 +2410,15 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             cartera.setCodConcepto(ConceptoCobroEnum.ABONO.getValue());
             cartera.setImpDebe(0d);
             cartera.setImpHaber(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
-            cartera.setImpSaldo(cartera.getImpHaber());
         } else {
             if (factura.getTotFactura() >= 0) {
                 cartera.setCodConcepto(ConceptoCobroEnum.CARGO.getValue());
                 cartera.setImpDebe(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
                 cartera.setImpHaber(0d);
-                cartera.setImpSaldo(cartera.getImpDebe());
             } else {
                 cartera.setCodConcepto(ConceptoCobroEnum.ABONO.getValue());
                 cartera.setImpDebe(0d);
                 cartera.setImpHaber(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
-                cartera.setImpSaldo(cartera.getImpHaber());
             }
         }
         cartera.setFecEfectividad(new Date());

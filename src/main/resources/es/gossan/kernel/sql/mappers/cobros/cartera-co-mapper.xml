@@ -596,7 +596,6 @@
         <result column="FEC_VENCIMIENTO" property="fecVencimiento" javaType="Date" />
         <result column="IMP_DEBE" property="impDebe" javaType="Double" />
         <result column="IMP_HABER" property="impHaber" javaType="Double" />
-        <result column="IMP_SALDO" property="impSaldo" javaType="Double" />
         <result column="IND_FORMAPAGO" property="indFormapago" javaType="Long" />
         <result column="TIP_DOCUM" property="tipDocum" javaType="Long" />
         <result column="TXT_NUMFORMATOPAGO" property="txtNumformatopago" javaType="String" />

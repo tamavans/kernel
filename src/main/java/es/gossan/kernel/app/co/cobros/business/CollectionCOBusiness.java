@@ -341,8 +341,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                     }
                                 }
 
-                                cartera.setImpSaldo(Math.abs((cartera.getImpDebe() != null ? cartera.getImpDebe() : 0d)
-                                        - (cartera.getImpHaber() != null ? cartera.getImpHaber() : 0d)));
                                 carteraCOBusiness.updateImporte(cartera);
                             } else {
                                 // caso no existe se crea
@@ -361,11 +359,9 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                         && deudaCancelada.getTipDocum().longValue() == TipoDocumentoEnum.ABONO.getId()) {
                                     cartera.setImpDebe(0d);
                                     cartera.setImpHaber(deudaCancelada.getImpDebe());
-                                    cartera.setImpSaldo(deudaCancelada.getImpDebe());
                                 } else {
                                     cartera.setImpDebe(deudaCancelada.getImpDebe());
                                     cartera.setImpHaber(0d);
-                                    cartera.setImpSaldo(deudaCancelada.getImpDebe());
                                 }
 
                                 cartera.setFecEfectividad(deudaCancelada.getFecEfectividad());
@@ -426,7 +422,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                 if (cartera != null) {
                                     cartera.setImpDebe(0d);
                                     cartera.setImpHaber(cartera.getImpHaber() + abonoCancelado.getImpHaber());
-                                    cartera.setImpSaldo(cartera.getImpHaber());
                                     carteraCOBusiness.updateImporte(cartera);
                                 } else {
 
@@ -448,7 +443,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                     cartera.setTipDocum(abonoCancelado.getTipDocum());
                                     cartera.setImpDebe(0d);
                                     cartera.setImpHaber(abonoCancelado.getImpDebe());
-                                    cartera.setImpSaldo(abonoCancelado.getImpDebe());
                                     cartera.setFecEfectividad(abonoCancelado.getFecEfectividad());
                                     cartera.setFecAntiguedad(abonoCancelado.getFecAntiguedad());
                                     cartera.setFecVencimiento(abonoCancelado.getFecVencimiento());
@@ -609,7 +603,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
             cartera.setCodConcepto(ConceptoCobroEnum.CARGO.getValue());
             cartera.setImpDebe(0d);
             cartera.setImpHaber(intro.getImpHaber());
-            cartera.setImpSaldo(intro.getImpHaber());
             cartera.setFecAntiguedad(new Date());
             cartera.setTxtTitular(dto.getTitular());
             cartera.setIndFormapago(dto.getCodFormaPago());
@@ -711,12 +704,10 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                 carteraCOBusiness.deleteByIntroCartera(deuda);
                                 abonoDeuda.setImpDebe(0d);
                                 abonoDeuda.setImpHaber(abonoDeuda.getImpHaber() - deuda.getImpDebe());
-                                abonoDeuda.setImpSaldo(abonoDeuda.getImpHaber());
                                 carteraCOBusiness.updateImporte(abonoDeuda);
 
                                 abonoDeuda.setImpDebe(0d);
                                 abonoDeuda.setImpHaber(deuda.getImpDebe());
-                                abonoDeuda.setImpSaldo(deuda.getImpDebe());
                                 intro = genIntroCarteraAmortizar(dto, abonoDeuda);
                                 IntroCarteraCODTO introCarteraCreada = introCarteraCOBusiness.create(intro);
 
@@ -742,7 +733,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                     Long nejecucion = canceladoCOBusiness.obtenerNumEjecucion();
                                     canceladoCOBusiness.create(genIntroCanceladoAmortizar(intro, nejecucion));
                                     deuda.setImpDebe(abonoDeuda.getImpHaber());
-                                    deuda.setImpSaldo(abonoDeuda.getImpHaber());
+                                    deuda.setImpHaber(0d);
                                     canceladoCOBusiness.create(genCanceladoAmortizar(deuda, nejecucion));
 
                                     // Establezco en los datos de pago el importe amortizado y creo el mensaje de pago.
@@ -778,7 +769,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                                 Long nejecucion = canceladoCOBusiness.obtenerNumEjecucion();
                                                 canceladoCOBusiness.create(genIntroCanceladoAmortizar(intro, nejecucion));
                                                 deuda.setImpDebe(impDeuda);
-                                                deuda.setImpSaldo(0d);
+                                                deuda.setImpHaber(0d);
                                                 canceladoCOBusiness.create(genCanceladoAmortizar(deuda, nejecucion));
                                                 impDeuda = 0d;
 
@@ -796,7 +787,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                                     Long nejecucion = canceladoCOBusiness.obtenerNumEjecucion();
                                                     canceladoCOBusiness.create(genIntroCanceladoAmortizar(intro, nejecucion));
                                                     deuda.setImpDebe(item.getImpHaber());
-                                                    deuda.setImpSaldo(item.getImpHaber());
+                                                    deuda.setImpHaber(0d);
                                                     canceladoCOBusiness.create(genCanceladoAmortizar(deuda, nejecucion));
                                                     impDeuda = cantidadPendiente;
 
@@ -807,7 +798,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
 
                                                     item.setImpDebe(0d);
                                                     item.setImpHaber(item.getImpHaber() - impDeuda);
-                                                    item.setImpSaldo(item.getImpHaber());
                                                     carteraCOBusiness.updateImporte(item);
 
                                                     // preparamos para introcartera
@@ -820,7 +810,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                                     canceladoCOBusiness.create(genIntroCanceladoAmortizar(intro, nejecucion));
                                                     deuda.setImpDebe(impDeuda);
                                                     deuda.setImpHaber(0d);
-                                                    deuda.setImpSaldo(impDeuda);
                                                     canceladoCOBusiness.create(genCanceladoAmortizar(deuda, nejecucion));
                                                     impDeuda = 0d;
 
@@ -836,7 +825,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                     carteraCOBusiness.deleteByIntroCartera(deuda);
                                 } else {
                                     deuda.setImpDebe(impDeuda);
-                                    deuda.setImpSaldo(impDeuda);
+                                    deuda.setImpHaber(0d);
                                     carteraCOBusiness.updateImporte(deuda);
                                 }
                             }
@@ -938,7 +927,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
         cancelado.setIndRefinanciacion(deuda.getIndRefinanciacion());
         cancelado.setImpDebe(deuda.getImpDebe());
         cancelado.setImpHaber(deuda.getImpDebe());
-        cancelado.setImpSaldo(0d);
         cancelado.setFecEfectividad(new Date());
         cancelado.setFecAntiguedad(new Date());
         cancelado.setFecVencimiento(new Date());
@@ -962,7 +950,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
         cancelado.setCodConcepto(ConceptoCobroEnum.ABONO.getValue());
         cancelado.setImpDebe(deuda.getImpHaber());
         cancelado.setImpHaber(deuda.getImpHaber());
-        cancelado.setImpSaldo(0d);
         cancelado.setFecEfectividad(new Date());
         cancelado.setFecAntiguedad(new Date());
         cancelado.setFecVencimiento(new Date());
@@ -1041,7 +1028,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                     cartera.setCodConcepto(ConceptoCobroEnum.CARGO.getValue());
                     cartera.setImpDebe(intro.getImpDebe());
                     cartera.setImpHaber(0d);
-                    cartera.setImpSaldo(cartera.getImpDebe());
                     cartera.setFecAntiguedad(new Date());
                     cartera.setFecGeneracion(new Date());
                     cartera.setTxtTitular(dto.getTitular());
@@ -1057,7 +1043,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                             intro.setImpDebe(UtilsEnum.instance.redondear((total - (intro.getImpDebe() * (dto.getNumMeses() - 1))), 2));
                             intro.setImpImporte(intro.getImpDebe());
                             cartera.setImpDebe(intro.getImpDebe());
-                            cartera.setImpSaldo(intro.getImpDebe());
+                            cartera.setImpHaber(0d);
                         }
 
                         if (i > 0) {
@@ -1156,8 +1142,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
 
                     // 1 Actualizamos Cartera
                     dtoSync.setImporte(UtilsEnum.instance.redondear(Math.abs(dtoSync.getImporte()), 2));
-                    cartera.setImpSaldo((double) UtilsEnum.instance.redondear(Math.abs((cartera.getImpDebe() != null ? cartera.getImpDebe() : 0d)
-                            - (cartera.getImpHaber() != null ? cartera.getImpHaber() : 0d)), 2));
 
                     if (dtoSync.getImporte() > cartera.getImpSaldo()) {
                         sobrante = UtilsEnum.instance.redondear((dtoSync.getImporte() - cartera.getImpSaldo()), 2);
@@ -1169,7 +1153,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                         if (cartera.getImpSaldo() > dtoSync.getImporte()) {
                             cartera.setImpHaber(cartera.getImpSaldo() - dtoSync.getImporte());
                             cartera.setImpDebe(0d);
-                            cartera.setImpSaldo(cartera.getImpHaber());
                             carteraCOBusiness.updateImporte(cartera);
                         } else {
                             carteraCOBusiness.deleteByIntroCartera(cartera);
@@ -1178,7 +1161,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                         if (cartera.getImpSaldo() > dtoSync.getImporte()) {
                             cartera.setImpDebe(cartera.getImpSaldo() - dtoSync.getImporte());
                             cartera.setImpHaber(0d);
-                            cartera.setImpSaldo(cartera.getImpDebe());
                             carteraCOBusiness.updateImporte(cartera);
                         } else {
                             carteraCOBusiness.deleteByIntroCartera(cartera);
@@ -1209,7 +1191,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                     cancelado.setCodConcepto(ConceptoCobroEnum.ABONO.getValue());
                     cancelado.setImpDebe(dtoSync.getImporte());
                     cancelado.setImpHaber(dtoSync.getImporte());
-                    cancelado.setImpSaldo(0d);
                     cancelado.setFecEfectividad(new Date());
                     cancelado.setFecAntiguedad(new Date());
                     cancelado.setFecVencimiento(new Date());

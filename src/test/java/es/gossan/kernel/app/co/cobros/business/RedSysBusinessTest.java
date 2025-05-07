@@ -55,7 +55,8 @@ public class RedSysBusinessTest {
 
         CarteraCODTO carteraResponse = new CarteraCODTO();
         carteraResponse.setCodCliente(1l);
-        carteraResponse.setImpSaldo(1d);
+        carteraResponse.setImpDebe(1d);
+        carteraResponse.setImpHaber(0d);
         carteraResponse.setId(1l);
         given(carteraCOBusiness.findById(new CarteraCODTO(1l), false)).willReturn(carteraResponse);
 
