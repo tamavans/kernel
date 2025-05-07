@@ -376,7 +376,7 @@ public class LleidaNetBusiness implements IlleidaNetBusiness {
             gestionDocumental.setFecFichero(new Date());
             gestionDocumental.setIndEstado(EstadosDocumentoEnum.ACTIVO.getValue());
 
-            if (documentStamp != null) {
+            if (documentStamp != null && documentStamp.getFile() != null && !documentStamp.getFile().isEmpty()) {
                 gestionDocumental.setBinFichero(org.apache.commons.codec.binary.Base64.decodeBase64(documentStamp.getFile().get(0).getContent()));
             }
 
