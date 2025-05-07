@@ -49,7 +49,8 @@ public class ViewFacturaBIBusiness extends AdapterBasicBusiness<ViewFacturaBIDTO
                 list = getDao().findFacturasByCliente(dto);
 
                 for (ViewFacturaBIDTO viewFacturaLoop : list) {
-                    carteraList = carteraCOBusiness.find(new CarteraCODTO(new FacturaBIDTO(viewFacturaLoop.getNumFactinterno())));
+                    carteraList = carteraCOBusiness
+                            .find(CarteraCODTO.builder().factura(new FacturaBIDTO(viewFacturaLoop.getNumFactinterno())).build());
 
                     viewFacturaLoop.setImporteEnCartera(0d);
 

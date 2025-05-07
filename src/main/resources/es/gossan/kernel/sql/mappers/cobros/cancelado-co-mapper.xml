@@ -68,7 +68,7 @@
         COD_CENTREMI,
         COD_CONCEPTO,
         IMP_DEBE,
-            IMP_HABER,
+        IMP_HABER,
         IMP_SALDO,
         FEC_EFECTIVIDAD,
         FEC_ANTIGUEDAD,
@@ -81,15 +81,6 @@
                 num_ejecucion = #{id}
             </if>
 
-            <if test="codIntroCartera != null and !indBuscadorIntroCartera">
-                AND cod_intro_cartera = #{codIntroCartera}
-            </if>
-
-            <if test="codIntroCartera !=  null and indBuscadorIntroCartera">
-                AND cod_intro_cartera != #{codIntroCartera}
-            </if>
-            
-            
             <if test="numFacInterno !=  null">
                 AND NUM_FACTINTERNO = #{numFacInterno}
             </if>

@@ -371,7 +371,7 @@ public class RedSysBusiness implements IRedSysBusiness {
         }
 
         CarteraCODTO cartera = null;
-        List<CarteraCODTO> listCartera = carteraCOBusiness.find(new CarteraCODTO(f));
+        List<CarteraCODTO> listCartera = carteraCOBusiness.find(CarteraCODTO.builder().factura(f).build());
         if (listCartera != null && listCartera.size() == 1) {
             cartera = listCartera.get(0);
         }

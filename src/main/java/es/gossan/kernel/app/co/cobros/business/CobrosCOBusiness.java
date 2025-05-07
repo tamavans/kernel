@@ -59,7 +59,7 @@ public class CobrosCOBusiness implements ICobrosCOBusiness {
         listFormaPago = formasPagoCOBusiness.find(formaPago);
 
         for (FormaPagoCODTO formaPagoLoop : listFormaPago) {
-            listCartera = carteraCOBusiness.cargoEnTarjeta(new CarteraCODTO().setIndFormapagoObject(formaPagoLoop.getId()));
+            listCartera = carteraCOBusiness.cargoEnTarjeta(CarteraCODTO.builder().indFormapago(formaPagoLoop.getId()).build());
 
             for (CarteraCODTO carteraLoop : listCartera) {
                 try {

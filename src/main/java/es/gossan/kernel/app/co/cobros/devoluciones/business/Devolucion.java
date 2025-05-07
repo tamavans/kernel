@@ -148,8 +148,8 @@ public class Devolucion implements IDevolucionesBancarias {
 
             Long idCartera = collectionCOBusiness.desaplicarPago(collec);
             if (idCartera > 0) {
-                carteraCOBusiness.updateFechaGeneracionCartera(new CarteraCODTO().setIdObject(idCartera));
-                dto.setCartera(carteraCOBusiness.findById(new CarteraCODTO().setIdObject(idCartera)));
+                carteraCOBusiness.updateFechaGeneracionCartera(CarteraCODTO.builder().id(idCartera).build());
+                dto.setCartera(carteraCOBusiness.findById(CarteraCODTO.builder().id(idCartera).build()));
             } else {
                 logger.info(">>>> PAGO DESPALICADO : [{}] ######", dto.getRefInterna());
             }

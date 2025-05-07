@@ -23,7 +23,7 @@ public class PromecomAccionBajaAbonado extends BasicAccionBajaAbonado {
     @Override
     public void realizarAccion(AbonadosCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.realizarAccion(dto);
-        Double d = carteraCOBusiness.deudaTotalCliente(new CarteraCODTO().setCodClienteObject(dto.getCliente().getId()));
+        Double d = carteraCOBusiness.deudaTotalCliente(CarteraCODTO.builder().codCliente(dto.getCliente().getId()).build());
         super.realizarAccionGenerica(dto, d != null && d.doubleValue() > 0 ? STTipoAccionEnum.BAJA_CON_DEUDA : STTipoAccionEnum.BAJA_SIN_DEUDA);
     }
 

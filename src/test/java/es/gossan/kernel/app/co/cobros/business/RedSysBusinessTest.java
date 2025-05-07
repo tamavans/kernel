@@ -54,7 +54,7 @@ public class RedSysBusinessTest {
         given(payLogCOBusiness.getByOrder(any(PayLogCODTO.class))).willReturn(new PayLogCODTO(1l));
 
         CarteraCODTO carteraResponse = new CarteraCODTO();
-        carteraResponse.setCodClienteObject(1l);
+        carteraResponse.setCodCliente(1l);
         carteraResponse.setImpSaldo(1d);
         carteraResponse.setId(1l);
         given(carteraCOBusiness.findById(new CarteraCODTO(1l), false)).willReturn(carteraResponse);

@@ -208,11 +208,10 @@ public class GenDebitoBusiness implements Serializable, IGenDebitoBusiness {
                     // si se indica una forma de pago general, solo usamos esa; si se indica una forma de pago destino (forma cobro) todos van al
                     // mismo
                     // fichero luego no filtramos por forma de pago, si es no se indica esata filtramos por la forma de pago que estamos trabajando.
-                    List<CarteraCODTO> listadoCobros = carteraCOBusiness
-                            .sepa(new CarteraCODTO().setIndFormapagoObject(dto.getCodFormaPago() != null ? dto.getCodFormaPago() :
-
-                                    (dto.getCodFormaPagoDestino() != null ? null : formapago.getId())).setTipDocumObject(tipDocum8 ? 8l : null)
-                                    .setIndRemesaExtraObject(dto.isRemesaExpress() ? 1 : null));
+                    List<CarteraCODTO> listadoCobros = carteraCOBusiness.sepa(CarteraCODTO.builder()
+                            .indFormapago(dto.getCodFormaPago() != null ? dto.getCodFormaPago()
+                                    : (dto.getCodFormaPagoDestino() != null ? null : formapago.getId()))
+                            .tipDocum(tipDocum8 ? 8l : null).indRemesaExpres(dto.isRemesaExpress() ? 1 : null).build());
                     if (listadoCobros == null || listadoCobros.isEmpty()) {
                         continue;
                     } else {

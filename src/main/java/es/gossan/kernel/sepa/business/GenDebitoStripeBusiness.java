@@ -135,7 +135,7 @@ public class GenDebitoStripeBusiness implements IGenDebitoBusiness {
 
         try {
             List<CarteraCODTO> listadoCobros = carteraCOBusiness.remesaStripe(
-                    new CarteraCODTO().setIndFormapagoObject(dto.getCodFormaPago()).setIndRemesaExtraObject(dto.isRemesaExpress() ? 1 : null));
+                    CarteraCODTO.builder().indFormapago(dto.getCodFormaPago()).indRemesaExpres(dto.isRemesaExpress() ? 1 : null).build());
 
             if (listadoCobros != null && !listadoCobros.isEmpty()) {
 
