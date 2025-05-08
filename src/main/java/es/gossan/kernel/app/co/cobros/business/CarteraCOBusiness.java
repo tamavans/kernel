@@ -422,22 +422,6 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     }
 
     @Override
-    public void addCargo(CarteraCODTO dto) throws BusinessException, ApiException {
-        if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
-        if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, ID);
-        if (dto.getImpDebe() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, IMP_DEBE);
-
-        try {
-            getDao().addCargo(dto);
-        } catch (SQLException | GossanMapperException e) {
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, e);
-        }
-    }
-
-    @Override
     public void cambiarSistemaPago(CarteraCODTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);

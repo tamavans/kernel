@@ -65,8 +65,6 @@ public interface CarteraCOMapper extends BaseMapperInterface<CarteraCODTO> {
      */
     void updateFechaGeneracionCartera(CarteraCODTO dto) throws SQLException, GossanMapperException;
 
-    void addCargo(CarteraCODTO dto) throws SQLException, GossanMapperException;
-
     void changeIBAN(CarteraUpdatePayInfoDTO dto) throws SQLException, GossanMapperException;
 
     void changeFormaPago(CarteraUpdatePayInfoDTO dto) throws SQLException, GossanMapperException;

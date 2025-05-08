@@ -52,8 +52,6 @@ public interface ICarteraCOBusiness extends IBasicBusiness<CarteraCODTO, Cartera
 
     void updateFechaGeneracionCartera(CarteraCODTO dto) throws BusinessException, ApiException;
 
-    void addCargo(CarteraCODTO dto) throws BusinessException, ApiException;
-
     List<CarteraCODTO> remesaStripe(CarteraCODTO dto) throws BusinessException, ApiException;
 
     void cambiarSistemaPago(CarteraCODTO dto) throws BusinessException, RuleException, ApiException;

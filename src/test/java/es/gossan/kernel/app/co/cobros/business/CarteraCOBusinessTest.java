@@ -458,39 +458,4 @@ public class CarteraCOBusinessTest {
 
     // remesaStripe
 
-    @Test
-    public void addCargoThrowApiExceptionWhenDtoIsNull() {
-        final CarteraCODTO dto = null;
-
-        Throwable error = Assertions.catchThrowable(() -> carteraCOBusiness.addCargo(dto));
-
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
-        Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0016.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
-    }
-
-    @Test
-    public void addCargoThrowApiExceptionWhenIdIsNull() {
-        final CarteraCODTO dto = new CarteraCODTO();
-
-        Throwable error = Assertions.catchThrowable(() -> carteraCOBusiness.addCargo(dto));
-
-        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
-        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
-        Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0016.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
-    }
-
-    @Test
-    public void addCargoThrowApiExceptionWhenImDebeIsNull() {
-        final CarteraCODTO dto = new CarteraCODTO();
-        dto.setId(1L);
-
-        Throwable error = Assertions.catchThrowable(() -> carteraCOBusiness.addCargo(dto));
-
-        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
-        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(IMP_DEBE);
-        Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0016.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
-    }
 }

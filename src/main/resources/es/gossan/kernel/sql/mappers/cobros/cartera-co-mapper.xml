@@ -98,13 +98,6 @@
             AND (SELECT IND_REMESAR_DEVN19 FROM CO_DATOSGENERALES)=1
     </update>
     
-    <update id="addCargo" parameterType="CarteraCODTO">
-        UPDATE CO_CARTERA
-        SET IMP_DEBE = IMP_DEBE + #{impDebe},
-            IMP_SALDO= IMP_DEBE + #{impDebe}
-        WHERE cod_intro_cartera=#{id}
-    </update>
-    
     <update id="changeIBAN" parameterType="CarteraUpdatePayInfoDTO">
         UPDATE CO_CARTERA
            SET TXT_NUMFORMATOPAGO = #{newIban}
