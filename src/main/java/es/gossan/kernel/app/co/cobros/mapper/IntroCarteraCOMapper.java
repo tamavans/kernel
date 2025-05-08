@@ -82,7 +82,7 @@ public interface IntroCarteraCOMapper extends BaseMapperInterface<IntroCarteraCO
 
     void updateRefinanciacion(IntroCarteraCODTO dto) throws SQLException, GossanMapperException;
 
-    void addCargo(IntroCarteraCODTO dto) throws SQLException, GossanMapperException;
+    void updateImporte(IntroCarteraCODTO dto) throws SQLException, GossanMapperException;
 
     void fixTxtObsDesaplicado(IntroCarteraCODTO dto) throws SQLException, GossanMapperException;
 

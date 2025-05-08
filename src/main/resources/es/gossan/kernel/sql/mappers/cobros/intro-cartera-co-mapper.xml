@@ -152,9 +152,10 @@
          WHERE cod_intro_cartera = #{codIntroCartera}
     </update>
     
-    <update id="addCargo" parameterType="IntroCarteraCODTO">
+    <update id="updateImporte" parameterType="IntroCarteraCODTO">
         UPDATE CO_INTRO_CARTERA
-        SET IMP_DEBE = IMP_DEBE + #{impImporte}
+        SET IMP_DEBE = #{impDebe},
+            IMP_HABER = #{impHaber}
         WHERE cod_intro_cartera=#{codIntroCartera}
     </update>
     

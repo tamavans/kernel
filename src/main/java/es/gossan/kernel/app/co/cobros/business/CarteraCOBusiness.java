@@ -44,7 +44,6 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     private static final String FACTURA_ID = "factura.id";
     private static final String COD_CLIENTE = "codCliente";
     private static final String FACTURA_NUM_FACTURA = "factura.numFactura";
-    private static final String IMP_DEBE = "impDebe";
 
     private ILogCCBusiness logCCBusiness;
     private IIntroCarteraCOBusiness introCarteraCOBusiness;

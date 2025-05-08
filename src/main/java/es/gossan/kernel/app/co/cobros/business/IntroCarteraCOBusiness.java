@@ -5,8 +5,6 @@ import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,11 +26,8 @@ import es.gossan.kernel.security.dto.GosUserDTO;
 public class IntroCarteraCOBusiness extends AdapterBasicBusiness<IntroCarteraCODTO, IntroCarteraCOMapper> implements IIntroCarteraCOBusiness {
 
     private static final long serialVersionUID = -2998582327430272502L;
-    private static final Logger logger = LoggerFactory.getLogger(IntroCarteraCOBusiness.class);
-
     private static final String COD_INTRO_CARTERA = "codIntroCartera";
     private static final String COD_INCIDENCIA = "codIncidencia";
-    private static final String IMP_IMPORTE = "impImporte";
     private static final String IND_REFINANCIACION = "indRefinanciacion";
     private static final String FACTURA = "factura";
     private static final String FACTURA_ID = "factura.id";
@@ -267,7 +262,7 @@ public class IntroCarteraCOBusiness extends AdapterBasicBusiness<IntroCarteraCOD
     }
 
     @Override
-    public void addCargo(IntroCarteraCODTO dto) throws BusinessException, ApiException {
+    public void updateImporte(IntroCarteraCODTO dto) throws BusinessException, ApiException {
 
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0001);
@@ -275,11 +270,8 @@ public class IntroCarteraCOBusiness extends AdapterBasicBusiness<IntroCarteraCOD
         if (dto.getCodIntroCartera() == null)
             throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0002, COD_INTRO_CARTERA);
 
-        if (dto.getImpImporte() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0002, IMP_IMPORTE);
-
         try {
-            getDao().addCargo(dto);
+            getDao().updateImporte(dto);
         } catch (SQLException | GossanMapperException e) {
             throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, e);
         }

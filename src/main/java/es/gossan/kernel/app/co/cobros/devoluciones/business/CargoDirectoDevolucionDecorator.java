@@ -53,11 +53,13 @@ public class CargoDirectoDevolucionDecorator extends DevolucionAbstractDecorator
                 if (dto.getCartera() != null && dto.getCartera().getId() != null) {
                     CarteraCODTO c = carteraCOBusiness.findById(CarteraCODTO.builder().id(dto.getCartera().getId()).build());
                     c.setImpDebe(c.getImpDebe() + cargoPorDevolucion);
-                    c.setImpHaber(0d);
+                    // ImpHaber mantenemos el valor que exista.
                     carteraCOBusiness.updateImporte(c);
-                    IntroCarteraCODTO ic = new IntroCarteraCODTO().setCodIntroCarteraObject(dto.getCartera().getId());
-                    ic.setImpImporte(cargoPorDevolucion);
-                    introCarteraCOBusiness.addCargo(ic);
+                    IntroCarteraCODTO ic = introCarteraCOBusiness
+                            .findById(new IntroCarteraCODTO().setCodIntroCarteraObject(dto.getCartera().getId()));
+                    ic.setImpDebe(ic.getImpDebe() + cargoPorDevolucion);
+                    // ImpHaber mantenemos el valor que exista.
+                    introCarteraCOBusiness.updateImporte(ic);
                 }
             }
         }

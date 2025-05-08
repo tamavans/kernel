@@ -25,7 +25,6 @@ public class IntroCarteraCOBusinessTest {
 
     private static final String COD_INTRO_CARTERA = "codIntroCartera";
     private static final String COD_INCIDENCIA = "codIncidencia";
-    private static final String IMP_IMPORTE = "impImporte";
     private static final String IND_REFINANCIACION = "indRefinanciacion";
     private static final String FACTURA = "factura";
     private static final String FACTURA_ID = "factura.id";
@@ -436,13 +435,13 @@ public class IntroCarteraCOBusinessTest {
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
-    // addCargo
+    // updateImporte
 
     @Test
-    public void addCargoThrowApiExceptionWhenDtoIsNull() {
+    public void updateImporteThrowApiExceptionWhenDtoIsNull() {
         final IntroCarteraCODTO dto = null;
 
-        Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.addCargo(dto));
+        Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateImporte(dto));
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
@@ -450,26 +449,13 @@ public class IntroCarteraCOBusinessTest {
     }
 
     @Test
-    public void addCargoThrowApiExceptionWhenCodIntroCarteraIsNull() {
+    public void updateImporteThrowApiExceptionWhenCodIntroCarteraIsNull() {
         final IntroCarteraCODTO dto = new IntroCarteraCODTO();
 
-        Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.addCargo(dto));
+        Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.updateImporte(dto));
 
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_INTRO_CARTERA);
-        Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
-    }
-
-    @Test
-    public void addCargoThrowApiExceptionWhenImporteIsNull() {
-        final IntroCarteraCODTO dto = new IntroCarteraCODTO();
-        dto.setCodIntroCartera(1L);
-
-        Throwable error = Assertions.catchThrowable(() -> introCarteraCOBusiness.addCargo(dto));
-
-        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
-        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(IMP_IMPORTE);
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0015.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }

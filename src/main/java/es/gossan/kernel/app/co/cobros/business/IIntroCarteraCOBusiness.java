@@ -55,7 +55,7 @@ public interface IIntroCarteraCOBusiness extends IBasicBusiness<IntroCarteraCODT
 
     void updateRefinanciacion(IntroCarteraCODTO dto) throws BusinessException, ApiException;
 
-    void addCargo(IntroCarteraCODTO dto) throws BusinessException, ApiException;
+    void updateImporte(IntroCarteraCODTO dto) throws BusinessException, ApiException;
 
     void fixTxtObsDesaplicado(IntroCarteraCODTO dto) throws BusinessException, ApiException;
 
