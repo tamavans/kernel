@@ -2358,16 +2358,13 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         if (factura.getTipDocum().longValue() == TipoDocumentoEnum.ABONO.getId()) {
             intro.setImpDebe(0d);
             intro.setImpHaber(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
-            intro.setImpImporte(intro.getImpHaber());
         } else {
             if (factura.getTotFactura() >= 0) {
                 intro.setImpDebe(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
                 intro.setImpHaber(0d);
-                intro.setImpImporte(intro.getImpDebe());
             } else {
                 intro.setImpDebe(0d);
                 intro.setImpHaber(UtilsEnum.instance.redondear(Math.abs(factura.getTotFactura()), 2));
-                intro.setImpImporte(intro.getImpHaber());
             }
         }
         intro.setIndContable(null);

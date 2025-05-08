@@ -571,7 +571,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
             intro.setTipDocum(TipoDocumentoEnum.ABONO.getId());
             intro.setImpDebe(0d);
             intro.setImpHaber(Math.abs(dto.getImporte()));
-            intro.setImpImporte(intro.getImpHaber());
             intro.setIndContable(null);
             intro.setIndDesaplicado(0l);
             intro.setIndFormapago(dto.getCodFormaPago());
@@ -892,7 +891,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
         intro.setImpDebe(0d);
         // uno de los dos siempre será 0
         intro.setImpHaber(Math.abs(cartera.getImpDebe() - cartera.getImpHaber()));
-        intro.setImpImporte(cartera.getImpHaber());
         intro.setIndFormapago(cartera.getIndFormapago());
         intro.setIndDesaplicado(0l);
         intro.setIndRefinanciacion(0l);
@@ -1009,7 +1007,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                     intro.setTipDocum(TipoDocumentoEnum.NO_FACTURABLE.getId());
                     intro.setImpDebe(UtilsEnum.instance.redondear((total / dto.getNumMeses()), 2));
                     intro.setImpHaber(0d);
-                    intro.setImpImporte(intro.getImpDebe());
                     intro.setIndContable(null);
                     intro.setIndDesaplicado(0l);
                     intro.setIndFormapago(dto.getCodFormaPago());
@@ -1041,9 +1038,9 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
 
                         if (i == dto.getNumMeses() - 1) {
                             intro.setImpDebe(UtilsEnum.instance.redondear((total - (intro.getImpDebe() * (dto.getNumMeses() - 1))), 2));
-                            intro.setImpImporte(intro.getImpDebe());
+                            intro.setImpHaber(0d);
                             cartera.setImpDebe(intro.getImpDebe());
-                            cartera.setImpHaber(0d);
+                            cartera.setImpHaber(intro.getImpHaber());
                         }
 
                         if (i > 0) {
@@ -1361,7 +1358,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
             intro.setImpDebe(0d);
             intro.setImpHaber(paraImporteAdicional ? dto.getImporteAdicional() : dto.getImporte());
         }
-        intro.setImpImporte(paraImporteAdicional ? dto.getImporteAdicional() : dto.getImporte());
         intro.setIndDesaplicado(0l);
         intro.setIndRefinanciacion(0l);
 
