@@ -4,7 +4,6 @@ import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,7 +11,6 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.co.cobros.IntroCarteraCODTO;
-import es.gossan.common.dto.security.DomainDTO;
 import es.gossan.kernel.app.co.cobros.mapper.IntroCarteraCOMapper;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -119,47 +117,6 @@ public class IntroCarteraCOBusiness extends AdapterBasicBusiness<IntroCarteraCOD
             return getDao().obtenerCodIncidencias(dto);
         } catch (SQLException | GossanMapperException e) {
             throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, e);
-        }
-    }
-
-    @Override
-    public List<IntroCarteraCODTO> obtenerDatosPago(IntroCarteraCODTO dto) throws BusinessException, ApiException {
-
-        if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0001);
-
-        if (dto.getFactura() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0002, FACTURA);
-
-        if (dto.getFactura().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0002, FACTURA_ID);
-
-        List<IntroCarteraCODTO> list = null;
-
-        try {
-            IntroCarteraCODTO intro = new IntroCarteraCODTO() {
-                private static final long serialVersionUID = -2701584279550937147L;
-
-                @SuppressWarnings("unused")
-                public List<DomainDTO> getListadoDominio() {
-                    return contextApp.getUser().getDominios();
-                }
-            };
-
-            copiarPropiedades(dto, intro);
-            list = getDao().obtenerDatosPago(intro);
-        } catch (SQLException | GossanMapperException e) {
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, e);
-        }
-
-        return list;
-    }
-
-    private void copiarPropiedades(IntroCarteraCODTO dto, IntroCarteraCODTO intro) {
-        try {
-            BeanUtils.copyProperties(intro, dto);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
         }
     }
 

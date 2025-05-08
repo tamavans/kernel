@@ -400,28 +400,6 @@
         WHERE cod_intro_cartera = #{codIntroCartera}
     </select>
     
-    <select id="obtenerDatosPago" parameterType="IntroCarteraCODTO" resultMap="mapeoDatosPago">
-          SELECT SUM(imp_debe)-SUM(imp_haber) as IMPORTE,
-            COD_CLIENTE,
-            NUM_FACTURA
-          FROM co_intro_cartera cin
-          WHERE num_factinterno =  #{factura.id}
-                AND ind_desaplicado =0
-                AND EXISTS (SELECT car.num_factinterno FROM co_cartera car WHERE car.num_factinterno=cin.num_factinterno)
-                <if test="listadoDominio != null and listadoDominio.size()>0">
-                    AND cin.cod_cliente IN (
-                        select scli.cod_cliente
-                        from cc_clientes scli
-                        where scli.cod_cliente  = cin.cod_cliente
-                            and scli.cod_empresa in 
-                                    <foreach item="item" collection="listadoDominio" open="(" separator="," close=")">
-                                                 #{item.id}
-                                    </foreach>
-                    )
-                </if>
-          GROUP BY cod_cliente, num_factura
-    </select>
-      
     <select id="obtenerDatosDesaplicarPago" parameterType="IntroCarteraCODTO" resultMap="introCarteraMapper">
           SELECT cod_intro_cartera, COD_CLIENTE
           FROM co_intro_cartera 
@@ -440,15 +418,6 @@
     <select id="totalMovimientos"  resultType="Long">
         select count(1) from co_intro_cartera  where trunc(fec_intro) = trunc(sysdate) and cod_origen_intro = 1
     </select>
-    
-    <resultMap id="mapeoDatosPago"  type="IntroCarteraCODTO">
-        <result column="IMPORTE" property="impImporte" javaType="Double" />
-        <result column="COD_CLIENTE" property="codCliente" javaType="Long" />
-
-        <association property="factura" javaType="FacturaBIDTO">
-            <result column="NUM_FACTURA" property="numFactura" javaType="String" />
-        </association>
-    </resultMap>
     
     <resultMap id="introCarteraMapper"  type="IntroCarteraCODTO">
         <id column="COD_INTRO_CARTERA"              property="id" javaType="long"/>

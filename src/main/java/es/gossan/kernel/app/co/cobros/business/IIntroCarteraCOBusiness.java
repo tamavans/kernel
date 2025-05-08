@@ -1,14 +1,12 @@
 package es.gossan.kernel.app.co.cobros.business;
 
-import java.sql.SQLException;
 import java.util.List;
 
+import es.gossan.common.dto.app.co.cobros.IntroCarteraCODTO;
 import es.gossan.kernel.app.co.cobros.mapper.IntroCarteraCOMapper;
 import es.gossan.kernel.core.IBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
-import es.gossan.kernel.core.exceptions.GossanMapperException;
-import es.gossan.common.dto.app.co.cobros.IntroCarteraCODTO;
 
 /**
  * * Definición de las operaciones de negocio específicas sobre el dominio CLASSNAME. * *
@@ -26,18 +24,6 @@ public interface IIntroCarteraCOBusiness extends IBasicBusiness<IntroCarteraCODT
      * @throws ApiException
      */
     List<IntroCarteraCODTO> obtenerCodIncidencias(IntroCarteraCODTO dto) throws BusinessException, ApiException;
-
-    /**
-     * dado el codigo interno de la factura devuelve el importe del pago junto con el codigo de cliente y el numero de factura
-     * 
-     * @param dto
-     *            dto.factura.id será obligatorio.
-     * @return
-     * @throws ApiException
-     * @throws GossanMapperException
-     * @throws SQLException
-     */
-    List<IntroCarteraCODTO> obtenerDatosPago(IntroCarteraCODTO dto) throws BusinessException, ApiException;
 
     /**
      * Actualiza el codIncidencia

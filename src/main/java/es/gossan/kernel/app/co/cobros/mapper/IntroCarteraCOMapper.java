@@ -3,9 +3,9 @@ package es.gossan.kernel.app.co.cobros.mapper;
 import java.sql.SQLException;
 import java.util.List;
 
+import es.gossan.common.dto.app.co.cobros.IntroCarteraCODTO;
 import es.gossan.kernel.core.BaseMapperInterface;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
-import es.gossan.common.dto.app.co.cobros.IntroCarteraCODTO;
 
 /**
  * * Contiene las operaciones básicas de la capa de persistencia para el dominio IntroCarteraCO. * *
@@ -20,16 +20,6 @@ public interface IntroCarteraCOMapper extends BaseMapperInterface<IntroCarteraCO
      * @return
      */
     List<IntroCarteraCODTO> obtenerCodIncidencias(IntroCarteraCODTO dto) throws GossanMapperException, SQLException;
-
-    /**
-     * dado el codigo interno de la factura devuelve el importe del pago junto con el codigo de cliente y el numero de factura
-     * 
-     * @param dto
-     * @return
-     * @throws GossanMapperException
-     * @throws SQLException
-     */
-    List<IntroCarteraCODTO> obtenerDatosPago(IntroCarteraCODTO dto) throws GossanMapperException, SQLException;
 
     /**
      * Actualiza el codigo de incidencia.
