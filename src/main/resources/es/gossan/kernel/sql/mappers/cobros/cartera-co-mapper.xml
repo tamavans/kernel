@@ -138,7 +138,6 @@
 		       C.FEC_VENCIMIENTO,
 		       C.IMP_DEBE,
 		       C.IMP_HABER,
-		       C.IMP_SALDO,
 		       C.IND_FORMAPAGO,
 		       C.IND_REMESA_EXPRES,
 		       C.NUM_FACTINTERNO,
@@ -194,7 +193,6 @@
             ,FEC_VENCIMIENTO
             ,IMP_DEBE
             ,IMP_HABER
-            ,IMP_SALDO
             ,NUM_FACTINTERNO
             ,NUM_FACTURA
             ,TIP_DOCUM
@@ -305,8 +303,7 @@
     </select>
     
     <select id="obtenerDatosPago" parameterType="CarteraCODTO" resultMap="carteraMapper">
-          SELECT IMP_SALDO,
-                 IMP_DEBE,
+          SELECT IMP_DEBE,
                  IMP_HABER,
                  COD_INTRO_CARTERA,
                  COD_CLIENTE,
@@ -343,7 +340,6 @@
                 ,FEC_VENCIMIENTO
                 ,IMP_DEBE
                 ,IMP_HABER
-                ,IMP_SALDO
                 ,NUM_FACTINTERNO
                 ,NUM_FACTURA
                 ,TIP_DOCUM
@@ -372,7 +368,6 @@
                 ,FEC_VENCIMIENTO
                 ,IMP_DEBE
                 ,IMP_HABER
-                ,IMP_SALDO
                 ,NUM_FACTINTERNO
                 ,NUM_FACTURA
                 ,TIP_DOCUM
@@ -401,7 +396,6 @@
                 ,FEC_VENCIMIENTO
                 ,IMP_DEBE
                 ,IMP_HABER
-                ,IMP_SALDO
                 ,NUM_FACTINTERNO
                 ,NUM_FACTURA
                 ,TIP_DOCUM
@@ -503,7 +497,6 @@
 		       C.FEC_VENCIMIENTO,
 		       C.IMP_DEBE,
 		       C.IMP_HABER,
-		       C.IMP_SALDO,
 		       C.NUM_FACTINTERNO,
 		       C.NUM_FACTURA,
 		       C.TIP_DOCUM,
