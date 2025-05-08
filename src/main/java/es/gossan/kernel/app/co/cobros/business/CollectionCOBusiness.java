@@ -159,7 +159,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
     public void desaplicarFacturaAbono(CollectionsCODTO dto) throws BusinessException, RuleException, ApiException {
 
         if (dto != null && dto.getNumfactinterno() != null) {
-            IntroCarteraCODTO filtro = new IntroCarteraCODTO(dto.getNumfactinterno());
+            IntroCarteraCODTO filtro = IntroCarteraCODTO.builder().factura(new FacturaBIDTO(dto.getNumfactinterno())).build();
             filtro.setTipDocum(TipoDocumentoEnum.ABONO.getId());
             List<IntroCarteraCODTO> list = introCarteraCOBusiness.find(filtro);
             if (list != null && list.size() == 1) {
@@ -178,7 +178,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
     public void desaplicarFactura(CollectionsCODTO dto) throws BusinessException, RuleException, ApiException {
 
         if (dto != null && dto.getNumfactinterno() != null) {
-            IntroCarteraCODTO filtro = new IntroCarteraCODTO(dto.getNumfactinterno());
+            IntroCarteraCODTO filtro = IntroCarteraCODTO.builder().factura(new FacturaBIDTO(dto.getNumfactinterno())).build();
             filtro.setMovimientosPago(Boolean.TRUE);
             List<IntroCarteraCODTO> list = introCarteraCOBusiness.find(filtro);
             if (list != null && !list.isEmpty()) {
@@ -282,7 +282,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                 } else {
                     // check: esta en deuda
                     Long indDesaplicado = introCarteraCOBusiness
-                            .obtenerIndDesaplicado(new IntroCarteraCODTO().setCodIntroCarteraObject(dtoSync.getCodIntroCartera()));
+                            .obtenerIndDesaplicado(IntroCarteraCODTO.builder().codIntroCartera(dtoSync.getCodIntroCartera()).build());
 
                     if (indDesaplicado != null && indDesaplicado.longValue() == 0) {
 
@@ -986,7 +986,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                         total += c.getImpDebe();
                         sbuild.append(String.valueOf(c.getId())).append(", ");
                         introCarteraCOBusiness.updateRefinanciacion(
-                                new IntroCarteraCODTO().setCodIntroCarteraObject(c.getId()).setIndRefinanciacionObject(codigoRefinanciacion));
+                                IntroCarteraCODTO.builder().codIntroCartera(c.getId()).indRefinanciacion(codigoRefinanciacion).build());
                         carteraCOBusiness.deleteByIntroCartera(c);
 
                         avanzarIncidencia(c);

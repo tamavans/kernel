@@ -70,7 +70,7 @@ public class Devolucion implements IDevolucionesBancarias {
         List<IntroCarteraCODTO> elist = null;
         IntroCarteraCODTO intro = null;
         try {
-            elist = introCarteraCOBusiness.findPagoRemesa(new IntroCarteraCODTO().setCodIntroCarteraObject(Long.parseLong(dto.getRefInterna())));
+            elist = introCarteraCOBusiness.findPagoRemesa(IntroCarteraCODTO.builder().codIntroCartera(Long.parseLong(dto.getRefInterna())).build());
         } catch (NumberFormatException ex) {
             elist = null;
         }

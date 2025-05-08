@@ -235,8 +235,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         super.afterDelete(dto);
         facturaAbonadoBIBusiness.delete(new FacturaAbonadoBIDTO(dto.getId()));
         facturaConceptoBIBusiness.delete(new FacturaConceptoBIDTO(dto.getId()));
-        introCarteraCOBusiness.delete(new IntroCarteraCODTO(dto.getId()));
-        carteraCOBusiness.delete(CarteraCODTO.builder().factura(new FacturaBIDTO(dto.getId())).build());
+        introCarteraCOBusiness.delete(IntroCarteraCODTO.builder().factura(dto).build());
+        carteraCOBusiness.delete(CarteraCODTO.builder().factura(dto).build());
         canceladoCOBusiness.delete(CanceladoCODTO.builder().numFacInterno(dto.getId()).build());
 
         LogCCDTO logDTO = new LogCCDTO();
@@ -1527,10 +1527,12 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             if (!StringUtils.isBlank(dto.getTxtLastApellido())) {
                 titular += " " + StringUtils.trim(dto.getTxtLastApellido());
             }
-            introCarteraCOBusiness.updateCambioFactura(new IntroCarteraCODTO(dto.getId()).addNumFactura(dto.getNumFactura()));
-            FacturaBIDTO f = new FacturaBIDTO(dto.getId());
-            f.setNumFactura(dto.getNumFactura());
-            carteraCOBusiness.updateCambioFactura(CarteraCODTO.builder().factura(f).txtTitular(titular).build());
+            FacturaBIDTO f1 = new FacturaBIDTO(dto.getId());
+            f1.setNumFactura(dto.getNumFactura());
+            introCarteraCOBusiness.updateCambioFactura(IntroCarteraCODTO.builder().factura(f1).build());
+            FacturaBIDTO f2 = new FacturaBIDTO(dto.getId());
+            f2.setNumFactura(dto.getNumFactura());
+            carteraCOBusiness.updateCambioFactura(CarteraCODTO.builder().factura(f2).txtTitular(titular).build());
             canceladoCOBusiness.updateCambioFactura(CanceladoCODTO.builder().numFacInterno(dto.getId()).numFactura(dto.getNumFactura()).build());
         }
 
@@ -1672,10 +1674,12 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         } catch (Exception e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
-        introCarteraCOBusiness.updateCambioFactura(new IntroCarteraCODTO(dto.getId()).addNumFactura(dto.getNumFactura()));
-        FacturaBIDTO f = new FacturaBIDTO(dto.getId());
-        f.setNumFactura(dto.getNumFactura());
-        carteraCOBusiness.updateCambioFactura(CarteraCODTO.builder().factura(f)
+        FacturaBIDTO f1 = new FacturaBIDTO(dto.getId());
+        f1.setNumFactura(dto.getNumFactura());
+        introCarteraCOBusiness.updateCambioFactura(IntroCarteraCODTO.builder().factura(f1).build());
+        FacturaBIDTO f2 = new FacturaBIDTO(dto.getId());
+        f2.setNumFactura(dto.getNumFactura());
+        carteraCOBusiness.updateCambioFactura(CarteraCODTO.builder().factura(f2)
                 .txtTitular(StringUtils.trim(dto.getTxtNombre())
                         + (!StringUtils.isBlank(dto.getTxtApellido()) ? " " + StringUtils.trim(dto.getTxtApellido()) : "")
                         + (!StringUtils.isBlank(dto.getTxtLastApellido()) ? " " + StringUtils.trim(dto.getTxtLastApellido()) : ""))
@@ -1773,7 +1777,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
                 // Obtener registro de co_intro_cartera
                 IntroCarteraCODTO abono = null;
-                List<IntroCarteraCODTO> movimientos = introCarteraCOBusiness.find(new IntroCarteraCODTO(dto.getId()));
+                List<IntroCarteraCODTO> movimientos = introCarteraCOBusiness
+                        .find(IntroCarteraCODTO.builder().factura(new FacturaBIDTO(dto.getId())).build());
                 if (movimientos != null && !movimientos.isEmpty()) {
                     if (movimientos.size() == 1) {
                         abono = movimientos.get(0);
@@ -1827,7 +1832,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                         }
 
                         IntroCarteraCODTO pasoAcobros = introCarteraCOBusiness
-                                .findById(new IntroCarteraCODTO().setCodIntroCarteraObject(pagoCancel.getCodIntroCartera()));
+                                .findById(IntroCarteraCODTO.builder().codIntroCartera(pagoCancel.getCodIntroCartera()).build());
                         CarteraCODTO cartera = null;
 
                         cartera = carteraCOBusiness.findById(CarteraCODTO.builder().id(pagoCancel.getCodIntroCartera()).build(), false);
@@ -2091,8 +2096,9 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         try {
             getDao().actualizarPorDatosActuales(dto);
-
-            introCarteraCOBusiness.updateCambioFactura(new IntroCarteraCODTO(dto.getId()).addNumFactura(dto.getNumFactura()));
+            FacturaBIDTO f = new FacturaBIDTO(dto.getId());
+            f.setNumFactura(dto.getNumFactura());
+            introCarteraCOBusiness.updateCambioFactura(IntroCarteraCODTO.builder().factura(f).build());
             carteraCOBusiness.updateCambioFactura(CarteraCODTO.builder().factura(dto)
                     .txtTitular(StringUtils.trim(dto.getTxtNombre())
                             + (!StringUtils.isBlank(dto.getTxtApellido()) ? " " + StringUtils.trim(dto.getTxtApellido()) : "")
@@ -3012,7 +3018,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                 c.setCheckBloqueaoCliente(validarBloqueoCliente);
                 collectionCOBusiness.desaplicarFactura(c);
             }
-            introCarteraCOBusiness.delete(new IntroCarteraCODTO(factura.getId()));
+            introCarteraCOBusiness.delete(IntroCarteraCODTO.builder().factura(factura).build());
             carteraCOBusiness.delete(CarteraCODTO.builder().factura(factura).build());
             canceladoCOBusiness.delete(CanceladoCODTO.builder().numFacInterno(factura.getId()).build());
 

@@ -56,7 +56,7 @@ public class CargoDirectoDevolucionDecorator extends DevolucionAbstractDecorator
                     // ImpHaber mantenemos el valor que exista.
                     carteraCOBusiness.updateImporte(c);
                     IntroCarteraCODTO ic = introCarteraCOBusiness
-                            .findById(new IntroCarteraCODTO().setCodIntroCarteraObject(dto.getCartera().getId()));
+                            .findById(IntroCarteraCODTO.builder().codIntroCartera(dto.getCartera().getId()).build());
                     ic.setImpDebe(ic.getImpDebe() + cargoPorDevolucion);
                     // ImpHaber mantenemos el valor que exista.
                     introCarteraCOBusiness.updateImporte(ic);
