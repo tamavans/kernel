@@ -116,8 +116,8 @@ public class RedSysBusiness implements IRedSysBusiness {
         RestResponseDTO restResponse = null;
         RedSysResponseDTO redSysResponse = null;
 
-        if (Objects.equals(cliente.getFormapago().getIndTipo(), FormaPagoEnum.TARJETA.getValue())
-                && StringUtils.isNotBlank(cliente.getTxtNumformatopago()) && cliente.getFecHastaNumFormatoPago() != null) {
+        if (Objects.equals(cliente.getFormapago().getIndTipo(), FormaPagoEnum.TARJETA) && StringUtils.isNotBlank(cliente.getTxtNumformatopago())
+                && cliente.getFecHastaNumFormatoPago() != null) {
             pay = this.genDeleteReferenceWithSign(cliente, paramGSBusiness.obtenerValor(FinalParamGSEnum.RED_SYS_ACTION_REST));
             restRequest = new RestRequestDTO(pay.getParams());
 
@@ -215,13 +215,13 @@ public class RedSysBusiness implements IRedSysBusiness {
 
         formaPago = formasPagoCOBusiness.findById(new FormaPagoCODTO(cartera.getIndFormapago()));
 
-        if (Objects.equals(formaPago.getIndTipo(), FormaPagoEnum.TARJETA.getValue())) {
+        if (Objects.equals(formaPago.getIndTipo(), FormaPagoEnum.TARJETA)) {
             return cartera.getTxtNumformatopago();
         }
 
         cliente = clienteCCBusiness.findById(new ClienteCCDTO(cartera.getCodCliente()));
 
-        if (Objects.equals(cliente.getFormapago().getIndTipo(), FormaPagoEnum.TARJETA.getValue())) {
+        if (Objects.equals(cliente.getFormapago().getIndTipo(), FormaPagoEnum.TARJETA)) {
             return cliente.getTxtNumformatopago();
         }
 
@@ -649,8 +649,8 @@ public class RedSysBusiness implements IRedSysBusiness {
         RedSysResponseData data = null;
         String keyHash = null;
 
-        logger.info("Signature: " + dto.getSignature());
-        logger.info("Params: " + dto.getParams());
+        logger.info("Signature: {}", dto.getSignature());
+        logger.info("Params: {}", dto.getParams());
 
         data = RedSysResponseData.build().setParams(dto.getParams()).setSignature(dto.getSignature());
 
@@ -699,7 +699,7 @@ public class RedSysBusiness implements IRedSysBusiness {
                 payLogCOBusiness.modify(paylog);
             }
         } else {
-            logger.error("La firma no coincide: " + data.getOrder() + " KeyHash: " + keyHash);
+            logger.error("La firma no coincide: {} KeyHash: {}", data.getOrder(), keyHash);
             logger.error(dto.getParams());
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_REDSYS_FIRMA_NO_COINCIDE));
         }

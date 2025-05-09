@@ -141,7 +141,7 @@ public class FormasPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, F
             }
         }
 
-        if (Objects.equals(dto.getIndTipo(), FormaPagoEnum.TRANSFERENCIA.getValue()) && !validateIBAN(dto.getCodCCCCobro())) {
+        if (Objects.equals(dto.getIndTipo(), FormaPagoEnum.TRANSFERENCIA) && !validateIBAN(dto.getCodCCCCobro())) {
             throw new RuleException(utilsMessages.getMessage( //
                     FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_FIELD_INVALID, //
                     utilsMessages.getMessage(FinalKeyPropertiesEnum.FORMA_PAGO_FIELD_TRANSFERENCIA_IBAN)));
