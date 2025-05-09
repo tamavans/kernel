@@ -581,7 +581,7 @@ public class RedSysBusiness implements IRedSysBusiness {
         pago.setCodtipdocum(cartera.getTipDocum() != null ? cartera.getTipDocum().intValue() : null);
         pago.setCodCentroEmisor(0);
         pago.setCodCliente(cartera.getCodCliente());
-        pago.setImporte(cartera.getImpSaldo());
+        pago.setImporte(cartera.getImpDebe());
         pago.setRealizaPago(2);
         pago.setCodProceso(CodigoProcesoPagoEnum.PAGO_TARJETA.getValue()); // 3
         pago.setCodFormaPago(0l);
