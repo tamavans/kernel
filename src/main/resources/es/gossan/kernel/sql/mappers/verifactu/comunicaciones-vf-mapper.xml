@@ -19,6 +19,7 @@
 			CSV,
 			EXCEPTION,
 			ESTADO,
+			PROCESO,
 			RESPUESTA_PROCESADA
 		)
 		VALUES (
@@ -31,6 +32,7 @@
 			#{csv,					jdbcType=VARCHAR},
 			#{exception,			jdbcType=CLOB},
 			#{estado,				jdbcType=VARCHAR},
+			#{proceso,				jdbcType=NUMERIC},
 			#{respuestaProcesada,	jdbcType=TIMESTAMP}
 		)
 	</insert>
@@ -47,6 +49,7 @@
 			CSV					=#{csv,					jdbcType=VARCHAR},
 			EXCEPTION			=#{exception,			jdbcType=CLOB},
 			ESTADO				=#{estado,				jdbcType=VARCHAR},
+			PROCESO				=#{proceso,				jdbcType=NUMERIC},
 			RESPUESTA_PROCESADA	=#{respuestaProcesada,	jdbcType=TIMESTAMP}
 		<where>
 			COD_COMUNICACION = #{id}
@@ -64,11 +67,21 @@
 			CSV,
 			EXCEPTION,
 			ESTADO,
+			PROCESO,
 			RESPUESTA_PROCESADA
 		FROM VF_COMUNICACIONES 
 		<where>
 			<if test="empresa != null or empresa.id != null">
 				COD_EMPRESA = #{empresa.id}
+			</if>
+			<if test="respuestaProcesada != null">
+				AND RESPUESTA_PROCESADA = #{respuestaProcesada}
+			</if>
+			<if test="estados != null">
+				AND ESTADO IN
+				<foreach item="item" collection="estados" open="(" separator="," close=")">
+					#{item}
+				</foreach>
 			</if>
 		</where>
 	</select>
@@ -84,6 +97,7 @@
 			CSV,
 			EXCEPTION,
 			ESTADO,
+			PROCESO,
 			RESPUESTA_PROCESADA
 		FROM VF_COMUNICACIONES 
 		<where>
@@ -109,6 +123,7 @@
 			CSV,
 			EXCEPTION,
 			ESTADO,
+			PROCESO,
 			RESPUESTA_PROCESADA
 		FROM VF_COMUNICACIONES 
 	</select>
@@ -124,6 +139,7 @@
 			CSV,
 			EXCEPTION,
 			ESTADO,
+			PROCESO,
 			RESPUESTA_PROCESADA
 		FROM VF_COMUNICACIONES 
 		<where>
@@ -151,35 +167,12 @@
 			CSV,
 			EXCEPTION,
 			ESTADO,
+			PROCESO,
 			RESPUESTA_PROCESADA
 		FROM VF_COMUNICACIONES 
 		<where>
 			    COD_EMPRESA = #{empresa.id}
 			AND ESTADO IS NULL
-		</where>
-		ORDER BY COD_COMUNICACION ASC
-	</select>
-
-	<select id="forProcesarRespuesta" parameterType="ComunicacionVFCriteriaDTO" resultMap="map">
-		SELECT
-			COD_COMUNICACION,
-			FECHA,
-			COD_EMPRESA,
-			ADDRESS,
-			REQUEST,
-			RESPONSE,
-			CSV,
-			EXCEPTION,
-			ESTADO,
-			RESPUESTA_PROCESADA
-		FROM VF_COMUNICACIONES 
-		<where>
-			    COD_EMPRESA = #{empresa.id}
-			AND RESPUESTA_PROCESADA = #{respuestaProcesada}
-			AND ESTADO IN
-			<foreach item="item" collection="estados" open="(" separator="," close=")">
-				#{item}
-			</foreach>
 		</where>
 		ORDER BY COD_COMUNICACION ASC
 	</select>
@@ -204,6 +197,8 @@
 		        property="exception"/>
 		<result column="ESTADO"
 		        property="estado"/>
+		<result column="PROCESO"
+		        property="proceso"/>
 		<result column="RESPUESTA_PROCESADA"
 		        property="respuestaProcesada"/>
 		

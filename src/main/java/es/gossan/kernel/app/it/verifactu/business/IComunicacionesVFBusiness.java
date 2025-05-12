@@ -18,11 +18,4 @@ public interface IComunicacionesVFBusiness extends IBasicBusiness<ComunicacionVF
      */
     List<ComunicacionVFDTO> forComunicar(ComunicacionVFCriteriaDTO criteria) throws BusinessException, RuleException, ApiException;
 
-    /**
-     * Devuelve las comunicaciones pendientes de procesar de una empresa.
-     * 
-     * @return Lista de comunicaciones pendientes de procesar de una empresa.
-     */
-    List<ComunicacionVFDTO> forProcesarRespuesta(ComunicacionVFCriteriaDTO criteria) throws BusinessException, RuleException, ApiException;
-
 }

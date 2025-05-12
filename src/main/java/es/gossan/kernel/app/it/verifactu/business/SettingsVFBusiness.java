@@ -55,7 +55,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
         try {
             verify(dto);
 
-            paramGSBusiness.persistirValor(PARAM_ENTORNO_PRUEBAS, dto.getEntornoPruebas() ? "1" : "0");
+            paramGSBusiness.persistirValor(PARAM_ENTORNO_PRUEBAS, dto.isEntornoPruebas() ? "1" : "0");
             paramGSBusiness.persistirValor(PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES, dto.getUrlValidarFacturasVerificables());
             paramGSBusiness.persistirValor(PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST, dto.getUrlValidarFacturasVerificablesTest());
             paramGSBusiness.persistirValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES, dto.getUrlValidarFacturasNoVerificables());
@@ -64,7 +64,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             paramGSBusiness.persistirValor(PARAM_CERTIFICADO_PASS,
                     ReversibleEncryption.encrypt(dto.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
             paramGSBusiness.persistirValor(PARAM_NUMERO_INSTALACION, dto.getNumeroInstalacion());
-            paramGSBusiness.persistirValor(PARAM_PINTAR_QR, dto.getPintarQR() ? "1" : "0");
+            paramGSBusiness.persistirValor(PARAM_PINTAR_QR, dto.isPintarQR() ? "1" : "0");
         } catch (InvalidKeyException | NoSuchAlgorithmException | IllegalBlockSizeException | BadPaddingException | InvalidAlgorithmParameterException
                 | NoSuchPaddingException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -149,7 +149,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
                     dto.getNumeroInstalacion().length(), SettingVFDTO.NUMERO_INSTALACION_SIZE);
 
         // Si estamos trabajando en el entorno de producción es obligatorio que se pinte el QR
-        if (!dto.getEntornoPruebas())
+        if (!dto.isEntornoPruebas())
             dto.setPintarQR(true);
     }
 }
