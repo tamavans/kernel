@@ -2,7 +2,11 @@ package es.gossan.kernel.core.exceptions;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
+import org.apache.commons.lang3.StringUtils;
+
+import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.error.management.IClassErrorEnum;
 import es.gossan.kernel.error.management.IClassIdEnum;
 
@@ -100,5 +104,33 @@ public class RuleException extends BusinessInternalException {
             message += " ## code: " + code;
 
         return message;
+    }
+
+    public String getMessageLocale(IUtilsMessages utilsMessages) {
+        Objects.requireNonNull(utilsMessages, "utilsMessages");
+
+        if (StringUtils.isBlank(getMessage()) || !StringUtils.startsWith(getMessage(), "es.gossan")) {
+            return getMessage();
+        } else {
+            Object[] args = null;
+
+            if (messageArgs != null) {
+                args = new Object[getMessageArgs().length];
+
+                for (int index = 0; index < messageArgs.length; index++) {
+                    if (messageArgs[index] instanceof String string) {
+                        if (StringUtils.startsWith(string, "es.gossan")) {
+                            args[index] = utilsMessages.getMessage(string);
+                        } else {
+                            args[index] = messageArgs[index];
+                        }
+                    } else {
+                        args[index] = messageArgs[index];
+                    }
+                }
+            }
+
+            return utilsMessages.getMessage(getMessage(), args);
+        }
     }
 }
