@@ -1,6 +1,9 @@
 package es.gossan.kernel.app.bi.process.dto;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public class DatoSocket {
 
@@ -33,14 +36,17 @@ public class DatoSocket {
     /**
      * Método para escribir los atributos de esta clase en un DataOutputStream de forma que luego pueda entenderlos un programa en C.
      */
-    public void writeObject(java.io.DataOutputStream out) throws IOException {
+    public void writeObject(DataOutputStream out) throws IOException {
+        // Convertir la cadena a UTF-8 explícitamente
+        byte[] utf8Bytes = d.getBytes(StandardCharsets.UTF_8);
+
         // Se envía la longitud de la cadena + 1 por el \0 necesario en C
-        out.writeInt(c + 1);
+        out.writeInt(utf8Bytes.length + 1);
 
-        // Se envía la cadena como bytes.
-        out.writeBytes(d);
+        // Enviar la cadena como bytes UTF-8
+        out.write(utf8Bytes);
 
-        // Se envía el \0 del final
+        // Enviar el carácter nulo final (\0)
         out.writeByte('\0');
     }
 
@@ -48,18 +54,19 @@ public class DatoSocket {
      * Método que lee los atributos de esta clase de un DataInputStream tal cual nos los envía un programa en C. Este método no contempla el caso de
      * que se envíe una cadena "", es decir, un único \0.
      */
-    public void readObject(java.io.DataInputStream in) throws IOException {
-        // Se lee la longitud de la cadena y se le resta 1 para eliminar el \0 que
-        // nos envía C.
+    public void readObject(DataInputStream in) throws IOException {
+        // Se lee la longitud de la cadena y se le resta 1 para eliminar el \0 que nos envía C
         c = in.readInt() - 1;
 
-        // Array de bytes auxiliar para la lectura de la cadena.
-        byte[] aux = null;
+        // Leer los bytes de la cadena
+        byte[] aux = new byte[c];
+        in.readFully(aux); // Asegura que se lean exactamente c bytes
 
-        aux = new byte[c]; // Se le da el tamaño
-        in.read(aux, 0, c); // Se leen los bytes
-        d = new String(aux); // Se convierten a String
-        in.read(aux, 0, 1); // Se lee el \0
+        // Convertir los bytes a String usando UTF-8
+        d = new String(aux, StandardCharsets.UTF_8);
+
+        // Leer el byte \0 de terminación (no se usa, solo se descarta)
+        in.readByte();
     }
 
     /**
