@@ -84,6 +84,9 @@
 			<if test="tipo != null">
 				AND TIPO = #{tipo}
 			</if>
+			<if test="notificarSoporte != null">
+				NOTIFICAR_SOPORTE = #{notificarSoporte}
+			</if>
 			<if test="comunicacion != null and comunicacion.id != null">
 				AND COD_COMUNICACION = #{comunicacion.id}
 			</if>
@@ -184,6 +187,8 @@
 		             javaType="EmpresaBIDTO">
 		    <result column="COD_EMPRESA"
 		            property="id"/>
+            <result column="TXT_RAZON_SOCIAL"
+		            property="name"/>
 		</association>
 	</resultMap>
 </mapper>

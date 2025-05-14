@@ -42,7 +42,9 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
     private static final String PARAM_CERTIFICADO_PASS = "VERIFACTU_CERTIFICADO_PASS";
     private static final String PARAM_NUMERO_INSTALACION = "VERIFACTU_NUMERO_INSTALACION";
     private static final String PARAM_PINTAR_QR = "VERIFACTU_PINTAR_QR";
+    private static final String PARAM_MAIL_NOTIFICACION_EXCEPCIONES = "VERIFACTU_MAIL_NOTIFICACION_EXCEPCIONES";
 
+    private static final String MAIL_NOTIFICACION_EXCEPCIONES = "mmmadrid@gossan.es, manuel@gossan.es, soporte@gossan.es";
     private final IParamGSBusiness paramGSBusiness;
 
     @Autowired
@@ -65,6 +67,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
                     ReversibleEncryption.encrypt(dto.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
             paramGSBusiness.persistirValor(PARAM_NUMERO_INSTALACION, dto.getNumeroInstalacion());
             paramGSBusiness.persistirValor(PARAM_PINTAR_QR, dto.isPintarQR() ? "1" : "0");
+            paramGSBusiness.persistirValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES, dto.getMailNotificacionExcepciones());
         } catch (InvalidKeyException | NoSuchAlgorithmException | IllegalBlockSizeException | BadPaddingException | InvalidAlgorithmParameterException
                 | NoSuchPaddingException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -103,6 +106,8 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
                 setting.setPintarQR(Double.parseDouble(valor) != 0);
             else
                 setting.setPintarQR(false);
+
+            setting.setMailNotificacionExcepciones(paramGSBusiness.obtenerValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES));
 
             return setting;
         } catch (InvalidKeyException | NoSuchAlgorithmException | IllegalBlockSizeException | BadPaddingException | InvalidAlgorithmParameterException
@@ -151,5 +156,8 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
         // Si estamos trabajando en el entorno de producción es obligatorio que se pinte el QR
         if (!dto.isEntornoPruebas())
             dto.setPintarQR(true);
+
+        if (StringUtils.isBlank(dto.getMailNotificacionExcepciones()))
+            dto.setMailNotificacionExcepciones(MAIL_NOTIFICACION_EXCEPCIONES);
     }
 }

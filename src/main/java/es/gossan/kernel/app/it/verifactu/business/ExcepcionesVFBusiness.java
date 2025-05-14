@@ -1,18 +1,27 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.bi.facturacion.NumSerieBIDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFTipoEnum;
+import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
+import es.gossan.common.dto.mail.FileDTO;
+import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.bi.facturacion.business.INumSerieBIBusiness;
 import es.gossan.kernel.app.it.verifactu.mapper.ExcepcionesVFMapper;
@@ -26,6 +35,7 @@ import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.error.management.IClassErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
+import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.util.FSync;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
@@ -77,7 +87,14 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         }
     }
 
-    private INumSerieBIBusiness numSerieBIBusiness;
+    private final INumSerieBIBusiness numSerieBIBusiness;
+    private final ISettingsVFBusiness settingsVFBusiness;
+
+    @Autowired
+    public ExcepcionesVFBusiness(INumSerieBIBusiness numSerieBIBusiness, ISettingsVFBusiness settingsVFBusiness) {
+        this.numSerieBIBusiness = numSerieBIBusiness;
+        this.settingsVFBusiness = settingsVFBusiness;
+    }
 
     private static final FSync<Long, ExcepcionVFDTO, ExcepcionVFDTO> updateSync = new FSync<>();
 
@@ -292,8 +309,35 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         return serieBloqueada;
     }
 
-    public void setNumSerieBIBusiness(INumSerieBIBusiness numSerieBIBusiness) {
-        this.numSerieBIBusiness = numSerieBIBusiness;
-    }
+    @Override
+    public MailDTO prepararEnvioEmail(List<ExcepcionVFDTO> lista) throws RuleException, BusinessException, ApiException {
 
+        Map<String, Object> data = new HashMap<>();
+        List<Map<String, String>> valuesList = new ArrayList<>();
+
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
+
+        for (ExcepcionVFDTO ex : lista) {
+            Map<String, String> item = new LinkedHashMap<>();
+            item.put("Fecha", sdf.format(ex.getFecha()));
+            item.put("Empresa", ex.getEmpresa().getName());
+            item.put("Descripción", ex.getDescripcion());
+            item.put("Detalle", ex.getDetalle());
+            item.put("Tipo", ex.getTipo().name());
+            item.put("Número de ocurrencias", String.valueOf(ex.getNumeroOcurrencias()));
+            item.put("Última notificación", ex.getUltimaNotificacion() != null ? sdf.format(ex.getUltimaNotificacion()) : "Nunca");
+            valuesList.add(item);
+        }
+
+        data.put("title", "Notificación de Excepciones Verifactu a Soporte - " + sdf.format(new Date()));
+        data.put("valuesList", valuesList);
+
+        MailDTO mailConfig = new MailDTO();
+        mailConfig.setSubject("Notificación de Excepciones Verifactu a Soporte");
+        SettingVFDTO setting = settingsVFBusiness.recuperar();
+        mailConfig.setMails(Arrays.asList(setting.getMailNotificacionExcepciones()));
+        mailConfig.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_NOTIFICACION_EXCEPCIONES_VERIFACTU));
+        mailConfig.setParamsTemplate(data);
+        return mailConfig;
+    }
 }

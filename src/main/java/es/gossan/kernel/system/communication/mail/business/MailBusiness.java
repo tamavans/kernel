@@ -78,6 +78,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
     public static final String TEMPLATE_DISK_RECUPERAR_PASS = "recuperar_pass.vm";
     public static final String TEMPLATE_DISK_CHECKPOINT = "checkpoint.vm";
     public static final String TEMPLATE_DISK_ENVIO_FACTURA_GENERICO = "envio_factura_generico.vm";
+    public static final String TEMPLATE_DISK_NOTIFICACION_EXCEPCIONES_VERIFACTU = "notificacion_excpciones_verifactu.vm";
 
     // Plantillas genéricas existentes en los recursos de la aplicación
     public static final String PATH_RESOURCES_TEMPLATE = "es/gossan/mail";
