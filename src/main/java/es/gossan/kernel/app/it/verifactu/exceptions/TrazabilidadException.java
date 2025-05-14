@@ -2,7 +2,6 @@ package es.gossan.kernel.app.it.verifactu.exceptions;
 
 import es.gossan.kernel.app.it.verifactu.business.TipoAnomaliaEnum;
 
-//TODO Completar
 public class TrazabilidadException extends Exception {
 
     private static final long serialVersionUID = -6719067031177960423L;

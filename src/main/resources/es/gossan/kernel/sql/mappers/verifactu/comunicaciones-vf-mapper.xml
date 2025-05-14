@@ -17,7 +17,6 @@
 			REQUEST,
 			RESPONSE,
 			CSV,
-			EXCEPTION,
 			ESTADO,
 			PROCESO,
 			RESPUESTA_PROCESADA
@@ -30,7 +29,6 @@
 			#{request,				jdbcType=CLOB},
 			#{response,				jdbcType=CLOB},
 			#{csv,					jdbcType=VARCHAR},
-			#{exception,			jdbcType=CLOB},
 			#{estado,				jdbcType=VARCHAR},
 			#{proceso,				jdbcType=NUMERIC},
 			#{respuestaProcesada,	jdbcType=TIMESTAMP}
@@ -47,7 +45,6 @@
 			REQUEST				=#{request,				jdbcType=CLOB},
 			RESPONSE			=#{response,			jdbcType=CLOB},
 			CSV					=#{csv,					jdbcType=VARCHAR},
-			EXCEPTION			=#{exception,			jdbcType=CLOB},
 			ESTADO				=#{estado,				jdbcType=VARCHAR},
 			PROCESO				=#{proceso,				jdbcType=NUMERIC},
 			RESPUESTA_PROCESADA	=#{respuestaProcesada,	jdbcType=TIMESTAMP}
@@ -65,7 +62,6 @@
 			REQUEST,
 			RESPONSE,
 			CSV,
-			EXCEPTION,
 			ESTADO,
 			PROCESO,
 			RESPUESTA_PROCESADA
@@ -95,7 +91,6 @@
 			REQUEST,
 			RESPONSE,
 			CSV,
-			EXCEPTION,
 			ESTADO,
 			PROCESO,
 			RESPUESTA_PROCESADA
@@ -121,7 +116,6 @@
 			REQUEST,
 			RESPONSE,
 			CSV,
-			EXCEPTION,
 			ESTADO,
 			PROCESO,
 			RESPUESTA_PROCESADA
@@ -137,7 +131,6 @@
 			REQUEST,
 			RESPONSE,
 			CSV,
-			EXCEPTION,
 			ESTADO,
 			PROCESO,
 			RESPUESTA_PROCESADA
@@ -165,7 +158,6 @@
 			REQUEST,
 			RESPONSE,
 			CSV,
-			EXCEPTION,
 			ESTADO,
 			PROCESO,
 			RESPUESTA_PROCESADA
@@ -193,8 +185,6 @@
 		        property="response"/>
 		<result column="CSV"
 		        property="csv"/>
-		<result column="EXCEPTION"
-		        property="exception"/>
 		<result column="ESTADO"
 		        property="estado"/>
 		<result column="PROCESO"
