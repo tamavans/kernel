@@ -78,7 +78,6 @@ public class MailBusiness implements IMailBusiness, Serializable {
     public static final String TEMPLATE_DISK_RECUPERAR_PASS = "recuperar_pass.vm";
     public static final String TEMPLATE_DISK_CHECKPOINT = "checkpoint.vm";
     public static final String TEMPLATE_DISK_ENVIO_FACTURA_GENERICO = "envio_factura_generico.vm";
-    public static final String TEMPLATE_DISK_NOTIFICACION_EXCEPCIONES_VERIFACTU = "notificacion_excpciones_verifactu.vm";
 
     // Plantillas genéricas existentes en los recursos de la aplicación
     public static final String PATH_RESOURCES_TEMPLATE = "es/gossan/mail";
@@ -87,6 +86,8 @@ public class MailBusiness implements IMailBusiness, Serializable {
     public static final String TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR_NOTIFICACION = PATH_RESOURCES_TEMPLATE + "/envio_mail_buscador_notificacion.vm";
     public static final String TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE = PATH_RESOURCES_TEMPLATE + "/notificacion_cliente.vm";
     public static final String TEMPLATE_RESOURCES_SEGUIMIENTO_INTERNO = PATH_RESOURCES_TEMPLATE + "/seguimiento_interno.vm";
+    public static final String TEMPLATE_RESOURCES_NOTIFICACION_EXCEPCIONES_VERIFACTU = PATH_RESOURCES_TEMPLATE
+            + "/notificacion_excepciones_verifactu.vm";
 
     private transient IConfigMailBusiness configMailBusiness;
     private transient VelocityEngine velocityEngineDisk;

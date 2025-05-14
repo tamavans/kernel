@@ -12,7 +12,6 @@ import java.util.Map;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -87,14 +86,8 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         }
     }
 
-    private final INumSerieBIBusiness numSerieBIBusiness;
-    private final ISettingsVFBusiness settingsVFBusiness;
-
-    @Autowired
-    public ExcepcionesVFBusiness(INumSerieBIBusiness numSerieBIBusiness, ISettingsVFBusiness settingsVFBusiness) {
-        this.numSerieBIBusiness = numSerieBIBusiness;
-        this.settingsVFBusiness = settingsVFBusiness;
-    }
+    private INumSerieBIBusiness numSerieBIBusiness;
+    private transient ISettingsVFBusiness settingsVFBusiness;
 
     private static final FSync<Long, ExcepcionVFDTO, ExcepcionVFDTO> updateSync = new FSync<>();
 
@@ -129,10 +122,6 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         dto.setNotificarSoporte(oldDto.getNotificarSoporte());
 
         verify(dto);
-
-        // Todas las excepciones se registran también en el log.
-        if (logger.isErrorEnabled())
-            logger.error(dto.toString());
     }
 
     @Override
@@ -319,12 +308,22 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
 
         for (ExcepcionVFDTO ex : lista) {
             Map<String, String> item = new LinkedHashMap<>();
+            item.put("Id", String.valueOf(ex.getId()));
             item.put("Fecha", sdf.format(ex.getFecha()));
             item.put("Empresa", ex.getEmpresa().getName());
-            item.put("Descripción", ex.getDescripcion());
-            item.put("Detalle", ex.getDetalle());
             item.put("Tipo", ex.getTipo().name());
-            item.put("Número de ocurrencias", String.valueOf(ex.getNumeroOcurrencias()));
+            item.put("Descripción", ex.getDescripcion());
+
+            if (ex.getComunicacion() != null && ex.getComunicacion().getId() != null)
+                item.put("Id comunicación", ex.getComunicacion().getId().toString());
+
+            if (ex.getEvento() != null && ex.getEvento().getId() != null)
+                item.put("Id evento", ex.getEvento().getId().toString());
+
+            if (ex.getRegistro() != null && ex.getRegistro().getId() != null)
+                item.put("Id registro", ex.getRegistro().getId().toString());
+
+            item.put("Número de ocurrencias", String.valueOf(ex.getNumeroOcurrencias().toString()));
             item.put("Última notificación", ex.getUltimaNotificacion() != null ? sdf.format(ex.getUltimaNotificacion()) : "Nunca");
             valuesList.add(item);
         }
@@ -336,8 +335,16 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         mailConfig.setSubject("Notificación de Excepciones Verifactu a Soporte");
         SettingVFDTO setting = settingsVFBusiness.recuperar();
         mailConfig.setMails(Arrays.asList(setting.getMailNotificacionExcepciones()));
-        mailConfig.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_NOTIFICACION_EXCEPCIONES_VERIFACTU));
+        mailConfig.setTemplate(new FileDTO(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_EXCEPCIONES_VERIFACTU));
         mailConfig.setParamsTemplate(data);
         return mailConfig;
+    }
+
+    public void setNumSerieBIBusiness(INumSerieBIBusiness numSerieBIBusiness) {
+        this.numSerieBIBusiness = numSerieBIBusiness;
+    }
+
+    public void setSettingsVFBusiness(ISettingsVFBusiness settingsVFBusiness) {
+        this.settingsVFBusiness = settingsVFBusiness;
     }
 }

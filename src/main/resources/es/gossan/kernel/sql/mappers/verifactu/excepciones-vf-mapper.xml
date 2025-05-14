@@ -85,7 +85,7 @@
 				AND TIPO = #{tipo}
 			</if>
 			<if test="notificarSoporte != null">
-				NOTIFICAR_SOPORTE = #{notificarSoporte}
+				AND NOTIFICAR_SOPORTE = #{notificarSoporte}
 			</if>
 			<if test="comunicacion != null and comunicacion.id != null">
 				AND COD_COMUNICACION = #{comunicacion.id}
