@@ -21,7 +21,6 @@ import es.gossan.it.atenea.model.line.create.CreateLine;
 import es.gossan.it.atenea.model.line.create.CreateSubscriberLine;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
-import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
@@ -50,14 +49,14 @@ public class TimeOutNotification implements ITimeOutNotification {
         MailDTO mailConfig = new MailDTO();
         mailConfig.setSubject(paramSubject.getValor());
         mailConfig.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(paramMail.getValor())));
-        mailConfig.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_NOTIFICACION_GENERICO));
+        mailConfig.setTemplate(new FileDTO(Constantes.Mail.Templates.NotificacionGenerico.FILE));
 
         Map<String, Object> data = new HashMap<>();
         Map<String, String> values = new HashMap<>();
         SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
-        data.put("title",
+        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_TITLE,
                 "Timeout ATENEA : Se ha recibido un timeout por parte de ATENEA a las " + sdf.format(new Date()) + " en la siguiente solicitud");
-        data.put("values", values);
+        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_VALUES, values);
         values.put("Usuario ATENEA que realiza la petición: ", ateneaUsername);
         values.put("MSISDN padre: ", "-");
         values.put("Línea Adicional", "NO");

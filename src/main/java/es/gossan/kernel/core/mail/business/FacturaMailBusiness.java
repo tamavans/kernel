@@ -67,7 +67,6 @@ import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.communication.mail.business.ConfigMailDTO;
 import es.gossan.kernel.system.communication.mail.business.IConfigMailBusiness;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
-import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
@@ -466,7 +465,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
         }
 
         if (template == null) {
-            template = MailBusiness.TEMPLATE_DISK_ENVIO_FACTURA_GENERICO;
+            template = Constantes.Mail.Templates.EnvioFacturaGenerico.FILE;
         }
     }
 
@@ -673,7 +672,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
 
                 mailDto.setSubject("Proceso Envio Impresion Finalizado");
                 mailDto.setMails(Arrays.asList(emailNotificacion));
-                mailDto.setTemplate(new FileDTO(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE));
+                mailDto.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE));
                 mailDto.setParamsTemplate(paramsTemplate);
 
                 mailBusiness.config();
@@ -787,14 +786,14 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
         SimpleDateFormat formatMonthName = new SimpleDateFormat("MMMMM", locale);
         SimpleDateFormat formatYear4 = new SimpleDateFormat("yyyy", locale);
 
-        paramsTemplate.put(Constantes.Mail.Body.Facturas.EMPRESA, empresa);
-        paramsTemplate.put(Constantes.Mail.Body.Facturas.ADOBE_LOGO, adobeLogo);
-        paramsTemplate.put(Constantes.Mail.Body.Facturas.MES_ANIO, fechaEmisionConFormato);
-        paramsTemplate.put(Constantes.Mail.Body.Facturas.MES_ANIO_TXT, StringUtils
+        paramsTemplate.put(Constantes.Mail.Templates.EnvioFacturaGenerico.BODY_KEY_EMPRESA, empresa);
+        paramsTemplate.put(Constantes.Mail.Templates.EnvioFacturaGenerico.BODY_KEY_ADOBE_LOGO, adobeLogo);
+        paramsTemplate.put(Constantes.Mail.Templates.EnvioFacturaGenerico.BODY_KEY_MES_ANIO, fechaEmisionConFormato);
+        paramsTemplate.put(Constantes.Mail.Templates.EnvioFacturaGenerico.BODY_KEY_MES_ANIO_TXT, StringUtils
                 .capitalize(formatMonthName.format(factura.getFecEmision()).toLowerCase() + " " + formatYear4.format(factura.getFecEmision())));
 
         if (factura.getCodCliente() != null) {
-            paramsTemplate.put(Constantes.Mail.Body.Facturas.COD_CLIENTE, factura.getCodCliente().toString());
+            paramsTemplate.put(Constantes.Mail.Templates.EnvioFacturaGenerico.BODY_KEY_COD_CLIENTE, factura.getCodCliente().toString());
         }
 
         procesoImpresionFacturaPersonalize.updateParamsTemplate(paramsTemplate);

@@ -79,7 +79,6 @@ import es.gossan.kernel.mq.business.IMessageMQBusiness;
 import es.gossan.kernel.security.GosSecurity;
 import es.gossan.kernel.security.dto.GosUserDTO;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
-import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import es.gossan.kernel.system.util.FSync;
 
@@ -1582,7 +1581,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
 
             if (notificar) {
                 mail.setSubject(asunto);
-                mail.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_CLIENT_NOTIFICACION_PAGO));
+                mail.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_DISK_CLIENT_NOTIFICACION_PAGO));
                 mail.setMails(new ArrayList<>());
 
                 for (String m : UtilsEnum.instance.tokenizer(mails)) {

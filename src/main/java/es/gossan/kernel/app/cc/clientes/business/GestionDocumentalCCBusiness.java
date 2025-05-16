@@ -40,7 +40,6 @@ import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.dto.GosUserDTO;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
-import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import jakarta.activation.MimetypesFileTypeMap;
@@ -240,11 +239,11 @@ public class GestionDocumentalCCBusiness extends AdapterBasicBusiness<GestionDoc
         if (p != null && !StringUtils.isBlank(p.getValor())) {
             mdto.setTemplate(new FileDTO(p.getValor()));
         } else {
-            mdto.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_ENVIO_GESTOR_DOCUMENTAL));
+            mdto.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_DISK_ENVIO_GESTOR_DOCUMENTAL));
         }
         mdto.setSubject(mailRequest.getSubject());
 
-        String[] listMail = StringUtils.split(StringUtils.replace(mailRequest.getMail(), ",", ";"), ";");
+        String[] listMail = UtilsEnum.instance.tokenizer(mailRequest.getMail());
         if (listMail != null && listMail.length > 0) {
             mdto.setMails(new ArrayList<>());
             for (String sm : listMail) {

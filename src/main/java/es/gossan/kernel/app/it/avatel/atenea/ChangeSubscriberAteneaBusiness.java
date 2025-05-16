@@ -21,6 +21,7 @@ import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.pr.ProvisionEnum;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
+import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.it.atenea.AteneaDataException;
 import es.gossan.it.atenea.AteneaServiceFactory;
@@ -36,7 +37,6 @@ import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
-import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
@@ -189,13 +189,13 @@ public class ChangeSubscriberAteneaBusiness implements IChangeSubscriberAteneaBu
                     MailDTO mailConfig = new MailDTO();
                     mailConfig.setSubject(mailSubject.getValor());
                     mailConfig.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(mailFrom.getValor())));
-                    mailConfig.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_NOTIFICACION_GENERICO));
+                    mailConfig.setTemplate(new FileDTO(Constantes.Mail.Templates.NotificacionGenerico.FILE));
 
                     Map<String, Object> data = new HashMap<>();
                     Map<String, String> values = new HashMap<>();
 
-                    data.put("title", mailMessage.getValor());
-                    data.put("values", values);
+                    data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_TITLE, mailMessage.getValor());
+                    data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_VALUES, values);
 
                     if (nombrePerfil != null && StringUtils.isNotBlank(nombrePerfil.getValor())) {
                         values.put("APPId: ", nombrePerfil.getValor());

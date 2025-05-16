@@ -37,7 +37,6 @@ import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.error.management.IClassErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
-import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.util.FSync;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
@@ -364,7 +363,7 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         mailConfig.setSubject("Notificación de Excepciones Verifactu a Soporte");
         SettingVFDTO setting = settingsVFBusiness.recuperar();
         mailConfig.setMails(Arrays.asList(setting.getMailNotificacionExcepciones()));
-        mailConfig.setTemplate(new FileDTO(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_EXCEPCIONES_VERIFACTU));
+        mailConfig.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_RESOURCES_NOTIFICACION_EXCEPCIONES_VERIFACTU));
         mailConfig.setParamsTemplate(data);
         return mailConfig;
     }

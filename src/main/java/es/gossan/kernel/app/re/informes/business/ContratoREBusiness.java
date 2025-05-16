@@ -81,7 +81,6 @@ import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.dto.GosUserDTO;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
-import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
@@ -302,7 +301,7 @@ public class ContratoREBusiness implements IContratoREBusiness {
         if (p != null && !StringUtils.isBlank(p.getValor())) {
             mdto.setTemplate(new FileDTO(p.getValor()));
         } else {
-            mdto.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_ENVIO_GESTOR_DOCUMENTAL));
+            mdto.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_DISK_ENVIO_GESTOR_DOCUMENTAL));
         }
         mdto.setSubject(mailRequest.getSubject());
 

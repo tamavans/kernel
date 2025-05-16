@@ -66,29 +66,6 @@ public class MailBusiness implements IMailBusiness, Serializable {
         NA, GS_PARAM, CLIENTE, XML
     }
 
-    // Plantillas propias de cada cliente
-    public static final String TEMPLATE_DISK_ENVIO_ALARMA_GENERICO = "envio_alarma_generico.vm";
-    public static final String TEMPLATE_DISK_ENVIO_NOTIFICACION_GENERICO_INCIDENCIA = "envio_notificacion_generico.vm"; // Utilizado por el gestor
-                                                                                                                        // de incidencias.
-    public static final String TEMPLATE_DISK_ENVIO_GESTOR_DOCUMENTAL = "envio_gestor_documental.vm";
-    public static final String TEMPLATE_DISK_ENVIO_MAIL_EMPTY = "envio_mail_empty.vm";
-    public static final String TEMPLATE_DISK_NOTIFICACION_CLIENTE = "notificacion_cliente.vm";
-    public static final String TEMPLATE_DISK_CLIENT_NOTIFICACION_PAGO = "notificacion_pago.vm";
-    public static final String TEMPLATE_DISK_NOTIFICACION_GENERICO = "notificacion_generico.vm";
-    public static final String TEMPLATE_DISK_RECUPERAR_PASS = "recuperar_pass.vm";
-    public static final String TEMPLATE_DISK_CHECKPOINT = "checkpoint.vm";
-    public static final String TEMPLATE_DISK_ENVIO_FACTURA_GENERICO = "envio_factura_generico.vm";
-
-    // Plantillas genéricas existentes en los recursos de la aplicación
-    public static final String PATH_RESOURCES_TEMPLATE = "es/gossan/mail";
-    public static final String TEMPLATE_RESOURCES_NOTIFICACION_PROCESO_FINALIZADO = PATH_RESOURCES_TEMPLATE + "/notificacion_proceso_finalizado.vm";
-    public static final String TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR = PATH_RESOURCES_TEMPLATE + "/envio_mail_buscador.vm";
-    public static final String TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR_NOTIFICACION = PATH_RESOURCES_TEMPLATE + "/envio_mail_buscador_notificacion.vm";
-    public static final String TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE = PATH_RESOURCES_TEMPLATE + "/notificacion_cliente.vm";
-    public static final String TEMPLATE_RESOURCES_SEGUIMIENTO_INTERNO = PATH_RESOURCES_TEMPLATE + "/seguimiento_interno.vm";
-    public static final String TEMPLATE_RESOURCES_NOTIFICACION_EXCEPCIONES_VERIFACTU = PATH_RESOURCES_TEMPLATE
-            + "/notificacion_excepciones_verifactu.vm";
-
     private transient IConfigMailBusiness configMailBusiness;
     private transient VelocityEngine velocityEngineDisk;
     private transient VelocityEngine velocityEngineResources;
@@ -211,7 +188,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
         if (javaMailSender == null)
             throw new MailGosException(ClassIdEnum.CLASS_0030, ClassErrorEnum.ERROR_1001);
 
-        return new MailSender(javaMailSender, velocityEngineResources, velocityEngineDisk, PATH_RESOURCES_TEMPLATE);
+        return new MailSender(javaMailSender, velocityEngineResources, velocityEngineDisk, Constantes.Mail.Templates.PATH_RESOURCES_TEMPLATE);
     }
 
     @Override
@@ -228,7 +205,8 @@ public class MailBusiness implements IMailBusiness, Serializable {
 
         configReply(mailDto);
 
-        new MailSender(javaMailSender, velocityEngineResources, velocityEngineDisk, PATH_RESOURCES_TEMPLATE).sendMailAsync(mailDto);
+        new MailSender(javaMailSender, velocityEngineResources, velocityEngineDisk, Constantes.Mail.Templates.PATH_RESOURCES_TEMPLATE)
+                .sendMailAsync(mailDto);
     }
 
     @Override
@@ -245,7 +223,8 @@ public class MailBusiness implements IMailBusiness, Serializable {
 
         configReply(mailDto);
 
-        new MailSender(javaMailSender, velocityEngineResources, velocityEngineDisk, PATH_RESOURCES_TEMPLATE).sendMail(mailDto);
+        new MailSender(javaMailSender, velocityEngineResources, velocityEngineDisk, Constantes.Mail.Templates.PATH_RESOURCES_TEMPLATE)
+                .sendMail(mailDto);
     }
 
     private void configFrom(MailDTO mailDto) {
@@ -277,7 +256,8 @@ public class MailBusiness implements IMailBusiness, Serializable {
 
         configReply(mailDto);
 
-        new MailSender(javaMailSenderGossan, velocityEngineResources, velocityEngineDisk, PATH_RESOURCES_TEMPLATE).sendMail(mailDto);
+        new MailSender(javaMailSenderGossan, velocityEngineResources, velocityEngineDisk, Constantes.Mail.Templates.PATH_RESOURCES_TEMPLATE)
+                .sendMail(mailDto);
     }
 
     @Override
@@ -291,7 +271,8 @@ public class MailBusiness implements IMailBusiness, Serializable {
 
         configReply(mailDto);
 
-        new MailSender(javaMailSenderGossan, velocityEngineResources, velocityEngineDisk, PATH_RESOURCES_TEMPLATE).sendMailAsync(mailDto);
+        new MailSender(javaMailSenderGossan, velocityEngineResources, velocityEngineDisk, Constantes.Mail.Templates.PATH_RESOURCES_TEMPLATE)
+                .sendMailAsync(mailDto);
     }
 
     public void setConfigMailBusiness(IConfigMailBusiness configMailBusiness) {

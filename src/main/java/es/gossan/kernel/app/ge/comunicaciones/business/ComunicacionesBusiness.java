@@ -71,7 +71,6 @@ import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
-import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.communication.sms.business.ISMSFacade;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
@@ -576,10 +575,10 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                                         String[] mails = UtilsEnum.instance.tokenizer(StringUtils.substring(alarma.getTxtDirmail(), 7));
                                         if (mails != null && mails.length > 0) {
                                             Map<String, String> paramsTemplate = new HashMap<>();
-                                            paramsTemplate.put(Constantes.Mail.Body.Alarmas.EMPRESA, empresa);
-                                            paramsTemplate.put(Constantes.Mail.Body.Alarmas.SUBJECT_MAIL,
+                                            paramsTemplate.put(Constantes.Mail.Templates.Alarmas.BODY_KEY_EMPRESA, empresa);
+                                            paramsTemplate.put(Constantes.Mail.Templates.Alarmas.BODY_KEY_SUBJECT_MAIL,
                                                     StringUtils.isBlank(alarma.getTxtSubject()) ? StringUtils.EMPTY : alarma.getTxtSubject());
-                                            paramsTemplate.put(Constantes.Mail.Body.Alarmas.BODY_MAIL,
+                                            paramsTemplate.put(Constantes.Mail.Templates.Alarmas.BODY_KEY_BODY_MAIL,
                                                     StringUtils.isBlank(alarma.getTxtTexto()) ? StringUtils.EMPTY : alarma.getTxtTexto());
 
                                             mdto = new MailDTO();
@@ -591,7 +590,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                                             if (param != null && !StringUtils.isBlank(param.getValor())) {
                                                 mdto.setTemplate(new FileDTO(param.getValor()));
                                             } else {
-                                                mdto.setTemplate(new FileDTO(MailBusiness.TEMPLATE_DISK_ENVIO_ALARMA_GENERICO));
+                                                mdto.setTemplate(new FileDTO(Constantes.Mail.Templates.Alarmas.FILE));
                                             }
 
                                             mdto.setParamsTemplate(paramsTemplate);
@@ -1123,7 +1122,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
             MailDTO mail = new MailDTO();
 
-            mail.setTemplate(new FileDTO(MailBusiness.TEMPLATE_RESOURCES_NOTIFICACION_PROCESO_FINALIZADO));
+            mail.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_RESOURCES_NOTIFICACION_PROCESO_FINALIZADO));
             mail.setSubject(asunto);
             mail.setMails(Arrays.asList(mailNotificacion));
             mail.setParamsTemplate(valores);
@@ -1160,7 +1159,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
             MailDTO mail = new MailDTO();
 
-            mail.setTemplate(new FileDTO(MailBusiness.TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR_NOTIFICACION));
+            mail.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR_NOTIFICACION));
             mail.setSubject(asunto);
             mail.setMails(Arrays.asList(mailNotificacion));
             mail.setParamsTemplate(valores);
@@ -1257,7 +1256,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
     }
 
     private FileDTO findTemplateMailEnvioBuscador() {
-        String template = MailBusiness.TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR;
+        String template = Constantes.Mail.Templates.TEMPLATE_RESOURCES_ENVIO_MAIL_BUSCADOR;
 
         try {
             String valor = paramGSBusiness.obtenerValor(FinalParamGSEnum.TEMPLATE_MAIL_ENVIO_BUSCADOR);
