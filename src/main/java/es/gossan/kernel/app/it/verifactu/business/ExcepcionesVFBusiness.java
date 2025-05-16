@@ -356,14 +356,15 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
             values.add(value);
         }
 
-        data.put("title", "Notificación de Excepciones Verifactu a Soporte - " + sdf.format(new Date()));
-        data.put("values", values);
+        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_TITLE,
+                "Notificación de Excepciones Verifactu a Soporte - " + sdf.format(new Date()));
+        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_VALUES, values);
 
         MailDTO mailConfig = new MailDTO();
         mailConfig.setSubject("Notificación de Excepciones Verifactu a Soporte");
         SettingVFDTO setting = settingsVFBusiness.recuperar();
         mailConfig.setMails(Arrays.asList(setting.getMailNotificacionExcepciones()));
-        mailConfig.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_RESOURCES_NOTIFICACION_EXCEPCIONES_VERIFACTU));
+        mailConfig.setTemplate(new FileDTO(Constantes.Mail.Templates.NotificacionGenerico.FILE));
         mailConfig.setParamsTemplate(data);
         return mailConfig;
     }
