@@ -1,5 +1,7 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -22,6 +24,7 @@ import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.Constantes;
+import es.gossan.helpers.network.NetworkUtils;
 import es.gossan.kernel.app.bi.facturacion.business.INumSerieBIBusiness;
 import es.gossan.kernel.app.it.verifactu.mapper.ExcepcionesVFMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -44,6 +47,8 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     private static final long serialVersionUID = 6130004863332792178L;
 
     private static final Logger logger = LoggerFactory.getLogger(ExcepcionesVFBusiness.class);
+
+    private static final String ENVIRONMENT_VARIABLE_RA_ALIAS_MAQUINA = "RA_ALIAS_MAQUINA";
 
     private enum ClassErrorEnum implements IClassErrorEnum {
 
@@ -302,34 +307,58 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     public MailDTO prepararEnvioEmail(List<ExcepcionVFDTO> lista) throws RuleException, BusinessException, ApiException {
 
         Map<String, Object> data = new HashMap<>();
-        List<Map<String, String>> valuesList = new ArrayList<>();
+        List<Map<String, String>> values = new ArrayList<>();
+        Map<String, String> value;
 
         SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
 
+        // Info sistema.
+        InetAddress inetAddress = null;
+        try {
+            inetAddress = InetAddress.getLocalHost();
+        } catch (UnknownHostException e) {
+            e.printStackTrace();
+        }
+
+        value = new LinkedHashMap<>();
+
+        if (inetAddress != null) {
+            value.put("HostName", inetAddress.getHostName());
+            value.put("IP", NetworkUtils.getIpAddresses().toString());
+        }
+
+        String aliasMaquita = System.getenv(ENVIRONMENT_VARIABLE_RA_ALIAS_MAQUINA);
+        if (StringUtils.isNotBlank(aliasMaquita))
+            value.put("Alias máquina", System.getenv(ENVIRONMENT_VARIABLE_RA_ALIAS_MAQUINA));
+
+        if (!value.isEmpty())
+            values.add(value);
+
+        // Info excepciones.
         for (ExcepcionVFDTO ex : lista) {
-            Map<String, String> item = new LinkedHashMap<>();
-            item.put("Id", String.valueOf(ex.getId()));
-            item.put("Fecha", sdf.format(ex.getFecha()));
-            item.put("Empresa", ex.getEmpresa().getName());
-            item.put("Tipo", ex.getTipo().name());
-            item.put("Descripción", ex.getDescripcion());
+            value = new LinkedHashMap<>();
+            value.put("Id", String.valueOf(ex.getId()));
+            value.put("Fecha", sdf.format(ex.getFecha()));
+            value.put("Id empresa", ex.getEmpresa().getId().toString());
+            value.put("Tipo", ex.getTipo().name());
+            value.put("Descripción", ex.getDescripcion());
 
             if (ex.getComunicacion() != null && ex.getComunicacion().getId() != null)
-                item.put("Id comunicación", ex.getComunicacion().getId().toString());
+                value.put("Id comunicación", ex.getComunicacion().getId().toString());
 
             if (ex.getEvento() != null && ex.getEvento().getId() != null)
-                item.put("Id evento", ex.getEvento().getId().toString());
+                value.put("Id evento", ex.getEvento().getId().toString());
 
             if (ex.getRegistro() != null && ex.getRegistro().getId() != null)
-                item.put("Id registro", ex.getRegistro().getId().toString());
+                value.put("Id registro", ex.getRegistro().getId().toString());
 
-            item.put("Número de ocurrencias", String.valueOf(ex.getNumeroOcurrencias().toString()));
-            item.put("Última notificación", ex.getUltimaNotificacion() != null ? sdf.format(ex.getUltimaNotificacion()) : "Nunca");
-            valuesList.add(item);
+            value.put("Número de ocurrencias", String.valueOf(ex.getNumeroOcurrencias().toString()));
+            value.put("Última notificación", ex.getUltimaNotificacion() != null ? sdf.format(ex.getUltimaNotificacion()) : "Nunca");
+            values.add(value);
         }
 
         data.put("title", "Notificación de Excepciones Verifactu a Soporte - " + sdf.format(new Date()));
-        data.put("valuesList", valuesList);
+        data.put("values", values);
 
         MailDTO mailConfig = new MailDTO();
         mailConfig.setSubject("Notificación de Excepciones Verifactu a Soporte");
