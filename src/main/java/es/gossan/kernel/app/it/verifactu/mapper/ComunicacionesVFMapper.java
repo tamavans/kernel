@@ -1,7 +1,6 @@
 package es.gossan.kernel.app.it.verifactu.mapper;
 
 import java.sql.SQLException;
-import java.util.List;
 
 import org.springframework.lang.Nullable;
 
@@ -20,10 +19,4 @@ public interface ComunicacionesVFMapper extends BaseMapperInterface<Comunicacion
     @Nullable
     ComunicacionVFDTO getLast(ComunicacionVFCriteriaDTO dto) throws GossanMapperException, SQLException;
 
-    /**
-     * Devuelve las comunicaciones pendientes de comunicar de una empresa.
-     * 
-     * @return Lista de comunicaciones a comunicar de una empresa.
-     */
-    List<ComunicacionVFDTO> forComunicar(ComunicacionVFCriteriaDTO criteria) throws GossanMapperException, SQLException;
 }

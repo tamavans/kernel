@@ -1,8 +1,5 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
-import java.sql.SQLException;
-import java.util.List;
-
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,7 +11,6 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
-import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.v2.AdapterBasicBusiness;
 import es.gossan.kernel.error.management.ClassIdEnum;
@@ -101,15 +97,6 @@ public class ComunicacionesVFBusiness extends AdapterBasicBusiness<ComunicacionV
         if (dto.getRespuestaProcesada() == null)
             throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_RESPUESTA_PROCESADA);
-    }
-
-    @Override
-    public List<ComunicacionVFDTO> forComunicar(ComunicacionVFCriteriaDTO criteria) throws BusinessException, RuleException, ApiException {
-        try {
-            return getDao().forComunicar(criteria);
-        } catch (GossanMapperException | SQLException e) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-        }
     }
 
 }

@@ -28,15 +28,6 @@ public interface RegistrosVFMapper extends BaseMapperInterface<RegistroVFDTO, Re
     RegistroVFDTO getFirst(RegistroVFDTO dto) throws GossanMapperException, SQLException;
 
     /**
-     * Devuelve hasta 1000 registros pendientes de comunicar para una empresa y proceso.
-     * 
-     * @param dto
-     *            Registro para informar la empresa y proceso.
-     * @return Lista de registros a comunicar.
-     */
-    List<RegistroVFDTO> forComunicar(RegistroVFDTO dto) throws GossanMapperException, SQLException;
-
-    /**
      * Devuelve siguiente valor de la secuencia asociado a los registro.
      * 
      * @return Siguiente valor.

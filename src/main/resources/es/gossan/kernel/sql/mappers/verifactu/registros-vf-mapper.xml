@@ -225,39 +225,6 @@
 		</where>
 	</select>
 	
-	<select id="forComunicar" parameterType="RegistroVFDTO" resultMap="map">
-		SELECT *
-		FROM
-			(SELECT
-				COD_REGISTRO,
-				FECHA,
-				COD_EMPRESA,
-				TIPO,
-				NUM_FACTINTERNO FACTURA_NUM_FACTINTERNO,
-				COD_REGISTRO_ANULACION,
-				XML,
-				PROCESO,
-				COD_COMUNICACION COMUNICACION_COD_COMUNICACION,
-				ESTADO,
-				CODIGO_ERROR,
-				DESCRIPCION_ERROR,
-				COD_REGISTRO_ANTERIOR,
-				COD_REGISTRO_SIGUIENTE,
-				COD_EVENTO_RESUMEN
-			FROM VF_REGISTROS 
-			<where>
-				    COD_COMUNICACION IS NULL
-				AND	COD_EMPRESA = #{empresa.id}
-				AND	PROCESO = #{proceso}
-			</where>
-			ORDER BY COD_REGISTRO ASC)
-		<where>
-			<![CDATA[
-			ROWNUM <= 1000
-			]]>
-		</where>
-	</select>
-	
 	<select id="view" parameterType="RegistroVFDTO" resultMap="map">
 		SELECT
 			R.COD_REGISTRO,

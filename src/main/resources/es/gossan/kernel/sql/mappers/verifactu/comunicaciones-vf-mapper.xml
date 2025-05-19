@@ -149,26 +149,6 @@
 		</where>
 	</select>
 
-	<select id="forComunicar" parameterType="ComunicacionVFCriteriaDTO" resultMap="map">
-		SELECT
-			COD_COMUNICACION,
-			FECHA,
-			COD_EMPRESA,
-			ADDRESS,
-			REQUEST,
-			RESPONSE,
-			CSV,
-			ESTADO,
-			PROCESO,
-			RESPUESTA_PROCESADA
-		FROM VF_COMUNICACIONES 
-		<where>
-			    COD_EMPRESA = #{empresa.id}
-			AND ESTADO IS NULL
-		</where>
-		ORDER BY COD_COMUNICACION ASC
-	</select>
-
 	<resultMap id="map" type="ComunicacionVFDTO">
 		<id column="COD_COMUNICACION"
 		    property="id"/>

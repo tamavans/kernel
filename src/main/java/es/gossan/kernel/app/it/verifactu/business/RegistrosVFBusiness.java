@@ -133,15 +133,6 @@ public class RegistrosVFBusiness extends AdapterBasicBusiness<RegistroVFDTO, Reg
     }
 
     @Override
-    public List<RegistroVFDTO> forComunicar(RegistroVFDTO dto) throws BusinessException, RuleException, ApiException {
-        try {
-            return getDao().forComunicar(dto);
-        } catch (GossanMapperException | SQLException e) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-        }
-    }
-
-    @Override
     public Long getNextSequenceValue() throws BusinessException, RuleException, ApiException {
         try {
             return getDao().getNextSequenceValue();

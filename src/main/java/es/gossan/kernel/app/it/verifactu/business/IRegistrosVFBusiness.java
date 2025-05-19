@@ -32,15 +32,6 @@ public interface IRegistrosVFBusiness extends IBasicBusiness<RegistroVFDTO, Regi
     RegistroVFDTO getFirst(RegistroVFDTO dto) throws BusinessException, RuleException, ApiException;
 
     /**
-     * Devuelve hasta 1000 registros pendientes de comunicar para una empresa y proceso.
-     * 
-     * @param dto
-     *            Registro para informar la empresa y proceso.
-     * @return Lista de registros a comunicar.
-     */
-    List<RegistroVFDTO> forComunicar(RegistroVFDTO dto) throws BusinessException, RuleException, ApiException;
-
-    /**
      * Devuelve siguiente valor de la secuencia asociado a los registro.
      * 
      * @return Siguiente valor.
