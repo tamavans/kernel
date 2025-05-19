@@ -548,7 +548,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
      */
     private void crearAbonoValidarImportes(FacturaBIDTO dto, List<FacturaConceptoBIDTO> listConceptosOriginales)
             throws BusinessException, RuleException, ApiException {
-        List<FacturaBIDTO> listAbonos = obtenerAbonos(new FacturaBIDTO().setNumFactref(dto.getId()));
+        List<FacturaBIDTO> listAbonos = obtenerAbonos(FacturaBIDTO.builder().numFactref(dto.getId()).build());
 
         crearAbonoValidarImporteTotal(dto, listAbonos, listConceptosOriginales);
 
