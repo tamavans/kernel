@@ -240,7 +240,7 @@
         ORDER BY c.IND_ORDEN
     </select>
 
-    <select id="find" parameterType="FacturaBIDTO" resultMap="mapperFactura">
+    <select id="find" parameterType="FacturaBICriterialDTO" resultMap="mapperFactura">
         SELECT
             f.NUM_FACTINTERNO,
             f.NUM_FACTURA,
@@ -323,6 +323,11 @@
             </if>
             <if test="verifactuRequerimientoEstado != null">
                 AND f.VERIFACTU_REQUERIMIENTO_ESTADO = #{verifactuRequerimientoEstado}
+            </if>
+            <if test="limit != null">
+                <![CDATA[
+                AND ROWNUM <= #{limit}
+                ]]>
             </if>
         </where>
     </select>

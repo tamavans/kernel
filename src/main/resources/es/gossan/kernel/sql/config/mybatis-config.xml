@@ -33,6 +33,7 @@
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO" alias="EmpresaBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.FacturaAbonadoBIDTO" alias="FacturaAbonadoBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO" alias="FacturaBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.FacturaBICriterialDTO" alias="FacturaBICriterialDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO" alias="FacturaConceptoBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ImpuestoBIDTO" alias="ImpuestoBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.NumSerieBIDTO" alias="NumSerieBIDTO"/>

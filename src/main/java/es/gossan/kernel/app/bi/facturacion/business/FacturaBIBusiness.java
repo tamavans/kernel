@@ -33,6 +33,7 @@ import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.ConceptosBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.EstadoIvaFactura;
 import es.gossan.common.dto.app.bi.facturacion.FacturaAbonadoBIDTO;
+import es.gossan.common.dto.app.bi.facturacion.FacturaBICriterialDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaSubvencioBIDTO;
@@ -84,7 +85,6 @@ import es.gossan.kernel.app.it.verifactu.business.IExcepcionesVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.IModosTrabajoVFBusiness;
 import es.gossan.kernel.app.mk.business.IGRPServicioConceptoBusiness;
 import es.gossan.kernel.config.IContextApp;
-import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.OperationResult;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BonoSocialException;
@@ -94,6 +94,7 @@ import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.RangoFechas;
+import es.gossan.kernel.core.v2.AdapterBasicBusiness;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.error.management.IClassErrorEnum;
@@ -105,7 +106,7 @@ import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import es.gossan.kernel.system.ssh.ISSHBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, FacturaBIMapper> implements IFacturaBIBusiness {
+public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, FacturaBICriterialDTO, FacturaBIMapper> implements IFacturaBIBusiness {
 
     public static final String TOKEN_IMP = "///IMP///";
     private static final String CONCEPTOS_ABONO = "conceptos.abono";
@@ -3113,7 +3114,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    protected void afterFind(List<FacturaBIDTO> list, FacturaBIDTO dto) throws RuleException, BusinessException {
+    protected void afterFind(List<FacturaBIDTO> list, FacturaBICriterialDTO dto) throws RuleException, BusinessException {
         super.afterFind(list, dto);
 
         if (bonoSocialBIBusiness.isActive() && list != null) {

@@ -3,11 +3,12 @@ package es.gossan.kernel.app.bi.facturacion.mapper;
 import java.sql.SQLException;
 import java.util.List;
 
+import es.gossan.common.dto.app.bi.facturacion.FacturaBICriterialDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
-import es.gossan.kernel.core.BaseMapperInterface;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
+import es.gossan.kernel.core.v2.BaseMapperInterface;
 
-public interface FacturaBIMapper extends BaseMapperInterface<FacturaBIDTO> {
+public interface FacturaBIMapper extends BaseMapperInterface<FacturaBIDTO, FacturaBICriterialDTO> {
 
     Long numEjecucion() throws SQLException, GossanMapperException;
 

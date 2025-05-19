@@ -4,19 +4,19 @@ import java.util.Date;
 import java.util.List;
 
 import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
+import es.gossan.common.dto.app.bi.facturacion.FacturaBICriterialDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.co.cobros.CodigoProcesoPagoEnum;
-import es.gossan.kernel.app.bi.facturacion.mapper.FacturaBIMapper;
 import es.gossan.kernel.app.cc.log.business.ILogCCBusiness;
-import es.gossan.kernel.core.IBasicBusiness;
 import es.gossan.kernel.core.OperationResult;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.v2.IBasicBusiness;
 
-public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, FacturaBIMapper> {
+public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, FacturaBICriterialDTO> {
 
     Long facturasProcesadas(FacturaBIDTO dto) throws BusinessException;
 
