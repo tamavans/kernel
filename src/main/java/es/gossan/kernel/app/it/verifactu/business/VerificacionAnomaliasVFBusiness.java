@@ -317,7 +317,9 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
             DatosPropiosEventoType datosPropiosEvento, Long codEventoAnomalo, Long codRegistroAnomalo) throws BusinessException, RuleException,
             ApiException, JAXBException, ParserConfigurationException, SAXException, IOException, XAdES4jException, TransformerException {
 
-        EventoVFDTO eventoAnterior = eventosVFBusiness.getLast(new EventoVFDTO());
+        EventoVFDTO eventoFilter = new EventoVFDTO();
+        eventoFilter.setEmpresa(empresa);
+        EventoVFDTO eventoAnterior = eventosVFBusiness.getLast(eventoFilter);
 
         EventoVFDTO eventoAnomalia = new EventoVFDTO();
         eventoAnomalia.setFecha(new Date());
@@ -360,7 +362,7 @@ public class VerificacionAnomaliasVFBusiness implements IVerificacionAnomaliasVF
         eventosVFBusiness.create(eventoAnomalia);
 
         if (eventoAnterior != null) {
-            eventoAnterior.setEventoSiguiente(eventosVFBusiness.findById(eventoAnomalia));
+            eventoAnterior.setEventoSiguiente(eventoAnomalia);
             eventosVFBusiness.modify(eventoAnterior);
         }
 
