@@ -69,6 +69,7 @@ import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.common.utils.dto.enums.TipoConceptoEnum;
 import es.gossan.common.utils.security.GosPermisosEnum;
+import es.gossan.helpers.validations.ValidationUtils;
 import es.gossan.kernel.app.bi.facturacion.mapper.FacturaBIMapper;
 import es.gossan.kernel.app.bi.process.business.IProcessBusiness;
 import es.gossan.kernel.app.bi.process.dto.ProcessDTO;
@@ -3187,6 +3188,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         Objects.requireNonNull(dto, "dto");
         Objects.requireNonNull(dto.getFecEmision(), "dto.fecEmision");
         Objects.requireNonNull(dto.getNumSerieBIDTO(), "dto.numSerieBIDTO");
+        Objects.requireNonNull(dto.getNumSerieBIDTO().getId(), "dto.numSerieBIDTO.id");
 
         // Obtenemos el modo de trabajo para la fecha de emisión
         ModoTrabajoVFEnum modoTrabajo = modosTrabajoVFBusiness.modoTrabajoParaFecha(dto.getFecEmision());
@@ -3194,6 +3196,9 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         // Si no existe ningún modo de trabajo el sistema no está trabajando con VeriFactu en la fecha de emisión de la factura.
         if (modoTrabajo == null)
             return;
+
+        // Si estamos trabajando con VeriFactu es obligatorio que las facturas tengan una serie válida.
+        ValidationUtils.requirePositive(dto.getNumSerieBIDTO().getId(), "dto.numSerieBIDTO.id");
 
         // Si la serie de la factura está bloquedada detenemos el proceso.
         excepcionesVFBusiness.serieBloqueada(dto.getNumSerieBIDTO(), true);
