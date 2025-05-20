@@ -329,6 +329,12 @@
                 AND ROWNUM <= #{limit}
                 ]]>
             </if>
+            <if test="numSeries != null">
+                AND f.COD_NUM_SERIE IN
+                <foreach item="item" collection="numSeries" open="(" separator="," close=")">
+                    #{item.id}
+                </foreach>
+            </if>
         </where>
     </select>
 

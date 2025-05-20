@@ -93,6 +93,12 @@
 			<if test="empresa != null and empresa.id != null">
 				AND COD_EMPRESA = #{empresa.id}
 			</if>
+			<if test="registro != null and registro.id != null">
+				AND COD_REGISTRO = #{registro.id}
+			</if>
+			<if test="evento != null and evento.id != null">
+				AND COD_EVENTO = #{evento.id}
+			</if>
 		</where>
 	</select>
 	
