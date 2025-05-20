@@ -1,6 +1,7 @@
 package es.gossan.kernel.app.it.verifactu.mapper;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import es.gossan.common.dto.app.it.verifactu.EventoVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.EventoVFDTO;
@@ -22,4 +23,9 @@ public interface EventosVFMapper extends BaseMapperInterface<EventoVFDTO, Evento
      * @return La primera configuración realizada.
      */
     EventoVFDTO getFirst(EventoVFDTO dto) throws GossanMapperException, SQLException;
+
+    /**
+     * @return Listado de eventos para incluir en el resumen de eventos de Verifactu.
+     */
+    List<EventoVFDTO> getEventosResumen(EventoVFDTO dto) throws GossanMapperException, SQLException;
 }

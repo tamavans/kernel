@@ -1,5 +1,6 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
+import java.sql.SQLException;
 import java.util.List;
 
 import org.springframework.lang.Nullable;
@@ -8,6 +9,7 @@ import es.gossan.common.dto.app.it.verifactu.RegistroVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.v2.IBasicBusiness;
 
@@ -53,5 +55,10 @@ public interface IRegistrosVFBusiness extends IBasicBusiness<RegistroVFDTO, Regi
      * @return Lista de registros.
      */
     List<RegistroVFDTO> view(RegistroVFDTO dto) throws BusinessException, RuleException, ApiException;
+
+    /**
+     * @return Listado de registros para incluir en el resumen de eventos de Verifactu.
+     */
+    List<RegistroVFDTO> getRegistrosResumen(RegistroVFDTO dto) throws GossanMapperException, SQLException, BusinessException;
 
 }

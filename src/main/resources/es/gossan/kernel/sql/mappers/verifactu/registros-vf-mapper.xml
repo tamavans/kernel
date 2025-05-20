@@ -24,7 +24,8 @@
 			CODIGO_ERROR,
 			DESCRIPCION_ERROR,
 			COD_REGISTRO_ANTERIOR,
-			COD_REGISTRO_SIGUIENTE
+			COD_REGISTRO_SIGUIENTE,
+			COD_EVENTO_RESUMEN
 		)
 		VALUES (
 			#{id,						jdbcType=NUMERIC},
@@ -40,7 +41,8 @@
 			#{codigoError,				jdbcType=NUMERIC},
 			#{descripcionError,			jdbcType=VARCHAR},
 			#{registroAnterior.id,		jdbcType=NUMERIC},
-			#{registroSiguiente.id,		jdbcType=NUMERIC}
+			#{registroSiguiente.id,		jdbcType=NUMERIC},
+			#{codEventoResumen,			jdbcType=NUMERIC}
 		)
 	</insert>
 	
@@ -59,7 +61,8 @@
 			CODIGO_ERROR			=#{codigoError,				jdbcType=NUMERIC},
 			DESCRIPCION_ERROR		=#{descripcionError,		jdbcType=VARCHAR},
 			COD_REGISTRO_ANTERIOR	=#{registroAnterior.id,		jdbcType=NUMERIC},
-			COD_REGISTRO_SIGUIENTE	=#{registroSiguiente.id,	jdbcType=NUMERIC}
+			COD_REGISTRO_SIGUIENTE	=#{registroSiguiente.id,	jdbcType=NUMERIC},
+			COD_EVENTO_RESUMEN		=#{codEventoResumen,		jdbcType=NUMERIC}
 		<where>
 			COD_REGISTRO = #{id}
 		</where>
@@ -80,7 +83,8 @@
 			CODIGO_ERROR,
 			DESCRIPCION_ERROR,
 			COD_REGISTRO_ANTERIOR,
-			COD_REGISTRO_SIGUIENTE
+			COD_REGISTRO_SIGUIENTE,
+			COD_EVENTO_RESUMEN
 		FROM VF_REGISTROS 
 		<where>
 	        <if test="fecDesde != null">
@@ -101,6 +105,9 @@
 			<if test="comunicacion != null and comunicacion.id != null">
 				AND COD_COMUNICACION = #{comunicacion.id}
 			</if>
+			<if test="codEventoResumen != null">
+				AND COD_EVENTO_RESUMEN = #{codEventoResumen}
+			</if>
 		</where>
 	</select>
 	
@@ -119,7 +126,8 @@
 			CODIGO_ERROR,
 			DESCRIPCION_ERROR,
 			COD_REGISTRO_ANTERIOR,
-			COD_REGISTRO_SIGUIENTE
+			COD_REGISTRO_SIGUIENTE,
+			COD_EVENTO_RESUMEN
 		FROM VF_REGISTROS 
 		<where>
 			COD_REGISTRO = #{id}
@@ -148,7 +156,8 @@
 			CODIGO_ERROR,
 			DESCRIPCION_ERROR,
 			COD_REGISTRO_ANTERIOR,
-			COD_REGISTRO_SIGUIENTE
+			COD_REGISTRO_SIGUIENTE,
+			COD_EVENTO_RESUMEN
 		FROM VF_REGISTROS 
 	</select>
 	
@@ -167,7 +176,8 @@
 			CODIGO_ERROR,
 			DESCRIPCION_ERROR,
 			COD_REGISTRO_ANTERIOR,
-			COD_REGISTRO_SIGUIENTE
+			COD_REGISTRO_SIGUIENTE,
+			COD_EVENTO_RESUMEN
 		FROM VF_REGISTROS 
 		<where>
 			<if test="empresa == null or empresa.id == null">
@@ -198,7 +208,8 @@
 			CODIGO_ERROR,
 			DESCRIPCION_ERROR,
 			COD_REGISTRO_ANTERIOR,
-			COD_REGISTRO_SIGUIENTE
+			COD_REGISTRO_SIGUIENTE,
+			COD_EVENTO_RESUMEN
 		FROM VF_REGISTROS 
 		<where>
 			<if test="empresa == null or empresa.id == null">
@@ -231,7 +242,8 @@
 				CODIGO_ERROR,
 				DESCRIPCION_ERROR,
 				COD_REGISTRO_ANTERIOR,
-				COD_REGISTRO_SIGUIENTE
+				COD_REGISTRO_SIGUIENTE,
+				COD_EVENTO_RESUMEN
 			FROM VF_REGISTROS 
 			<where>
 				    COD_COMUNICACION IS NULL
@@ -262,6 +274,7 @@
 			R.DESCRIPCION_ERROR,
 			R.COD_REGISTRO_ANTERIOR,
 			R.COD_REGISTRO_SIGUIENTE,
+			R.COD_EVENTO_RESUMEN,
 			F.NUM_FACTURA FACTURA_NUM_FACTURA
 		FROM           VF_REGISTROS R
 			INNER JOIN BI_FACTURA F ON R.NUM_FACTINTERNO = F.NUM_FACTINTERNO
@@ -277,6 +290,35 @@
 			</if>
 			<if test="comunicacion != null and comunicacion.id != null">
 				AND R.COD_COMUNICACION = #{comunicacion.id}
+			</if>
+		</where>
+	</select>
+	
+	<select id="getRegistrosResumen" parameterType="RegistroVFDTO" resultMap="map">
+		SELECT
+			R.COD_REGISTRO,
+			R.FECHA,
+			R.COD_EMPRESA,
+			R.TIPO,
+			R.NUM_FACTINTERNO FACTURA_NUM_FACTINTERNO,
+			F.TOT_NETO FACTURA_TOT_NETO,
+			F.TOT_FACTURA FACTURA_TOT_PAGAR,
+			R.COD_REGISTRO_ANULACION,
+			R.XML,
+			R.PROCESO,
+			R.COD_COMUNICACION COMUNICACION_COD_COMUNICACION,
+			R.ESTADO,
+			R.CODIGO_ERROR,
+			R.DESCRIPCION_ERROR,
+			R.COD_REGISTRO_ANTERIOR,
+			R.COD_REGISTRO_SIGUIENTE,
+			R.COD_EVENTO_RESUMEN
+		FROM VF_REGISTROS R
+			INNER JOIN BI_FACTURA F ON R.NUM_FACTINTERNO = F.NUM_FACTINTERNO
+		<where>
+			R.COD_EVENTO_RESUMEN IS NULL
+			<if test="empresa != null and empresa.id != null">
+				AND R.COD_EMPRESA = #{empresa.id}
 			</if>
 		</where>
 	</select>
@@ -301,6 +343,8 @@
 		        property="codigoError"/>
 		<result column="DESCRIPCION_ERROR"
 		        property="descripcionError"/>
+		<result column="COD_EVENTO_RESUMEN"
+		        property="codEventoResumen"/>
 		
 		<association property="registroAnulacion"
 		             javaType="RegistroVFDTO">

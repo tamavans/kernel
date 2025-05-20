@@ -52,4 +52,9 @@ public interface RegistrosVFMapper extends BaseMapperInterface<RegistroVFDTO, Re
      */
     List<RegistroVFDTO> view(RegistroVFDTO dto) throws GossanMapperException, SQLException;
 
+    /**
+     * @return Listado de registros para incluir en el resumen de eventos de Verifactu.
+     */
+    List<RegistroVFDTO> getRegistrosResumen(RegistroVFDTO dto) throws GossanMapperException, SQLException;
+
 }

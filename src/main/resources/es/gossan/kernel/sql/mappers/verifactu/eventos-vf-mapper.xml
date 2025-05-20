@@ -19,7 +19,8 @@
 			COD_EVENTO_ANTERIOR,
 			COD_EVENTO_SIGUIENTE,
 			COD_EVENTO_ANOMALO,
-			COD_REGISTRO_ANOMALO
+			COD_REGISTRO_ANOMALO,
+			COD_EVENTO_RESUMEN
 		)
 		VALUES (
 			#{id,					jdbcType=NUMERIC},
@@ -31,7 +32,8 @@
 			#{eventoAnterior.id,	jdbcType=NUMERIC},
 			#{eventoSiguiente.id,	jdbcType=NUMERIC},
 			#{codEventoAnomalo,		jdbcType=NUMERIC},
-			#{codRegistroAnomalo,	jdbcType=NUMERIC}
+			#{codRegistroAnomalo,	jdbcType=NUMERIC},
+			#{codEventoResumen,		jdbcType=NUMERIC}
 		)
 	</insert>
 	
@@ -46,7 +48,8 @@
 			COD_EVENTO_ANTERIOR		=#{eventoAnterior.id,	jdbcType=NUMERIC},
 			COD_EVENTO_SIGUIENTE	=#{eventoSiguiente.id,	jdbcType=NUMERIC},
 			COD_EVENTO_ANOMALO		=#{codEventoAnomalo,	jdbcType=NUMERIC},
-			COD_REGISTRO_ANOMALO	=#{codRegistroAnomalo,	jdbcType=NUMERIC}
+			COD_REGISTRO_ANOMALO	=#{codRegistroAnomalo,	jdbcType=NUMERIC},
+			COD_EVENTO_RESUMEN		=#{codEventoResumen,	jdbcType=NUMERIC}
 		<where>
 			COD_EVENTO = #{id}
 		</where>
@@ -63,7 +66,8 @@
 			COD_EVENTO_ANTERIOR,
 			COD_EVENTO_SIGUIENTE,
 			COD_EVENTO_ANOMALO,
-			COD_REGISTRO_ANOMALO
+			COD_REGISTRO_ANOMALO,
+			COD_EVENTO_RESUMEN
 		FROM VF_EVENTOS 
 		<where>
 	        <if test="fecDesde != null">
@@ -89,7 +93,8 @@
 			COD_EVENTO_ANTERIOR,
 			COD_EVENTO_SIGUIENTE,
 			COD_EVENTO_ANOMALO,
-			COD_REGISTRO_ANOMALO
+			COD_REGISTRO_ANOMALO,
+			COD_EVENTO_RESUMEN
 		FROM VF_EVENTOS 
 		<where>
 			COD_EVENTO = #{id}
@@ -114,7 +119,8 @@
 			COD_EVENTO_ANTERIOR,
 			COD_EVENTO_SIGUIENTE,
 			COD_EVENTO_ANOMALO,
-			COD_REGISTRO_ANOMALO
+			COD_REGISTRO_ANOMALO,
+			COD_EVENTO_RESUMEN
 		FROM VF_EVENTOS 
 	</select>
 	
@@ -129,7 +135,8 @@
 			COD_EVENTO_ANTERIOR,
 			COD_EVENTO_SIGUIENTE,
 			COD_EVENTO_ANOMALO,
-			COD_REGISTRO_ANOMALO
+			COD_REGISTRO_ANOMALO,
+			COD_EVENTO_RESUMEN
 		FROM VF_EVENTOS 
 		<where>
 			<if test="empresa == null or empresa.id == null">
@@ -156,7 +163,8 @@
 	        COD_EVENTO_ANTERIOR,
 	        COD_EVENTO_SIGUIENTE,
 			COD_EVENTO_ANOMALO,
-			COD_REGISTRO_ANOMALO
+			COD_REGISTRO_ANOMALO,
+			COD_EVENTO_RESUMEN
 	    FROM VF_EVENTOS 
 	    <where>
 	        <if test="empresa == null or empresa.id == null">
@@ -169,6 +177,28 @@
 	            AND COD_EMPRESA = #{empresa.id}
 	        </if>
 	    </where>
+	</select>
+	
+	<select id="getEventosResumen" parameterType="EventoVFDTO" resultMap="map">
+		SELECT
+			COD_EVENTO,
+			FECHA,
+			COD_EMPRESA,
+			TIPO,
+			XML,
+			PROCESO,
+			COD_EVENTO_ANTERIOR,
+			COD_EVENTO_SIGUIENTE,
+			COD_EVENTO_ANOMALO,
+			COD_REGISTRO_ANOMALO,
+			COD_EVENTO_RESUMEN
+		FROM VF_EVENTOS 
+		<where>
+			COD_EVENTO_RESUMEN IS NULL
+			<if test="empresa != null and empresa.id != null">
+				AND COD_EMPRESA = #{empresa.id}
+			</if>
+		</where>
 	</select>
 	
 	<resultMap id="map" type="EventoVFDTO">
@@ -189,6 +219,8 @@
 		        property="codEventoAnomalo"/>
 		<result column="COD_REGISTRO_ANOMALO"
 		        property="codRegistroAnomalo"/>
+		<result column="COD_EVENTO_RESUMEN"
+		        property="codEventoResumen"/>
 		
 		<association property="eventoAnterior"
 		             javaType="EventoVFDTO">

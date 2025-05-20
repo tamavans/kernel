@@ -1,6 +1,7 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
@@ -109,6 +110,15 @@ public class EventosVFBusiness extends AdapterBasicBusiness<EventoVFDTO, EventoV
     public EventoVFDTO getFirst(EventoVFDTO dto) throws BusinessException, RuleException, ApiException {
         try {
             return getDao().getFirst(dto);
+        } catch (GossanMapperException | SQLException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
+    @Override
+    public List<EventoVFDTO> getEventosResumen(EventoVFDTO dto) throws GossanMapperException, SQLException, BusinessException {
+        try {
+            return getDao().getEventosResumen(dto);
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
