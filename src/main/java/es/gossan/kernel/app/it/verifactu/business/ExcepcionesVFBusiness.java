@@ -24,6 +24,7 @@ import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.Constantes;
+import es.gossan.common.utils.UtilsEnum;
 import es.gossan.helpers.network.NetworkUtils;
 import es.gossan.kernel.app.bi.facturacion.business.INumSerieBIBusiness;
 import es.gossan.kernel.app.it.verifactu.mapper.ExcepcionesVFMapper;
@@ -363,7 +364,7 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         MailDTO mailConfig = new MailDTO();
         mailConfig.setSubject("Notificación de Excepciones Verifactu a Soporte");
         SettingVFDTO setting = settingsVFBusiness.recuperar();
-        mailConfig.setMails(Arrays.asList(setting.getMailNotificacionExcepciones()));
+        mailConfig.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(setting.getMailNotificacionExcepciones())));
         mailConfig.setTemplate(new FileDTO(Constantes.Mail.Templates.NotificacionGenerico.FILE));
         mailConfig.setParamsTemplate(data);
         return mailConfig;
