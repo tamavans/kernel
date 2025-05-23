@@ -1,5 +1,6 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -21,6 +22,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
+import jakarta.xml.bind.JAXBException;
 
 public class DetectarAnomaliasRegistroFacturacionBusiness implements IDetectarAnomaliasRegistroBusiness<RegistroVFDTO> {
 
@@ -286,9 +288,39 @@ public class DetectarAnomaliasRegistroFacturacionBusiness implements IDetectarAn
         if (registro.getFecha() == null)
             throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, FECHA);
 
-        Date fechaActual = new Date();
+        return esFechaHusoGenRegistroValida(registro);
+    }
 
-        return !registro.getFecha().after(fechaActual);
+    private String getFechaHusoGenRegistro(RegistroVFDTO registroVF) throws JAXBException, BusinessException {
+        switch (registroVF.getTipo()) {
+            case ALTA:
+                RegistroFacturacionAltaTypeWrapper registroFacturacionAltaType = XMLUtils.convertStringToObject(registroVF.getXml(),
+                        RegistroFacturacionAltaTypeWrapper.class);
+                return registroFacturacionAltaType.getFechaHoraHusoGenRegistro();
+
+            case ANULACION:
+                RegistroFacturacionAnulacionTypeWrapper registroFacturacionAnulacionType = XMLUtils.convertStringToObject(registroVF.getXml(),
+                        RegistroFacturacionAnulacionTypeWrapper.class);
+                return registroFacturacionAnulacionType.getFechaHoraHusoGenRegistro();
+
+            default:
+                throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "RegistroVFTipoEnum no válido: " + registroVF.getTipo());
+        }
+    }
+
+    private boolean esFechaHusoGenRegistroValida(RegistroVFDTO registroVF) throws BusinessException {
+        try {
+            String fechaHusoGenRegistro = getFechaHusoGenRegistro(registroVF);
+            Date fechaRegistro = parseISO8601ToDate(fechaHusoGenRegistro);
+            return !fechaRegistro.after(new Date()); // Devuelve true si fechaHusoGenRegistro NO es posterior a la fecha actual
+        } catch (Exception e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
+    public static Date parseISO8601ToDate(String isoDateString) {
+        OffsetDateTime odt = OffsetDateTime.parse(isoDateString);
+        return Date.from(odt.toInstant());
     }
 
     @Override
