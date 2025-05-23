@@ -96,8 +96,6 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
 
     @Override
     protected void beforeDelete(CarteraCODTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
-
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
 

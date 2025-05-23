@@ -13,6 +13,7 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
+import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 
@@ -90,5 +91,11 @@ public class CanceladoCOBusiness extends AdapterBasicBusiness<CanceladoCODTO, Ca
         } catch (Exception e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e.getMessage());
         }
+    }
+
+    @Override
+    protected void beforeDelete(CanceladoCODTO dto) throws RuleException, BusinessException, ApiException {
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0017, GenericErrorEnum.ERROR_0001);
     }
 }

@@ -146,8 +146,7 @@ public class AbonadosServicioBIBusiness extends AdapterBasicBusiness<AbonadosSer
 
     @Override
     protected void beforeDelete(AbonadosServicioBIDTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
-        if (dto.getCodAbonado() == null || dto.getCodSec() == null || dto.getCodServicio() == null) {
+        if (dto == null || dto.getCodAbonado() == null || dto.getCodServicio() == null || dto.getCodSec() == null) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
         }
     }

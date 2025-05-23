@@ -219,12 +219,6 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
         try {
             super.beforeDelete(dto);
 
-            if (dto == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0001);
-
-            if (dto.getId() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ID);
-
             if (dto.getId() <= 0)
                 throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_ID, "0");
 

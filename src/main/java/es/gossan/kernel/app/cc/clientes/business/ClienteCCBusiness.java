@@ -786,7 +786,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     @Override
     protected void beforeDelete(ClienteCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeDelete(dto);
-        if (dto.getId() == null || dto.getId().intValue() < 0) {
+        if (dto.getId().intValue() < 0) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
         }
 

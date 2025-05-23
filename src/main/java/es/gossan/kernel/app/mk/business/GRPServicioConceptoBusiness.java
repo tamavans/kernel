@@ -72,14 +72,8 @@ public class GRPServicioConceptoBusiness extends AdapterBasicBusiness<GRPServici
 
     @Override
     protected void beforeDelete(GRPServicioConceptoDTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
-    }
-
-    @Override
-    public void delete(GRPServicioConceptoDTO dto) throws BusinessException, RuleException, ApiException {
-        super.delete(dto);
-        if ((dto.getConcepto() == null || dto.getConcepto().getId() == null)
-                && (dto.getGrupoServicio() == null || dto.getGrupoServicio().getId() == null)) {
+        if (dto == null || ((dto.getConcepto() == null || dto.getConcepto().getId() == null)
+                && (dto.getGrupoServicio() == null || dto.getGrupoServicio().getId() == null))) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
         }
     }

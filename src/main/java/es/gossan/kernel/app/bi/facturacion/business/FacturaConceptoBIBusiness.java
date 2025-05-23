@@ -15,6 +15,8 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class FacturaConceptoBIBusiness extends AdapterBasicBusiness<FacturaConceptoBIDTO, FacturaConceptoBIMapper>
@@ -75,7 +77,8 @@ public class FacturaConceptoBIBusiness extends AdapterBasicBusiness<FacturaConce
 
     @Override
     protected void beforeDelete(FacturaConceptoBIDTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0050, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFactura() == null && dto.getFactura().getId() != null) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,

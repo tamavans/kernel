@@ -67,7 +67,6 @@ public class IntroCarteraCOBusiness extends AdapterBasicBusiness<IntroCarteraCOD
 
     @Override
     protected void beforeFindById(IntroCarteraCODTO dto) throws RuleException, BusinessException, ApiException {
-
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0001);
 
@@ -77,7 +76,8 @@ public class IntroCarteraCOBusiness extends AdapterBasicBusiness<IntroCarteraCOD
 
     @Override
     protected void beforeDelete(IntroCarteraCODTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0001);
 
         // Para eliminar tenemos que filtrar por codIntroCartera o factura o ambos.
         if (dto.getCodIntroCartera() == null && dto.getFactura() == null)
@@ -88,7 +88,6 @@ public class IntroCarteraCOBusiness extends AdapterBasicBusiness<IntroCarteraCOD
 
     @Override
     protected void beforeModify(IntroCarteraCODTO dto) throws RuleException, BusinessException, ApiException {
-
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0015, GenericErrorEnum.ERROR_0001);
 

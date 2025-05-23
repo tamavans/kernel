@@ -1,7 +1,9 @@
 package es.gossan.kernel.error.management;
 
 import es.gossan.kernel.app.bi.facturacion.business.EmpresaBIBusiness;
+import es.gossan.kernel.app.bi.facturacion.business.FacturaAbonadoBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.FacturaBIBusiness;
+import es.gossan.kernel.app.bi.facturacion.business.FacturaConceptoBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.simulacion.business.CargosBIBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadoArticuloCCBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadoAtributoCCBusiness;
@@ -17,6 +19,8 @@ import es.gossan.kernel.app.cc.almacen.business.IVProveedorCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVStocksAtributosCCBusiness;
 import es.gossan.kernel.app.cc.clientes.business.ClienteAtributoCCBusiness;
 import es.gossan.kernel.app.cc.clientes.business.ClienteCCBusiness;
+import es.gossan.kernel.app.cc.clientes.business.ClienteFacturasCCBusiness;
+import es.gossan.kernel.app.cc.clientes.business.DireccionClienteCCBusiness;
 import es.gossan.kernel.app.co.cajas.business.CajasCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.CanceladoCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.CarteraCOBusiness;
@@ -242,6 +246,26 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link CargosBIBusiness}
      */
     CLASS_0046("0046", CargosBIBusiness.class.getName()),
+
+    /**
+     * Class: {@link ClienteFacturasCCBusiness}
+     */
+    CLASS_0047("0047", ClienteFacturasCCBusiness.class.getName()),
+
+    /**
+     * Class: {@link DireccionClienteCCBusiness}
+     */
+    CLASS_0048("0048", DireccionClienteCCBusiness.class.getName()),
+
+    /**
+     * Class: {@link FacturaAbonadoBIBusiness}
+     */
+    CLASS_0049("0049", FacturaAbonadoBIBusiness.class.getName()),
+
+    /**
+     * Class: {@link FacturaConceptoBIBusiness}
+     */
+    CLASS_0050("0050", FacturaConceptoBIBusiness.class.getName()),
 
     // Importante!! Actualizar esta misma clase en el resto de proyectos (Gosbilling, be-gossan y kernel).
 

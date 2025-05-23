@@ -167,9 +167,7 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
 
     @Override
     protected void beforeDelete(AbonadoAtributoCCDTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
-
-        if (dto.getAbonado() == null || dto.getAbonado().getId() == null || dto.getAbonado().getId() <= 0 || dto.getAtributo() == null
+        if (dto == null || dto.getAbonado() == null || dto.getAbonado().getId() == null || dto.getAbonado().getId() <= 0 || dto.getAtributo() == null
                 || dto.getAtributo().getId() == null) {
             throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, new Exception("beforeDelete(AbonadoAtributoCCDTO dto): no id cliente"));
         }

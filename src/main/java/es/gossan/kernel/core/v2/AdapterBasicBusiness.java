@@ -81,6 +81,9 @@ public abstract class AdapterBasicBusiness<E extends BasicDTO, F extends BasicDT
     protected void beforeDelete(E dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0002, ID);
     }
 
     @Override

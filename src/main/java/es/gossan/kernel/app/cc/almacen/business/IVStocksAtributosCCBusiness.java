@@ -171,7 +171,8 @@ public class IVStocksAtributosCCBusiness extends AdapterBasicBusiness<IVStocksAt
 
     @Override
     protected void beforeDelete(IVStocksAtributosCCDTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0001);
 
         if (dto.getStock() == null)
             throw new ApiException(ClassIdEnum.CLASS_0003, GenericErrorEnum.ERROR_0002, STOCK);

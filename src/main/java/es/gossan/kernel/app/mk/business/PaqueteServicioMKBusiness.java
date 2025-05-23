@@ -266,9 +266,6 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
     protected void beforeDelete(PaqueteServicioMKDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeDelete(dto);
 
-        if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, ID);
-
         if (dto.getId().longValue() <= 0)
             throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0005, ID);
 

@@ -1295,9 +1295,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
 
     @Override
     protected void beforeDelete(AbonadosCCDTO dto) throws RuleException, BusinessException, ApiException {
-        if (dto == null || dto.getId() == null) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Faltan parametros dto o id null");
-        }
+        super.beforeDelete(dto);
 
         checkBeforeDelete(dto);
 

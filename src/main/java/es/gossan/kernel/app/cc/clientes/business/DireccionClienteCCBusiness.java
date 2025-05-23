@@ -17,6 +17,8 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class DireccionClienteCCBusiness extends AdapterBasicBusiness<DireccionClienteCCDTO, DireccionClienteCCMapper>
@@ -69,7 +71,9 @@ public class DireccionClienteCCBusiness extends AdapterBasicBusiness<DireccionCl
 
     @Override
     protected void beforeDelete(DireccionClienteCCDTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0048, GenericErrorEnum.ERROR_0001);
+
         direccionCCBusiness.delete(dto.getDireccion());
     }
 

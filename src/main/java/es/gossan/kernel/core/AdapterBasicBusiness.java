@@ -65,6 +65,9 @@ public abstract class AdapterBasicBusiness<E extends BasicDTO, DAO extends BaseM
         if (dto == null) {
             throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
         }
+        if (dto.getId() == null) {
+            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0002, ID);
+        }
     }
 
     @Override

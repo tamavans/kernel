@@ -418,8 +418,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
                 if (param != null && !StringUtils.isBlank(param.getValor())) {
                     mdto.setTemplate(new FileDTO(param.getValor()));
                 } else {
-                    mdto.setTemplate(new FileDTO(
-                            Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.FILE));
+                    mdto.setTemplate(new FileDTO(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.FILE));
                 }
             }
 
@@ -462,18 +461,23 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
             if ((mdto.getMails() != null && !mdto.getMails().isEmpty()) || (mdto.getBccmails() != null && !mdto.getBccmails().isEmpty())) {
                 // parametros
                 map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_INCIDENCIA, mdto.getSubject());
-                map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_SOLO_INCIDENCIA, String.valueOf(dto.getIncidencia().getId()));
+                map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_SOLO_INCIDENCIA,
+                        String.valueOf(dto.getIncidencia().getId()));
 
-                map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_CLIENTE, utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_INCIDENCIA_CLIENTE) + sep
-                        + String.valueOf(dto.getIncidencia().getCliente().getId()));
-                map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_SOLO_CLIENTE, String.valueOf(dto.getIncidencia().getCliente().getId()));
+                map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_CLIENTE,
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_INCIDENCIA_CLIENTE) + sep
+                                + String.valueOf(dto.getIncidencia().getCliente().getId()));
+                map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_SOLO_CLIENTE,
+                        String.valueOf(dto.getIncidencia().getCliente().getId()));
 
-                map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_NOMBRE_CLIENTE, dto.getIncidencia().getCliente().getTxtNombre());
+                map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_NOMBRE_CLIENTE,
+                        dto.getIncidencia().getCliente().getTxtNombre());
 
                 if (dto.getIncidencia().getAbonado() != null) {
                     if (StringUtils.isNotBlank(dto.getIncidencia().getAbonado().getTxtTerminal())) {
-                        map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_ABONADO, utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_INCIDENCIA_ABONADO)
-                                + sep + dto.getIncidencia().getAbonado().getTxtTerminal());
+                        map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_ABONADO,
+                                utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_INCIDENCIA_ABONADO) + sep
+                                        + dto.getIncidencia().getAbonado().getTxtTerminal());
                     }
 
                     if (dto.getIncidencia().getAbonado().getDireccion() != null) {
@@ -529,8 +533,9 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
                         String aux = dto.getHoraCita().trim();
                         hora = aux.substring(0, 2) + ":" + aux.substring(2, 4) + ":" + aux.substring(4);
                     }
-                    map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_CITA, utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_INCIDENCIA_CITA) + sep
-                            + sdf.format(dto.getFecCita()) + " " + hora);
+                    map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_CITA,
+                            utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_INCIDENCIA_CITA) + sep + sdf.format(dto.getFecCita()) + " "
+                                    + hora);
                 }
 
                 if (!StringUtils.isBlank(dto.getTxtDescripcion())) {
@@ -545,16 +550,19 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
                 }
 
                 if (dto.getFecIntroduccion() != null) {
-                    map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_SOLO_FECHA_INTRODUCCION, sdf.format(dto.getFecIntroduccion()));
+                    map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_SOLO_FECHA_INTRODUCCION,
+                            sdf.format(dto.getFecIntroduccion()));
                 }
 
                 if (dto.getIncidencia().getCliente().getCatCliente() != null
                         && !StringUtils.isBlank(dto.getIncidencia().getCliente().getCatCliente().getName())) {
-                    map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_SOLO_TXT_CATEGORIA_CLIENTE, dto.getIncidencia().getCliente().getCatCliente().getName());
+                    map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_SOLO_TXT_CATEGORIA_CLIENTE,
+                            dto.getIncidencia().getCliente().getCatCliente().getName());
                 }
 
                 if (dto.getIncidencia().getFactura() != null && !StringUtils.isBlank(dto.getIncidencia().getFactura().getNumFactura())) {
-                    map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_FACTURA, String.valueOf(dto.getIncidencia().getFactura().getNumFactura()));
+                    map.put(Constantes.Mail.Templates.EnvioNotificacionGenericoIncidencias.BODY_KEY_FACTURA,
+                            String.valueOf(dto.getIncidencia().getFactura().getNumFactura()));
                 }
 
                 FileDTO attach = new FileDTO();
@@ -962,11 +970,8 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
 
     @Override
     protected void beforeDelete(IncidenciasPasosSPDTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
-
-        if (dto.getIncidencia() == null || dto.getIncidencia().getId() == null) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                    String.format(Constantes.BusinessExceptionCause.FALTA_PARAMETRO_X, "incidencia.id"));
+        if (dto == null || dto.getIncidencia() == null || dto.getIncidencia().getId() == null) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
         }
 
         try {
