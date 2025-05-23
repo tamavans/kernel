@@ -56,6 +56,14 @@ public enum GenericErrorEnum implements IClassErrorEnum {
      * Description: El registro ya existe
      */
     ERROR_0013("0013", "El registro ya existe", FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE), //
+    /**
+     * Description: Registro en uso
+     */
+    ERROR_0014("0014", "Registro en uso.", FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_ELIMINAR_EN_USO), //
+    /**
+     * Description: Sin permiso
+     */
+    ERROR_0015("0015", "Sin permiso.", FinalKeyPropertiesEnum.FALTAN_PERMISOS), //
 
     ;
 

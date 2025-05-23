@@ -240,103 +240,106 @@
         ORDER BY c.IND_ORDEN
     </select>
 
-    <select id="find" parameterType="FacturaBICriterialDTO" resultMap="mapperFactura">
-        SELECT
-            f.NUM_FACTINTERNO,
-            f.NUM_FACTURA,
-            f.TIP_DOCUM,
-            f.COD_CLIENTE,
-            f.FEC_EMISION,
-            f.FEC_VENCIMIENTO,
-            f.IND_IMPRESION,
-            f.TXT_INDFISCAL,
-            f.TXT_NOMBRE,
-            f.TXT_APELLIDO,
-            f.TXT_LAST_APELLIDO,
-            f.TXT_CALLE,
-            f.COD_LOCALIDAD,
-            f.TXT_LOCALIDAD,
-            f.COD_PROVINCIA,
-            f.TXT_PROVINCIA,
-            f.COD_PAIS,
-            f.TXT_PAIS,
-            f.COD_POSTAL,
-            f.IND_FORMAPAGO,
-            f.TXT_NUMFORMATOPAGO,
-            f.TOT_FACTURA,
-            f.TOT_NETO,
-            f.TOT_PAGAR,
-            f.ACUM_IVA,
-            f.ACUM_DESCUENTO,
-            f.IND_PACOBROS,
-            f.COD_CATIMPOSITIVA,
-            f.IND_M340,
-            f.IND_PACONTABLE,
-            f.TXT_OBS_FACTURA,
-            f.COD_NUM_SERIE,
-            f.COD_CTAFACTURACION,
-            f.VERIFACTU_REMISION_ESTADO,
-            f.VERIFACTU_REGISTRO_ESTADO,
-            f.VERIFACTU_REQUERIMIENTO_ESTADO,
-            f.IND_MODIFICADA,
-            f.NUM_FACTREF
-        FROM BI_FACTURA f
-        <where>
-            <if test="numFactura != null">
-                f.NUM_FACTURA like #{numFactura}
-            </if>
-            <if test="codPeriodo != null">
-                AND f.COD_PERIODO = #{codPeriodo}
-            </if>
-            <if test="indFormapago != null">
-                AND f.IND_FORMAPAGO = #{indFormapago}
-            </if>
-            <if test="importeMin != null">
-                AND f.TOT_FACTURA >= #{importeMin}
-            </if>
-            <if test="importeMax != null">
-                AND #{importeMax} >= f.TOT_FACTURA
-            </if>
-            <if test="txtNombre != null">
-                AND f.TXT_NOMBRE like #{txtNombre}
-            </if>
-            <if test="txtApellido != null">
-                AND f.TXT_APELLIDO like #{txtApellido}
-            </if>
-            <if test="txtLastApellido != null">
-                AND f.TXT_LAST_APELLIDO like #{txtLastApellido}
-            </if>
-            <if test="indPacobros != null">
-                AND f.IND_PACOBROS = #{indPacobros}
-            </if>
-            <if test="codCliente != null">
-                AND f.COD_CLIENTE = #{codCliente}
-            </if>
-            <if test="numSerieBIDTO != null and numSerieBIDTO.id != null">
-                AND f.COD_NUM_SERIE = #{numSerieBIDTO.id}
-            </if>
-            <if test="verifactuRemisionEstado != null">
-                AND f.VERIFACTU_REMISION_ESTADO = #{verifactuRemisionEstado}
-            </if>
-            <if test="verifactuRegistroEstado != null">
-                AND f.VERIFACTU_REGISTRO_ESTADO = #{verifactuRegistroEstado}
-            </if>
-            <if test="verifactuRequerimientoEstado != null">
-                AND f.VERIFACTU_REQUERIMIENTO_ESTADO = #{verifactuRequerimientoEstado}
-            </if>
-            <if test="limit != null">
-                <![CDATA[
-                AND ROWNUM <= #{limit}
-                ]]>
-            </if>
-            <if test="numSeries != null">
-                AND f.COD_NUM_SERIE IN
-                <foreach item="item" collection="numSeries" open="(" separator="," close=")">
-                    #{item.id}
-                </foreach>
-            </if>
-        </where>
-    </select>
+	<select id="find" parameterType="FacturaBICriterialDTO" resultMap="mapperFactura">
+		SELECT
+			f.NUM_FACTINTERNO,
+			f.NUM_FACTURA,
+			f.TIP_DOCUM,
+			f.COD_CLIENTE,
+			f.FEC_EMISION,
+			f.FEC_VENCIMIENTO,
+			f.IND_IMPRESION,
+			f.TXT_INDFISCAL,
+			f.TXT_NOMBRE,
+			f.TXT_APELLIDO,
+			f.TXT_LAST_APELLIDO,
+			f.TXT_CALLE,
+			f.COD_LOCALIDAD,
+			f.TXT_LOCALIDAD,
+			f.COD_PROVINCIA,
+			f.TXT_PROVINCIA,
+			f.COD_PAIS,
+			f.TXT_PAIS,
+			f.COD_POSTAL,
+			f.IND_FORMAPAGO,
+			f.TXT_NUMFORMATOPAGO,
+			f.TOT_FACTURA,
+			f.TOT_NETO,
+			f.TOT_PAGAR,
+			f.ACUM_IVA,
+			f.ACUM_DESCUENTO,
+			f.IND_PACOBROS,
+			f.COD_CATIMPOSITIVA,
+			f.IND_M340,
+			f.IND_PACONTABLE,
+			f.TXT_OBS_FACTURA,
+			f.COD_NUM_SERIE,
+			f.COD_CTAFACTURACION,
+			f.VERIFACTU_REMISION_ESTADO,
+			f.VERIFACTU_REGISTRO_ESTADO,
+			f.VERIFACTU_REQUERIMIENTO_ESTADO,
+			f.IND_MODIFICADA,
+			f.NUM_FACTREF
+		FROM BI_FACTURA f
+		<where>
+			<if test="numFactura != null">
+				f.NUM_FACTURA like #{numFactura}
+			</if>
+			<if test="codPeriodo != null">
+				AND f.COD_PERIODO = #{codPeriodo}
+			</if>
+			<if test="indFormapago != null">
+				AND f.IND_FORMAPAGO = #{indFormapago}
+			</if>
+			<if test="importeMin != null">
+				AND f.TOT_FACTURA >= #{importeMin}
+			</if>
+			<if test="importeMax != null">
+				AND #{importeMax} >= f.TOT_FACTURA
+			</if>
+			<if test="txtNombre != null">
+				AND f.TXT_NOMBRE like #{txtNombre}
+			</if>
+			<if test="txtApellido != null">
+				AND f.TXT_APELLIDO like #{txtApellido}
+			</if>
+			<if test="txtLastApellido != null">
+				AND f.TXT_LAST_APELLIDO like #{txtLastApellido}
+			</if>
+			<if test="indPacobros != null">
+				AND f.IND_PACOBROS = #{indPacobros}
+			</if>
+			<if test="codCliente != null">
+				AND f.COD_CLIENTE = #{codCliente}
+			</if>
+			<if test="numSerieBIDTO != null and numSerieBIDTO.id != null">
+				AND f.COD_NUM_SERIE = #{numSerieBIDTO.id}
+			</if>
+			<if test="verifactuRemisionEstado != null">
+				AND f.VERIFACTU_REMISION_ESTADO = #{verifactuRemisionEstado}
+			</if>
+			<if test="verifactuRegistroEstado != null">
+				AND f.VERIFACTU_REGISTRO_ESTADO = #{verifactuRegistroEstado}
+			</if>
+			<if test="verifactuRequerimientoEstado != null">
+				AND f.VERIFACTU_REQUERIMIENTO_ESTADO = #{verifactuRequerimientoEstado}
+			</if>
+			<if test="limit != null">
+				<![CDATA[
+				AND ROWNUM <= #{limit}
+				]]>
+			</if>
+			<if test="numSeries != null">
+				AND f.COD_NUM_SERIE IN
+				<foreach item="item" collection="numSeries" open="(" separator="," close=")">
+					#{item.id}
+				</foreach>
+			</if>
+			<if test="numFactref != null">
+				AND f.NUM_FACTREF = #{numFactref}
+			</if>
+		</where>
+	</select>
 
     <select id="obtenerFacturaPorPeriodo" parameterType="FacturaBIDTO" resultMap="mapperFactura">
         SELECT
@@ -990,6 +993,35 @@
           	</if>
         </where>
     </select>
+
+	<select id="erasable" parameterType="FacturaBIDTO" resultType="int">
+		SELECT SUM (TOTAL)
+		FROM (
+		      SELECT COUNT(1) AS TOTAL
+		        FROM BI_FACTURA
+		       WHERE NUM_FACTREF = #{id}
+		      UNION
+		      SELECT COUNT(1) AS TOTAL
+		        FROM BI_CARGOS
+		       WHERE NUM_FACTINTERNO = #{id}
+		      UNION
+		      SELECT COUNT(1) AS TOTAL
+		        FROM RA_ACUMULADO
+		       WHERE NUM_FACTINTERNO = #{id}
+		      UNION
+		      SELECT COUNT(1) AS TOTAL
+		        FROM CO_CARTERA
+		       WHERE NUM_FACTINTERNO = #{id}
+		      UNION
+		      SELECT COUNT(1) AS TOTAL
+		        FROM CO_INTRO_CARTERA
+		       WHERE NUM_FACTINTERNO = #{id}
+		      UNION
+		      SELECT COUNT(1) AS TOTAL
+		        FROM CO_CANCELADO
+		       WHERE NUM_FACTINTERNO = #{id}
+		)
+	</select>
 
     <resultMap type="FacturaBIDTO" id="mapperFactura">
         <id column="NUM_FACTINTERNO" property="id" javaType="long" />

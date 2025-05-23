@@ -154,47 +154,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
         }
     }
 
-    @Override
-    public void desaplicarFacturaAbono(CollectionsCODTO dto) throws BusinessException, RuleException, ApiException {
-
-        if (dto != null && dto.getNumfactinterno() != null) {
-            IntroCarteraCODTO filtro = IntroCarteraCODTO.builder().factura(new FacturaBIDTO(dto.getNumfactinterno())).build();
-            filtro.setTipDocum(TipoDocumentoEnum.ABONO.getId());
-            List<IntroCarteraCODTO> list = introCarteraCOBusiness.find(filtro);
-            if (list != null && list.size() == 1) {
-                CollectionsCODTO desaplicadto = new CollectionsCODTO();
-                desaplicadto.setCodIntroCartera(list.get(0).getId());
-                desaplicarPago(desaplicadto);
-            } else {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_COLLECTIONS_DESAPLICAR_ABONO_NO_COBROS));
-            }
-        } else {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
-        }
-    }
-
-    @Override
-    public void desaplicarFactura(CollectionsCODTO dto) throws BusinessException, RuleException, ApiException {
-
-        if (dto != null && dto.getNumfactinterno() != null) {
-            IntroCarteraCODTO filtro = IntroCarteraCODTO.builder().factura(new FacturaBIDTO(dto.getNumfactinterno())).build();
-            filtro.setMovimientosPago(Boolean.TRUE);
-            List<IntroCarteraCODTO> list = introCarteraCOBusiness.find(filtro);
-            if (list != null && !list.isEmpty()) {
-                for (IntroCarteraCODTO ele : list) {
-                    CollectionsCODTO desaplicadto = new CollectionsCODTO();
-                    desaplicadto.setCodIntroCartera(ele.getId());
-                    desaplicadto.setCheckBloqueaoCliente(dto.getCheckBloqueaoCliente());
-                    desaplicarPago(desaplicadto);
-                }
-            } else {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_COLLECTIONS_DESAPLICAR_ABONO_NO_COBROS));
-            }
-        } else {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
-        }
-    }
-
     /**
      * Si la caja ya se cerró el pago hay que mantenerlo, pero si la caja está abierta hay que eliminarlo
      */

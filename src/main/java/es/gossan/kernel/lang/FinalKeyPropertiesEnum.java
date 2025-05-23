@@ -493,7 +493,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_CLIENTE_FACTURA_DATOS_ACTUALIZADOS = "es.gossan.gosbilling.bi.factura.datos.factura.actualizado";
     public static final String MESSAGE_CLIENTE_FACTURA_ELIMINAR_ABONO_PAGO_PDTE = "es.gossan.gosbilling.bi.factura.error.eliminar.abono.con_pago";
     public static final String MESSAGE_CLIENTE_FACTURA_ELIMINAR_ERROR_CONTABILIDAD = "es.gossan.gosbilling.bi.factura.error.eliminar.factura.contabilidad";
-    public static final String MESSAGE_CLIENTE_FACTURA_ELIMINAR_FACTURA_ERROR = "es.gossan.gosbilling.bi.factura.error.eliminar.factura.permisos";
     public static final String MESSAGE_CLIENTE_FACTURA_ERROR_DUPLICAR_ABONO = "es.gossan.gosbilling.bi.factura.error.modificar.factura.copy.abono";
     public static final String MESSAGE_CLIENTE_FACTURA_ERROR_OPERACION_SIMULACION = "es.gossan.gosbilling.bi.factura.error.operacion.simulacion";
     public static final String MESSAGE_CLIENTE_FACTURA_ERROR_PASAR_FI = "es.gossan.gosbilling.bi.factura.error.operacion.error_pasar_fi";

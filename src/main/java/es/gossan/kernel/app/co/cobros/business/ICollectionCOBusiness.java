@@ -13,10 +13,6 @@ public interface ICollectionCOBusiness {
      */
     long desaplicarPago(CollectionsCODTO dto) throws BusinessException, RuleException, ApiException;
 
-    void desaplicarFactura(CollectionsCODTO dto) throws BusinessException, RuleException, ApiException;
-
-    void desaplicarFacturaAbono(CollectionsCODTO dto) throws BusinessException, RuleException, ApiException;
-
     Double refinanciarDeuda(final CollectionsCODTO dto) throws BusinessException, RuleException;
 
     /**

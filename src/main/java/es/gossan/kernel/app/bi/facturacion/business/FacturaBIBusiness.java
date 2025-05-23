@@ -199,37 +199,31 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     @Override
     protected void beforeDelete(FacturaBIDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeDelete(dto);
-        if (dto.getIndPacobros() == 1) {
+
+        // Verificamos si tiene permisos para eliminar
+        if (!gosSecurity.tienePermiso(GosPermisosEnum.ELIMINAR_FACTURA))
+            throw new RuleException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0015);
+
+        // Si la factura está pasada a cobros no se puede eliminar
+        if (dto.getIndPacobros() == 1)
             throw new RuleException(
                     utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_SI));
-        }
-        if (dto.getId() == null)
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                    "No se informado el dto.id de entrada - dao: " + getDao().getClass().getName());
 
-        if (!gosSecurity.tienePermiso(GosPermisosEnum.ELIMINAR_FACTURA))
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_ELIMINAR_FACTURA_ERROR));
-
-        if (dto.getTipDocum().longValue() == TipoDocumentoEnum.ABONO.getId()) {
-            CollectionsCODTO c = new CollectionsCODTO();
-            c.setNumfactinterno(dto.getId());
-            collectionCOBusiness.desaplicarFacturaAbono(c);
-        }
-
+        // Una factura que ha sido incluido en una exportación contable no se puede eliminar
         if (!gosSecurity.tienePermiso(GosPermisosEnum.ELIMINAR_FACTURA_CONTABILIDAD) //
                 && dto.getIndPacontable() != null //
-                && dto.getIndPacontable().intValue() != 0) {
+                && dto.getIndPacontable().intValue() != 0)
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_ELIMINAR_ERROR_CONTABILIDAD));
-        }
+
+        // Verificamos si es posible eliminar por integridad referencial
+        if (erasable(dto).intValue() != 0)
+            throw new RuleException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0014);
     }
 
     @Override
-    protected void securityDelete(FacturaBIDTO dto) throws RuleException, BusinessException {
-        super.securityDelete(dto);
-
-        if (!gosSecurity.tienePermiso(GosPermisosEnum.ELIMINAR_FACTURA))
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_ELIMINAR_FACTURA_ERROR));
-
+    public void delete(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+        // Leemos de base de datos para asegurar que tenemos todos los datos de la factura.
+        super.delete(findHeader(FacturaBIDTO.builder().id(dto.getId()).build()));
     }
 
     @Override
@@ -237,9 +231,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         super.afterDelete(dto);
         facturaAbonadoBIBusiness.delete(new FacturaAbonadoBIDTO(dto.getId()));
         facturaConceptoBIBusiness.delete(new FacturaConceptoBIDTO(dto.getId()));
-        introCarteraCOBusiness.delete(IntroCarteraCODTO.builder().factura(dto).build());
-        carteraCOBusiness.delete(CarteraCODTO.builder().factura(dto).build());
-        canceladoCOBusiness.delete(CanceladoCODTO.builder().numFacInterno(dto.getId()).build());
 
         LogCCDTO logDTO = new LogCCDTO();
         logDTO.setCodCliente(String.valueOf(dto.getCodCliente()));
@@ -1755,186 +1746,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public void deleteAbono(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
-        if (dto.getIndPacobros() == 1) {
-            throw new RuleException(
-                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_SI));
-        }
-        if (dto == null || dto.getId() == null || dto.getTipDocum() == null || dto.getTotFactura() == null) {
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "Faltan datos: revisar numfactinterno, tipdocum, total factura");
-        }
-
-        if (dto.getTipDocum() == TipoDocumentoEnum.ABONO.getId()) {
-            // CASO 1: El abono no está en cobros.
-            if (dto.getIndPacobros() == null || dto.getIndPacobros().intValue() == 0) {
-                try {
-                    facturaAbonadoBIBusiness.delete(new FacturaAbonadoBIDTO(dto.getId()));
-                    facturaConceptoBIBusiness.delete(new FacturaConceptoBIDTO(dto.getId()));
-                    doDelete(dto);
-                } catch (Exception ex) {
-                    throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
-                }
-            } else {
-                // CASO 2 : Abono en cobro, aquí se presentan varios casos..
-
-                // Obtener registro de co_intro_cartera
-                IntroCarteraCODTO abono = null;
-                List<IntroCarteraCODTO> movimientos = introCarteraCOBusiness
-                        .find(IntroCarteraCODTO.builder().factura(new FacturaBIDTO(dto.getId())).build());
-                if (movimientos != null && !movimientos.isEmpty()) {
-                    if (movimientos.size() == 1) {
-                        abono = movimientos.get(0);
-                    } else {
-                        for (IntroCarteraCODTO ele : movimientos) {
-                            if (ele.getCodOrigenIntro() != null && ele.getCodOrigenIntro().longValue() == 1) {
-                                abono = ele;
-                            } else {
-                                if (ele.getIndDesaplicado() == null || ele.getIndDesaplicado().longValue() != 1) {
-                                    throw new RuleException(
-                                            utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_ELIMINAR_ABONO_PAGO_PDTE,
-                                                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTRO_CARTERA_ORIGEN
-                                                            + CodigoProcesoPagoEnum.fromValue(ele.getCodOrigenIntro().intValue()).getValue()));
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                            new Exception("No se encontró el paso a cobros: " + UtilsEnum.instance.toStringObject(dto)));
-                }
-
-                List<CanceladoCODTO> deudaCancelada = canceladoCOBusiness.obtenerDeudaCancelada(new CanceladoCODTO(abono.getCodIntroCartera()));
-
-                // CASO 2.1: El abono no ha cancelado ninguna factura.
-                if (deudaCancelada == null || deudaCancelada.isEmpty()) {
-                    CarteraCODTO c = new CarteraCODTO();
-                    c.setId(abono.getCodIntroCartera());
-                    carteraCOBusiness.deleteByIntroCartera(c);
-                    introCarteraCOBusiness.delete(abono);
-                    facturaAbonadoBIBusiness.delete(new FacturaAbonadoBIDTO(dto.getId()));
-                    facturaConceptoBIBusiness.delete(new FacturaConceptoBIDTO(dto.getId()));
-                    try {
-                        doDelete(dto);
-                    } catch (Exception ex) {
-                        throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
-                    }
-
-                } else {
-
-                    // CASO 2.2: El abono ha canelado totalmente la factura sobre la que se hace.
-                    if (dto.getTotFactura().equals(abono.getImpHaber()) && deudaCancelada.size() == 2) {
-                        CanceladoCODTO pagoCancel = null;
-                        CanceladoCODTO abCancel = deudaCancelada.get(0);
-                        if (abCancel.getNumFacInterno().equals(dto.getId())) {
-                            pagoCancel = deudaCancelada.get(1);
-                        } else {
-                            pagoCancel = abCancel;
-                            abCancel = deudaCancelada.get(1);
-
-                        }
-
-                        IntroCarteraCODTO pasoAcobros = introCarteraCOBusiness
-                                .findById(IntroCarteraCODTO.builder().codIntroCartera(pagoCancel.getCodIntroCartera()).build());
-                        CarteraCODTO cartera = null;
-
-                        cartera = carteraCOBusiness.findById(CarteraCODTO.builder().id(pagoCancel.getCodIntroCartera()).build(), false);
-                        if (cartera != null && cartera.getId() != null) {
-                            if (abono.getImpHaber() != null && abono.getImpHaber().doubleValue() > 0) {
-                                if (cartera.getImpDebe() != null && cartera.getImpDebe().doubleValue() > 0) {
-                                    // si hay debe el abono suma
-                                    cartera.setImpDebe(cartera.getImpDebe() + abono.getImpHaber());
-                                    cartera.setImpHaber(0d);
-                                } else {
-                                    // si hay haber el abono resta y hay que calcular
-                                    double total = cartera.getImpHaber() - abono.getImpHaber();
-                                    if (total > 0) {
-                                        cartera.setImpHaber(total);
-                                        cartera.setImpDebe(0d);
-                                    } else {
-                                        cartera.setImpDebe(Math.abs(total));
-                                        cartera.setImpHaber(0d);
-                                    }
-                                }
-                            } else {
-                                // este caso solo se daría en caso de ser un abono sobre un la factura que saliera a devolver al cliente.
-                                // si no hay haber hay debe
-
-                                if (cartera.getImpHaber() != null && cartera.getImpHaber().doubleValue() > 0) {
-                                    cartera.setImpDebe(cartera.getImpDebe() + abono.getImpDebe());
-                                    cartera.setImpHaber(0d);
-                                } else {
-                                    double total = cartera.getImpDebe() - abono.getImpDebe();
-                                    if (total > 0) {
-                                        cartera.setImpDebe(total);
-                                        cartera.setImpHaber(0d);
-                                    } else {
-                                        cartera.setImpDebe(0d);
-                                        cartera.setImpHaber(Math.abs(total));
-                                    }
-                                }
-                            }
-
-                            carteraCOBusiness.updateImporte(cartera);
-                        } else {
-
-                            cartera = new CarteraCODTO();
-
-                            cartera.setId(pagoCancel.getCodIntroCartera());
-                            cartera.setFactura(pasoAcobros.getFactura());
-
-                            cartera.setCodAbonado(pasoAcobros.getCodAbonado());
-                            cartera.setCodCentremi(pagoCancel.getCodCentremi());
-                            cartera.setCodCliente(pasoAcobros.getCodCliente());
-                            cartera.setCodConcepto(pagoCancel.getCodConcepto());
-                            cartera.setFecAntiguedad(pasoAcobros.getFecIntro());
-                            cartera.setFecGeneracion(new Date());
-                            cartera.setFecVencimiento(new Date());
-                            cartera.setFecEfectividad(new Date());
-                            cartera.setImpDebe(pagoCancel.getImpDebe() != null ? pagoCancel.getImpDebe() : 0d);
-                            cartera.setImpHaber(0d);
-                            cartera.setIndFormapago(pasoAcobros.getIndFormapago());
-                            cartera.setIndRemesaExpres(null);
-                            cartera.setTipDocum(pasoAcobros.getTipDocum());
-                            cartera.setTxtNumformatopago(pasoAcobros.getTxtNumformatopago());
-                            cartera.setTxtTitular(StringUtils.trim(dto.getTxtNombre())
-                                    + (!StringUtils.isBlank(dto.getTxtApellido()) ? " " + StringUtils.trim(dto.getTxtApellido()) : "")
-                                    + (!StringUtils.isBlank(dto.getTxtLastApellido()) ? " " + StringUtils.trim(dto.getTxtLastApellido()) : ""));
-                            carteraCOBusiness.create(cartera);
-                        }
-
-                        // LA BORRAMOS DE COBROS
-                        carteraCOBusiness.delete(CarteraCODTO.builder().factura(new FacturaBIDTO(abono.getFactura().getId())).build());
-                        introCarteraCOBusiness.delete(abono);
-                        canceladoCOBusiness.delete(pagoCancel);
-                        canceladoCOBusiness.delete(abCancel);
-
-                        // LA BORRAMOS DE FACTURACIÓN
-                        facturaAbonadoBIBusiness.delete(new FacturaAbonadoBIDTO(dto.getId()));
-                        facturaConceptoBIBusiness.delete(new FacturaConceptoBIDTO(dto.getId()));
-                        try {
-                            doDelete(dto);
-                        } catch (Exception ex) {
-                            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
-                        }
-                    }
-                    // CASO 2.3: El abono no ha realizado una cancelación total de la factura sobre la que se hace o bien ha cancelado parcial/
-                    // totalmente
-                    // otra factura.
-                    // --- no hacemos nada.
-                }
-
-            }
-
-            LogCCDTO logDTO = new LogCCDTO();
-            logDTO.setCodCliente(String.valueOf(dto.getCodCliente()));
-            logDTO.setDescription("Factura [ " + dto.getId() + " ] [ABONO]");
-            logDTO.setClass(this.getClass());
-            logDTO.setTxtOperacion(ILogCCBusiness.OPERACION.ELIMINAR.name());
-            logCCBusiness.create(logDTO);
-        }
-    }
-
-    @Override
     public boolean validarDescargaFactura(FacturaBIDTO dto) throws BusinessException {
         if (dto == null || dto.getId() == null) {
             throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT);
@@ -2999,38 +2810,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public void deshacerPasoACobro(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
-        deshacerPasoACobro(dto, true);
-    }
-
-    @Override
-    public void deshacerPasoACobro(FacturaBIDTO dto, boolean validarBloqueoCliente) throws BusinessException, RuleException, ApiException {
-
-        if (dto == null || dto.getId() == null) {
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT);
-        }
-
-        FacturaBIDTO factura = this.findHeader(dto);
-        if (factura.getIndPacobros() != null && factura.getIndPacobros() > 0) {
-
-            Long total = carteraCOBusiness.existeEnCarteraPorNumFactInterno(CarteraCODTO.builder().factura(factura).build());
-            if (total == null || total.intValue() == 0) {
-                CollectionsCODTO c = new CollectionsCODTO();
-                c.setNumfactinterno(factura.getId());
-                c.setCheckBloqueaoCliente(validarBloqueoCliente);
-                collectionCOBusiness.desaplicarFactura(c);
-            }
-            introCarteraCOBusiness.delete(IntroCarteraCODTO.builder().factura(factura).build());
-            carteraCOBusiness.delete(CarteraCODTO.builder().factura(factura).build());
-            canceladoCOBusiness.delete(CanceladoCODTO.builder().numFacInterno(factura.getId()).build());
-
-            factura.setIndPacobros(Constantes.Facturas.FUERA_COBROS);
-            this.actualizarPasoACobros(factura);
-        }
-
-    }
-
-    @Override
     public byte[] imprime(FacturaBIDTO factura, int origenPeticion) throws BusinessException, RuleException {
 
         byte[] facturaPDF = null;
@@ -3215,6 +2994,14 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             default:
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
                         String.format(Constantes.BusinessExceptionCause.VALOR_X_NO_VALIDO_PARA_X, modoTrabajo, ModoTrabajoVFEnum.class));
+        }
+    }
+
+    private Integer erasable(FacturaBIDTO dto) throws BusinessException {
+        try {
+            return getDao().erasable(dto).intValue();
+        } catch (GossanMapperException | SQLException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
 

@@ -31,8 +31,6 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     Long obtenerTipoDocumento(FacturaBIDTO dto) throws BusinessException;
 
-    void deleteAbono(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException;
-
     FacturaBIDTO findHeader(FacturaBIDTO dto) throws BusinessException;
 
     List<FacturaBIDTO> obtenerAbonos(FacturaBIDTO dto) throws BusinessException;
@@ -97,11 +95,7 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     void actualizarFechaEnvio(FacturaBIDTO dto) throws RuleException, BusinessException;
 
-    void deshacerPasoACobro(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException;
-
     byte[] imprime(FacturaBIDTO factura, int origenPeticion) throws BusinessException, RuleException;
-
-    void deshacerPasoACobro(FacturaBIDTO dto, boolean saltarBloqueoCliente) throws BusinessException, RuleException, ApiException;
 
     void pasoACobros(FacturaBIDTO dto, Date fechaGeneracion) throws BusinessException, RuleException, ApiException;
 
