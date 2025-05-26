@@ -398,9 +398,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     @Override
     public OperationResult<FacturaBIDTO> crearAbono(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
 
-        if (!gosSecurity.tienePermiso(GosPermisosEnum.GENERAR_ABONO))
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-
         crearAbonoValidar(dto);
 
         ProcessDTO processDTO = new ProcessDTO();
@@ -474,6 +471,9 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     private void crearAbonoValidar(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
 
+        if (!gosSecurity.tienePermiso(GosPermisosEnum.GENERAR_ABONO))
+            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
+
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0001);
 
@@ -506,7 +506,11 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         }
 
         // Hacemos la búsqueda por id para garantizar que la factura existe.
-        findById(dto);
+        FacturaBIDTO dtoBD = findById(dto);
+
+        if (dtoBD.getIndPacobros() == 0)
+            throw new RuleException(
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_NO));
 
         Map<Long, FacturaConceptoBIDTO> mapConceptosOriginalesPorIndOrden = new HashMap<>();
 
