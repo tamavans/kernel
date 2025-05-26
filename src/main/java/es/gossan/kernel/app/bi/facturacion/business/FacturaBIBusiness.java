@@ -1662,6 +1662,12 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     @Override
     public OperationResult<FacturaBIDTO> modificarDatosFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+
+        // Si la factura está pasada a cobros no se puede eliminar
+        if (dto.getIndPacobros() == 1)
+            throw new RuleException(
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_SI));
+
         try {
             getDao().actualizarDatosFactura(dto);
         } catch (Exception e) {
