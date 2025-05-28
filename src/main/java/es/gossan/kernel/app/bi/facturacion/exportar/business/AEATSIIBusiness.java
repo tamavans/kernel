@@ -140,7 +140,7 @@ public class AEATSIIBusiness implements IAEATSIIBusiness {
 
             return new AEATSIIResponse(saveFileLog(file.getId(), null, xml.toString().getBytes()), processInvoicesResponse(respuesta));
         } catch (DataException e) {
-            throw new RuleException(e.getLocalizedMessage(), e);
+            throw new RuleException(e, e.getLocalizedMessage());
         } catch (NotServiceAvailable ns) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.AEAT_SII_CERT_ERR_MESSAGE));
         } catch (Exception e) {

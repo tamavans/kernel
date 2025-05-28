@@ -66,7 +66,7 @@ public class UpdateSubscriberAteneaBusiness implements IUpdateSubscriberAteneaBu
                     throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGES_ATENEA_NOT_AVAILABLE));
                 }
             } catch (AteneaDataException e) {
-                throw new RuleException(e.getMessage(), e);
+                throw new RuleException(e, e.getMessage());
             }
 
         } else {

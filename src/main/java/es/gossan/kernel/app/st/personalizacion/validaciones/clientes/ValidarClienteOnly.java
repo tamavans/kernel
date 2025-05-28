@@ -67,8 +67,8 @@ public class ValidarClienteOnly implements IValidarEntidades<ClienteCCDTO> {
                 try {
                     valor = clienteCCDAO.buscarWebUserUnico(cliente);
                 } catch (Exception e) {
-                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.VE_CLIENTE_ONLY_WEB_USU),
-                            new Exception(UtilsEnum.instance.toStringObject(cliente), e)); // para q envie el mail.
+                    throw new RuleException(new Exception(UtilsEnum.instance.toStringObject(cliente), e),
+                            utilsMessages.getMessage(FinalKeyPropertiesEnum.VE_CLIENTE_ONLY_WEB_USU)); // para q envie el mail.
                 }
                 if (valor != null && valor.longValue() > 0) {
                     throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.VE_CLIENTE_ONLY_WEB_USU));

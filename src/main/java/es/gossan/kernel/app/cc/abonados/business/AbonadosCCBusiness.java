@@ -1791,7 +1791,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                     try {
                         numf = facturaBIBusiness.crearFactura(bcliente, factura, c, ILogCCBusiness.OPERACION.CREAR_FACTURA).getResult().getId();
                     } catch (Exception e) {
-                        throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_PENALIZACION_AVISO_BAJA_CANCELADA), e);
+                        throw new RuleException(e, utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_PENALIZACION_AVISO_BAJA_CANCELADA));
                     }
                     if (numf == null || numf.longValue() < 0) {
                         throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_PENALIZACION_AVISO_BAJA_CANCELADA));
@@ -2656,7 +2656,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                 dismissLineService.cancelActiveLine(subscriber.getTxtTerminal());
 
         } catch (AteneaDataException e) {
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
         }
     }
 

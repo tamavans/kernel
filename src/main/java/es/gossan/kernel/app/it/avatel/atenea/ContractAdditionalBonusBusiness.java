@@ -85,7 +85,7 @@ public class ContractAdditionalBonusBusiness implements IContractAdditionalBonus
         try {
             service.get().createServicesLineService().buyAdditinialBonus(additionalBonus);
         } catch (AteneaDataException ex) {
-            throw new RuleException(ex.getMessage(), ex);
+            throw new RuleException(ex, ex.getMessage());
         }
     }
 

@@ -65,7 +65,7 @@ public class ActionAteneaSubscriberBusiness implements IActionAteneaSubscriberBu
         try {
             ateneaService.createDismissLineService().cancelNewLine(new TransactionIdObject(orderId.getValue()));
         } catch (AteneaDataException e) {
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
         }
     }
 
@@ -152,7 +152,7 @@ public class ActionAteneaSubscriberBusiness implements IActionAteneaSubscriberBu
         try {
             ateneaService.createDismissLineService().cancelPortability(new MsisdnObject(subscriber.getTxtTerminal()));
         } catch (AteneaDataException e) {
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
         }
 
     }
@@ -168,7 +168,7 @@ public class ActionAteneaSubscriberBusiness implements IActionAteneaSubscriberBu
         try {
             ateneaService.createServicesLineService().lockNonPayment(subscriber.getTxtTerminal());
         } catch (AteneaDataException e) {
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
         }
     }
 
@@ -183,7 +183,7 @@ public class ActionAteneaSubscriberBusiness implements IActionAteneaSubscriberBu
         try {
             ateneaService.createServicesLineService().lockLost(subscriber.getTxtTerminal());
         } catch (AteneaDataException e) {
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
         }
     }
 
@@ -200,7 +200,7 @@ public class ActionAteneaSubscriberBusiness implements IActionAteneaSubscriberBu
                 ateneaService.createServicesLineService().unLockLost(subscriber.getTxtTerminal());
             }
         } catch (AteneaDataException e) {
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
         }
 
     }
@@ -223,7 +223,7 @@ public class ActionAteneaSubscriberBusiness implements IActionAteneaSubscriberBu
                 ateneaService.createDismissLineService().cancelPortability(new MsisdnObject(msisdn));
             }
         } catch (AteneaDataException e) {
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
         }
 
     }

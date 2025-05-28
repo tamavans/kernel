@@ -122,7 +122,7 @@ public class ChangeSubscriberAteneaBusiness implements IChangeSubscriberAteneaBu
                             subscriber.getTxtTerminal()));
                 }
             } catch (AteneaDataException e) {
-                throw new RuleException(e.getMessage(), e);
+                throw new RuleException(e, e.getMessage());
             }
         }
     }
@@ -142,7 +142,7 @@ public class ChangeSubscriberAteneaBusiness implements IChangeSubscriberAteneaBu
             }
         } catch (AteneaDataException e) {
             rollbackIndexChangeSubscriberAtenea.rollbackIndexlucene(origenSubscriber.getCliente().getId(), destinoCustomer.getId());
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
         }
     }
 

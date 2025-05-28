@@ -112,7 +112,7 @@ public class CreateSubscriberAteneaBusiness implements ICreateSubscriberAteneaBu
                 transaction = ateneaCreateServiceLine.createAdditionalLine((CreateAdditionalLine) ateneaLine);
             }
         } catch (AteneaDataException e) {
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
 
         }
 

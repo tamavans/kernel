@@ -1,8 +1,5 @@
 package es.gossan.kernel.core.exceptions;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import es.gossan.kernel.error.management.IClassErrorEnum;
 import es.gossan.kernel.error.management.IClassIdEnum;
 
@@ -62,33 +59,6 @@ public class BusinessException extends BusinessInternalException {
     public BusinessException(BusinessErrorCode message, Throwable cause) {
         super(message.getCode(), cause);
         args = null;
-    }
-
-    public BusinessException(List<BusinessErrorCode> messages) {
-        super(listBusinessErrorCodeToListString(messages));
-        args = null;
-    }
-
-    public BusinessException(List<BusinessErrorCode> messages, String cause) {
-        super(listBusinessErrorCodeToListString(messages), new Exception(cause));
-        args = null;
-    }
-
-    public BusinessException(List<BusinessErrorCode> messages, Throwable cause) {
-        super(listBusinessErrorCodeToListString(messages), cause);
-        args = null;
-    }
-
-    private static List<String> listBusinessErrorCodeToListString(List<BusinessErrorCode> messages) {
-        List<String> strMessages = new ArrayList<>();
-
-        if (messages != null && !messages.isEmpty()) {
-            for (BusinessErrorCode messageLoop : messages) {
-                strMessages.add(messageLoop.getCode());
-            }
-        }
-
-        return strMessages;
     }
 
     public BusinessException(IClassIdEnum classId, IClassErrorEnum subCode) {

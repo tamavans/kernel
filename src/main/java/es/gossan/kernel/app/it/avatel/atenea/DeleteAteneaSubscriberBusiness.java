@@ -52,7 +52,7 @@ public class DeleteAteneaSubscriberBusiness implements IDeleteAteneaSubscriberBu
                 throw new RuleException(String.format("Atenea: %s", transaction.get()));
             }
         } catch (AteneaDataException e) {
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
         }
     }
 

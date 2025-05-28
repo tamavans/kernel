@@ -64,7 +64,7 @@ public class DoAteneaRetryRequest implements IDoAteneaRetryRequest {
 
             return transaction.getTransactionId();
         } catch (AteneaDataException e) {
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
         }
     }
 

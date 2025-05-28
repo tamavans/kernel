@@ -259,7 +259,7 @@ public class RetryCreateLineAteneaBusiness implements IRetryCreateLineAteneaBusi
                 try {
                     line.getPortability().setChangeWindow(new SimpleDateFormat(Constantes.DateFormat.EU_DATE).parse(portDate));
                 } catch (ParseException pe) {
-                    throw new RuleException(FinalKeyPropertiesEnum.MESSAGES_ATENEA_VALIDA_BAD_WINDOW_CHANGE, pe);
+                    throw new RuleException(pe, FinalKeyPropertiesEnum.MESSAGES_ATENEA_VALIDA_BAD_WINDOW_CHANGE);
                 }
             }
 

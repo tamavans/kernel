@@ -499,7 +499,7 @@ public abstract class BasicBusiness<E extends BasicDTO, DAO extends BaseMapperIn
                     && numberErrOracle != null //
                     && StringUtils.isNumeric(numberErrOracle) //
                     && Integer.parseInt(numberErrOracle) > 20000) {
-                throw new RuleException(messageErrOracle, e);
+                throw new RuleException(e, messageErrOracle);
             }
         }
     }

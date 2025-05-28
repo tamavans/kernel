@@ -1,7 +1,6 @@
 package es.gossan.kernel.core.exceptions;
 
 import java.util.Arrays;
-import java.util.List;
 import java.util.Objects;
 
 import org.apache.commons.lang3.StringUtils;
@@ -24,25 +23,25 @@ public class RuleException extends BusinessInternalException {
         messageArgs = null;
     }
 
-    public RuleException(String message, Throwable cause) {
+    public RuleException(String message, Object... args) {
+        super(message);
+
+        code = null;
+        messageArgs = args;
+    }
+
+    public RuleException(Throwable cause, String message) {
         super(message, cause);
 
         code = null;
         messageArgs = null;
     }
 
-    public RuleException(List<String> messages) {
-        super(messages);
+    public RuleException(Throwable cause, String message, Object... args) {
+        super(message, cause);
 
         code = null;
-        messageArgs = null;
-    }
-
-    public RuleException(List<String> messages, Throwable cause) {
-        super(messages, cause);
-
-        code = null;
-        messageArgs = null;
+        messageArgs = args;
     }
 
     public RuleException(IClassIdEnum classId, IClassErrorEnum classError) {

@@ -142,7 +142,7 @@ public class IVCTOCCBusiness extends AdapterBasicBusiness<IVCTOCCDTO, IVCTOCCMap
             throw re;
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_CTO_MODELO_REQ_REFERENCIA_UNICA), ex);
+            throw new RuleException(ex, utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_CTO_MODELO_REQ_REFERENCIA_UNICA));
         }
     }
 

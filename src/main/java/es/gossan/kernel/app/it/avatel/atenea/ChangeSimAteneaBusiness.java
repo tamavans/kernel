@@ -69,7 +69,7 @@ public class ChangeSimAteneaBusiness implements IChangeSimAteneaBusiness {
             newSim.setAdditionalCharge(charge);
             service.get().createServicesLineService().changeSim(newSim);
         } catch (AteneaDataException e) {
-            throw new RuleException(e.getMessage(), e);
+            throw new RuleException(e, e.getMessage());
         }
     }
 

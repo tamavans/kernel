@@ -13,7 +13,8 @@ import org.apache.hc.core5.http.ContentType;
 import org.apache.hc.core5.http.HttpHeaders;
 import org.apache.hc.core5.http.HttpStatus;
 import org.apache.hc.core5.http.Method;
-import org.slf4j.Logger; import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -284,7 +285,7 @@ public class SmsUpSMS implements IProveedorSMS {
                 vCreditos.add(vSmsUpSMSResponseGetBalance.getResult().getBalance() + " " + vSmsUpSMSResponseGetBalance.getResult().getCurrency());
 
             } catch (GosRuleConnectionException ex) {
-                throw new RuleException(ex.getMessage(), ex);
+                throw new RuleException(ex, ex.getMessage());
             } catch (GosConnectionException | JsonProcessingException ex) {
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
             }
@@ -343,7 +344,7 @@ public class SmsUpSMS implements IProveedorSMS {
 
             logger.info(vObjectMapper.writeValueAsString(vSmsUpSMSResponseSend));
         } catch (GosRuleConnectionException ex) {
-            throw new RuleException(ex.getMessage(), ex);
+            throw new RuleException(ex, ex.getMessage());
         } catch (GosConnectionException | JsonProcessingException ex) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
         }

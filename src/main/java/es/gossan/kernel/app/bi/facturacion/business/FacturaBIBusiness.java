@@ -748,23 +748,18 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                         importeOriginalPorConcepto.get(facturaConceptoOriginal.getCodConcepto()) + facturaConceptoOriginal.getImpFacturable());
             }
 
-            List<String> messages = new ArrayList<>();
-
             for (Map.Entry<Long, Double> entry : importeAbonadoPorConcepto.entrySet()) {
                 // Realizo la verificación para los conceptos con importe a abonar mayor que cero
                 if (entry.getValue() > 0) {
                     importeYaAbonado = crearAbonoValidarImportePorConceptoImporteYaAbonado(entry.getKey(), listAbonos);
                     if (UtilsEnum.instance.redondear((importeYaAbonado + entry.getValue()), 5) > UtilsEnum.instance
                             .redondear(importeOriginalPorConcepto.get(entry.getKey()), 5)) {
-                        messages.add(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_ABONO_IMPORTE_ABONADO_SUP_CONCEPTO,
+                        throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_ABONO_IMPORTE_ABONADO_SUP_CONCEPTO,
                                 descripcionPorConcepto.get(entry.getKey()).toString(),
-                                df.format(importeOriginalPorConcepto.get(entry.getKey()) - importeYaAbonado)));
+                                df.format(importeOriginalPorConcepto.get(entry.getKey()) - importeYaAbonado));
                     }
                 }
             }
-
-            if (!messages.isEmpty())
-                throw new RuleException(messages);
         }
     }
 
