@@ -262,7 +262,7 @@ public class GestionDocumentalCCBusiness extends AdapterBasicBusiness<GestionDoc
         mdto.setParamsTemplate(param);
         mdto.setAttachements(Collections.singletonList(adjunto));
         try {
-            mailBusiness.config(mailRequest.getCodCliente());
+            mailBusiness.configCliente(mailRequest.getCodCliente());
             mailBusiness.sendMail(mdto);
         } catch (MailGosException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);

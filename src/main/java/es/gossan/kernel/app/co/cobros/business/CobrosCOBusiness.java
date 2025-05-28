@@ -157,7 +157,7 @@ public class CobrosCOBusiness implements ICobrosCOBusiness {
 
             mail.setParamsTemplate(param);
 
-            mailBusiness.config();
+            mailBusiness.configGsParam();
             mailBusiness.sendMail(mail);
         } catch (Exception ex) {
             // No queremos que se pare el proceso si hay una mala configuración del email

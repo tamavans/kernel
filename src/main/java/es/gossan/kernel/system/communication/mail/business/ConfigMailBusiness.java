@@ -4,10 +4,10 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Properties;
 
-import org.springframework.lang.Nullable;
 import javax.xml.parsers.ParserConfigurationException;
 
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.lang.Nullable;
 import org.xml.sax.SAXException;
 
 import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
@@ -195,6 +195,90 @@ public class ConfigMailBusiness implements IConfigMailBusiness {
                 configMail.getConfig().put(i.getName(), i.getValue());
             }
         }
+
+        if (configMail.getConfig().isEmpty() && configMail.getProperties() == null) {
+            return null;
+        } else {
+            return configMail;
+        }
+    }
+
+    @Override
+    public ConfigMailDTO ofSystem() throws BusinessException {
+        ConfigMailDTO configMail = new ConfigMailDTO();
+
+        // configMail.setConfig(new HashMap<>());
+        //
+        // ParamGSDTO paramMail = paramGSBusiness.obtenerParametro(FinalParamGSEnum.APP_CLIENTE_MAIL_HOST);
+        // if (paramMail != null && !StringUtils.isBlank(paramMail.getValor())) {
+        // configMail.getConfig().put(Constantes.Mail.Config.HOST, paramMail.getValor());
+        // }
+        //
+        // paramMail = paramGSBusiness.obtenerParametro(FinalParamGSEnum.APP_CLIENTE_MAIL_PORT);
+        // if (paramMail != null && !StringUtils.isBlank(paramMail.getValor())) {
+        // configMail.getConfig().put(Constantes.Mail.Config.PORT, paramMail.getValor());
+        // }
+        //
+        // paramMail = paramGSBusiness.obtenerParametro(FinalParamGSEnum.APP_CLIENTE_MAIL_USR);
+        // if (paramMail != null && !StringUtils.isBlank(paramMail.getValor())) {
+        // configMail.getConfig().put(Constantes.Mail.Config.USER, paramMail.getValor());
+        // }
+        //
+        // paramMail = paramGSBusiness.obtenerParametro(FinalParamGSEnum.APP_CLIENTE_MAIL_PASS);
+        // if (paramMail != null && !StringUtils.isBlank(paramMail.getValor())) {
+        // configMail.getConfig().put(Constantes.Mail.Config.PASS, paramMail.getValor());
+        // }
+        //
+        // paramMail = paramGSBusiness.obtenerParametro(FinalParamGSEnum.APP_CLIENTE_MAIL_PROTOCOLO);
+        // if (paramMail != null && !StringUtils.isBlank(paramMail.getValor())) {
+        // configMail.getConfig().put(Constantes.Mail.Config.PROTOCOLO, paramMail.getValor());
+        // }
+        //
+        // paramMail = GosSystemEnum.instance.value(GosSystemEnum.MAIL_FROM);
+        // if (paramMail != null && !StringUtils.isBlank(paramMail.getValor())) {
+        // configMail.getConfig().put(Constantes.Mail.Config.FROM, paramMail.getValor());
+        // }
+        //
+        // paramMail = paramGSBusiness.obtenerParametro(FinalParamGSEnum.APP_CLIENTE_MAIL_FROM_NAME);
+        // if (paramMail != null && !StringUtils.isBlank(paramMail.getValor())) {
+        // configMail.getConfig().put(Constantes.Mail.Config.FROM_NAME, paramMail.getValor());
+        // }
+        //
+        // paramMail = paramGSBusiness.obtenerParametro(FinalParamGSEnum.APP_CLIENTE_MAIL_REPLY);
+        // if (paramMail != null && !StringUtils.isBlank(paramMail.getValor())) {
+        // configMail.getConfig().put(Constantes.Mail.Config.REPLY, paramMail.getValor());
+        // } else {
+        // configMail.getConfig().put(Constantes.Mail.Config.REPLY, configMail.getConfig().get(Constantes.Mail.Config.FROM));
+        // }
+        //
+        // paramMail = paramGSBusiness.obtenerParametro(FinalParamGSEnum.APP_CLIENTE_MAIL_DEFAULT_ENCODING);
+        // if (paramMail != null && !StringUtils.isBlank(paramMail.getValor())) {
+        // configMail.getConfig().put(Constantes.Mail.Config.DEFAULT_ENCODING, paramMail.getValor());
+        // }
+        //
+        // int i = 0;
+        // String key;
+        //
+        // do {
+        // paramMail = paramGSBusiness.obtenerParametro(FinalParamGSEnum.APP_CLIENTE_MAIL_KEY_PROPERTIES.getKey() + String.valueOf(i));
+        //
+        // if (paramMail != null && !StringUtils.isBlank(paramMail.getValor())) {
+        //
+        // if (configMail.getProperties() == null) {
+        // configMail.setProperties(new Properties());
+        // }
+        //
+        // key = paramMail.getValor();
+        //
+        // paramMail = paramGSBusiness.obtenerParametro(FinalParamGSEnum.APP_CLIENTE_MAIL_VALUE_PROPERTIES.getKey() + String.valueOf(i));
+        // if (paramMail != null && !StringUtils.isBlank(paramMail.getValor())) {
+        // configMail.getProperties().put(key, paramMail.getValor());
+        // }
+        // }
+        //
+        // i++;
+        //
+        // } while (paramMail != null);
 
         if (configMail.getConfig().isEmpty() && configMail.getProperties() == null) {
             return null;

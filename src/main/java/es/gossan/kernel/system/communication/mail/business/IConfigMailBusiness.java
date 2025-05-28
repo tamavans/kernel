@@ -2,9 +2,9 @@ package es.gossan.kernel.system.communication.mail.business;
 
 import java.io.IOException;
 
-import org.springframework.lang.Nullable;
 import javax.xml.parsers.ParserConfigurationException;
 
+import org.springframework.lang.Nullable;
 import org.xml.sax.SAXException;
 
 import es.gossan.common.dto.app.re.informes.PIConfigDTO;
@@ -28,5 +28,7 @@ public interface IConfigMailBusiness {
 
     @Nullable
     ConfigMailDTO ofProcesoImpresion(@Nullable String xmlFile) throws ParserConfigurationException, IOException, SAXException;
+
+    ConfigMailDTO ofSystem() throws BusinessException;
 
 }

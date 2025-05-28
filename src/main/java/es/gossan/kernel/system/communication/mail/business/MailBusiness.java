@@ -81,7 +81,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
     private String lastXmlFile = null;
 
     @Override
-    public void config() throws BusinessException, MailGosException {
+    public void configGsParam() throws BusinessException, MailGosException {
         if (lastConfig != ConfigEnum.GS_PARAM) {
             configJavaMail(configMailBusiness.ofGsParam());
 
@@ -92,7 +92,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
     }
 
     @Override
-    public void config(long codCliente) throws MailGosException, BusinessException {
+    public void configCliente(long codCliente) throws MailGosException, BusinessException {
         if (codCliente < 1)
             throw new MailGosException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0011, "codCliente", "0");
 
@@ -106,7 +106,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
     }
 
     @Override
-    public void config(String xmlFile) throws MailGosException, ParserConfigurationException, IOException, SAXException {
+    public void configProcesoImpresion(String xmlFile) throws MailGosException, ParserConfigurationException, IOException, SAXException {
         if (xmlFile == null)
             throw new MailGosException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0010, "xmlFile");
 
@@ -120,7 +120,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
     }
 
     @Override
-    public void config(PIConfigDTO piConfig) throws MailGosException {
+    public void configProcesoImpresion(PIConfigDTO piConfig) throws MailGosException {
         if (piConfig == null)
             throw new MailGosException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0010, "piConfig");
 
@@ -184,7 +184,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
     }
 
     @Override
-    public IMailSender externalMail() throws BusinessException, MailGosException {
+    public IMailSender getMailSender() throws BusinessException, MailGosException {
         if (javaMailSender == null)
             throw new MailGosException(ClassIdEnum.CLASS_0030, ClassErrorEnum.ERROR_1001);
 

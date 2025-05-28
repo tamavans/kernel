@@ -616,7 +616,7 @@ public class GenDebitoBusiness implements Serializable, IGenDebitoBusiness {
                                 mailDto.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE));
                                 mailDto.setParamsTemplate(paramsTemplate);
 
-                                mailBusiness.config();
+                                mailBusiness.configGsParam();
                                 mailBusiness.sendMail(mailDto);
                             } catch (Exception ex) {
                                 logger.error(ex.getMessage(), ex);

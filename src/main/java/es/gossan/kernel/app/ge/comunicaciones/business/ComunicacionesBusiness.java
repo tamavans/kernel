@@ -516,7 +516,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                         }
                     }
 
-                    mailBusiness.config();
+                    mailBusiness.configGsParam();
                     mailBusiness.sendMail(mdto);
 
                     error = false;
@@ -595,7 +595,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
                                             mdto.setParamsTemplate(paramsTemplate);
 
-                                            mailBusiness.config();
+                                            mailBusiness.configGsParam();
                                             mailBusiness.sendMailAsync(mdto);
                                             contador++;
                                         }
@@ -997,7 +997,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                             }
                         }
 
-                        mailBusiness.config();
+                        mailBusiness.configGsParam();
                         mailBusiness.sendMail(mdto);
 
                         error = false;
@@ -1087,7 +1087,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                             }
                         }
 
-                        mailBusiness.config();
+                        mailBusiness.configGsParam();
                         mailBusiness.sendMail(mdto);
 
                         error = false;
@@ -1128,7 +1128,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
             mail.setParamsTemplate(valores);
 
             try {
-                mailBusiness.config();
+                mailBusiness.configGsParam();
                 mailBusiness.sendMail(mail);
             } catch (MailGosException | BusinessException e) {
                 logger.error(e.getMessage(), e);
@@ -1176,7 +1176,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
             }
 
             try {
-                mailBusiness.config();
+                mailBusiness.configGsParam();
                 mailBusiness.sendMail(mail);
             } catch (MailGosException | BusinessException e) {
                 logger.error(e.getMessage(), e);

@@ -13,19 +13,19 @@ import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 
 public interface IMailBusiness {
 
-    IMailSender externalMail() throws BusinessException, MailGosException;
+    IMailSender getMailSender() throws BusinessException, MailGosException;
 
     void sendMail(MailDTO dto) throws MailGosException, BusinessException;
 
     void sendMailAsync(MailDTO dto) throws MailGosException, BusinessException;
 
-    void config() throws BusinessException, MailGosException;
+    void configGsParam() throws BusinessException, MailGosException;
 
-    void config(long codCliente) throws MailGosException, BusinessException;
+    void configCliente(long codCliente) throws MailGosException, BusinessException;
 
-    void config(String xmlFile) throws MailGosException, ParserConfigurationException, IOException, SAXException;
+    void configProcesoImpresion(String xmlFile) throws MailGosException, ParserConfigurationException, IOException, SAXException;
 
-    void config(PIConfigDTO piConfig) throws MailGosException;
+    void configProcesoImpresion(PIConfigDTO piConfig) throws MailGosException;
 
     void sendMailNotification(MailDTO mailDto) throws MailGosException, BusinessException;
 

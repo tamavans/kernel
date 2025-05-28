@@ -336,9 +336,9 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
                     mailDto.setInline(inLine(procesoImpresionFacturaPersonalize));
 
                     if (StringUtils.isNotBlank(xmlProfesoImpresion)) {
-                        mailBusiness.config(xmlProfesoImpresion);
+                        mailBusiness.configProcesoImpresion(xmlProfesoImpresion);
                     } else {
-                        mailBusiness.config(factura.getCodCliente());
+                        mailBusiness.configCliente(factura.getCodCliente());
                     }
 
                     mailBusiness.sendMail(mailDto);
@@ -675,7 +675,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
                 mailDto.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE));
                 mailDto.setParamsTemplate(paramsTemplate);
 
-                mailBusiness.config();
+                mailBusiness.configGsParam();
                 mailBusiness.sendMail(mailDto);
             }
         } catch (MailGosException | BusinessException e) {

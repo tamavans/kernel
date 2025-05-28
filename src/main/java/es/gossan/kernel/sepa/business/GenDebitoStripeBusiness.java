@@ -334,7 +334,7 @@ public class GenDebitoStripeBusiness implements IGenDebitoBusiness {
             mailDto.setParamsTemplate(mapMail);
 
             try {
-                mailBusiness.config();
+                mailBusiness.configGsParam();
                 mailBusiness.sendMail(mailDto);
             } catch (MailGosException e) {
                 logger.error(e.getMessage(), e);

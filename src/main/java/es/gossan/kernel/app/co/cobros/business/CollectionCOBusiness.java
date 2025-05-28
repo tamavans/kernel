@@ -1563,7 +1563,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
 
                     mail.setParamsTemplate(params);
 
-                    mailBusiness.config();
+                    mailBusiness.configGsParam();
                     mailBusiness.sendMail(mail);
                 }
             }
