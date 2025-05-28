@@ -33,8 +33,6 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     FacturaBIDTO findHeader(FacturaBIDTO dto) throws BusinessException;
 
-    List<FacturaBIDTO> obtenerAbonos(FacturaBIDTO dto) throws BusinessException;
-
     List<FacturaBIDTO> findSearch(FacturaBIDTO dto) throws BusinessException;
 
     List<FacturaBIDTO> obtenerFacturaPorPeriodo(FacturaBIDTO dto) throws BusinessException;

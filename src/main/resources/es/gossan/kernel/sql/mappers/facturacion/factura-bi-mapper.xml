@@ -338,6 +338,9 @@
 			<if test="numFactref != null">
 				AND f.NUM_FACTREF = #{numFactref}
 			</if>
+			<if test="tipDocum != null">
+				AND f.TIP_DOCUM = #{tipDocum}
+			</if>
 		</where>
 	</select>
 
@@ -555,51 +558,6 @@
             f.NUM_FACTREF
         FROM BI_FACTURA f
         WHERE f.NUM_FACTINTERNO = #{id}
-    </select>
-
-    <select id="obtenerAbonos" parameterType="FacturaBIDTO" resultMap="mapperFactura">
-        SELECT
-            f.NUM_FACTINTERNO,
-            f.NUM_FACTURA,
-            f.TIP_DOCUM,
-            f.COD_CLIENTE,
-            f.FEC_EMISION,
-            f.FEC_VENCIMIENTO,
-            f.IND_IMPRESION,
-            f.TXT_INDFISCAL,
-            f.TXT_NOMBRE,
-            f.TXT_APELLIDO,
-            f.TXT_LAST_APELLIDO,
-            f.TXT_CALLE,
-            f.COD_LOCALIDAD,
-            f.TXT_LOCALIDAD,
-            f.COD_PROVINCIA,
-            f.TXT_PROVINCIA,
-            f.COD_PAIS,
-            f.TXT_PAIS,
-            f.COD_POSTAL,
-            f.IND_FORMAPAGO,
-            f.TXT_NUMFORMATOPAGO,
-            f.TOT_FACTURA,
-            f.TOT_NETO,
-            f.TOT_PAGAR,
-            f.ACUM_IVA,
-            f.ACUM_DESCUENTO,
-            f.IND_PACOBROS,
-            f.COD_CATIMPOSITIVA,
-            f.IND_M340,
-            f.IND_PACONTABLE,
-            f.TXT_OBS_FACTURA,
-            f.COD_NUM_SERIE,
-            f.COD_CTAFACTURACION,
-            f.VERIFACTU_REMISION_ESTADO,
-            f.VERIFACTU_REGISTRO_ESTADO,
-            f.VERIFACTU_REQUERIMIENTO_ESTADO,
-            f.IND_MODIFICADA,
-            f.NUM_FACTREF
-        FROM BI_FACTURA f
-        WHERE f.NUM_FACTREF = #{numFactref}
-        AND f.TIP_DOCUM = 6
     </select>
     
     <select id="validarDescargaFactura" parameterType="FacturaBIDTO" resultType="Long">

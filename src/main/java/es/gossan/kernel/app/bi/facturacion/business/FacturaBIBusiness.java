@@ -545,7 +545,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
      */
     private void crearAbonoValidarImportes(FacturaBIDTO dto, List<FacturaConceptoBIDTO> listConceptosOriginales)
             throws BusinessException, RuleException, ApiException {
-        List<FacturaBIDTO> listAbonos = obtenerAbonos(FacturaBIDTO.builder().numFactref(dto.getId()).build());
+        List<FacturaBIDTO> listAbonos = find(
+                FacturaBICriterialDTO.builder().numFactref(dto.getId()).tipDocum(TipoDocumentoEnum.ABONO.getId()).build());
 
         crearAbonoValidarImporteTotal(dto, listAbonos, listConceptosOriginales);
 
@@ -1928,18 +1929,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                             + (!StringUtils.isBlank(dto.getTxtLastApellido()) ? " " + StringUtils.trim(dto.getTxtLastApellido()) : ""))
                     .build());
             canceladoCOBusiness.updateCambioFactura(CanceladoCODTO.builder().numFacInterno(dto.getId()).numFactura(dto.getNumFactura()).build());
-        } catch (Exception ex) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
-        }
-    }
-
-    @Override
-    public List<FacturaBIDTO> obtenerAbonos(FacturaBIDTO dto) throws BusinessException {
-        if (dto == null || dto.getNumFactref() == null) {
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT);
-        }
-        try {
-            return getDao().obtenerAbonos(dto);
         } catch (Exception ex) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
         }
