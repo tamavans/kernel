@@ -1540,7 +1540,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
 
             if (notificar) {
                 mail.setSubject(asunto);
-                mail.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_DISK_CLIENT_NOTIFICACION_PAGO));
+                mail.setTemplate(new FileDTO(Constantes.Mail.Templates.NotificacionPago.FILE));
                 mail.setMails(new ArrayList<>());
 
                 for (String m : UtilsEnum.instance.tokenizer(mails)) {
@@ -1552,18 +1552,22 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                 if (!mail.getMails().isEmpty()) {
                     ClienteCCDTO cliente = clienteCCBusiness.findById(new ClienteCCDTO(cartera.getCodCliente()));
 
-                    params.put("codCliente", cliente.getId().toString());
-                    params.put("cliente", cliente.getName());
-                    params.put("numFactura", cartera.getFactura().getNumFactura());
-                    params.put("impFactura", cartera.getImpSaldo().toString());
-                    params.put("email", StringUtils.isBlank(cliente.getTxtEmail()) ? "" : cliente.getTxtEmail());
-                    params.put("telefono1", StringUtils.isBlank(cliente.getTxtNumtelf1()) ? "" : cliente.getTxtNumtelf1());
-                    params.put("telefono2", StringUtils.isBlank(cliente.getTxtNumtelf2()) ? "" : cliente.getTxtNumtelf2());
-                    params.put("urlCliente", new StringBuilder(urlClienteGossan).append(cliente.getId()).toString());
+                    params.put(Constantes.Mail.Templates.NotificacionPago.BODY_KEY_COD_CLIENTE, cliente.getId().toString());
+                    params.put(Constantes.Mail.Templates.NotificacionPago.BODY_KEY_CLIENTE, cliente.getName());
+                    params.put(Constantes.Mail.Templates.NotificacionPago.BODY_KEY_NUM_FACTURA, cartera.getFactura().getNumFactura());
+                    params.put(Constantes.Mail.Templates.NotificacionPago.BODY_KEY_IMP_FACTURA, cartera.getImpSaldo().toString());
+                    params.put(Constantes.Mail.Templates.NotificacionPago.BODY_KEY_EMAIL,
+                            StringUtils.isBlank(cliente.getTxtEmail()) ? "" : cliente.getTxtEmail());
+                    params.put(Constantes.Mail.Templates.NotificacionPago.BODY_KEY_TELEFONO_1,
+                            StringUtils.isBlank(cliente.getTxtNumtelf1()) ? "" : cliente.getTxtNumtelf1());
+                    params.put(Constantes.Mail.Templates.NotificacionPago.BODY_KEY_TELEFONO_2,
+                            StringUtils.isBlank(cliente.getTxtNumtelf2()) ? "" : cliente.getTxtNumtelf2());
+                    params.put(Constantes.Mail.Templates.NotificacionPago.BODY_KEY_URL_CLIENTE,
+                            new StringBuilder(urlClienteGossan).append(cliente.getId()).toString());
 
                     mail.setParamsTemplate(params);
 
-                    mailBusiness.configGsParam();
+                    mailBusiness.configFromSystem();
                     mailBusiness.sendMail(mail);
                 }
             }

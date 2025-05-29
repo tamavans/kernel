@@ -490,6 +490,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
         for (Map<String, String> item : dto.getDatos()) {
 
             String mailCliente = item.get("MAIL");
+            String idCliente = item.get("CLIENTE");
 
             if (!StringUtils.isBlank(mailCliente)) {
                 try {
@@ -516,7 +517,12 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                         }
                     }
 
-                    mailBusiness.configGsParam();
+                    if (StringUtils.isNumeric(idCliente)) {
+                        mailBusiness.configFromCliente(Long.parseLong(idCliente));
+                    } else {
+                        mailBusiness.configFromGsParam();
+                    }
+
                     mailBusiness.sendMail(mdto);
 
                     error = false;
@@ -595,7 +601,12 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
                                             mdto.setParamsTemplate(paramsTemplate);
 
-                                            mailBusiness.configGsParam();
+                                            if (alarma.getCliente() != null && alarma.getCliente().getId() != null) {
+                                                mailBusiness.configFromCliente(alarma.getCliente().getId());
+                                            } else {
+                                                mailBusiness.configFromGsParam();
+                                            }
+
                                             mailBusiness.sendMailAsync(mdto);
                                             contador++;
                                         }
@@ -997,7 +1008,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                             }
                         }
 
-                        mailBusiness.configGsParam();
+                        mailBusiness.configFromCliente(item.getId());
                         mailBusiness.sendMail(mdto);
 
                         error = false;
@@ -1087,7 +1098,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                             }
                         }
 
-                        mailBusiness.configGsParam();
+                        mailBusiness.configFromCliente(item.getCliente().getId());
                         mailBusiness.sendMail(mdto);
 
                         error = false;
@@ -1128,7 +1139,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
             mail.setParamsTemplate(valores);
 
             try {
-                mailBusiness.configGsParam();
+                mailBusiness.configFromSystem();
                 mailBusiness.sendMail(mail);
             } catch (MailGosException | BusinessException e) {
                 logger.error(e.getMessage(), e);
@@ -1176,7 +1187,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
             }
 
             try {
-                mailBusiness.configGsParam();
+                mailBusiness.configFromSystem();
                 mailBusiness.sendMail(mail);
             } catch (MailGosException | BusinessException e) {
                 logger.error(e.getMessage(), e);

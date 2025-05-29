@@ -593,7 +593,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
                 }
 
                 try {
-                    mailBusiness.configGsParam();
+                    mailBusiness.configFromGsParam();
                     mailBusiness.sendMail(mdto);
 
                     if (!StringUtils.isBlank(envioServiceTonic)) {

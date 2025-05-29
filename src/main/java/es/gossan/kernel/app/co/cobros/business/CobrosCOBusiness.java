@@ -20,6 +20,7 @@ import es.gossan.common.dto.app.co.cobros.ResponseCobroCODTO;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.Constantes;
+import es.gossan.common.utils.UtilsEnum;
 import es.gossan.common.utils.validate.EmailValidator;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
@@ -131,7 +132,7 @@ public class CobrosCOBusiness implements ICobrosCOBusiness {
             mail.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_DISK_NOTIFICACION_CLIENTE));
             mail.setSubject("Proceso cargos en tarjeta finalizado");
 
-            listMail = StringUtils.split(StringUtils.replace(emails, ",", ";"), ";");
+            listMail = UtilsEnum.instance.tokenizer(emails);
             if (listMail != null && listMail.length > 0) {
                 mail.setMails(new ArrayList<>());
                 for (String sm : listMail) {
@@ -157,7 +158,7 @@ public class CobrosCOBusiness implements ICobrosCOBusiness {
 
             mail.setParamsTemplate(param);
 
-            mailBusiness.configGsParam();
+            mailBusiness.configFromSystem();
             mailBusiness.sendMail(mail);
         } catch (Exception ex) {
             // No queremos que se pare el proceso si hay una mala configuración del email

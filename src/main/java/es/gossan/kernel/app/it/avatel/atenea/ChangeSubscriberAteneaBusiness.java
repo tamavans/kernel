@@ -207,7 +207,7 @@ public class ChangeSubscriberAteneaBusiness implements IChangeSubscriberAteneaBu
                     mailConfig.setParamsTemplate(values);
 
                     try {
-                        mailBusiness.configGsParam();
+                        mailBusiness.configFromSystem();
                         mailBusiness.sendMailAsync(mailConfig);
                     } catch (MailGosException e) {
                         logger.error(e.getMessage(), e);

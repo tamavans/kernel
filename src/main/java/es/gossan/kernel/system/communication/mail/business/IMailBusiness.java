@@ -19,16 +19,14 @@ public interface IMailBusiness {
 
     void sendMailAsync(MailDTO dto) throws MailGosException, BusinessException;
 
-    void configGsParam() throws BusinessException, MailGosException;
+    void configFromGsParam() throws BusinessException, MailGosException;
 
-    void configCliente(long codCliente) throws MailGosException, BusinessException;
+    void configFromCliente(long codCliente) throws MailGosException, BusinessException;
 
-    void configProcesoImpresion(String xmlFile) throws MailGosException, ParserConfigurationException, IOException, SAXException;
+    void configFromProcesoImpresion(String xmlFile) throws MailGosException, ParserConfigurationException, IOException, SAXException;
 
-    void configProcesoImpresion(PIConfigDTO piConfig) throws MailGosException;
+    void configFromProcesoImpresion(PIConfigDTO piConfig) throws MailGosException;
 
-    void sendMailNotification(MailDTO mailDto) throws MailGosException, BusinessException;
-
-    void sendMailNotificationAsync(MailDTO mailDto) throws MailGosException, BusinessException;
+    void configFromSystem() throws BusinessException, MailGosException;
 
 }

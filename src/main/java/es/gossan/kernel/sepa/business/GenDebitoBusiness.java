@@ -592,37 +592,7 @@ public class GenDebitoBusiness implements Serializable, IGenDebitoBusiness {
                 }
 
                 if (!StringUtils.isBlank(dto.getCorreoNotificacion())) {
-                    new Thread(new Runnable() {
-
-                        @Override
-                        public void run() {
-                            try {
-                                Map<String, String> paramsTemplate = new HashMap<>();
-
-                                StringBuilder sbuild = new StringBuilder(
-                                        utilsMessages.getMessage("es.gossan.gosbilling.proceso.impresion.email.resumen.success"));
-                                sbuild.append("<br/> Fichero: <br />");
-                                for (Path p : resumenFicheros) {
-                                    sbuild.append(p.getFileName()).append("<br />");
-                                }
-
-                                paramsTemplate.put("resumen", sbuild.toString());
-                                paramsTemplate.put("proceso", "GOSBILLING COBROS SEPA XML");
-
-                                MailDTO mailDto = new MailDTO();
-
-                                mailDto.setSubject("Proceso SEPA finalizado");
-                                mailDto.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(dto.getCorreoNotificacion())));
-                                mailDto.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE));
-                                mailDto.setParamsTemplate(paramsTemplate);
-
-                                mailBusiness.configGsParam();
-                                mailBusiness.sendMail(mailDto);
-                            } catch (Exception ex) {
-                                logger.error(ex.getMessage(), ex);
-                            }
-                        }
-                    }).start();
+                    enviarNotificacion(dto.getCorreoNotificacion(), resumenFicheros);
                 }
             } catch (RuleException rex) {
                 logger.info("GENDEBITO-GB Se han producido errores");
@@ -649,6 +619,33 @@ public class GenDebitoBusiness implements Serializable, IGenDebitoBusiness {
 
             logger.info("GENDEBITO-GB Finalizado");
             logger.info("GENDEBITO-GB TIEMPO TOTAL (s): {}", (double) (System.currentTimeMillis() - time) / 1000);
+        }
+    }
+
+    private void enviarNotificacion(String correoNotificacion, List<Path> resumenFicheros) {
+        try {
+            Map<String, String> paramsTemplate = new HashMap<>();
+
+            StringBuilder sbuild = new StringBuilder(utilsMessages.getMessage("es.gossan.gosbilling.proceso.impresion.email.resumen.success"));
+            sbuild.append("<br/> Fichero: <br />");
+            for (Path p : resumenFicheros) {
+                sbuild.append(p.getFileName()).append("<br />");
+            }
+
+            paramsTemplate.put("resumen", sbuild.toString());
+            paramsTemplate.put("proceso", "GOSBILLING COBROS SEPA XML");
+
+            MailDTO mailDto = new MailDTO();
+
+            mailDto.setSubject("Proceso SEPA finalizado");
+            mailDto.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(correoNotificacion)));
+            mailDto.setTemplate(new FileDTO(Constantes.Mail.Templates.TEMPLATE_RESOURCES_NOTIFICACION_CLIENTE));
+            mailDto.setParamsTemplate(paramsTemplate);
+
+            mailBusiness.configFromSystem();
+            mailBusiness.sendMailAsync(mailDto);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
         }
     }
 

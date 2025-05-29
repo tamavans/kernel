@@ -22,10 +22,14 @@ import es.gossan.kernel.app.bi.facturacion.business.IClientesBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.IEmpresaBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.INumSerieBIBusiness;
 import es.gossan.kernel.app.cc.atributos.business.ICATClienteBusiness;
+import es.gossan.kernel.core.ISystemConfig;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
+import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 public class ConfigMailBusiness implements IConfigMailBusiness {
@@ -35,9 +39,10 @@ public class ConfigMailBusiness implements IConfigMailBusiness {
     private INumSerieBIBusiness numSerieBIBusiness;
     private IEmpresaBIBusiness empresaBIBusiness;
     private IClientesBIBusiness clientesBIBusiness;
+    private ISystemConfig systemConfig;
 
     @Override
-    public ConfigMailDTO ofGsParam() throws BusinessException {
+    public ConfigMailDTO fromGsParam() throws BusinessException {
 
         ConfigMailDTO configMail = new ConfigMailDTO();
 
@@ -127,7 +132,7 @@ public class ConfigMailBusiness implements IConfigMailBusiness {
     }
 
     @Override
-    public ConfigMailDTO ofCliente(long codCliente) throws BusinessException {
+    public ConfigMailDTO fromCliente(long codCliente) throws BusinessException {
         try {
             String txtXmlConfigMail = null;
             ConfigMailDTO configMail = null;
@@ -151,7 +156,7 @@ public class ConfigMailBusiness implements IConfigMailBusiness {
             }
 
             if (!StringUtils.isBlank(txtXmlConfigMail)) {
-                configMail = ofProcesoImpresion(txtXmlConfigMail);
+                configMail = fromProcesoImpresion(txtXmlConfigMail);
             }
 
             return configMail;
@@ -161,12 +166,12 @@ public class ConfigMailBusiness implements IConfigMailBusiness {
     }
 
     @Override
-    public ConfigMailDTO ofProcesoImpresion(@Nullable String xmlFile) throws ParserConfigurationException, IOException, SAXException {
+    public ConfigMailDTO fromProcesoImpresion(@Nullable String xmlFile) throws ParserConfigurationException, IOException, SAXException {
         PIConfigDTO piConfig;
         piConfig = ProcesoImpresionConfig.parser.obtenerDatos(xmlFile);
 
         if (piConfig.getControl() != null && !piConfig.getControl().isEmpty()) {
-            return ofProcesoImpresion(piConfig);
+            return fromProcesoImpresion(piConfig);
         }
 
         return null;
@@ -174,7 +179,7 @@ public class ConfigMailBusiness implements IConfigMailBusiness {
 
     @Override
     @Nullable
-    public ConfigMailDTO ofProcesoImpresion(@Nullable PIConfigDTO piConfig) {
+    public ConfigMailDTO fromProcesoImpresion(@Nullable PIConfigDTO piConfig) {
         if (piConfig == null)
             return null;
 
@@ -203,6 +208,50 @@ public class ConfigMailBusiness implements IConfigMailBusiness {
         }
     }
 
+    @Override
+    public ConfigMailDTO fromSystem() throws MailGosException {
+
+        ConfigMailDTO configMail = new ConfigMailDTO();
+
+        configMail.setConfig(new HashMap<>());
+
+        String paramMail = systemConfig.value(Constantes.SystemConfig.EMAIL_HOST);
+        if (StringUtils.isBlank(paramMail))
+            throw new MailGosException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_HOST);
+        else
+            configMail.getConfig().put(Constantes.Mail.Config.HOST, paramMail);
+
+        paramMail = systemConfig.value(Constantes.SystemConfig.EMAIL_PORT);
+        if (StringUtils.isBlank(paramMail))
+            throw new MailGosException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_PORT);
+        else
+            configMail.getConfig().put(Constantes.Mail.Config.PORT, paramMail);
+
+        paramMail = systemConfig.value(Constantes.SystemConfig.EMAIL_USR);
+        if (StringUtils.isBlank(paramMail))
+            throw new MailGosException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_USR);
+        else
+            configMail.getConfig().put(Constantes.Mail.Config.USER, paramMail);
+
+        paramMail = systemConfig.value(Constantes.SystemConfig.EMAIL_PASS);
+        if (StringUtils.isBlank(paramMail))
+            throw new MailGosException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_PASS);
+        else
+            configMail.getConfig().put(Constantes.Mail.Config.PASS, paramMail);
+
+        paramMail = systemConfig.value(Constantes.SystemConfig.EMAIL_FROM);
+        if (StringUtils.isBlank(paramMail))
+            throw new MailGosException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_FROM);
+        else
+            configMail.getConfig().put(Constantes.Mail.Config.FROM, paramMail);
+
+        if (configMail.getConfig().isEmpty() && configMail.getProperties() == null) {
+            return null;
+        } else {
+            return configMail;
+        }
+    }
+
     public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {
         this.paramGSBusiness = paramGSBusiness;
     }
@@ -221,5 +270,9 @@ public class ConfigMailBusiness implements IConfigMailBusiness {
 
     public void setClientesBIBusiness(IClientesBIBusiness clientesBIBusiness) {
         this.clientesBIBusiness = clientesBIBusiness;
+    }
+
+    public void setSystemConfig(ISystemConfig systemConfig) {
+        this.systemConfig = systemConfig;
     }
 }

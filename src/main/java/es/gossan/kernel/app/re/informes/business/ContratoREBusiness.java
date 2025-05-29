@@ -323,7 +323,7 @@ public class ContratoREBusiness implements IContratoREBusiness {
         mdto.setAttachements(Collections.singletonList(adjunto));
 
         try {
-            mailBusiness.configCliente(mailRequest.getCodCliente());
+            mailBusiness.configFromCliente(mailRequest.getCodCliente());
             mailBusiness.sendMail(mdto);
         } catch (MailGosException mge) {
             logger.error(mge.getMessage(), mge);

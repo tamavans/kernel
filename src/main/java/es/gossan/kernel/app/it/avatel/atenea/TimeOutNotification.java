@@ -75,7 +75,7 @@ public class TimeOutNotification implements ITimeOutNotification {
         mailConfig.setParamsTemplate(data);
 
         try {
-            mailBusiness.configGsParam();
+            mailBusiness.configFromSystem();
             mailBusiness.sendMailAsync(mailConfig);
         } catch (MailGosException | BusinessException e) {
             logger.error(e.getMessage(), e);
