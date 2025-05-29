@@ -29,6 +29,4 @@ public interface IConfigMailBusiness {
     @Nullable
     ConfigMailDTO ofProcesoImpresion(@Nullable String xmlFile) throws ParserConfigurationException, IOException, SAXException;
 
-    ConfigMailDTO ofSystem() throws BusinessException;
-
 }
