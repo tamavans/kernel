@@ -1162,13 +1162,21 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
     }
 
     @Override
-    public Date maxFecIntroduccion() throws GossanMapperException, SQLException {
-        return getDao().maxFecIntroduccion();
+    public Date maxFecIntroduccion() throws RuleException, BusinessException, ApiException {
+        try {
+            return getDao().maxFecIntroduccion();
+        } catch (Exception ex) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
+        }
     }
 
     @Override
-    public Date minFecIntroduccion() throws GossanMapperException, SQLException {
-        return getDao().minFecIntroduccion();
+    public Date minFecIntroduccion() throws RuleException, BusinessException, ApiException {
+        try {
+            return getDao().minFecIntroduccion();
+        } catch (Exception ex) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
+        }
     }
 
     @Override

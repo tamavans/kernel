@@ -1,6 +1,5 @@
 package es.gossan.kernel.app.sp.incidencias.business;
 
-import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 
@@ -9,7 +8,6 @@ import es.gossan.kernel.app.sp.incidencias.mapper.IncidenciasPasosSPMapper;
 import es.gossan.kernel.core.IBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
-import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 
 public interface IIncidenciasPasosSPBusiness extends IBasicBusiness<IncidenciasPasosSPDTO, IncidenciasPasosSPMapper> {
@@ -53,7 +51,7 @@ public interface IIncidenciasPasosSPBusiness extends IBasicBusiness<IncidenciasP
 
     List<IncidenciasPasosSPDTO> searchTech(IncidenciasPasosSPDTO dto) throws RuleException, BusinessException, ApiException;
 
-    Date maxFecIntroduccion() throws GossanMapperException, SQLException;
+    Date maxFecIntroduccion() throws RuleException, BusinessException, ApiException;
 
-    Date minFecIntroduccion() throws GossanMapperException, SQLException;
+    Date minFecIntroduccion() throws RuleException, BusinessException, ApiException;
 }

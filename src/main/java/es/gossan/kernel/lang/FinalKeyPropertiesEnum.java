@@ -1002,7 +1002,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_LISTADO_OPERACION_VALIDAR_USR_NO_ENCONTRADO = "es.gossan.gosbilling.listado.operaciones.mensaje.validacion.usuario.no.encontrado";
     public static final String MESSAGE_LISTADO_OPERACION_VALIDAR_USUARIO = "es.gossan.gosbilling.listado.operaciones.mensaje.validacion.usuario";
     public static final String MESSAGE_LUCENE_INCIDENCE_BUSINESS_FUNCTIONALITY_NOT_ACTIVE = "es.gossan.gosbilling.lucene.incidence.business.msg.functionality.not.active";
-    public static final String MESSAGE_LUCENE_INCIDENCE_BUSINESS_INDEX_ALL_IS_RUNNING = "es.gossan.gosbilling.lucene.incidence.business.msg.index.all.is.running";
     public static final String MESSAGE_LUCENE_INCIDENCE_BUSINESS_INDEX_NOT_EXIST = "es.gossan.gosbilling.lucene.incidence.business.msg.index.not.exist";
     public static final String MESSAGE_MANAGER_PRODUCT_EMPTY_NAME = "es.gossan.gosbilling.product.validate.field.name";
     public static final String MESSAGE_MANAGER_PRODUCT_VALID_ERESABLE = "es.gossan.gosbilling.product.validate.not_erasable_paquete";
