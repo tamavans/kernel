@@ -45,4 +45,8 @@ public class ContextoValidacion {
         this.factoriesAbonado = factoriesAbonado;
     }
 
+    public void setSystemConfig(ISystemConfig systemConfig) {
+        this.systemConfig = systemConfig;
+    }
+
 }

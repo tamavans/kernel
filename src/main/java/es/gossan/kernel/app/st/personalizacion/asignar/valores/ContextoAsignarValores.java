@@ -45,4 +45,8 @@ public class ContextoAsignarValores {
         this.factoriesAbonado = factoriesAbonado;
     }
 
+    public void setSystemConfig(ISystemConfig systemConfig) {
+        this.systemConfig = systemConfig;
+    }
+
 }

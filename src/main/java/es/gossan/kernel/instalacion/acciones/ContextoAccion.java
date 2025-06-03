@@ -41,4 +41,8 @@ public class ContextoAccion {
     public void setFactoriesBajaAbonado(Map<String, AccionEntidades<AbonadosCCDTO>> factoriesBajaAbonado) {
         this.factoriesBajaAbonado = factoriesBajaAbonado;
     }
+
+    public void setSystemConfig(ISystemConfig systemConfig) {
+        this.systemConfig = systemConfig;
+    }
 }
