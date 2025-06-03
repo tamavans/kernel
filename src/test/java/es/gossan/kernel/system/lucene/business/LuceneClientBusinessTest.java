@@ -18,20 +18,20 @@ import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.lucene.GosLuceneDataDTO;
 import es.gossan.common.dto.lucene.GosLuceneQueryDTO;
-import es.gossan.kernel.system.lucene.mapper.IndexClienteCCMapper;
+import es.gossan.kernel.system.lucene.mapper.LuceneClientMapper;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import es.gossan.kernel.test.utils.ClienteTestHelper;
 
 //@RunWith(MockitoJUnitRunner.class)
-public class GosLuceneBusinessTest {
+public class LuceneClientBusinessTest {
 
     @InjectMocks
-    private GosLuceneBusiness lucene;
+    private LuceneClientBusiness lucene;
 
     @Mock
     private IParamGSBusiness paramGSBusiness;
     @Mock
-    private IndexClienteCCMapper dao;
+    private LuceneClientMapper dao;
 
     // @Test
     public void updateCustomer() throws Exception {
@@ -43,11 +43,11 @@ public class GosLuceneBusinessTest {
         given(paramGSBusiness.obtenerValor(FinalParamGSEnum.LUCENE_URL)).willReturn(indexDir.getValor());
         given(paramGSBusiness.obtenerParametro(FinalParamGSEnum.LUCENE_URL)).willReturn(indexDir);
 
-        given(dao.getForIndex(argThat(c -> c.getId().equals(cliente.getId())))).willReturn(Collections.singletonList(cliente));
-        given(dao.findToIndex(any())).willReturn(cliente.getDirecciones());
-        given(dao.findArtiCliAttIndex(any())).willReturn(Collections.emptyList());
-        given(dao.getAbonadoForIndex(any())).willReturn(Collections.emptyList());
-        given(dao.getRefSerieForIndex(any())).willReturn(Collections.emptyList());
+        given(dao.find(argThat(c -> c.getId().equals(cliente.getId())))).willReturn(Collections.singletonList(cliente));
+        given(dao.findDirecciones(any())).willReturn(cliente.getDirecciones());
+        given(dao.findStocksAtributos(any())).willReturn(Collections.emptyList());
+        given(dao.findAbonados(any())).willReturn(Collections.emptyList());
+        given(dao.findAbonadosArticulos(any())).willReturn(Collections.emptyList());
 
         ExecutorService executor = Executors.newFixedThreadPool(50);
 
@@ -73,7 +73,7 @@ public class GosLuceneBusinessTest {
 
             @Override
             public void run() {
-                lucene.indexarClienteModificado(new ClienteCCDTO(cliente.getId()));
+                lucene.updateDocument(new ClienteCCDTO(cliente.getId()));
                 // System.out.println(index);
 
             }

@@ -85,7 +85,7 @@ import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.mq.business.IMessageMQBusiness;
 import es.gossan.kernel.security.GosSecurity;
 import es.gossan.kernel.security.dto.GosUserDTO;
-import es.gossan.kernel.system.lucene.business.IGosLuceneBusiness;
+import es.gossan.kernel.system.lucene.business.ILuceneClientBusiness;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import es.gossan.kernel.system.util.FSync;
 
@@ -146,7 +146,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     private ICreateAteneaFactory createAteneaFactory;
     private IDireccionClienteCCBusiness direccionClienteCCBusiness;
     private IClienteAtributoCCBusiness clienteAtributoCCBusiness;
-    private transient IGosLuceneBusiness gosLuceneBusiness;
+    private transient ILuceneClientBusiness luceneClientBusiness;
     private IClientesBIBusiness clientesBIBusiness;
     private ITipoCalleCCBusiness tipoCalleCCBusiness;
     private IOperacionesLogGEBusiness operacionesLogGEBusiness;
@@ -282,7 +282,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         logDTO.setTxtOperacion(ILogCCBusiness.OPERACION.CREAR.name());
         logCCBusiness.create(logDTO);
 
-        gosLuceneBusiness.indexarCliente(dto);
+        luceneClientBusiness.createDocument(dto);
 
         operacionesLogGEBusiness.addOperacion(IOperacionesLogGEBusiness.USERTASK.ALTA_CLIENTE);
 
@@ -572,7 +572,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         logDTO.setTxtOperacion(ILogCCBusiness.OPERACION.MODIFICAR.name());
         logCCBusiness.create(logDTO);
 
-        gosLuceneBusiness.indexarClienteModificado(dto);
+        luceneClientBusiness.createDocument(dto);
 
         operacionesLogGEBusiness.addOperacion(IOperacionesLogGEBusiness.USERTASK.EDITAR_CLIENTE);
 
@@ -1480,8 +1480,8 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         this.clienteAtributoCCBusiness = clienteAtributoCCBusiness;
     }
 
-    public void setGosLuceneBusiness(IGosLuceneBusiness gosLuceneBusiness) {
-        this.gosLuceneBusiness = gosLuceneBusiness;
+    public void setLuceneClientBusiness(ILuceneClientBusiness luceneClientBusiness) {
+        this.luceneClientBusiness = luceneClientBusiness;
     }
 
     public void setClientesBIBusiness(IClientesBIBusiness clientesBIBusiness) {

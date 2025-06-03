@@ -6,12 +6,12 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.pr.ProvisionEnum;
 import es.gossan.kernel.app.pr.IProvisionStatus;
-import es.gossan.kernel.system.lucene.business.IGosLuceneBusiness;
+import es.gossan.kernel.system.lucene.business.ILuceneClientBusiness;
 
 public class RollbackIndexChangeSubscriberAtenea implements IRollbackIndexChangeSubscriberAtenea {
 
     private IProvisionStatus provisionStatus;
-    private IGosLuceneBusiness gosLuceneBusiness;
+    private ILuceneClientBusiness luceneClientBusiness;
 
     /*
      * TODO: Rollback Atenea Cambio de cliente: OJO! esto debería pertenecer a la capa de negocio de abonados, pero a su vez estar fuera de la
@@ -22,8 +22,8 @@ public class RollbackIndexChangeSubscriberAtenea implements IRollbackIndexChange
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public void rollbackIndexlucene(long origenCliente, long destinoCliente) {
         if (provisionStatus.isActive(ProvisionEnum.ATENEA)) {
-            gosLuceneBusiness.indexarClienteModificado(new ClienteCCDTO(origenCliente));
-            gosLuceneBusiness.indexarClienteModificado(new ClienteCCDTO(destinoCliente));
+            luceneClientBusiness.updateDocument(new ClienteCCDTO(origenCliente));
+            luceneClientBusiness.updateDocument(new ClienteCCDTO(destinoCliente));
         }
     }
 
@@ -31,7 +31,7 @@ public class RollbackIndexChangeSubscriberAtenea implements IRollbackIndexChange
         this.provisionStatus = provisionStatus;
     }
 
-    public void setGosLuceneBusiness(IGosLuceneBusiness gosLuceneBusiness) {
-        this.gosLuceneBusiness = gosLuceneBusiness;
+    public void setLuceneClientBusiness(ILuceneClientBusiness luceneClientBusiness) {
+        this.luceneClientBusiness = luceneClientBusiness;
     }
 }

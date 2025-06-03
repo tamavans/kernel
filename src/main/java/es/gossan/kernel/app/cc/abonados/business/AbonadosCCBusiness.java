@@ -126,7 +126,7 @@ import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.mq.business.IMessageMQBusiness;
 import es.gossan.kernel.security.GosSecurity;
 import es.gossan.kernel.security.dto.GosUserDTO;
-import es.gossan.kernel.system.lucene.business.IGosLuceneBusiness;
+import es.gossan.kernel.system.lucene.business.ILuceneClientBusiness;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import es.gossan.kernel.system.util.FSync;
 import jakarta.annotation.PostConstruct;
@@ -216,7 +216,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
     private IAbonadoServicioCCBusiness abonadoServicioCCBusiness;
     private IAbonadosServicioBIBusiness abonadosServicioBIBusiness;
     private IAbonadoConsumoMinimoCCBusiness abonadoConsumoMinimoCCBusiness;
-    private transient IGosLuceneBusiness gosLuceneBusiness;
+    private transient ILuceneClientBusiness luceneClientBusiness;
     private IAbonadosDescTarifCCBusiness abonadosDescTarifCCBusiness;
     private ILlamadaCableMovilRABusiness llamadaCableMovilRABusiness;
     private IAnomaliaRABusiness anomaliaRABusiness;
@@ -522,7 +522,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         logDTO.setTxtDetalle(StringUtils.substring(dto.toString(), 0, 3000));
         logCCBusiness.create(logDTO);
 
-        gosLuceneBusiness.indexarClienteModificado(dto.getCliente());
+        luceneClientBusiness.updateDocument(dto.getCliente());
 
         operacionesLogGEBusiness.addOperacion(IOperacionesLogGEBusiness.USERTASK.ALTA_ABONADO);
 
@@ -849,7 +849,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         logCCBusiness.create(logDTO);
 
         if (dto.getNoIndex() == null || Boolean.FALSE.equals(dto.getNoIndex()))
-            gosLuceneBusiness.indexarClienteModificado(dto.getCliente());
+            luceneClientBusiness.updateDocument(dto.getCliente());
 
         if (instalado) {
             operacionesLogGEBusiness.addOperacion(IOperacionesLogGEBusiness.USERTASK.INSTALAR_ABONADO);
@@ -3188,8 +3188,8 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         this.abonadoConsumoMinimoCCBusiness = abonadoConsumoMinimoCCBusiness;
     }
 
-    public void setGosLuceneBusiness(IGosLuceneBusiness gosLuceneBusiness) {
-        this.gosLuceneBusiness = gosLuceneBusiness;
+    public void setLuceneClientBusiness(ILuceneClientBusiness luceneClientBusiness) {
+        this.luceneClientBusiness = luceneClientBusiness;
     }
 
     public void setAbonadosDescTarifCCBusiness(IAbonadosDescTarifCCBusiness abonadosDescTarifCCBusiness) {

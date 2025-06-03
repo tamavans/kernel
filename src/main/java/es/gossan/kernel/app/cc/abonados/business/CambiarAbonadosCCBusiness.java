@@ -39,7 +39,7 @@ import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.dto.GosUserDTO;
-import es.gossan.kernel.system.lucene.business.IGosLuceneBusiness;
+import es.gossan.kernel.system.lucene.business.ILuceneClientBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class CambiarAbonadosCCBusiness implements ICambiarAbonadosCCBusiness {
@@ -57,7 +57,7 @@ public class CambiarAbonadosCCBusiness implements ICambiarAbonadosCCBusiness {
     private IAcumuladoRABusiness acumuladoRABusiness;
     private IIncidenciasSPBusiness incidenciasSPBusiness;
     private IAbonadoConsumoMinimoCCBusiness abonadoConsumoMinimoCCBusiness;
-    private IGosLuceneBusiness gosLuceneBusiness;
+    private ILuceneClientBusiness luceneClientBusiness;
     private ILogCCBusiness logCCBusiness;
     private IContextApp contextApp;
     private transient IUtilsMessages utilsMessages;
@@ -87,8 +87,8 @@ public class CambiarAbonadosCCBusiness implements ICambiarAbonadosCCBusiness {
 
         cambiarAbonadoClienteConHijos(dtoOriginal, dtoOriginal.getCliente().getId(), dto.getCliente().getId(), clienteDestino.getCiclo().getId());
 
-        gosLuceneBusiness.indexarClienteModificado(new ClienteCCDTO(dtoOriginal.getCliente().getId()));
-        gosLuceneBusiness.indexarClienteModificado(new ClienteCCDTO(dto.getCliente().getId()));
+        luceneClientBusiness.updateDocument(new ClienteCCDTO(dtoOriginal.getCliente().getId()));
+        luceneClientBusiness.updateDocument(new ClienteCCDTO(dto.getCliente().getId()));
     }
 
     /**
@@ -280,8 +280,8 @@ public class CambiarAbonadosCCBusiness implements ICambiarAbonadosCCBusiness {
         this.incidenciasSPBusiness = incidenciasSPBusiness;
     }
 
-    public void setGosLuceneBusiness(IGosLuceneBusiness gosLuceneBusiness) {
-        this.gosLuceneBusiness = gosLuceneBusiness;
+    public void setLuceneClientBusiness(ILuceneClientBusiness luceneClientBusiness) {
+        this.luceneClientBusiness = luceneClientBusiness;
     }
 
     public void setLogCCBusiness(ILogCCBusiness logCCBusiness) {

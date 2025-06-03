@@ -3,11 +3,11 @@
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="es.gossan.kernel.system.lucene.mapper.IndexClienteCCMapper">
+<mapper namespace="es.gossan.kernel.system.lucene.mapper.LuceneClientMapper">
 <!-- 
 ver la indexación del cliente individual... se separa buscando un mayor rendimiento de la aplicación (el index no puede acceder a sesssion)
  -->
-    <select id="getForIndex" parameterType="ClienteCCDTO" resultMap="basicCliente">
+    <select id="find" parameterType="ClienteCCDTO" resultMap="basicCliente">
         SELECT
             c.COD_CLIENTE as "codCliente",
             c.COD_SEC as "codSec",
@@ -40,7 +40,7 @@ ver la indexación del cliente individual... se separa buscando un mayor rendimi
         ORDER BY c.TXT_NOMBRE, c.TXT_APELLIDO, c.TXT_LAST_APELLIDO
     </select>
     
-    <select id="getAbonadoForIndex" parameterType="ClienteCCDTO" resultType="AbonadosCCDTO">
+    <select id="findAbonados" parameterType="ClienteCCDTO" resultType="AbonadosCCDTO">
         SELECT
             TXT_TERMINAL as "txtTerminal"
         FROM CC_ABONADOS ab
@@ -48,7 +48,7 @@ ver la indexación del cliente individual... se separa buscando un mayor rendimi
                 AND cod_sec = (select max (sub.cod_sec) from cc_abonados sub where sub.cod_abonado = ab.cod_abonado)
     </select>
 
-    <select id="getRefSerieForIndex" parameterType="ClienteCCDTO" resultType="AbonadoArticuloCCDTO">
+    <select id="findAbonadosArticulos" parameterType="ClienteCCDTO" resultType="AbonadoArticuloCCDTO">
         SELECT aba.NUM_SERIE as "numSerie", 
             aba.REF_ARTICULO as "refArticulo"
         FROM CC_ABONADO_ARTICULO aba INNER JOIN CC_ABONADOS b ON (b.cod_abonado = aba.cod_abonado)
@@ -57,7 +57,7 @@ ver la indexación del cliente individual... se separa buscando un mayor rendimi
     </select>
     
     
-    <select id="findToIndex"  parameterType="DireccionClienteCCDTO" resultMap="direccionClienteMap">
+    <select id="findDirecciones"  parameterType="ClienteCCDTO" resultMap="direccionClienteMap">
         SELECT 
           dir.TXT_SOLO_CALLE,
           dir.TXT_CALLE,
@@ -66,11 +66,11 @@ ver la indexación del cliente individual... se separa buscando un mayor rendimi
         FROM 
           CC_DIRECCION_CLIENTE cliDir 
           INNER JOIN CC_DIRECCION dir ON (cliDir.COD_DIRECCION = dir.COD_DIRECCION)
-        WHERE cliDir.COD_CLIENTE = #{cliente.id}
+        WHERE cliDir.COD_CLIENTE = #{id}
     </select>
     
     
-    <select id="findArtiCliAttIndex" parameterType="IVStocksAtributosCCDTO" resultMap="basicStockAtribCC">
+    <select id="findStocksAtributos" parameterType="ClienteCCDTO" resultMap="basicStockAtribCC">
         SELECT sat.TXT_ATRIBUTO,
         sat.COD_ABONADO
         FROM CC_IV_STOCKS_ATRIBUTOS sat
@@ -78,7 +78,7 @@ ver la indexación del cliente individual... se separa buscando un mayor rendimi
             AND sat.TXT_ATRIBUTO IS NOT NULL
             AND sat.COD_ABONADO = ANY ( SELECT DISTINCT ab.COD_ABONADO
                                         FROM CC_ABONADOS ab
-                                        WHERE ab.COD_CLIENTE = #{cliente})
+                                        WHERE ab.COD_CLIENTE = #{id})
     </select>
     
 
