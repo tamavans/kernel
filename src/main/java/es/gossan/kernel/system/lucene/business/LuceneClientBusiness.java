@@ -26,18 +26,17 @@ import org.apache.lucene.store.Directory;
 import org.apache.lucene.store.FSDirectory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.lang.Nullable;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
-import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
-import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.lucene.GosLuCliente;
 import es.gossan.common.dto.lucene.GosLuceneDataDTO;
 import es.gossan.common.dto.lucene.GosLuceneQueryDTO;
+import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.conn.ConnectionProfileEnum;
 import es.gossan.kernel.config.IContextApp;
+import es.gossan.kernel.core.ISystemConfig;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
@@ -45,7 +44,6 @@ import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.lucene.mapper.LuceneClientMapper;
-import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class LuceneClientBusiness implements ILuceneClientBusiness {
@@ -63,8 +61,8 @@ public class LuceneClientBusiness implements ILuceneClientBusiness {
     }
 
     private LuceneClientMapper dao;
-    private IParamGSBusiness paramGSBusiness;
     private IContextApp contextApp;
+    private ISystemConfig systemConfig;
 
     private boolean activeLucene;
     private boolean indexExist;
@@ -79,37 +77,44 @@ public class LuceneClientBusiness implements ILuceneClientBusiness {
         }
     }
 
-    public void init() throws BusinessException {
-        activeLucene = true;
-        indexExist = false;
+    public void init() {
+        try {
+            activeLucene = true;
+            indexExist = false;
 
-        ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.LUCENE_URL);
+            String luceneUrl = systemConfig.value(Constantes.SystemConfig.LUCENE_CLIENT_URL);
 
-        if (param == null || StringUtils.isBlank(param.getValor())) {
-            activeLucene = false;
-        } else {
-            pathDirectory = Paths.get(param.getValor());
-
-            if (pathDirectory == null) {
-                logger.warn("Directorio {} no válido", param.getValor());
+            if (StringUtils.isBlank(luceneUrl)) {
                 activeLucene = false;
             } else {
-                indexExist = Files.exists(pathDirectory) && Files.isDirectory(pathDirectory);
+                pathDirectory = Paths.get(Paths.get(luceneUrl).toString() + File.separator + contextApp.getProfile().name());
+
+                if (pathDirectory == null) {
+                    throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format("Directorio %s no válido", luceneUrl));
+                } else {
+                    if (Files.exists(pathDirectory)) {
+                        indexExist = Files.isDirectory(pathDirectory);
+                    } else {
+                        indexExist = Files.createDirectories(pathDirectory) != null;
+                    }
+                }
             }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+
+            activeLucene = false;
         }
     }
 
     @Override
     public void cleanPath() throws BusinessException {
         try {
-            File directory = pathDirectory.toFile();
-
             if (Files.exists(pathDirectory)) {
-                for (File file : directory.listFiles()) {
+                for (File file : pathDirectory.toFile().listFiles()) {
                     Files.delete(file.toPath());
                 }
             } else {
-                directory.mkdirs();
+                Files.createDirectories(pathDirectory);
             }
         } catch (IOException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -147,30 +152,6 @@ public class LuceneClientBusiness implements ILuceneClientBusiness {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
         }
-    }
-
-    @Nullable
-    private Path pathDirectoryIndex() {
-        Path path = null;
-
-        try {
-            String luceneUrl = paramGSBusiness.obtenerValor(FinalParamGSEnum.LUCENE_URL) + File.separatorChar + contextApp.getProfile().name();
-
-            if (!StringUtils.isBlank(luceneUrl)) {
-                path = Paths.get(luceneUrl);
-
-                if (!Files.exists(path)) {
-                    Files.createDirectory(path);
-                } else if (Files.isRegularFile(path)) {
-                    logger.error("Directorio no válido {}", path);
-                    path = null;
-                }
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-        }
-
-        return path;
     }
 
     private ClienteCCDTO findCliente(long codCliente) throws BusinessException {
@@ -334,11 +315,11 @@ public class LuceneClientBusiness implements ILuceneClientBusiness {
         this.dao = dao;
     }
 
-    public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {
-        this.paramGSBusiness = paramGSBusiness;
-    }
-
     public void setContextApp(IContextApp contextApp) {
         this.contextApp = contextApp;
+    }
+
+    public void setSystemConfig(ISystemConfig systemConfig) {
+        this.systemConfig = systemConfig;
     }
 }

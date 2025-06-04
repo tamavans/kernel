@@ -39,6 +39,7 @@ import es.gossan.common.dto.lucene.IncidenciaFieldsLuceneDocument;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.conn.ConnectionProfileEnum;
 import es.gossan.kernel.config.IContextApp;
+import es.gossan.kernel.core.ISystemConfig;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
@@ -54,6 +55,7 @@ public class LuceneIncidenceBusiness implements ILuceneIncidenceBusiness {
 
     private IParamGSBusiness paramGSBusiness;
     private IContextApp contextApp;
+    private ISystemConfig systemConfig;
 
     private boolean activeLucene;
     private boolean indexExist;
@@ -69,43 +71,56 @@ public class LuceneIncidenceBusiness implements ILuceneIncidenceBusiness {
         }
     }
 
-    public void init() throws BusinessException {
-        activeLucene = true;
-        activeSearch = false;
-        indexExist = false;
+    public void init() {
+        try {
+            activeLucene = true;
+            activeSearch = false;
+            indexExist = false;
 
-        ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.LUCENE_INCIDENCIA_URL);
+            ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ACTIVE_LUCENE_INCIDENCE);
 
-        if (param == null || StringUtils.isBlank(param.getValor())) {
-            activeLucene = false;
-        } else {
-            pathDirectory = Paths.get(param.getValor());
+            String luceneUrl = systemConfig.value(Constantes.SystemConfig.LUCENE_INCIDENCE_URL);
 
-            if (pathDirectory == null) {
-                logger.warn("Directorio {} no válido", param.getValor());
+            if (param == null //
+                    || !StringUtils.isNumeric(param.getValor()) //
+                    || Integer.parseInt(param.getValor()) != 1 //
+                    || StringUtils.isBlank(luceneUrl)) {
                 activeLucene = false;
             } else {
-                indexExist = Files.exists(pathDirectory) && Files.isDirectory(pathDirectory);
-            }
-        }
+                pathDirectory = Paths.get(Paths.get(luceneUrl).toString() + File.separator + contextApp.getProfile().name());
 
-        if (activeLucene) {
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ACTIVE_LUCENE_SEARCH_INCIDENCE);
-            activeSearch = param != null && !StringUtils.isBlank(param.getValor());
+                if (pathDirectory == null) {
+                    throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format("Directorio %s no válido", luceneUrl));
+                } else {
+                    if (Files.exists(pathDirectory)) {
+                        indexExist = Files.isDirectory(pathDirectory);
+                    } else {
+                        indexExist = Files.createDirectories(pathDirectory) != null;
+                    }
+                }
+            }
+
+            if (activeLucene) {
+                param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ACTIVE_LUCENE_SEARCH_INCIDENCE);
+                activeSearch = param != null && !StringUtils.isBlank(param.getValor());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+
+            activeLucene = false;
+            indexExist = false;
         }
     }
 
     @Override
     public void cleanPath() throws BusinessException {
         try {
-            File directory = pathDirectory.toFile();
-
             if (Files.exists(pathDirectory)) {
-                for (File file : directory.listFiles()) {
+                for (File file : pathDirectory.toFile().listFiles()) {
                     Files.delete(file.toPath());
                 }
             } else {
-                directory.mkdirs();
+                Files.createDirectories(pathDirectory);
             }
         } catch (IOException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -228,6 +243,10 @@ public class LuceneIncidenceBusiness implements ILuceneIncidenceBusiness {
 
     public void setContextApp(IContextApp contextApp) {
         this.contextApp = contextApp;
+    }
+
+    public void setSystemConfig(ISystemConfig systemConfig) {
+        this.systemConfig = systemConfig;
     }
 
 }
