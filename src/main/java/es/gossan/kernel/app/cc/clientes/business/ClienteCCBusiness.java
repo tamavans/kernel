@@ -128,10 +128,6 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
             return code + ": " + message;
         }
 
-        @Override
-        public String getLanguageTag() {
-            return null;
-        }
     }
 
     private static final String ID = "id";

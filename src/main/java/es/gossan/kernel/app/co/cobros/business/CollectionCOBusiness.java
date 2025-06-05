@@ -148,10 +148,6 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
             return code + ": " + message;
         }
 
-        @Override
-        public String getLanguageTag() {
-            return null;
-        }
     }
 
     /**

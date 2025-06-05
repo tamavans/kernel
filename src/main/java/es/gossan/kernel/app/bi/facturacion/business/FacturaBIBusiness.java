@@ -154,10 +154,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             return code + ": " + message;
         }
 
-        @Override
-        public String getLanguageTag() {
-            return null;
-        }
     }
 
     private static boolean procesoFacturacionOn = false;

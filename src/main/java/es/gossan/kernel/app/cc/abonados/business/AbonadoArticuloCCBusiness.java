@@ -5,6 +5,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
@@ -25,6 +26,7 @@ import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.sp.incidencias.EstadosSPDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.formatters.ArticulosFormatter;
+import es.gossan.helpers.validations.ValidationUtils;
 import es.gossan.kernel.app.bi.facturacion.business.IPeriodosBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.simulacion.business.ICargosBIBusiness;
 import es.gossan.kernel.app.cc.abonados.mapper.AbonadoArticuloCCMapper;
@@ -87,12 +89,9 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
             return code + ": " + message;
         }
 
-        @Override
-        public String getLanguageTag() {
-            return null;
-        }
     }
 
+    private static final String ERROR_DTO = "dto";
     private static final String ERROR_ID = "id";
     private static final String ERROR_COD_ALMACEN = "codAlmacen";
     private static final String ERROR_NUM_UNIDADES = "numUnidades";
@@ -242,13 +241,13 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
 
             // ¡¡¡El cliente tiene que venir informado en el abonado, no podemos obtener el abonado, ya que se producirían ciclos!!!
             if (dto.getAbonado().getCliente() == null)
-                throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE);
+                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE);
 
             if (dto.getAbonado().getCliente().getId() == null)
-                throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE_ID);
+                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE_ID);
 
             if (dto.getAbonado().getCliente().getId() <= 0)
-                throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_CLIENTE_ID, "0");
+                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_CLIENTE_ID, "0");
 
             AbonadoArticuloCCDTO dtoBD = getDao().getById(dto);
 
@@ -263,25 +262,15 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
 
                 if (dtoBD.getArticulo().getNumAtributos() != 0) {
 
-                    if (StringUtils.isBlank(dtoBD.getRefArticulo()))
-                        throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_REF_ARTICULO);
+                    ValidationUtils.requireNonBlank(dtoBD.getRefArticulo(), ERROR_REF_ARTICULO);
 
                     dtoBD.setEquipo(recuperarEquipoDelAlmacen(dtoBD));
 
-                    if (dtoBD.getEquipo() == null)
-                        throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_EQUIPO);
-
-                    if (dtoBD.getEquipo().getStock() == null)
-                        throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_EQUIPO_STOCK);
-
-                    if (dtoBD.getEquipo().getStock().getAlmacen() == null)
-                        throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_EQUIPO_STOCK_ALMACEN);
-
-                    if (dtoBD.getEquipo().getStock().getAlmacen().getId() == null)
-                        throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_EQUIPO_STOCK_ALMACEN_ID);
-
-                    if (dtoBD.getEquipo().getStock().getAlmacen().getId() <= 0)
-                        throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_EQUIPO_STOCK_ALMACEN_ID, "0");
+                    Objects.requireNonNull(dtoBD.getEquipo(), ERROR_EQUIPO);
+                    Objects.requireNonNull(dtoBD.getEquipo().getStock(), ERROR_EQUIPO_STOCK);
+                    Objects.requireNonNull(dtoBD.getEquipo().getStock().getAlmacen(), ERROR_EQUIPO_STOCK_ALMACEN);
+                    Objects.requireNonNull(dtoBD.getEquipo().getStock().getAlmacen().getId(), ERROR_EQUIPO_STOCK_ALMACEN_ID);
+                    ValidationUtils.requirePositive(dtoBD.getEquipo().getStock().getAlmacen().getId(), ERROR_EQUIPO_STOCK_ALMACEN_ID);
 
                     // En versiones antiguas de gosbilling para artículos con numAtributos != 0 no se almacenaba codAlmacen ni numUnidades.
                     dtoBD.setCodAlmacen(dtoBD.getEquipo().getStock().getAlmacen().getId());
@@ -405,13 +394,13 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
 
         // ¡¡¡El cliente tiene que venir informado en el abonado, no podemos obtener el abonado, ya que se producirían ciclos!!!
         if (dto.getAbonado().getCliente() == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE);
+            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE);
 
         if (dto.getAbonado().getCliente().getId() == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE_ID);
 
         if (dto.getAbonado().getCliente().getId() <= 0)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_CLIENTE_ID, "0");
+            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_CLIENTE_ID, "0");
 
         try {
             // Dependiendo del tipo de artículo se realizan unas validaciones u otras
@@ -424,11 +413,8 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
 
             // La unidades solo son obligatorias si se indica un almacén
             if (dto.getCodAlmacen() != null) {
-                if (dto.getNumUnidades() == null)
-                    throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_NUM_UNIDADES);
-
-                if (dto.getNumUnidades() <= 0)
-                    throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_NUM_UNIDADES, "0");
+                Objects.requireNonNull(dto.getNumUnidades(), ERROR_NUM_UNIDADES);
+                ValidationUtils.requirePositive(dto.getNumUnidades(), ERROR_NUM_UNIDADES);
             }
 
         } else {
@@ -437,7 +423,7 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
             if (dto.getArticulo().getIdentificadorAbonado() == 1) {
                 if (modify) {
                     // Un artículo identificador no puede ser modificado
-                    throw new BusinessException(ClassIdEnum.CLASS_0020, ClassErrorEnum.ERROR_1001);
+                    throw new ApiException(ClassIdEnum.CLASS_0020, ClassErrorEnum.ERROR_1001);
                 } else {
                     // Verificamos que el abonado no tenga asignado otro artículo identificador.
                     List<IVArticulosCCDTO> listArticulosIdentificadores;
@@ -478,17 +464,10 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
 
             // El equipo puede ser nulo, por ejemplo, si se ha eliminado del almacén
             if (dto.getEquipo() != null) {
-                if (dto.getEquipo().getStock() == null)
-                    throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_EQUIPO_STOCK);
-
-                if (dto.getEquipo().getStock().getAlmacen() == null)
-                    throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_EQUIPO_STOCK_ALMACEN);
-
-                if (dto.getEquipo().getStock().getAlmacen().getId() == null)
-                    throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_EQUIPO_STOCK_ALMACEN_ID);
-
-                if (dto.getEquipo().getStock().getAlmacen().getId() <= 0)
-                    throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_EQUIPO_STOCK_ALMACEN_ID, "0");
+                Objects.requireNonNull(dto.getEquipo().getStock(), ERROR_EQUIPO_STOCK);
+                Objects.requireNonNull(dto.getEquipo().getStock().getAlmacen(), ERROR_EQUIPO_STOCK_ALMACEN);
+                Objects.requireNonNull(dto.getEquipo().getStock().getAlmacen().getId(), ERROR_EQUIPO_STOCK_ALMACEN_ID);
+                ValidationUtils.requirePositive(dto.getEquipo().getStock().getAlmacen().getId(), ERROR_EQUIPO_STOCK_ALMACEN_ID);
 
                 dto.setCodAlmacen(dto.getEquipo().getStock().getAlmacen().getId());
             } else {
@@ -500,23 +479,12 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
     }
 
     private void tomarArticuloDelAlmacen(AbonadoArticuloCCDTO dto) throws BusinessException, RuleException {
-        if (dto == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0001);
-
-        if (dto.getArticulo() == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO);
-
-        if (dto.getArticulo().getNumAtributos() == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO_NUM_ATRIBUTOS);
-
-        if (dto.getArticulo().getNumAtributos() < 0)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_ARTICULO_NUM_ATRIBUTOS, "-1");
-
-        if (dto.getAbonado() == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO);
-
-        if (dto.getAbonado().getCliente() == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_CLIENTE);
+        Objects.requireNonNull(dto, ERROR_DTO);
+        Objects.requireNonNull(dto.getArticulo(), ERROR_ARTICULO);
+        Objects.requireNonNull(dto.getArticulo().getNumAtributos(), ERROR_ARTICULO_NUM_ATRIBUTOS);
+        ValidationUtils.requireZeroOrPositive(dto.getArticulo().getNumAtributos(), ERROR_ARTICULO_NUM_ATRIBUTOS);
+        Objects.requireNonNull(dto.getAbonado(), ERROR_ABONADO);
+        Objects.requireNonNull(dto.getAbonado().getCliente(), ERROR_ABONADO_CLIENTE);
 
         crearCargoExtra(dto);
 
@@ -564,11 +532,8 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
 
     private IVOrdenesCCDTO recuperarOrdenAlmacenCliente(long codAlmacen, long codCliente) throws BusinessException {
         try {
-            if (codAlmacen <= 0)
-                throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0011, ERROR_COD_ALMACEN, "0");
-
-            if (codCliente <= 0)
-                throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0011, ERROR_CLIENTE, "0");
+            ValidationUtils.requirePositive(codAlmacen, ERROR_COD_ALMACEN);
+            ValidationUtils.requirePositive(codCliente, ERROR_CLIENTE);
 
             // Buscamos una orden que podamos reutilizar
             IVOrdenesCCDTO orden = new IVOrdenesCCDTO();
@@ -602,11 +567,8 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
 
     private IVOrdenesCCDTO recuperarOrdenClienteAlmacen(long codAlmacen, long codCliente) throws BusinessException {
         try {
-            if (codAlmacen <= 0)
-                throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0011, ERROR_COD_ALMACEN, "0");
-
-            if (codCliente <= 0)
-                throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0011, ERROR_CLIENTE, "0");
+            ValidationUtils.requirePositive(codAlmacen, ERROR_COD_ALMACEN);
+            ValidationUtils.requirePositive(codCliente, ERROR_CLIENTE);
 
             // Buscamos una orden que podamos reutilizar
             IVOrdenesCCDTO orden = new IVOrdenesCCDTO();
@@ -639,27 +601,19 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
 
     }
 
-    private void addArticuloAOrden(IVOrdenesCCDTO orden, IVArticulosCCDTO articulo, double unidades) throws BusinessException {
-        if (orden == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0010, ERROR_ORDEN);
-
-        if (articulo == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0010, ERROR_ARTICULO);
-
-        if (unidades <= 0)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_UNIDADES, 0);
+    private void addArticuloAOrden(IVOrdenesCCDTO orden, IVArticulosCCDTO articulo, double unidades) {
+        Objects.requireNonNull(orden, ERROR_ORDEN);
+        Objects.requireNonNull(articulo, ERROR_ARTICULO);
+        ValidationUtils.requirePositive(unidades, ERROR_UNIDADES);
 
         IVOrdenListaCCDTO ordenLista = crearOrdenLista(orden, articulo);
         ordenLista.setNumUnidades(unidades);
         orden.getArticulos().add(ordenLista);
     }
 
-    private IVOrdenListaCCDTO crearOrdenLista(IVOrdenesCCDTO orden, IVArticulosCCDTO articulo) throws BusinessException {
-        if (orden == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0010, ERROR_ORDEN);
-
-        if (articulo == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0010, ERROR_ARTICULO);
+    private IVOrdenListaCCDTO crearOrdenLista(IVOrdenesCCDTO orden, IVArticulosCCDTO articulo) {
+        Objects.requireNonNull(orden, ERROR_ORDEN);
+        Objects.requireNonNull(articulo, ERROR_ARTICULO);
 
         IVOrdenListaCCDTO ordenLista;
         ordenLista = new IVOrdenListaCCDTO();
@@ -674,8 +628,7 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
     }
 
     private void crearCargoExtra(AbonadoArticuloCCDTO dto) throws BusinessException, RuleException {
-        if (dto == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0001);
+        Objects.requireNonNull(dto, ERROR_DTO);
 
         ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.GEN_CARGO_EXTRA_AB_ARTICULO);
 
@@ -686,17 +639,12 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
                 && dto.getArticulo().getIndGenCargoExtra().intValue() == 1 //
                 && dto.getArticulo().getImpVenta() != null) {
 
-            if (dto.getAbonado() == null || dto.getAbonado().getId() == null)
-                throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO);
-
-            if (dto.getAbonado().getCliente() == null || dto.getAbonado().getCliente().getId() == null)
-                throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_CLIENTE);
-
-            if (dto.getNumUnidades() == null)
-                throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_NUM_UNIDADES);
-
-            if (dto.getArticulo().getConcepto() == null)
-                throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO_CONCEPTO);
+            Objects.requireNonNull(dto.getAbonado(), ERROR_ABONADO);
+            Objects.requireNonNull(dto.getAbonado().getId(), ERROR_ABONADO_ID);
+            Objects.requireNonNull(dto.getAbonado().getCliente(), ERROR_ABONADO_CLIENTE);
+            Objects.requireNonNull(dto.getAbonado().getCliente().getId(), ERROR_ABONADO_CLIENTE_ID);
+            Objects.requireNonNull(dto.getNumUnidades(), ERROR_NUM_UNIDADES);
+            Objects.requireNonNull(dto.getArticulo().getConcepto(), ERROR_ARTICULO_CONCEPTO);
 
             PeriodosBIDTO periodo = new PeriodosBIDTO();
             periodo.setCodCliente(dto.getAbonado().getCliente().getId());
@@ -730,15 +678,12 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
         }
     }
 
-    private IVOrdenesCCDTO crearOrden(Long origen, Long destino, TipoOrdenesEnum tipo) throws BusinessException {
-        if (origen == null || origen <= 0)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0010, ERROR_ORIGEN);
-
-        if (destino == null || destino <= 0)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0010, ERROR_DESTINO);
-
-        if (tipo == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0010, ERROR_TIPO);
+    private IVOrdenesCCDTO crearOrden(Long origen, Long destino, TipoOrdenesEnum tipo) {
+        Objects.requireNonNull(origen, ERROR_ORIGEN);
+        ValidationUtils.requirePositive(origen, ERROR_ORIGEN);
+        Objects.requireNonNull(destino, ERROR_DESTINO);
+        ValidationUtils.requirePositive(destino, ERROR_DESTINO);
+        Objects.requireNonNull(tipo, ERROR_TIPO);
 
         IVOrdenesCCDTO orden = new IVOrdenesCCDTO();
         SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
@@ -755,14 +700,11 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
     }
 
     private IVStocksAtributosCCDTO recuperarEquipoDelAlmacen(AbonadoArticuloCCDTO dto) throws BusinessException {
-        if (dto == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0001);
-
-        if (dto.getArticulo() == null || dto.getArticulo().getId() == null || dto.getArticulo().getId() <= 0)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO);
-
-        if (dto.getRefArticulo() == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_REF_ARTICULO);
+        Objects.requireNonNull(dto, ERROR_DTO);
+        Objects.requireNonNull(dto.getArticulo(), ERROR_ARTICULO);
+        Objects.requireNonNull(dto.getArticulo().getId(), ERROR_ARTICULO_ID);
+        ValidationUtils.requirePositive(dto.getArticulo().getId(), ERROR_ARTICULO_ID);
+        Objects.requireNonNull(dto.getRefArticulo(), ERROR_REF_ARTICULO);
 
         IVStocksAtributosCCDTO stockAtributo = new IVStocksAtributosCCDTO();
 
@@ -788,23 +730,12 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
     }
 
     private void devolverArticuloAlAlmacen(AbonadoArticuloCCDTO dto) throws BusinessException, RuleException {
-        if (dto == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0001);
-
-        if (dto.getArticulo() == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO);
-
-        if (dto.getArticulo().getNumAtributos() == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO_NUM_ATRIBUTOS);
-
-        if (dto.getArticulo().getNumAtributos() < 0)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_ARTICULO_NUM_ATRIBUTOS, "-1");
-
-        if (dto.getAbonado() == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO);
-
-        if (dto.getAbonado().getCliente() == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_CLIENTE);
+        Objects.requireNonNull(dto, ERROR_DTO);
+        Objects.requireNonNull(dto.getArticulo(), ERROR_ARTICULO);
+        Objects.requireNonNull(dto.getArticulo().getNumAtributos(), ERROR_ARTICULO_NUM_ATRIBUTOS);
+        ValidationUtils.requireZeroOrPositive(dto.getArticulo().getNumAtributos(), ERROR_ARTICULO_NUM_ATRIBUTOS);
+        Objects.requireNonNull(dto.getAbonado(), ERROR_ABONADO);
+        Objects.requireNonNull(dto.getAbonado().getCliente(), ERROR_ABONADO_CLIENTE);
 
         eliminarCargoExtra(dto);
 
@@ -849,8 +780,7 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
     }
 
     private void eliminarCargoExtra(AbonadoArticuloCCDTO dto) throws BusinessException {
-        if (dto == null)
-            throw new BusinessException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0001);
+        Objects.requireNonNull(dto, ERROR_DTO);
 
         if (dto.getCargosExtra() != null //
                 && dto.getCargosExtra().getId() != null //

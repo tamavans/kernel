@@ -55,19 +55,16 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         /**
          * Description: Serie %s bloqueada por existir incidencias con VeriFactu
          */
-        ERROR_1001("1001", "Serie %s bloqueada por existir incidencias con VeriFactu",
-                FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_MESSAGE_SERIE_BLOQUEADA), //
+        ERROR_1001("1001", FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EXCEPCIONES_MESSAGE_SERIE_BLOQUEADA), //
 
         ;
 
         private final String code;
         private final String message;
-        private final String languageTag;
 
-        private ClassErrorEnum(String code, String message, String languageTag) {
+        private ClassErrorEnum(String code, String message) {
             this.code = code;
             this.message = message;
-            this.languageTag = languageTag;
         }
 
         @Override
@@ -85,10 +82,6 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
             return code + ": " + message;
         }
 
-        @Override
-        public String getLanguageTag() {
-            return languageTag;
-        }
     }
 
     private INumSerieBIBusiness numSerieBIBusiness;

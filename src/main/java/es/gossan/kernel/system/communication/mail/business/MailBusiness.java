@@ -56,10 +56,6 @@ public class MailBusiness implements IMailBusiness, Serializable {
             return code + ": " + message;
         }
 
-        @Override
-        public String getLanguageTag() {
-            return null;
-        }
     }
 
     private enum ConfigEnum {

@@ -15,10 +15,4 @@ public interface IClassErrorEnum {
      */
     String getCode();
 
-    /**
-     * @return Etiqueta del idioma asociada al error o null.
-     */
-    @Nullable
-    String getLanguageTag();
-
 }

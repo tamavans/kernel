@@ -37,19 +37,16 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
         /**
          * Description: No se ha podido obtener el modo de trabajo VeriFactu para la fecha %s
          */
-        ERROR_1001("1001", "No se ha podido obtener el modo de trabajo VeriFactu para la fecha %s",
-                FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_MESSAGE_MODO_TRABAJO_EMPTY_FECHA), //
+        ERROR_1001("1001", FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_MESSAGE_MODO_TRABAJO_EMPTY_FECHA), //
 
         ;
 
         private final String code;
         private final String message;
-        private final String languageTag;
 
-        private ClassErrorEnum(String code, String message, String languageTag) {
+        private ClassErrorEnum(String code, String message) {
             this.code = code;
             this.message = message;
-            this.languageTag = languageTag;
         }
 
         @Override
@@ -67,10 +64,6 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
             return code + ": " + message;
         }
 
-        @Override
-        public String getLanguageTag() {
-            return languageTag;
-        }
     }
 
     private static final FSync<Long, ModoTrabajoVFDTO, ModoTrabajoVFDTO> createSync = new FSync<>();

@@ -1,12 +1,14 @@
 package es.gossan.kernel.core.exceptions;
 
-import es.gossan.kernel.error.management.IClassErrorEnum;
-import es.gossan.kernel.error.management.IClassIdEnum;
+import java.util.Objects;
+
+import org.apache.commons.lang3.StringUtils;
+
+import es.gossan.kernel.core.utils.IUtilsMessages;
 
 public class BusinessException extends BusinessInternalException {
 
     private static final long serialVersionUID = -5549883214061244281L;
-    private final Object[] args;
 
     /**
      * @deprecated Use {@link BusinessException(BusinessErrorCode message, String cause)}
@@ -15,8 +17,7 @@ public class BusinessException extends BusinessInternalException {
      */
     @Deprecated
     public BusinessException(String message, String cause) {
-        super(message, new Exception(cause));
-        args = null;
+        super(message, new Exception(cause), null, null);
     }
 
     /**
@@ -26,8 +27,7 @@ public class BusinessException extends BusinessInternalException {
      */
     @Deprecated
     public BusinessException(String message, Throwable cause) {
-        super(message, cause);
-        args = null;
+        super(message, cause, null, null);
     }
 
     /**
@@ -37,43 +37,33 @@ public class BusinessException extends BusinessInternalException {
      */
     @Deprecated
     public BusinessException(String message, Throwable th, Object... args) {
-        super(message, th);
-        this.args = args;
+        super(message, th, null, args);
     }
 
     public BusinessException(BusinessErrorCode message, Throwable th, Object... args) {
-        super(message.getCode(), th);
-        this.args = args;
+        super(message.getCode(), th, null, args);
     }
 
     public BusinessException(BusinessErrorCode message) {
-        super(message.getCode());
-        args = null;
+        super(message.getCode(), null, null);
     }
 
     public BusinessException(BusinessErrorCode message, String cause) {
-        super(message.getCode(), new Exception(cause));
-        args = null;
+        super(message.getCode(), new Exception(cause), null, null);
     }
 
     public BusinessException(BusinessErrorCode message, Throwable cause) {
-        super(message.getCode(), cause);
-        args = null;
+        super(message.getCode(), cause, null, null);
     }
 
-    public BusinessException(IClassIdEnum classId, IClassErrorEnum subCode) {
-        super(BusinessErrorCode.ERROR_INTERNO.getCode(),
-                new Exception(String.join("", classId.getCode(), subCode.getCode(), ": ", subCode.getMessage())));
-        args = null;
-    }
+    @Override
+    public String getMessage(IUtilsMessages utilsMessages) {
+        Objects.requireNonNull(utilsMessages, "utilsMessages");
 
-    public BusinessException(IClassIdEnum classId, IClassErrorEnum subCode, Object... args) {
-        super(BusinessErrorCode.ERROR_INTERNO.getCode(),
-                new Exception(String.format(String.join("", classId.getCode(), subCode.getCode(), ": ", subCode.getMessage()), args)));
-        this.args = null;
-    }
-
-    public Object[] getArgs() {
-        return args;
+        if (StringUtils.startsWith(getMessage(), "COD_")) {
+            return utilsMessages.getError(getMessage(), getMessageArgs());
+        } else {
+            return utilsMessages.getError(BusinessErrorCode.ERROR_INTERNO.getCode());
+        }
     }
 }

@@ -145,13 +145,13 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
          */
         ERROR_1001("1001", "El paquete asignado al abonado no tiene servicios, no se puede asignar servicios opcionales al abonado"), //
         /**
-         * Description: El servicio %s no es un servicio opcional en el paquete asgiando al abonado
+         * Description: El servicio {0} no es un servicio opcional en el paquete asgiando al abonado
          */
-        ERROR_1002("1002", "El servicio %s no es un servicio opcional en el paquete asgiando al abonado"), //
+        ERROR_1002("1002", "El servicio {0} no es un servicio opcional en el paquete asgiando al abonado"), //
         /**
-         * Description: El servicio opcional %s, que desea modificar, no existe en la base de datos
+         * Description: El servicio opcional {0}, que desea modificar, no existe en la base de datos
          */
-        ERROR_1003("1003", "El servicio opcional %s, que desea modificar, no existe en la base de datos"), //
+        ERROR_1003("1003", "El servicio opcional {0}, que desea modificar, no existe en la base de datos"), //
         /**
          * Description: No se puede desinstalar un abonado si está en baja
          */
@@ -161,9 +161,9 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
          */
         ERROR_1005("1005", "No se puede instalar un abonado si está en baja"), //
         /**
-         * Description: Solape de fecha para el servicios: %s
+         * Description: Solape de fecha para el servicios: {0}
          */
-        ERROR_1006("1006", "Solape de fecha para el servicios: %s")
+        ERROR_1006("1006", "Solape de fecha para el servicios: {0}")
 
         ;
 
@@ -190,10 +190,6 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
             return code + ": " + message;
         }
 
-        @Override
-        public String getLanguageTag() {
-            return null;
-        }
     }
 
     private static final FSync<String, AbonadosCCDTO, AbonadosCCDTO> createSync = new FSync<>();

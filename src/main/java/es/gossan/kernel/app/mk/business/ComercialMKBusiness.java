@@ -25,22 +25,20 @@ public class ComercialMKBusiness extends AdapterBasicBusiness<ComercialMKDTO, Co
         /**
          * Description: El campo Comerciales es obligatorio
          */
-        ERROR_1001("1001", "El campo Comerciales es obligatorio", FinalKeyPropertiesEnum.MESSAGE_COMERCIAL_VALIDAR_NOMBRE), //
+        ERROR_1001("1001", FinalKeyPropertiesEnum.MESSAGE_COMERCIAL_VALIDAR_NOMBRE), //
         /**
          * Description: El campo Plan es obligatorio
          */
-        ERROR_1002("1002", "El campo Plan es obligatorio", FinalKeyPropertiesEnum.MESSAGE_COMERCIAL_VALIDAR_PLAN), //
+        ERROR_1002("1002", FinalKeyPropertiesEnum.MESSAGE_COMERCIAL_VALIDAR_PLAN), //
 
         ;
 
         private final String code;
         private final String message;
-        private final String languageTag;
 
-        private ClassErrorEnum(String code, String message, String languageTag) {
+        private ClassErrorEnum(String code, String message) {
             this.code = code;
             this.message = message;
-            this.languageTag = languageTag;
         }
 
         @Override
@@ -58,10 +56,6 @@ public class ComercialMKBusiness extends AdapterBasicBusiness<ComercialMKDTO, Co
             return code + ": " + message;
         }
 
-        @Override
-        public String getLanguageTag() {
-            return languageTag;
-        }
     }
 
     @Override

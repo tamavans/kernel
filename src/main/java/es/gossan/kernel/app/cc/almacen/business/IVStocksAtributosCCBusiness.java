@@ -50,9 +50,9 @@ public class IVStocksAtributosCCBusiness extends AdapterBasicBusiness<IVStocksAt
 
     public enum ClassErrorEnum implements IClassErrorEnum {
         /**
-         * Description: Ya existe un campo %s con valor '%s' en un registro de la tabla
+         * Description: Ya existe un campo txtAtributo con valor '{0}' en un registro de la tabla
          */
-        ERROR_1001("1001", "Ya existe un campo txtAtributo con valor '%s' en un registro de la tabla"), //
+        ERROR_1001("1001", "Ya existe un campo txtAtributo con valor '{0}' en un registro de la tabla"), //
 
         ;
 
@@ -79,10 +79,6 @@ public class IVStocksAtributosCCBusiness extends AdapterBasicBusiness<IVStocksAt
             return code + ": " + message;
         }
 
-        @Override
-        public String getLanguageTag() {
-            return null;
-        }
     }
 
     private transient IVOrdenesCCMapper ivOrdenesCCDAO;
@@ -133,7 +129,7 @@ public class IVStocksAtributosCCBusiness extends AdapterBasicBusiness<IVStocksAt
             filtro.setTxtAtributo(dto.getTxtAtributo());
             List<IVStocksAtributosCCDTO> result = this.find(filtro);
             if (!result.isEmpty()) {
-                throw new ApiException(ClassIdEnum.CLASS_0003, ClassErrorEnum.ERROR_1001);
+                throw new ApiException(ClassIdEnum.CLASS_0003, ClassErrorEnum.ERROR_1001, dto.getTxtAtributo());
             }
         }
     }

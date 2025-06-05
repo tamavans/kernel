@@ -34,23 +34,23 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
     protected enum ClassErrorEnum implements IClassErrorEnum {
 
         /**
-         * Description: En estos momentos ya dispone de una cuota vigente desde %s con un coste %s sobre el servicio %s en este paquete
+         * Description: En estos momentos ya dispone de una cuota vigente desde {0} con un coste {1} sobre el servicio {2} en este paquete
          */
-        ERROR_1001("1001", "En estos momentos ya dispone de una cuota vigente desde %s con un coste %s sobre el servicio %s en este paquete"), //
+        ERROR_1001("1001", "En estos momentos ya dispone de una cuota vigente desde {0} con un coste {1} sobre el servicio {2} en este paquete"), //
         /**
-         * Description: Hay una cuota vigente hasta %s con un coste %s sobre el servicio %s en este paquete. En estos casos, s\u00F3lo puede crear la
-         * cuota con una fecha superior a la cuota vigente
+         * Description: Hay una cuota vigente hasta {0} con un coste {1} sobre el servicio {2} en este paquete. En estos casos, s\u00F3lo puede crear
+         * la cuota con una fecha superior a la cuota vigente
          */
         ERROR_1002("1002",
-                "Hay una cuota vigente hasta %s con un coste %s sobre el servicio %s en este paquete. En estos casos, solo puede crear la cuota con una fecha superior a la cuota vigente"), //
+                "Hay una cuota vigente hasta {0} con un coste {1} sobre el servicio {2} en este paquete. En estos casos, solo puede crear la cuota con una fecha superior a la cuota vigente"), //
         /**
-         * Description: La Fecha Desde de la cuota no puede estar fuera de la vigencia del servicio ({%s} - {%s})
+         * Description: La Fecha Desde de la cuota no puede estar fuera de la vigencia del servicio ({{0}} - {{1}})
          */
-        ERROR_1003("1003", "La Fecha Desde de la cuota no puede estar fuera de la vigencia del servicio ({%s} - {%s})"), //
+        ERROR_1003("1003", "La Fecha Desde de la cuota no puede estar fuera de la vigencia del servicio ({{0}} - {{1}})"), //
         /**
-         * Description: No se puede aplicar la baja con una fecha inferior a la fecha inicial (%s) de la cuota
+         * Description: No se puede aplicar la baja con una fecha inferior a la fecha inicial ({0}) de la cuota
          */
-        ERROR_1004("1004", "No se puede aplicar la baja con una fecha inferior a la fecha inicial (%s) de la cuota"), //
+        ERROR_1004("1004", "No se puede aplicar la baja con una fecha inferior a la fecha inicial ({0}) de la cuota"), //
         /**
          * Description: Es obligatorio informar la fecha de baja de la cuota
          */
@@ -80,10 +80,6 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
             return code + ": " + message;
         }
 
-        @Override
-        public String getLanguageTag() {
-            return null;
-        }
     }
 
     private static final String ID = "id";

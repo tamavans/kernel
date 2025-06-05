@@ -1,27 +1,24 @@
 package es.gossan.kernel.core.exceptions;
 
 /**
- * Contine los codigos de error, estos errores estarán recogidos en un propeties.
- * 
- * @author jmsanchezmartagon
- * 
+ * Contiene los codigos de error, estos errores estarán recogidos en un propeties.
  */
 public enum BusinessErrorCode {
-    ERROR_INTERNO("COD_0000001"),
+    ERROR_INTERNO("0000001"),
 
-    ILLEGAL_ARGUMENT("COD_0000002"),
+    ILLEGAL_ARGUMENT("0000002"),
 
-    ILLEGAL_EXPRESSION("COD_0000003"),
+    ILLEGAL_EXPRESSION("0000003"),
     /** ERROR EN LA COMuNICACION CON FELIX **/
-    ERROR_ALEA_FELIX("COD_0000004"),
+    ERROR_ALEA_FELIX("0000004"),
     /** ERROR COMUNICACION CLEARPASS **/
-    ERROR_CLEARPASS("COD_0000005"),
+    ERROR_CLEARPASS("0000005"),
     /** ERROR COMUNICACION SAGE **/
-    ERROR_SAGE("COD_0000006"),
+    ERROR_SAGE("0000006"),
 
-    ERROR_FATAL("COD_0000007"),
+    ERROR_FATAL("0000007"),
 
-    METHOD_UNAVAILABLE("COD_0000008"),
+    METHOD_UNAVAILABLE("0000008"),
 
     ;
 
@@ -32,6 +29,6 @@ public enum BusinessErrorCode {
     }
 
     public String getCode() {
-        return code;
+        return "COD_" + code;
     }
 }

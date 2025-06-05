@@ -9,78 +9,70 @@ public enum GenericErrorEnum implements IClassErrorEnum {
      */
     ERROR_0001("0001", "El DTO es nulo"), //
     /**
-     * Description: El campo %s es obligatorio
+     * Description: El campo {0} es obligatorio
      */
-    ERROR_0002("0002", "El campo %s es obligatorio", FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO), //
+    ERROR_0002("0002", FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO), //
     /**
-     * Description: El campo %s tiene un valor que no existe
+     * Description: El campo {0} tiene un valor que no existe
      */
-    ERROR_0003("0003", "El campo %s tiene un valor que no existe"), //
+    ERROR_0003("0003", "El campo {0} tiene un valor que no existe"), //
     /**
-     * Description: Recurso %s con valor %s no encontrado
+     * Description: Recurso {0} con valor {1} no encontrado
      */
-    ERROR_0004("0004", "Recurso %s con valor %s no encontrado"), //
+    ERROR_0004("0004", "Recurso {0} con valor {1} no encontrado"), //
     /**
-     * Description: El valor del campo %s no puede ser menor que 1
+     * Description: El valor del campo {0} no puede ser menor que 1
      */
-    ERROR_0005("0005", "El valor del campo %s no puede ser menor que 1"), //
+    ERROR_0005("0005", "El valor del campo {0} no puede ser menor que 1"), //
     /**
-     * Description: El campo %s debe tener como mínimo %s caracteres
+     * Description: El campo {0} debe tener como mínimo {1} caracteres
      */
-    ERROR_0006("0006", "El campo %s debe tener como mínimo %s caracteres"), //
+    ERROR_0006("0006", "El campo {0} debe tener como mínimo {1} caracteres"), //
     /**
-     * Description: El campo %s es demasiado largo (total: %s, máximo %s)
+     * Description: El campo {0} es demasiado largo (total: {1}, máximo {2})
      */
-    ERROR_0007("0007", "El campo %s es demasiado largo (total: %s, máximo %s)", FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH), //
+    ERROR_0007("0007", FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH), //
     /**
-     * Description: El campo %s debe ser mayor que %d
+     * Description: El campo {0} debe ser mayor que {1}
      */
-    ERROR_0008("0008", "El campo %s debe ser mayor que %d"), //
+    ERROR_0008("0008", "El campo {0} debe ser mayor que {1}"), //
     /**
      * Description:
      */
     // ERROR_0009("0009", ""), //
     /**
-     * Description: El parámetro %s es nulo
+     * Description: El parámetro {0} es nulo
      */
-    ERROR_0010("0010", "El parámetro %s es nulo"), //
+    ERROR_0010("0010", "El parámetro {0} es nulo"), //
     /**
-     * Description: El parámetro %s debe ser mayor que %d
+     * Description: El parámetro {0} debe ser mayor que {1}
      */
-    ERROR_0011("0011", "El parámetro %s debe ser mayor que %d"), //
+    ERROR_0011("0011", "El parámetro {0} debe ser mayor que {1}"), //
     /**
-     * Description: El campo %s tiene un valor no válido
+     * Description: El campo {0} tiene un valor no válido
      */
-    ERROR_0012("0012", "El campo %s tiene un valor no válido", FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALOR_NO_VALIDO), //
+    ERROR_0012("0012", FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALOR_NO_VALIDO), //
     /**
      * Description: El registro ya existe
      */
-    ERROR_0013("0013", "El registro ya existe", FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE), //
+    ERROR_0013("0013", FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE), //
     /**
      * Description: Registro en uso
      */
-    ERROR_0014("0014", "Registro en uso.", FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_ELIMINAR_EN_USO), //
+    ERROR_0014("0014", FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_ELIMINAR_EN_USO), //
     /**
      * Description: Sin permiso
      */
-    ERROR_0015("0015", "Sin permiso.", FinalKeyPropertiesEnum.FALTAN_PERMISOS), //
+    ERROR_0015("0015", FinalKeyPropertiesEnum.FALTAN_PERMISOS), //
 
     ;
 
     private final String code;
     private final String message;
-    private final String languageTag;
 
     private GenericErrorEnum(String code, String message) {
         this.code = code;
         this.message = message;
-        this.languageTag = null;
-    }
-
-    private GenericErrorEnum(String code, String message, String languageTag) {
-        this.code = code;
-        this.message = message;
-        this.languageTag = languageTag;
     }
 
     @Override
@@ -98,7 +90,4 @@ public enum GenericErrorEnum implements IClassErrorEnum {
         return code + ": " + message;
     }
 
-    public String getLanguageTag() {
-        return languageTag;
-    }
 }
