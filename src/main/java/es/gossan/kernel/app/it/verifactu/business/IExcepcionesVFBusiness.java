@@ -38,4 +38,6 @@ public interface IExcepcionesVFBusiness extends IBasicBusiness<ExcepcionVFDTO, E
 
     MailDTO prepararEnvioEmail(List<ExcepcionVFDTO> lista) throws RuleException, BusinessException, ApiException;
 
+    void marcarComoResuelta(ExcepcionVFDTO excepcionVF) throws BusinessException;
+
 }

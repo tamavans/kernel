@@ -20,6 +20,8 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.bi.facturacion.NumSerieBIDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFTipoEnum;
+import es.gossan.common.dto.app.it.verifactu.RegistroVFCriteriaDTO;
+import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;
 import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
@@ -86,6 +88,7 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
 
     private INumSerieBIBusiness numSerieBIBusiness;
     private transient ISettingsVFBusiness settingsVFBusiness;
+    private IRegistrosVFBusiness registrosVFBusiness;
 
     private static final FSync<Long, ExcepcionVFDTO, ExcepcionVFDTO> updateSync = new FSync<>();
 
@@ -363,6 +366,47 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         return mailConfig;
     }
 
+    @Override
+    public void marcarComoResuelta(ExcepcionVFDTO excepcion) throws BusinessException {
+        try {
+            excepcion.setResuelta(Boolean.TRUE);
+            modify(excepcion);
+
+            if (excepcion.getTipo().equals(ExcepcionVFTipoEnum.COMUNICACION_INCORRECTA)) {
+                RegistroVFCriteriaDTO registroCriteria = new RegistroVFCriteriaDTO();
+                registroCriteria.setComunicacion(excepcion.getComunicacion());
+                List<RegistroVFDTO> listRegistros = registrosVFBusiness.find(registroCriteria);
+
+                for (RegistroVFDTO registro : listRegistros) {
+
+                    RegistroVFDTO registroExcepcion = new RegistroVFDTO();
+                    registroExcepcion.setId(registro.getId());
+                    ExcepcionVFDTO excepcionCriteria = new ExcepcionVFDTO();
+                    excepcionCriteria.setResuelta(Boolean.FALSE);
+                    excepcionCriteria.setRegistro(registroExcepcion);
+                    List<ExcepcionVFDTO> listExcepciones = find(excepcionCriteria);
+
+                    if (listExcepciones.isEmpty()) {
+                        throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                                "No se encontró excepción para el registro con ID: " + registro.getId());
+                    }
+
+                    if (listExcepciones.size() > 1) {
+                        throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                                "Se encontró más de una excepción para el registro con ID: " + registro.getId());
+                    }
+
+                    ExcepcionVFDTO excepcionRegistro = listExcepciones.get(0);
+                    excepcionRegistro.setResuelta(Boolean.TRUE);
+                    modify(excepcionRegistro);
+                }
+            }
+
+        } catch (Exception e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
     public void setNumSerieBIBusiness(INumSerieBIBusiness numSerieBIBusiness) {
         this.numSerieBIBusiness = numSerieBIBusiness;
     }
@@ -370,4 +414,9 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     public void setSettingsVFBusiness(ISettingsVFBusiness settingsVFBusiness) {
         this.settingsVFBusiness = settingsVFBusiness;
     }
+
+    public void setRegistrosVFBusiness(IRegistrosVFBusiness registrosVFBusiness) {
+        this.registrosVFBusiness = registrosVFBusiness;
+    }
+
 }
