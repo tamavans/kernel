@@ -163,8 +163,6 @@ public interface AbonadosCCMapper extends BaseMapperInterface<AbonadosCCDTO> {
 
     List<String> obtenerAbonadosTelefonos(AbonadosCCDTO dto) throws SQLException, GossanMapperException;
 
-    Long obtenerCodSec(AbonadosCCDTO dto) throws SQLException, GossanMapperException;
-
     Long obtenerCodCliente(AbonadosCCDTO dto) throws SQLException, GossanMapperException;
 
     List<AbonadosCCDTO> getChilds(AbonadosCCDTO dto) throws SQLException, GossanMapperException;

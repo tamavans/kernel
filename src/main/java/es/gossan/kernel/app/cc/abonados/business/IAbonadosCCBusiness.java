@@ -97,8 +97,6 @@ public interface IAbonadosCCBusiness extends IBasicBusiness<AbonadosCCDTO, Abona
 
     List<String> obtenerAbonadosTelefonos(AbonadosCCDTO dto) throws BusinessException;
 
-    Long obtenerCodSec(AbonadosCCDTO dto) throws BusinessException;
-
     Long obtenerCliente(AbonadosCCDTO dto) throws BusinessException;
 
     List<AbonadosCCDTO> getChilds(AbonadosCCDTO dto) throws BusinessException;

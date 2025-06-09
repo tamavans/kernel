@@ -411,7 +411,7 @@
             prov.TXT_PROVINCIA,
             loc.TXT_LOCALIDAD,
             agr.TXT_AGRUPACION,
-            COD_PASS_TOKEN
+            ab.COD_PASS_TOKEN
         FROM CC_ABONADOS ab
             LEFT JOIN RA_PLANTARIF pt ON (ab.COD_PLANTARIFARIO = pt.COD_PLANTARIF)
             LEFT JOIN BI_CICLOS ciclo ON (ab.COD_CICLO = ciclo.COD_CICLO)
@@ -484,7 +484,8 @@
         ciclo.DES_CICLO,
         tec.DES_TECNOLOGIA,
         paq.TXT_PAQUETE PA_TXT_PAQUETE,
-        paq.IND_TELEFONIA PA_IND_TELEFONIA
+        paq.IND_TELEFONIA PA_IND_TELEFONIA,
+        ab.COD_PASS_TOKEN
         FROM CC_ABONADOS ab
         LEFT JOIN RA_PLANTARIF pt ON (ab.COD_PLANTARIFARIO = pt.COD_PLANTARIF)
         LEFT JOIN BI_CICLOS ciclo ON (ab.COD_CICLO = ciclo.COD_CICLO)
@@ -552,7 +553,8 @@
         tcall.TXT_TIPO_CALLE,
         pais.TXT_PAIS,
         prov.TXT_PROVINCIA,
-        loc.TXT_LOCALIDAD
+        loc.TXT_LOCALIDAD,
+        ab.COD_PASS_TOKEN
         FROM CC_ABONADOS ab
         LEFT JOIN RA_PLANTARIF pt ON (ab.COD_PLANTARIFARIO = pt.COD_PLANTARIF)
         LEFT JOIN BI_CICLOS ciclo ON (ab.COD_CICLO = ciclo.COD_CICLO)
@@ -1778,16 +1780,6 @@
         </where> 
     </select>
     
-    <select id="obtenerCodSec" parameterType="AbonadosCCDTO" resultType="Long">
-        SELECT ab.COD_SEC
-        FROM CC_ABONADOS ab
-        WHERE ab.COD_ABONADO = #{id}
-                AND ab.COD_SEC = ( SELECT MAX (subAB.COD_SEC)
-                FROM CC_ABONADOS subAB
-                WHERE subAB.COD_ABONADO = ab.COD_ABONADO
-                )
-    </select>
-    
     <select id="obtenerCodCliente" parameterType="AbonadosCCDTO" resultType="Long">
         SELECT ab.COD_CLIENTE
         FROM CC_ABONADOS ab
@@ -1916,7 +1908,8 @@
         tcall.TXT_TIPO_CALLE,
         pais.TXT_PAIS,
         prov.TXT_PROVINCIA,
-        loc.TXT_LOCALIDAD
+        loc.TXT_LOCALIDAD,
+        ab.COD_PASS_TOKEN
         FROM CC_ABONADOS ab
         LEFT JOIN RA_PLANTARIF pt ON (ab.COD_PLANTARIFARIO = pt.COD_PLANTARIF)
         LEFT JOIN BI_CICLOS ciclo ON (ab.COD_CICLO = ciclo.COD_CICLO)
@@ -1979,7 +1972,8 @@
         ciclo.DES_CICLO,
         tec.DES_TECNOLOGIA,
         paq.TXT_PAQUETE PA_TXT_PAQUETE,
-        paq.IND_TELEFONIA PA_IND_TELEFONIA
+        paq.IND_TELEFONIA PA_IND_TELEFONIA,
+        ab.COD_PASS_TOKEN
         FROM CC_ABONADOS ab
         LEFT JOIN RA_PLANTARIF pt ON (ab.COD_PLANTARIFARIO = pt.COD_PLANTARIF)
         LEFT JOIN BI_CICLOS ciclo ON (ab.COD_CICLO = ciclo.COD_CICLO)
