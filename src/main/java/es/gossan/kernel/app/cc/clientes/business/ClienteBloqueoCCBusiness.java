@@ -103,7 +103,9 @@ public class ClienteBloqueoCCBusiness extends AdapterBasicBusiness<ClienteBloque
 
     @Override
     protected void beforeDelete(ClienteBloqueoCCDTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
+        if (dto == null || dto.getCodCliente() == null) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Faltan parámetros");
+        }
         long value = 0;
         try {
             value = getDao().bloqueoPorFallecimiento(dto);
