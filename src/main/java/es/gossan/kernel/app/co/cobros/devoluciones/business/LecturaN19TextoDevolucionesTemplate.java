@@ -55,7 +55,7 @@ public class LecturaN19TextoDevolucionesTemplate implements ILecturaDevoluciones
                                 fechaDevolucion = sdf.parse(sFecha);
                             }
                         } catch (ParseException e) {
-                            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO.getCode(), e);
+                            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
                         }
                     } else if (StringUtils.startsWith(linea, LINEA_DEUDOR_90) || StringUtils.startsWith(linea, LINEA_DEUDOR_95)) {
                         concepto = StringUtils.substring(linea, 114, 154);

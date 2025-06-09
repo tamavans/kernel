@@ -10,8 +10,9 @@ import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 
-import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.common.utils.UtilsEnum;
+import es.gossan.kernel.core.exceptions.BusinessErrorCode;
+import es.gossan.kernel.core.exceptions.BusinessException;
 
 public class RedSysData {
 
@@ -204,7 +205,7 @@ public class RedSysData {
             return ApiMacSha256.instance.createMerchantSignature(keyHash, order, jsonBase64);
         } catch (UnsupportedEncodingException | InvalidKeyException | NoSuchAlgorithmException | IllegalStateException | NoSuchPaddingException
                 | InvalidAlgorithmParameterException | IllegalBlockSizeException | BadPaddingException e) {
-            throw new BusinessException(e.getMessage(), e);
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
 }

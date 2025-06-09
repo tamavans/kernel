@@ -43,7 +43,7 @@ public class LogCCBusiness extends AdapterBasicBusiness<LogCCDTO, LogCCMapper> i
         }
 
         if (StringUtils.isBlank(dto.getTxtOperacion()) || StringUtils.isBlank(dto.getClase()) || StringUtils.isBlank(dto.getDescription())) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO.getCode(),
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
                     "CC_LOG: Faltan datos los campos TxtOperacion, Class  y Description son datos obligatorios");
         }
         dto.setTxtOperacion(dto.getTxtOperacion() + TOKEN + "[ " + dto.getClase() + " ]: " + TOKEN + dto.getDescription());

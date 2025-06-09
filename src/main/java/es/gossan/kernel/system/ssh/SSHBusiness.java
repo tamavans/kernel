@@ -142,10 +142,8 @@ public class SSHBusiness implements ISSHBusiness, Serializable {
         try {
             estado = StringUtils.isNotBlank(getProcesoId(comandoGetOnline));
             log(comandoGetOnline);
-        } catch (BusinessException ex) {
-            logger.error(ex.getMessage(), ex);
         } catch (Exception ex) {
-            logger.error(ex.getMessage(), new BusinessException("Error al comprobar el estado del proceso: " + ex.getMessage(), ex));
+            logger.error(ex.getMessage(), ex);
         }
 
         return estado;

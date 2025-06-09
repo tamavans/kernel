@@ -10,36 +10,6 @@ public class BusinessException extends BusinessInternalException {
 
     private static final long serialVersionUID = -5549883214061244281L;
 
-    /**
-     * @deprecated Use {@link BusinessException(BusinessErrorCode message, String cause)}
-     * @param message
-     *            Code del BusinessErrorCode.ERROR_INTERNO
-     */
-    @Deprecated
-    public BusinessException(String message, String cause) {
-        super(message, new Exception(cause), null, null);
-    }
-
-    /**
-     * @deprecated Use {@link BusinessException(BusinessErrorCode message, Throwable cause)}
-     * @param message
-     *            Code del BusinessErrorCode.ERROR_INTERNO
-     */
-    @Deprecated
-    public BusinessException(String message, Throwable cause) {
-        super(message, cause, null, null);
-    }
-
-    /**
-     * @deprecated Use {@link BusinessException(BusinessErrorCode message, Throwable th, Object... args)}
-     * @param message
-     *            Code del BusinessErrorCode.ERROR_INTERNO
-     */
-    @Deprecated
-    public BusinessException(String message, Throwable th, Object... args) {
-        super(message, th, null, args);
-    }
-
     public BusinessException(BusinessErrorCode message, Throwable th, Object... args) {
         super(message.getCode(), th, null, args);
     }

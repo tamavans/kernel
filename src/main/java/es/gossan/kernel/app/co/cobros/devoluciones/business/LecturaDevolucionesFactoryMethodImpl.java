@@ -44,7 +44,7 @@ public class LecturaDevolucionesFactoryMethodImpl implements ILecturaDevolucione
                 lector = new LecturaN19TextoDevolucionesTemplate();
                 break;
             default:
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO.getCode(), "Fichero desconocido");
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Fichero desconocido");
         }
         return lector;
     }

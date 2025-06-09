@@ -108,7 +108,7 @@ public class GoogleCalendarFacade implements IGoogleCalendarFacade {
                 service.events().insert(idCalendario, event).execute();
             }
         } catch (IOException e) {
-            logger.error(e.getMessage(), new BusinessException(e.getMessage() + " # idCal: " + String.valueOf(idCalendario), e));
+            logger.error(e.getMessage() + " # idCal: " + idCalendario, e);
         }
     }
 

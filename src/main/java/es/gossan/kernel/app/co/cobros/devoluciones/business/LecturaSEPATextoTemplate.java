@@ -57,7 +57,7 @@ public class LecturaSEPATextoTemplate implements ILecturaDevolucionesTemplate {
                                 fechaDevolucion = sdf.parse(sFecha);
                             }
                         } catch (ParseException e) {
-                            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO.getCode(), e);
+                            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
                         }
                     } else if (StringUtils.startsWith(linea, LINEA_DEUDOR_RECHAZO) || StringUtils.startsWith(linea, LINEA_DEUDOR_DEVOLUCION)) {
                         concepto = StringUtils.trim(StringUtils.substring(linea, 441, 581));

@@ -10,6 +10,7 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.bi.facturacion.TipoDocumentoEnum;
@@ -21,10 +22,12 @@ import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.cc.clientes.business.IClienteAtributoCCBusiness;
-import es.gossan.kernel.core.exceptions.BonoSocialException;
+import es.gossan.kernel.core.exceptions.BusinessErrorCode;
+import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
-@Transactional(rollbackFor = BonoSocialException.class)
+@Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
 
     public static final long BONO_SOCIAL_ATRIBUTO_ID = 8500L;
@@ -37,7 +40,7 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
     private static final Logger logger = LoggerFactory.getLogger(BonoSocialBIBusiness.class);
 
     @Override
-    public BonoSocial getBonoSocial(Long clientId) throws BonoSocialException {
+    public BonoSocial getBonoSocial(Long clientId) throws BusinessException {
         if (tieneBonoSocial(clientId)) {
             return new BonoSocial(getImporteConfigurado(), getFechaConfigurada(clientId, BONO_SOCIAL_DESDE_ATRIBUTO_ID),
                     getFechaConfigurada(clientId, BONO_SOCIAL_HASTA_ATRIBUTO_ID), getCodigoProcesoPago(), getNumBono(clientId), getTextoLegal());
@@ -45,7 +48,7 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
         return null;
     }
 
-    private boolean tieneBonoSocial(Long clientId) throws BonoSocialException {
+    private boolean tieneBonoSocial(Long clientId) throws BusinessException {
         try {
             ClienteAtributoCCDTO clienteAtributoCCDTO = buildClientAttributeFilter(clientId, BONO_SOCIAL_ATRIBUTO_ID);
             List<ClienteAtributoCCDTO> storedAttributes = clienteAtributoCCBusiness.find(clienteAtributoCCDTO);
@@ -57,22 +60,22 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
             return false;
         } catch (Exception e) {
             logger.info("tieneBonoSocial: clientId " + clientId, e);
-            throw new BonoSocialException("Error determinando si el cliente tiene el bono social");
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Error determinando si el cliente tiene el bono social");
         }
     }
 
-    private Double getImporteConfigurado() throws BonoSocialException {
+    private Double getImporteConfigurado() throws BusinessException {
         try {
             ParamGSDTO paramGSDTO = paramGSBusiness.obtenerParametro(BONO_SOCIAL_IMPORTE);
             return Double.valueOf(paramGSDTO.getValor().trim());
         } catch (Exception e) {
             logger.info("getImporte ", e);
-            throw new BonoSocialException("Error obteniendo el importe del bono social");
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Error obteniendo el importe del bono social");
         }
     }
 
     @Override
-    public boolean tipoDocumentoPermitido(TipoDocumentoEnum tipoDocumento) throws BonoSocialException {
+    public boolean tipoDocumentoPermitido(TipoDocumentoEnum tipoDocumento) throws BusinessException {
         try {
             ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.BONO_SOCIAL_TIPOS_DOCUMENTOS_PERMITIDOS);
 
@@ -90,11 +93,11 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
             return false;
         } catch (Exception e) {
             logger.info("tipoDocumentoSoportado ", e);
-            throw new BonoSocialException("Error obteniendo los tipos de documentos soportados");
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Error obteniendo los tipos de documentos soportados");
         }
     }
 
-    private Date getFechaConfigurada(long clientId, long codAtributo) throws BonoSocialException {
+    private Date getFechaConfigurada(long clientId, long codAtributo) throws BusinessException {
         try {
             ClienteAtributoCCDTO clienteAtributoCCDTO = buildClientAttributeFilter(clientId, codAtributo);
             List<ClienteAtributoCCDTO> storedAttributes = clienteAtributoCCBusiness.find(clienteAtributoCCDTO);
@@ -106,20 +109,18 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
                     return toDate(storedAttribute.getValue());
                 }
             }
-            throw new BonoSocialException("No se ha podido determinar la fecha del bono social para el cliente");
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "No se ha podido determinar la fecha del bono social para el cliente");
         } catch (Exception e) {
-            logger.info("getFechaConfigurada: clientId " + clientId + " - codAtributo " + codAtributo, e);
-            throw new BonoSocialException("Error determinando la fecha de aplicación del bono social");
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Error determinando la fecha de aplicación del bono social");
         }
     }
 
-    private CodigoProcesoPagoEnum getCodigoProcesoPago() throws BonoSocialException {
+    private CodigoProcesoPagoEnum getCodigoProcesoPago() throws BusinessException {
         try {
             ParamGSDTO paramGSDTO = paramGSBusiness.obtenerParametro(BONO_SOCIAL_CODIGO_PROCESO_PAGO);
             return CodigoProcesoPagoEnum.fromValue(Integer.valueOf(paramGSDTO.getValor().trim()));
         } catch (Exception e) {
-            logger.info("getCodigoProcesoPago ", e);
-            throw new BonoSocialException("Error obteniendo el código de proceso de pago del bono social");
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Error obteniendo el código de proceso de pago del bono social");
         }
     }
 
@@ -139,13 +140,12 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
         return clienteAtributoCCDTO;
     }
 
-    private Date toDate(String dateAsString) throws BonoSocialException {
+    private Date toDate(String dateAsString) throws BusinessException {
         try {
             SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
             return sdf.parse(dateAsString);
         } catch (Exception e) {
-            logger.info("toDate " + dateAsString, e);
-            throw new BonoSocialException("Error convirtiendo la fecha");
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Error convirtiendo la fecha");
         }
     }
 
@@ -154,7 +154,7 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
     }
 
     @Override
-    public boolean isActive() throws BonoSocialException {
+    public boolean isActive() throws BusinessException {
         try {
             ParamGSDTO paramBonoSocialImporte = paramGSBusiness.obtenerParametro(BONO_SOCIAL_IMPORTE);
             ParamGSDTO paramBonoSocialCodigoProcesoPago = paramGSBusiness.obtenerParametro(BONO_SOCIAL_CODIGO_PROCESO_PAGO);
@@ -164,11 +164,11 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
         } catch (NumberFormatException e) {
             return false;
         } catch (Exception e) {
-            throw new BonoSocialException("Error al determinar si el bono social está activo", e);
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, new Exception("Error al determinar si el bono social está activo", e));
         }
     }
 
-    private String getNumBono(long clientId) throws BonoSocialException {
+    private String getNumBono(long clientId) throws BusinessException {
         try {
             ClienteAtributoCCDTO clienteAtributoCCDTO = buildClientAttributeFilter(clientId, BONO_SOCIAL_ATRIBUTO_ID);
             List<ClienteAtributoCCDTO> storedAttributes = clienteAtributoCCBusiness.find(clienteAtributoCCDTO);
@@ -180,13 +180,15 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
                     return storedAttribute.getValue();
                 }
             }
-            throw new BonoSocialException("No se ha podido determinar el número del bono social para el cliente " + clientId);
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                    "No se ha podido determinar el número del bono social para el cliente " + clientId);
         } catch (Exception e) {
-            throw new BonoSocialException("Error al determinar el número del bono social para el cliente " + clientId, e);
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                    new Exception("Error al determinar el número del bono social para el cliente " + clientId, e));
         }
     }
 
-    private String getTextoLegal() throws BonoSocialException {
+    private String getTextoLegal() throws BusinessException {
         try {
             ParamGSDTO param = paramGSBusiness.obtenerParametro(BONO_SOCIAL_DESCRIPCION);
 
@@ -196,7 +198,7 @@ public class BonoSocialBIBusiness implements IBonoSocialBIBusiness {
 
             return "";
         } catch (Exception e) {
-            throw new BonoSocialException("Error al determinar el texto legar del bono social", e);
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, new Exception("Error al determinar el texto legar del bono social", e));
         }
     }
 
