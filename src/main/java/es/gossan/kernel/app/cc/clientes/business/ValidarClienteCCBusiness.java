@@ -46,7 +46,7 @@ import es.gossan.kernel.system.param.business.IParamGSBusiness;
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 class ValidarClienteCCBusiness implements IValidarClienteCCBusiness {
 
-    public static final Logger logger = LoggerFactory.getLogger(ValidarClienteCCBusiness.class);
+    private static final Logger logger = LoggerFactory.getLogger(ValidarClienteCCBusiness.class);
 
     private ClienteCCMapper clienteCCDAO;
     private IUtilsMessages utilsMessages;
