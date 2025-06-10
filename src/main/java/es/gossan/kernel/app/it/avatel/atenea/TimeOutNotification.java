@@ -19,9 +19,10 @@ import es.gossan.it.atenea.ITimeOutNotification;
 import es.gossan.it.atenea.model.line.create.CreateAdditionalLine;
 import es.gossan.it.atenea.model.line.create.CreateLine;
 import es.gossan.it.atenea.model.line.create.CreateSubscriberLine;
+import es.gossan.kernel.core.exceptions.ApiMailException;
 import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.BusinessMailException;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
-import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 public class TimeOutNotification implements ITimeOutNotification {
@@ -77,7 +78,7 @@ public class TimeOutNotification implements ITimeOutNotification {
         try {
             mailBusiness.configFromSystem();
             mailBusiness.sendMailAsync(mailConfig);
-        } catch (MailGosException | BusinessException e) {
+        } catch (BusinessMailException | BusinessException | ApiMailException e) {
             logger.error(e.getMessage(), e);
         }
 

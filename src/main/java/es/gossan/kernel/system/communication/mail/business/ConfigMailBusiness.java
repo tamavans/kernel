@@ -26,10 +26,10 @@ import es.gossan.kernel.core.ISystemConfig;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.BusinessMailException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
-import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 public class ConfigMailBusiness implements IConfigMailBusiness {
@@ -209,7 +209,7 @@ public class ConfigMailBusiness implements IConfigMailBusiness {
     }
 
     @Override
-    public ConfigMailDTO fromSystem() throws MailGosException {
+    public ConfigMailDTO fromSystem() throws BusinessMailException {
 
         ConfigMailDTO configMail = new ConfigMailDTO();
 
@@ -217,31 +217,31 @@ public class ConfigMailBusiness implements IConfigMailBusiness {
 
         String paramMail = systemConfig.value(Constantes.SystemConfig.EMAIL_HOST);
         if (StringUtils.isBlank(paramMail))
-            throw new MailGosException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_HOST);
+            throw new BusinessMailException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_HOST);
         else
             configMail.getConfig().put(Constantes.Mail.Config.HOST, paramMail);
 
         paramMail = systemConfig.value(Constantes.SystemConfig.EMAIL_PORT);
         if (StringUtils.isBlank(paramMail))
-            throw new MailGosException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_PORT);
+            throw new BusinessMailException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_PORT);
         else
             configMail.getConfig().put(Constantes.Mail.Config.PORT, paramMail);
 
         paramMail = systemConfig.value(Constantes.SystemConfig.EMAIL_USR);
         if (StringUtils.isBlank(paramMail))
-            throw new MailGosException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_USR);
+            throw new BusinessMailException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_USR);
         else
             configMail.getConfig().put(Constantes.Mail.Config.USER, paramMail);
 
         paramMail = systemConfig.value(Constantes.SystemConfig.EMAIL_PASS);
         if (StringUtils.isBlank(paramMail))
-            throw new MailGosException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_PASS);
+            throw new BusinessMailException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_PASS);
         else
             configMail.getConfig().put(Constantes.Mail.Config.PASS, paramMail);
 
         paramMail = systemConfig.value(Constantes.SystemConfig.EMAIL_FROM);
         if (StringUtils.isBlank(paramMail))
-            throw new MailGosException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_FROM);
+            throw new BusinessMailException(ClassIdEnum.CLASS_0051, GenericErrorEnum.ERROR_0010, Constantes.SystemConfig.EMAIL_FROM);
         else
             configMail.getConfig().put(Constantes.Mail.Config.FROM, paramMail);
 

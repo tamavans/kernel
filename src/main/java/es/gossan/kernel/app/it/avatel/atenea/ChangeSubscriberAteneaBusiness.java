@@ -33,11 +33,11 @@ import es.gossan.kernel.app.cc.clientes.business.IClienteCCBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
+import es.gossan.kernel.core.exceptions.BusinessMailException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
-import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
@@ -209,7 +209,7 @@ public class ChangeSubscriberAteneaBusiness implements IChangeSubscriberAteneaBu
                     try {
                         mailBusiness.configFromSystem();
                         mailBusiness.sendMailAsync(mailConfig);
-                    } catch (MailGosException e) {
+                    } catch (BusinessMailException e) {
                         logger.error(e.getMessage(), e);
                     }
                 }

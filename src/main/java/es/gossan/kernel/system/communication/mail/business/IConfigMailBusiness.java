@@ -9,7 +9,7 @@ import org.xml.sax.SAXException;
 
 import es.gossan.common.dto.app.re.informes.PIConfigDTO;
 import es.gossan.kernel.core.exceptions.BusinessException;
-import es.gossan.kernel.system.communication.mail.exception.MailGosException;
+import es.gossan.kernel.core.exceptions.BusinessMailException;
 
 public interface IConfigMailBusiness {
 
@@ -31,6 +31,6 @@ public interface IConfigMailBusiness {
     ConfigMailDTO fromProcesoImpresion(@Nullable String xmlFile) throws ParserConfigurationException, IOException, SAXException;
 
     @Nullable
-    ConfigMailDTO fromSystem() throws MailGosException;
+    ConfigMailDTO fromSystem() throws BusinessMailException;
 
 }

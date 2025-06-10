@@ -23,9 +23,10 @@ import org.springframework.mail.javamail.MimeMessagePreparator;
 
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
+import es.gossan.kernel.core.exceptions.ApiMailException;
+import es.gossan.kernel.core.exceptions.BusinessMailException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
-import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.util.ByteArrayDataSource;
 
@@ -49,19 +50,19 @@ public class MailSender implements IMailSender {
     }
 
     @Override
-    public void sendMail(MailDTO dto) throws MailGosException {
+    public void sendMail(MailDTO dto) throws BusinessMailException, ApiMailException {
 
         validate(dto);
 
         try {
             submit(dto, configMimeMessagePreparator(dto));
         } catch (Exception ex) {
-            throw new MailGosException(ex.getMessage(), ex);
+            throw new BusinessMailException(ex.getMessage(), ex);
         }
     }
 
     @Override
-    public void sendMailAsync(MailDTO dto) throws MailGosException {
+    public void sendMailAsync(MailDTO dto) throws ApiMailException {
         validate(dto);
 
         executor.execute(() -> {
@@ -73,24 +74,24 @@ public class MailSender implements IMailSender {
         });
     }
 
-    private void validate(MailDTO dto) throws MailGosException {
+    private void validate(MailDTO dto) throws ApiMailException {
         if (dto == null)
-            throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0001);
+            throw new ApiMailException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0001);
 
         if (dto.getTemplate() == null || StringUtils.isBlank(dto.getTemplate().getName()))
-            throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "template");
+            throw new ApiMailException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "template");
 
         if ((dto.getMails() == null || dto.getMails().isEmpty()) //
                 && (dto.getCcmails() == null || dto.getCcmails().isEmpty()) //
                 && (dto.getBccmails() == null || dto.getBccmails().isEmpty()))
-            throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "mails");
+            throw new ApiMailException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "mails");
 
         if (StringUtils.isBlank(dto.getFrom()) //
                 && StringUtils.isBlank(dto.getReply()))
-            throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "from");
+            throw new ApiMailException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "from");
 
         if (StringUtils.isBlank(dto.getSubject()))
-            throw new MailGosException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "subject");
+            throw new ApiMailException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "subject");
 
     }
 

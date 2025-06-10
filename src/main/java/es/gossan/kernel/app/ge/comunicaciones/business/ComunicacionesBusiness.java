@@ -62,16 +62,17 @@ import es.gossan.kernel.app.sp.data.business.IMensajesSPBusiness;
 import es.gossan.kernel.app.sp.incidencias.business.IIncidenciasPasosSPBusiness;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.exceptions.ApiMailException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
+import es.gossan.kernel.core.exceptions.BusinessMailException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
-import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.communication.sms.business.ISMSFacade;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
@@ -643,7 +644,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
                                 }
 
                             }
-                        } catch (BusinessException | RuleException | MailGosException e) {
+                        } catch (BusinessException | RuleException | BusinessMailException e) {
                             error = true;
                             smsError.append(" ").append(String.valueOf(alarma.getId())).append(", ");
                             logger.error(e.getMessage(), e);
@@ -1141,7 +1142,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
             try {
                 mailBusiness.configFromSystem();
                 mailBusiness.sendMail(mail);
-            } catch (MailGosException | BusinessException e) {
+            } catch (ApiMailException | BusinessMailException | BusinessException e) {
                 logger.error(e.getMessage(), e);
             }
         }
@@ -1189,7 +1190,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
             try {
                 mailBusiness.configFromSystem();
                 mailBusiness.sendMail(mail);
-            } catch (MailGosException | BusinessException e) {
+            } catch (ApiMailException | BusinessMailException | BusinessException e) {
                 logger.error(e.getMessage(), e);
             }
         }

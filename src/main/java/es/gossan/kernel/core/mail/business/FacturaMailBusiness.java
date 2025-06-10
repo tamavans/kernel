@@ -52,9 +52,11 @@ import es.gossan.kernel.app.cc.clientes.business.IClienteAtributoCCBusiness;
 import es.gossan.kernel.app.it.gosresources.GosResourcesConn;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.exceptions.ApiMailException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
+import es.gossan.kernel.core.exceptions.BusinessMailException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.mail.business.personalize.IPersonalizeFacturaMailBusiness;
 import es.gossan.kernel.core.mail.business.personalize.PersonalizeFacturaMailBusinessDefecto;
@@ -67,7 +69,6 @@ import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.communication.mail.business.ConfigMailDTO;
 import es.gossan.kernel.system.communication.mail.business.IConfigMailBusiness;
 import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
-import es.gossan.kernel.system.communication.mail.exception.MailGosException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
@@ -157,13 +158,13 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
 
     @Override
     public void sendMail(OrigenPeticionEnum origenPeticion, FacturaBIDTO factura)
-            throws BusinessException, RuleException, ApiException, MailGosException {
+            throws BusinessException, RuleException, ApiException, ApiMailException, BusinessMailException {
         sendMail(origenPeticion, factura, null);
     }
 
     @Override
     public void sendMail(OrigenPeticionEnum origenPeticion, FacturaBIDTO factura, String emailNotificacion)
-            throws BusinessException, RuleException, ApiException, MailGosException {
+            throws BusinessException, RuleException, ApiException, ApiMailException, BusinessMailException {
 
         if (factura.getIndPacobros() == 0) {
             throw new RuleException(
@@ -204,7 +205,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
             Long codImpresion, //
             @Nullable Long codFormaPago, //
             @Nullable String fileNameFactura, //
-            @Nullable String emailNotificacion) throws BusinessException, RuleException, ApiException, MailGosException {
+            @Nullable String emailNotificacion) throws BusinessException, RuleException, ApiException, ApiMailException, BusinessMailException {
 
         try {
             if (origenPeticion == null)
@@ -273,8 +274,8 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
         }
     }
 
-    private void sendFacturas(List<FacturaBIDTO> listFactura)
-            throws BusinessException, RuleException, ApiException, MailGosException, ParserConfigurationException, IOException, SAXException {
+    private void sendFacturas(List<FacturaBIDTO> listFactura) throws BusinessException, RuleException, ApiException, ApiMailException,
+            BusinessMailException, ParserConfigurationException, IOException, SAXException {
         printLogStart();
 
         if (listFactura != null) {
@@ -308,8 +309,8 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
         }
     }
 
-    private void sendFactura(FacturaBIDTO factura)
-            throws BusinessException, RuleException, ApiException, MailGosException, ParserConfigurationException, IOException, SAXException {
+    private void sendFactura(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException, ApiMailException, BusinessMailException,
+            ParserConfigurationException, IOException, SAXException {
         try {
             Locale locale = findLocale(factura.getCodCliente());
             SimpleDateFormat formatParamFechaEmision = new SimpleDateFormat(formatoFechaEnvioFacturaEmail, locale);
@@ -352,7 +353,8 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
             } else {
                 printLogEmailVacio(factura);
             }
-        } catch (BusinessException | RuleException | ApiException | MailGosException | ParserConfigurationException | IOException | SAXException e) {
+        } catch (BusinessException | RuleException | ApiException | ApiMailException | BusinessMailException | ParserConfigurationException | IOException
+                | SAXException e) {
             printLogError(factura, e);
 
             if (!envioMasivo)
@@ -678,7 +680,7 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
                 mailBusiness.configFromSystem();
                 mailBusiness.sendMail(mailDto);
             }
-        } catch (MailGosException | BusinessException e) {
+        } catch (ApiMailException | BusinessMailException | BusinessException e) {
             logger.error(e.getMessage(), e);
         }
     }
