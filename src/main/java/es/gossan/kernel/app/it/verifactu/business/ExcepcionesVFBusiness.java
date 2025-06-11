@@ -16,18 +16,25 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.context.ContextLoader;
 
+import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
+import es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuComunicacionEstadoEnum;
+import es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuRegistroEstadoEnum;
 import es.gossan.common.dto.app.bi.facturacion.NumSerieBIDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFTipoEnum;
+import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFEnum;
 import es.gossan.common.dto.app.it.verifactu.RegistroVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;
+import es.gossan.common.dto.app.it.verifactu.RegistroVFEstadoEnum;
 import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.helpers.network.NetworkUtils;
+import es.gossan.kernel.app.bi.facturacion.business.IFacturaBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.INumSerieBIBusiness;
 import es.gossan.kernel.app.it.verifactu.mapper.ExcepcionesVFMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -89,6 +96,7 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     private INumSerieBIBusiness numSerieBIBusiness;
     private transient ISettingsVFBusiness settingsVFBusiness;
     private IRegistrosVFBusiness registrosVFBusiness;
+    private IModosTrabajoVFBusiness modosTrabajoVFBusiness;
 
     private static final FSync<Long, ExcepcionVFDTO, ExcepcionVFDTO> updateSync = new FSync<>();
 
@@ -407,6 +415,74 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         }
     }
 
+    @Override
+    public void reenviarFacturas(ExcepcionVFDTO excepcion) throws BusinessException {
+        try {
+
+            if (findById(excepcion) == null) {
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "No se encontró excepción con ID: " + excepcion.getId());
+            }
+
+            if (excepcion.getTipo().equals(ExcepcionVFTipoEnum.REGISTRO_INCORRECTO)) {
+                RegistroVFCriteriaDTO registroCriteria = new RegistroVFCriteriaDTO();
+                registroCriteria.setComunicacion(excepcion.getComunicacion());
+                RegistroVFDTO registro = registrosVFBusiness.findById(registroCriteria);
+
+                reenviarFacturaRegistro(registro);
+            }
+
+            if (excepcion.getTipo().equals(ExcepcionVFTipoEnum.COMUNICACION_INCORRECTA)) {
+                RegistroVFCriteriaDTO registroCriteria = new RegistroVFCriteriaDTO();
+                registroCriteria.setComunicacion(excepcion.getComunicacion());
+                List<RegistroVFDTO> listRegistros = registrosVFBusiness.find(registroCriteria);
+
+                if (listRegistros.isEmpty()) {
+                    throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                            "No se encontraron registros asociados a la comunicación: " + excepcion.getComunicacion().getId());
+                }
+
+                for (RegistroVFDTO registro : listRegistros) {
+                    reenviarFacturaRegistro(registro);
+                }
+            }
+        } catch (Exception e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
+    private void reenviarFacturaRegistro(RegistroVFDTO registro) throws BusinessException, RuleException, ApiException {
+        if (registro.getEstado().equals(RegistroVFEstadoEnum.INCORRECTO) || registro.getEstado().equals(RegistroVFEstadoEnum.ACEPTADO_CON_ERRORES)) {
+
+            // No es posible realizar la inyección con Spring ya que se produce una referencia circular
+            IFacturaBIBusiness facturaBIBusiness = ContextLoader.getCurrentWebApplicationContext().getBean("facturaBIBusiness",
+                    IFacturaBIBusiness.class);
+            FacturaBIDTO factura = facturaBIBusiness.findById(registro.getFactura());
+
+            ModoTrabajoVFEnum modoTrabajo = modosTrabajoVFBusiness.modoTrabajoParaFecha(factura.getFecEmision());
+
+            if (modoTrabajo == null)
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                        String.format(Constantes.BusinessExceptionCause.VALOR_X_NO_VALIDO_PARA_X, modoTrabajo, ModoTrabajoVFEnum.class));
+
+            switch (modoTrabajo) {
+                case NO_VERIFACTU:
+                    factura.setVerifactuRegistroEstado(FacturaVerifactuRegistroEstadoEnum.PENDIENTE_REGISTRAR);
+                    facturaBIBusiness.actualizarVerifactuRegistroEstado(factura);
+                    break;
+                case VERIFACTU:
+                    factura.setVerifactuRemisionEstado(FacturaVerifactuComunicacionEstadoEnum.PENDIENTE_REGISTRAR);
+                    facturaBIBusiness.actualizarVerifactuRemisionEstado(factura);
+                    break;
+                default:
+                    throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                            String.format(Constantes.BusinessExceptionCause.VALOR_X_NO_VALIDO_PARA_X, modoTrabajo, ModoTrabajoVFEnum.class));
+            }
+        } else {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                    "El registro con ID: " + registro.getId() + " no tiene estado INCORRECTO o ACEPTADO CON ERRORES");
+        }
+    }
+
     public void setNumSerieBIBusiness(INumSerieBIBusiness numSerieBIBusiness) {
         this.numSerieBIBusiness = numSerieBIBusiness;
     }
@@ -419,4 +495,7 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         this.registrosVFBusiness = registrosVFBusiness;
     }
 
+    public void setModosTrabajoVFBusiness(IModosTrabajoVFBusiness modosTrabajoVFBusiness) {
+        this.modosTrabajoVFBusiness = modosTrabajoVFBusiness;
+    }
 }

@@ -40,4 +40,6 @@ public interface IExcepcionesVFBusiness extends IBasicBusiness<ExcepcionVFDTO, E
 
     void marcarComoResuelta(ExcepcionVFDTO excepcionVF) throws BusinessException;
 
+    void reenviarFacturas(ExcepcionVFDTO excepcion) throws BusinessException;
+
 }
