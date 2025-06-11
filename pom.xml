@@ -36,6 +36,8 @@
 		DEPENDENCIAS
 		===========================================================================================
 		-->
+		<aeat-verifactu-version>1.0.0</aeat-verifactu-version>
+		<xades4j-version>2.4.0</xades4j-version>
 		<itext-version>2.1.7.js6</itext-version>
 		<commons-beanutils-version>1.9.3</commons-beanutils-version>
 		<slf4j-api-version>2.0.16</slf4j-api-version>
@@ -472,7 +474,12 @@
 		<dependency>
 			<groupId>es.gossan.it</groupId>
 			<artifactId>aeat-verifactu</artifactId>
-			<version>1.0.0</version>
+			<version>${aeat-verifactu-version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.googlecode.xades4j</groupId>
+			<artifactId>xades4j</artifactId>
+			<version>${xades4j-version}</version>
 		</dependency>
 	</dependencies>
 	<build>
