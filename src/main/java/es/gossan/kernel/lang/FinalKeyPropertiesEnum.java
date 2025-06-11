@@ -201,6 +201,8 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_CORE_GENERIC_CICLO_PERIODO = "es.gossan.core.generic.ciclo.periodo";
     public static final String ES_GOSSAN_CORE_GENERIC_DATE_INTERVAL = "es.gossan.core.generic.date.interval";
     public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_ARCHIVO_INVALIDO = "es.gossan.core.generic.messages.archivo.invalido";
+    public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_FEC_DESDE = "es.gossan.core.generic.messages.fecDesde";
+    public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_FEC_HASTA = "es.gossan.core.generic.messages.fecHasta";
     public static final String ES_GOSSAN_GOSBILLING_BI_FACTURAS_TIPO_DOCUM = "es.gossan.gosbilling.bi.facturas.tipo.docum_";
     public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_DESCRIPTION = "es.gossan.gosbilling.cajas.co.field.description";
     public static final String ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_COD_CTA_CONTABLE = "es.gossan.gosbilling.cajas.co.field.cod.cta.contable";
@@ -1403,4 +1405,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_BI_CONCEPTOS_NAME_PLURAR = "es.gossan.gosbilling.bi.conceptos.name.plural";
     public static final String ES_GOSSAN_GOSBILLING_CC_ABONADOS_NAME_SINGULAR = "es.gossan.gosbilling.cc.abonados.name.singular";
     public static final String ES_GOSSAN_GOSBILLING_CC_ABONADOS_NAME_PLURAL = "es.gossan.gosbilling.cc.abonados.name.plural";
+    public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_NAME_SINGULAR = "es.gossan.gosbilling.cc.abonados.name.singular";
+    public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_NAME_PLURAL = "es.gossan.gosbilling.cc.abonados.name.plural";
 }
