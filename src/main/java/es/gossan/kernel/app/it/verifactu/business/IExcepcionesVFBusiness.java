@@ -3,14 +3,15 @@ package es.gossan.kernel.app.it.verifactu.business;
 import java.util.List;
 
 import es.gossan.common.dto.app.bi.facturacion.NumSerieBIDTO;
+import es.gossan.common.dto.app.it.verifactu.ExcepcionVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFDTO;
-import es.gossan.common.dto.mail.MailDTO;
+import es.gossan.common.dto.app.it.verifactu.ExcepcionVFTipoEnum;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.v2.IBasicBusiness;
 
-public interface IExcepcionesVFBusiness extends IBasicBusiness<ExcepcionVFDTO, ExcepcionVFDTO> {
+public interface IExcepcionesVFBusiness extends IBasicBusiness<ExcepcionVFDTO, ExcepcionVFCriteriaDTO> {
 
     /**
      * Crea o modifica una excepción de un tipo y empresa.<br>
@@ -36,7 +37,7 @@ public interface IExcepcionesVFBusiness extends IBasicBusiness<ExcepcionVFDTO, E
      */
     boolean serieBloqueada(NumSerieBIDTO numSerie, boolean throwException) throws BusinessException, RuleException, ApiException;
 
-    MailDTO prepararEnvioEmail(List<ExcepcionVFDTO> lista) throws RuleException, BusinessException, ApiException;
+    void notificarExcepciones(List<ExcepcionVFTipoEnum> tipos) throws BusinessException;
 
     void marcarComoResuelta(ExcepcionVFDTO excepcionVF) throws BusinessException;
 

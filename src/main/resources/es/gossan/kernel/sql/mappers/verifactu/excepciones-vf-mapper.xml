@@ -61,7 +61,7 @@
 		</where>
 	</update>
 	
-	<select id="find" parameterType="ExcepcionVFDTO" resultMap="map">
+	<select id="find" parameterType="ExcepcionVFCriteriaDTO" resultMap="map">
 		SELECT
 			COD_EXCEPCION,
 			FECHA,
@@ -98,6 +98,12 @@
 			</if>
 			<if test="evento != null and evento.id != null">
 				AND COD_EVENTO = #{evento.id}
+			</if>
+			<if test="tipos != null and tipos.size() > 0">
+				AND TIPO IN
+				<foreach item="item" collection="tipos" open="(" separator="," close=")">
+					#{item}
+				</foreach>
 			</if>
 		</where>
 	</select>

@@ -5,6 +5,8 @@ import java.net.UnknownHostException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -22,6 +24,7 @@ import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuComunicacionEstadoEnum;
 import es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuRegistroEstadoEnum;
 import es.gossan.common.dto.app.bi.facturacion.NumSerieBIDTO;
+import es.gossan.common.dto.app.it.verifactu.ExcepcionVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFTipoEnum;
 import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFEnum;
@@ -38,19 +41,22 @@ import es.gossan.kernel.app.bi.facturacion.business.IFacturaBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.INumSerieBIBusiness;
 import es.gossan.kernel.app.it.verifactu.mapper.ExcepcionesVFMapper;
 import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.exceptions.ApiMailException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
+import es.gossan.kernel.core.exceptions.BusinessMailException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.v2.AdapterBasicBusiness;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.error.management.IClassErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
+import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
 import es.gossan.kernel.system.util.FSync;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, ExcepcionVFDTO, ExcepcionesVFMapper>
+public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, ExcepcionVFCriteriaDTO, ExcepcionesVFMapper>
         implements IExcepcionesVFBusiness {
 
     private static final long serialVersionUID = 6130004863332792178L;
@@ -58,6 +64,8 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     private static final Logger logger = LoggerFactory.getLogger(ExcepcionesVFBusiness.class);
 
     private static final String ENVIRONMENT_VARIABLE_RA_ALIAS_MAQUINA = "RA_ALIAS_MAQUINA";
+    private static final Integer NUMERO_OCURRENCIAS = 10;
+    private static final Integer PLAZO_DIAS_REENVIO_NOTIFICACION = -7;
 
     private enum ClassErrorEnum implements IClassErrorEnum {
 
@@ -97,8 +105,10 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     private transient ISettingsVFBusiness settingsVFBusiness;
     private IRegistrosVFBusiness registrosVFBusiness;
     private IModosTrabajoVFBusiness modosTrabajoVFBusiness;
+    private transient IMailBusiness mailBusiness;
 
     private static final FSync<Long, ExcepcionVFDTO, ExcepcionVFDTO> updateSync = new FSync<>();
+    private SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
 
     @Override
     public void init() {
@@ -262,7 +272,7 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     }
 
     private List<ExcepcionVFDTO> findPersistirResolver(ExcepcionVFDTO dto) throws BusinessException, RuleException, ApiException {
-        ExcepcionVFDTO excepcionFilter = new ExcepcionVFDTO();
+        ExcepcionVFCriteriaDTO excepcionFilter = new ExcepcionVFCriteriaDTO();
 
         excepcionFilter.setEmpresa(dto.getEmpresa());
         excepcionFilter.setTipo(dto.getTipo());
@@ -283,7 +293,7 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         List<NumSerieBIDTO> listSeriesBloqueadas = new ArrayList<>();
 
         // Las excepciones de tipo CERTIFICADO no permiten el paso a cobros.
-        ExcepcionVFDTO excepcionFilter = new ExcepcionVFDTO();
+        ExcepcionVFCriteriaDTO excepcionFilter = new ExcepcionVFCriteriaDTO();
 
         excepcionFilter.setResuelta(false);
         excepcionFilter.setTipo(ExcepcionVFTipoEnum.CERTIFICADO);
@@ -308,23 +318,95 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     }
 
     @Override
-    public MailDTO prepararEnvioEmail(List<ExcepcionVFDTO> lista) throws RuleException, BusinessException, ApiException {
+    public void notificarExcepciones(List<ExcepcionVFTipoEnum> tipos) throws BusinessException {
+        try {
+            ExcepcionVFCriteriaDTO filter = new ExcepcionVFCriteriaDTO();
+            filter.setResuelta(false);
+            filter.setNotificarSoporte(true);
+            filter.setTipos(tipos);
+
+            List<ExcepcionVFDTO> lista = filtrarExcepcionesParaNotificar(find(filter));
+
+            if (lista == null || lista.isEmpty()) {
+                logger.info("No hay excepciones para notificar.");
+                return;
+            }
+
+            logger.info("Se han encontrado {} excepciones para notificar.", lista.size());
+
+            envioEmail(lista);
+
+            for (ExcepcionVFDTO e : lista) {
+                e.setUltimaNotificacion(new Date());
+                modify(e);
+            }
+            logger.info("Excepciones actualizadas.");
+
+        } catch (Exception e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
+    private List<ExcepcionVFDTO> filtrarExcepcionesParaNotificar(List<ExcepcionVFDTO> listaOriginal) {
+        if (listaOriginal == null)
+            return Collections.emptyList();
+
+        return listaOriginal.stream() //
+                .filter(e -> e.getTipo() != ExcepcionVFTipoEnum.CONEXION
+                        || (e.getNumeroOcurrencias() != null && e.getNumeroOcurrencias() >= NUMERO_OCURRENCIAS)) //
+                .filter(e -> checkFechaUltimaNotificacion(e.getUltimaNotificacion())).toList();
+    }
+
+    private static boolean checkFechaUltimaNotificacion(Date ultimaNotificacion) {
+        if (ultimaNotificacion == null) {
+            return true;
+        }
+
+        Calendar fechaPlazoReenvioNotificacion = Calendar.getInstance();
+        fechaPlazoReenvioNotificacion.add(Calendar.DAY_OF_YEAR, PLAZO_DIAS_REENVIO_NOTIFICACION);
+
+        return ultimaNotificacion.before(fechaPlazoReenvioNotificacion.getTime());
+    }
+
+    public void envioEmail(List<ExcepcionVFDTO> lista)
+            throws RuleException, BusinessException, ApiException, BusinessMailException, ApiMailException {
+        mailBusiness.configFromSystem();
+        MailDTO mailConfig = prepararEnvioEmail(lista);
+        mailBusiness.sendMail(mailConfig);
+        logger.info("Correo enviado");
+    }
+
+    private MailDTO prepararEnvioEmail(List<ExcepcionVFDTO> lista) throws RuleException, BusinessException, ApiException {
 
         Map<String, Object> data = new HashMap<>();
         List<Map<String, String>> values = new ArrayList<>();
-        Map<String, String> value;
 
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
+        setInfoSistema(values);
 
-        // Info sistema.
+        setInfoExcepciones(lista, values);
+
+        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_TITLE,
+                "Notificación de Excepciones Verifactu a Soporte - " + sdf.format(new Date()));
+        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_VALUES, values);
+
+        MailDTO mailConfig = new MailDTO();
+        mailConfig.setSubject("Notificación de Excepciones Verifactu a Soporte");
+        SettingVFDTO setting = settingsVFBusiness.recuperar();
+        mailConfig.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(setting.getMailNotificacionExcepciones())));
+        mailConfig.setTemplate(new FileDTO(Constantes.Mail.Templates.NotificacionGenerico.FILE));
+        mailConfig.setParamsTemplate(data);
+        return mailConfig;
+    }
+
+    private void setInfoSistema(List<Map<String, String>> values) {
         InetAddress inetAddress = null;
+        Map<String, String> value = new LinkedHashMap<>();
+
         try {
             inetAddress = InetAddress.getLocalHost();
         } catch (UnknownHostException e) {
             e.printStackTrace();
         }
-
-        value = new LinkedHashMap<>();
 
         if (inetAddress != null) {
             value.put("HostName", inetAddress.getHostName());
@@ -337,10 +419,12 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
 
         if (!value.isEmpty())
             values.add(value);
+    }
 
-        // Info excepciones.
+    private void setInfoExcepciones(List<ExcepcionVFDTO> lista, List<Map<String, String>> values) {
+
         for (ExcepcionVFDTO ex : lista) {
-            value = new LinkedHashMap<>();
+            Map<String, String> value = new LinkedHashMap<>();
             value.put("Id", String.valueOf(ex.getId()));
             value.put("Fecha", sdf.format(ex.getFecha()));
             value.put("Id empresa", ex.getEmpresa().getId().toString());
@@ -360,18 +444,6 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
             value.put("Última notificación", ex.getUltimaNotificacion() != null ? sdf.format(ex.getUltimaNotificacion()) : "Nunca");
             values.add(value);
         }
-
-        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_TITLE,
-                "Notificación de Excepciones Verifactu a Soporte - " + sdf.format(new Date()));
-        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_VALUES, values);
-
-        MailDTO mailConfig = new MailDTO();
-        mailConfig.setSubject("Notificación de Excepciones Verifactu a Soporte");
-        SettingVFDTO setting = settingsVFBusiness.recuperar();
-        mailConfig.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(setting.getMailNotificacionExcepciones())));
-        mailConfig.setTemplate(new FileDTO(Constantes.Mail.Templates.NotificacionGenerico.FILE));
-        mailConfig.setParamsTemplate(data);
-        return mailConfig;
     }
 
     @Override
@@ -389,7 +461,7 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
 
                     RegistroVFDTO registroExcepcion = new RegistroVFDTO();
                     registroExcepcion.setId(registro.getId());
-                    ExcepcionVFDTO excepcionCriteria = new ExcepcionVFDTO();
+                    ExcepcionVFCriteriaDTO excepcionCriteria = new ExcepcionVFCriteriaDTO();
                     excepcionCriteria.setResuelta(Boolean.FALSE);
                     excepcionCriteria.setRegistro(registroExcepcion);
                     List<ExcepcionVFDTO> listExcepciones = find(excepcionCriteria);
@@ -497,5 +569,9 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
 
     public void setModosTrabajoVFBusiness(IModosTrabajoVFBusiness modosTrabajoVFBusiness) {
         this.modosTrabajoVFBusiness = modosTrabajoVFBusiness;
+    }
+
+    public void setMailBusiness(IMailBusiness mailBusiness) {
+        this.mailBusiness = mailBusiness;
     }
 }
