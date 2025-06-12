@@ -3105,6 +3105,8 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
 
     private void setUpForNew(AbonadosCCDTO dto) throws BusinessException {
         setUpCommon(dto);
+
+        dto.setFecBaja(null); // En proceso de creación no es posible realizar la baja
     }
 
     private void setUpForUpdate(AbonadosCCDTO dto, AbonadosCCDTO entityOriginal) throws BusinessException {
