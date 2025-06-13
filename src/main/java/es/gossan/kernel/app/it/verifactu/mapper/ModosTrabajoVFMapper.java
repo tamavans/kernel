@@ -15,4 +15,10 @@ public interface ModosTrabajoVFMapper extends BaseMapperInterface<ModoTrabajoVFD
      */
     ModoTrabajoVFDTO getLast(ModoTrabajoVFDTO dto) throws GossanMapperException, SQLException;
 
+    /**
+     * @param dto
+     *            Permite aplicar filtros.
+     * @return La última configuración realizada.
+     */
+    ModoTrabajoVFDTO getFirst(ModoTrabajoVFDTO dto) throws GossanMapperException, SQLException;
 }

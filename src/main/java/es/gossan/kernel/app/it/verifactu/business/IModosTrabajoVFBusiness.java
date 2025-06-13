@@ -22,6 +22,13 @@ public interface IModosTrabajoVFBusiness extends IBasicBusiness<ModoTrabajoVFDTO
     ModoTrabajoVFDTO getLast(ModoTrabajoVFDTO dto) throws BusinessException, RuleException, ApiException;
 
     /**
+     * @param dto
+     *            Permite aplicar filtros.
+     * @return La última configuración realizada.
+     */
+    ModoTrabajoVFDTO getFirst(ModoTrabajoVFDTO dto) throws BusinessException, RuleException, ApiException;
+
+    /**
      * Dada una fecha devuelve el modo de trabajo de VeriFactu.
      * 
      * @param date

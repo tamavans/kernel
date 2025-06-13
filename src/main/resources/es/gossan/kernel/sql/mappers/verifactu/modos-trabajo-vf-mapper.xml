@@ -31,7 +31,8 @@
 			COD_EMPRESA			=#{empresa.id,		jdbcType=NUMERIC},
 			FEC_DESDE			=#{fecDesde,		jdbcType=TIMESTAMP},
 			FEC_HASTA			=#{fecHasta,		jdbcType=TIMESTAMP},
-			MODO_TRABAJO		=#{modoTrabajo,		jdbcType=NUMERIC}
+			MODO_TRABAJO		=#{modoTrabajo,		jdbcType=NUMERIC},
+			COD_EVENTO			=#{codEvento,		jdbcType=NUMERIC}
 		<where>
 			COD_SETTING = #{id}
 		</where>
@@ -43,7 +44,8 @@
 			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
-			MODO_TRABAJO
+			MODO_TRABAJO,
+			COD_EVENTO
 		FROM VF_MODOS_TRABAJO 
 		<where>
 			<if test="empresa != null and empresa.id != null">
@@ -58,7 +60,8 @@
 			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
-			MODO_TRABAJO
+			MODO_TRABAJO,
+			COD_EVENTO
 		FROM VF_MODOS_TRABAJO 
 		<where>
 			COD_SETTING = #{id}
@@ -78,7 +81,8 @@
 			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
-			MODO_TRABAJO
+			MODO_TRABAJO,
+			COD_EVENTO
 		FROM VF_MODOS_TRABAJO 
 	</select>
 	
@@ -88,7 +92,8 @@
 			COD_EMPRESA,
 			FEC_DESDE,
 			FEC_HASTA,
-			MODO_TRABAJO
+			MODO_TRABAJO,
+			COD_EVENTO
 		FROM VF_MODOS_TRABAJO 
 		<where>
 			<if test="empresa == null or empresa.id == null">
@@ -97,6 +102,29 @@
 			</if>
 			<if test="empresa != null and empresa.id != null">
 				COD_SETTING = (SELECT MAX(COD_SETTING)
+				                 FROM VF_MODOS_TRABAJO
+				                WHERE COD_EMPRESA = #{empresa.id})
+				AND COD_EMPRESA = #{empresa.id}
+			</if>
+		</where>
+	</select>
+	
+	<select id="getFirst" parameterType="ModoTrabajoVFDTO" resultMap="map">
+		SELECT
+			COD_SETTING,
+			COD_EMPRESA,
+			FEC_DESDE,
+			FEC_HASTA,
+			MODO_TRABAJO,
+			COD_EVENTO
+		FROM VF_MODOS_TRABAJO 
+		<where>
+			<if test="empresa == null or empresa.id == null">
+				COD_SETTING = (SELECT MIN(COD_SETTING)
+				                 FROM VF_MODOS_TRABAJO)
+			</if>
+			<if test="empresa != null and empresa.id != null">
+				COD_SETTING = (SELECT MIN(COD_SETTING)
 				                 FROM VF_MODOS_TRABAJO
 				                WHERE COD_EMPRESA = #{empresa.id})
 				AND COD_EMPRESA = #{empresa.id}
@@ -116,6 +144,8 @@
 		        property="fecHasta"/>
 		<result column="MODO_TRABAJO"
 		        property="modoTrabajo"/>
+		<result column="COD_EVENTO"
+		        property="codEvento"/>
 		
 		<association property="empresa"
 		             javaType="EmpresaBIDTO">

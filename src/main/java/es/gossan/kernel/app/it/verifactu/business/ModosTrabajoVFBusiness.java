@@ -74,11 +74,6 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
     }
 
     @Override
-    public ModoTrabajoVFDTO modify(ModoTrabajoVFDTO dto) throws BusinessException, RuleException, ApiException {
-        throw new BusinessException(BusinessErrorCode.METHOD_UNAVAILABLE);
-    }
-
-    @Override
     public void delete(ModoTrabajoVFDTO dto) throws BusinessException, RuleException, ApiException {
         throw new BusinessException(BusinessErrorCode.METHOD_UNAVAILABLE);
     }
@@ -187,6 +182,15 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
     public ModoTrabajoVFDTO getLast(ModoTrabajoVFDTO dto) throws BusinessException, RuleException, ApiException {
         try {
             return getDao().getLast(dto);
+        } catch (GossanMapperException | SQLException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
+
+    @Override
+    public ModoTrabajoVFDTO getFirst(ModoTrabajoVFDTO dto) throws BusinessException, RuleException, ApiException {
+        try {
+            return getDao().getFirst(dto);
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
