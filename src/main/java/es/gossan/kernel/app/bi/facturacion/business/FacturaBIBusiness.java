@@ -185,6 +185,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     private transient GosResourcesConn gosResourcesConn;
     private IModosTrabajoVFBusiness modosTrabajoVFBusiness;
     private IExcepcionesVFBusiness excepcionesVFBusiness;
+    private INumSerieFormatoBIBusiness numSerieFormatoBIBusiness;
 
     @Override
     public void init() {
@@ -2252,8 +2253,12 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     /**
      * Pasa una factura a cobro. Si no es un abono y se ha configurado la factura se pagará automáticamente, si no se paga se intenta amortizar.
+     * 
+     * @throws GossanMapperException
+     * @throws SQLException
      */
-    private void pasarFacturaACobros(FacturaBIDTO factura, Date fechaGeneracion) throws BusinessException, ApiException, RuleException {
+    private void pasarFacturaACobros(FacturaBIDTO factura, Date fechaGeneracion)
+            throws BusinessException, ApiException, RuleException, SQLException, GossanMapperException {
         Objects.requireNonNull(factura, "factura");
         Objects.requireNonNull(factura.getId(), "factura.id");
         Objects.requireNonNull(factura.getCodCliente(), "factura.codCliente");
@@ -2275,6 +2280,9 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                 || tipoDocumento.equals(TipoDocumentoEnum.NO_FACTURABLE)//
                 || tipoDocumento.equals(TipoDocumentoEnum.PROFORMA))
             return;
+
+        factura.setNumFactura(numSerieFormatoBIBusiness.getNumSerieFactura(factura));
+        getDao().actualizarNumFactura(factura);
 
         // Creamos el log
         LogCCDTO logcc = new LogCCDTO();
@@ -3104,5 +3112,9 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     public void setExcepcionesVFBusiness(IExcepcionesVFBusiness excepcionesVFBusiness) {
         this.excepcionesVFBusiness = excepcionesVFBusiness;
+    }
+
+    public void setNumSerieFormatoBIBusiness(INumSerieFormatoBIBusiness numSerieFormatoBIBusiness) {
+        this.numSerieFormatoBIBusiness = numSerieFormatoBIBusiness;
     }
 }

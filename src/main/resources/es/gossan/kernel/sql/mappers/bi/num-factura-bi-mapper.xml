@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.NumFacturaBIMapper">
+
+    <insert id="save" parameterType="NumFacturaBIDTO">
+        INSERT INTO BI_NUMFACTURA (TIP_PROCESO,
+                                  ANYO,
+                                  NUM_FACTURA,
+                                  COD_LOCALIDAD) 
+                          VALUES (#{tipProceso,		jdbcType=NUMERIC},
+                                  #{anyo,			jdbcType=VARCHAR},
+                                  #{numFactura,		jdbcType=NUMERIC},
+                                  #{codLocalidad,	jdbcType=NUMERIC})
+    </insert>
+
+    <update id="update" parameterType="NumFacturaBIDTO">
+        UPDATE BI_NUMFACTURA
+        <set>
+             TIP_PROCESO 		= #{tipProceso,			jdbcType=NUMERIC},
+             ANYO 				= #{anyo,				jdbcType=VARCHAR},
+             NUM_FACTURA 		= #{numFactura,			jdbcType=NUMERIC},
+             COD_LOCALIDAD 		= #{codLocalidad,		jdbcType=NUMERIC}
+        </set>
+        WHERE TIP_PROCESO = #{tipProceso}
+        	AND ANYO = #{anyo}
+    </update>
+    
+    <select id="find"  parameterType="NumFacturaBIDTO" resultMap="mapperDTO">
+        SELECT TIP_PROCESO,
+               ANYO,
+               NUM_FACTURA,
+               COD_LOCALIDAD
+          FROM BI_NUMFACTURA 
+        <where>
+        	<if test="tipProceso != null">
+                AND TIP_PROCESO = #{tipProceso}
+            </if>
+            <if test="numFactura != null">
+                AND NUM_FACTURA = #{numFactura}
+            </if>
+            <if test="anyo != null">
+                AND ANYO = #{anyo}
+            </if>
+            <if test="codLocalidad != null">
+                AND COD_LOCALIDAD = #{codLocalidad}
+            </if>
+        </where>
+        FOR UPDATE
+    </select>
+    
+    <!-- Result Maps  -->
+    <resultMap type="NumFacturaBIDTO" id="mapperDTO">
+     	<result column="TIP_PROCESO"           	property="tipProceso"           javaType="Integer"/>
+        <result column="ANYO"            		property="anyo"           		javaType="String"/>
+        <result column="NUM_FACTURA"  			property="numFactura"  			javaType="Long"/>
+        <result column="COD_LOCALIDAD"          property="codLocalidad"         javaType="Long"/>
+    </resultMap>
+</mapper>

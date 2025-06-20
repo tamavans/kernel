@@ -18,12 +18,12 @@
         	IND_REINICIO
        	) 
         VALUES (
-	        #{id}, 
-	        #{numSerie.id},
-	        #{name},  
-	        #{indTipo}, 
-	        #{codNumFactura}, 
-	        #{indReinicio}
+	        #{id,					jdbcType=NUMERIC}, 
+	        #{numSerie.id,			jdbcType=NUMERIC},
+	        #{name,					jdbcType=VARCHAR},  
+	        #{indTipo,				jdbcType=NUMERIC}, 
+	        #{codNumFactura,		jdbcType=NUMERIC}, 
+	        #{indReinicio,			jdbcType=NUMERIC}
         )
     </insert>
     
@@ -31,11 +31,11 @@
     <update id="update" parameterType="NumSerieFormatoBIDTO">
         UPDATE BI_NUM_SERIE_FORMATO
         <set>
-        	COD_NUM_SERIE = #{numSerie.id}, 
-        	TXT_FORMATO = #{name}, 
-        	IND_TIPO = #{indTipo}, 
-        	COD_NUM_FACTURA = #{codNumFactura}, 
-        	IND_REINICIO = #{indReinicio}
+        	COD_NUM_SERIE = #{numSerie.id,			jdbcType=NUMERIC}, 
+        	TXT_FORMATO = #{name,					jdbcType=VARCHAR}, 
+        	IND_TIPO = #{indTipo,					jdbcType=NUMERIC}, 
+        	COD_NUM_FACTURA = #{codNumFactura,		jdbcType=NUMERIC}, 
+        	IND_REINICIO = #{indReinicio,			jdbcType=NUMERIC}
         </set>
         WHERE ID = #{id}
     </update>
@@ -77,10 +77,13 @@
         FROM BI_NUM_SERIE_FORMATO 
         <where>
             <if test="name != null">
-                TXT_FORMATO like #{name}
+                AND TXT_FORMATO like #{name}
             </if>
             <if test="numSerie != null and numSerie.id != null">
-                COD_NUM_SERIE = #{numSerie.id}
+                AND COD_NUM_SERIE = #{numSerie.id}
+            </if>
+            <if test="indTipo != null">
+                AND IND_TIPO like #{indTipo}
             </if>
         </where>
         ORDER BY TXT_FORMATO

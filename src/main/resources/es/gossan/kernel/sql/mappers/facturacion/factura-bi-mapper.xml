@@ -980,6 +980,13 @@
 		       WHERE NUM_FACTINTERNO = #{id}
 		)
 	</select>
+    
+    <update id="actualizarNumFactura" parameterType="FacturaBIDTO">
+        UPDATE BI_FACTURA 
+        SET NUM_FACTURA = #{numFactura}
+        WHERE
+            num_factinterno = #{id}
+    </update>
 
     <resultMap type="FacturaBIDTO" id="mapperFactura">
         <id column="NUM_FACTINTERNO" property="id" javaType="long" />
