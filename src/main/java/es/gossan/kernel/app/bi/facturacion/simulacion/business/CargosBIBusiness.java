@@ -312,7 +312,7 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
             throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0012,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_CLIENTES_NAME_SINGULAR);
 
-        List<PeriodosBIDTO> periodosDisponibles = periodosDisponibles(clienteBI);
+        List<PeriodosBIDTO> periodosDisponibles = periodosDisponibles(clienteBI, false);
 
         if (periodosDisponibles.stream().filter(periodo -> periodo.getId().equals(dto.getPeriodo().getId())).count() == 0)
             throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0012,
@@ -381,6 +381,10 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
     }
 
     /**
+     * @param cliente
+     *            Cliente para el que queremos obtener los periodos no facturados para crear un cargo extra.
+     * @param paraMostrar
+     *            Limita los periodos a aquellos que están habilitados para mostrarse y comple con la restricción de la fecha límite.
      * @return Listado de periodos a los que se puede asociar un cargo extra de un cliente.
      * @throws ApiException
      *             Si clientes es {@code null}.
@@ -390,7 +394,7 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
      *             Si cliente.ciclo.id es {@code null}.
      */
     @Override
-    public List<PeriodosBIDTO> periodosDisponibles(ClientesBIDTO cliente) throws BusinessException, RuleException, ApiException {
+    public List<PeriodosBIDTO> periodosDisponibles(ClientesBIDTO cliente, boolean paraMostrar) throws BusinessException, RuleException, ApiException {
         if (cliente == null)
             throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0001);
 
@@ -405,8 +409,12 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
         PeriodosBIDTO filtroPeriodos = new PeriodosBIDTO();
 
         filtroPeriodos.setCodCiclo(cliente.getCiclo().getId());
-        filtroPeriodos.setIndMostrar(1);
-        filtroPeriodos.setFechaLimite(periodosBIBusiness.fechaLimiteMostrarPeriodosCombo());
+        filtroPeriodos.setIndFacturado(0);
+
+        if (paraMostrar) {
+            filtroPeriodos.setIndMostrar(1);
+            filtroPeriodos.setFechaLimite(periodosBIBusiness.fechaLimiteMostrarPeriodosCombo());
+        }
 
         List<PeriodosBIDTO> periodosActivos = periodosBIBusiness.find(filtroPeriodos);
 

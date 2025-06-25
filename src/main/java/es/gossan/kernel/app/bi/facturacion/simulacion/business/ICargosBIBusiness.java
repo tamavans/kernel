@@ -22,5 +22,5 @@ public interface ICargosBIBusiness extends IBasicBusiness<CargosBIDTO, CargosBIM
 
     void cambiarAbonadoCliente(CargosBIDTO dto) throws BusinessException, ApiException;
 
-    List<PeriodosBIDTO> periodosDisponibles(ClientesBIDTO cliente) throws BusinessException, RuleException, ApiException;
+    List<PeriodosBIDTO> periodosDisponibles(ClientesBIDTO cliente, boolean paraMostrar) throws BusinessException, RuleException, ApiException;
 }
