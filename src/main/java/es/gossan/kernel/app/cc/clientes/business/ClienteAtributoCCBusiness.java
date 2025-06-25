@@ -95,7 +95,7 @@ public class ClienteAtributoCCBusiness extends AdapterBasicBusiness<ClienteAtrib
 
         // Buscamos el clienteAtributo en la BD
         ClienteAtributoCCDTO clienteAtributoBD = new ClienteAtributoCCDTO(dto.getCliente(), dto.getAtributo());
-        clienteAtributoBD = findById(clienteAtributoBD);
+        clienteAtributoBD = findById(clienteAtributoBD, false);
 
         // Si el clienteAtributo es distinto al que existe en la BD realizamos la persistencia
         if (!dto.equals(clienteAtributoBD)) {

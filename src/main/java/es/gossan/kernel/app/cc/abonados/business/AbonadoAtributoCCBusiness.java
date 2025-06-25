@@ -51,7 +51,7 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
 
         // Buscamos el AbonadoAtributo en la BD
         AbonadoAtributoCCDTO abonadoAtributoBD = new AbonadoAtributoCCDTO(dto.getAbonado(), dto.getAtributo());
-        abonadoAtributoBD = findById(abonadoAtributoBD);
+        abonadoAtributoBD = findById(abonadoAtributoBD, false);
 
         // Si el clienteAtributo es distinto al que existe en la BD realizamos la persistencia
         if (!dto.equals(abonadoAtributoBD)) {
