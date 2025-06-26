@@ -396,6 +396,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         crearAbonoValidar(dto);
 
+        crearAbonoConfigurar(dto);
+
         ProcessDTO processDTO = new ProcessDTO();
 
         crearAbonoPrepararDatos(processDTO, dto);
@@ -528,6 +530,13 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         }
 
         crearAbonoValidarImportes(dto, listConceptosOriginales);
+    }
+
+    private void crearAbonoConfigurar(FacturaBIDTO dto) {
+        dto.setFecEmision(UtilsEnum.instance.limpiarFecha(dto.getFecEmision()));
+
+        if (dto.getFecVencimiento() != null)
+            dto.setFecVencimiento(UtilsEnum.instance.limpiarFecha(dto.getFecVencimiento()));
     }
 
     /**
@@ -971,10 +980,10 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         processDTO.setTipDocum(TipoDocumentoEnum.ABONO);
         processDTO.setNumEjecucion(numEjecucion());
-        processDTO.setFecEmision(facturaBD.getFecEmision());
+        processDTO.setFecEmision(dto.getFecEmision());
 
         if (dto.getFecVencimiento() != null) {
-            processDTO.setFecVencimiento(facturaBD.getFecVencimiento());
+            processDTO.setFecVencimiento(dto.getFecVencimiento());
         } else {
             GregorianCalendar gc = new GregorianCalendar();
             gc.setTime(dto.getFecEmision());
