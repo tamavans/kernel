@@ -144,21 +144,19 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
 
     @Override
     public String getNumSerieFactura(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException {
+        NumSerieFormatoBIDTO numSerieFormato = getNumSerieFormato(factura);
 
-        try {
-            NumSerieFormatoBIDTO numSerieFormato = getNumSerieFormato(factura);
+        int anyoFechaEmision = getAnyoFromFecha(factura.getFecEmision());
 
-            NumFacturaBIDTO numFactura = getNumFactura(factura, numSerieFormato);
+        NumFacturaBIDTO numFactura = getNumFactura(anyoFechaEmision, numSerieFormato);
 
-            String numFacturaFortameado = formatearNumeroFactura(numSerieFormato.getName(), numFactura.getAnyo(), numFactura.getNumFactura());
+        String numFacturaFortameado = formatearNumeroFactura(numSerieFormato.getName(), anyoFechaEmision, numFactura.getNumFactura());
 
-            numFactura.setNumFactura(numFactura.getNumFactura() + 1);
-            numFacturaBIBusiness.modify(numFactura);
+        numFactura.setNumFactura(numFactura.getNumFactura() + 1);
 
-            return numFacturaFortameado;
-        } catch (Exception e) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-        }
+        numFacturaBIBusiness.modify(numFactura);
+
+        return numFacturaFortameado;
     }
 
     private NumSerieFormatoBIDTO getNumSerieFormato(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException {
@@ -181,13 +179,12 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
         return numSerieFormatoList.get(0);
     }
 
-    private NumFacturaBIDTO getNumFactura(FacturaBIDTO factura, NumSerieFormatoBIDTO numSerieFormato)
+    private NumFacturaBIDTO getNumFactura(int anyoFechaEmision, NumSerieFormatoBIDTO numSerieFormato)
             throws BusinessException, RuleException, ApiException {
 
-        String anyoFechaEmision = getAnyoFechaEmision(factura.getFecEmision());
         NumFacturaBIDTO numFactura = new NumFacturaBIDTO();
         numFactura.setTipProceso(numSerieFormato.getCodNumFactura().intValue());
-        numFactura.setAnyo(numSerieFormato.getIndReinicio() == 1 ? anyoFechaEmision : "9999");
+        numFactura.setAnyo(numSerieFormato.getIndReinicio() == 1 ? String.valueOf(anyoFechaEmision) : "9999");
 
         List<NumFacturaBIDTO> numFacturaList = numFacturaBIBusiness.find(numFactura);
 
@@ -199,7 +196,7 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
         if (numFacturaList == null || numFacturaList.isEmpty()) {
             numFactura = new NumFacturaBIDTO();
             numFactura.setTipProceso(numSerieFormato.getCodNumFactura().intValue());
-            numFactura.setAnyo(numSerieFormato.getIndReinicio() == 1 ? anyoFechaEmision : "9999");
+            numFactura.setAnyo(numSerieFormato.getIndReinicio() == 1 ? String.valueOf(anyoFechaEmision) : "9999");
             numFactura.setNumFactura(1L);
 
             return numFacturaBIBusiness.create(numFactura);
@@ -208,31 +205,25 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
         }
     }
 
-    private String getAnyoFechaEmision(Date fechaEmision) {
+    private int getAnyoFromFecha(Date fechaEmision) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(fechaEmision);
-        return String.valueOf(cal.get(Calendar.YEAR));
+        return cal.get(Calendar.YEAR);
     }
 
-    public String formatearNumeroFactura(String formato, String anyoFechaEmision, Long numFactura) throws BusinessException {
+    private String formatearNumeroFactura(String formato, int anyoFechaEmision, Long numFactura) {
 
         if (formato.contains("%YYYY%")) {
-            formato = formato.replace("%YYYY%", anyoFechaEmision);
+            formato = formato.replace("%YYYY%", String.valueOf(anyoFechaEmision));
         } else if (formato.contains("%YY%")) {
-            formato = formato.replace("%YY%", anyoFechaEmision.substring(2, 4));
-        } else {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                    "El formato para el año del número de la factura  no se ha especificado corrctamente, debe ser de dos (%YY%) o cuatro (%YYYY%) dígitos");
+            formato = formato.replace("%YY%", String.valueOf(anyoFechaEmision).substring(2));
         }
 
-        if (formato.contains("%06d") || formato.contains("%06ld")) {
-            formato = formato.replace("%06d", String.format("%06d", numFactura));
-        } else {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                    "El formato para el número de correlativo del número de la factura  no se ha especificado corrctamente, debe ser de seis dígitos completado por el número cero (0) a la derecha (%06d o %06ld) hasta completar la longitud total especificada");
-        }
+        // En Java no se admite %0Nld donde N es el número de dígitos.
+        // Corrijo el formato si es necesario.
+        formato = formato.replaceAll("%0(\\d+)ld", "%0$1d");
 
-        return formato;
+        return String.format(formato, numFactura);
     }
 
     public void setNumFacturaBIBusiness(INumFacturaBIBusiness numFacturaBIBusiness) {
