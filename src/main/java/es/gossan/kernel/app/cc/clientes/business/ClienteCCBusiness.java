@@ -1,11 +1,9 @@
 package es.gossan.kernel.app.cc.clientes.business;
 
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
-import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -20,8 +18,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.bi.facturacion.CatImpositivaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.CiclosBIDTO;
-import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
-import es.gossan.common.dto.app.bi.facturacion.PeriodosBIDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
 import es.gossan.common.dto.app.cc.clientes.AtributosDTO;
 import es.gossan.common.dto.app.cc.clientes.CATClienteDTO;
@@ -50,12 +46,11 @@ import es.gossan.common.dto.security.DomainDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.common.utils.conn.ClientList;
-import es.gossan.common.utils.formatters.DireccionFormatter;
 import es.gossan.common.utils.security.GosPermisosEnum;
 import es.gossan.it.atenea.AteneaDataException;
 import es.gossan.it.atenea.AteneaServiceFactory;
 import es.gossan.kernel.app.bi.facturacion.business.IClientesBIBusiness;
-import es.gossan.kernel.app.bi.facturacion.business.IndicadorActuacion;
+import es.gossan.kernel.app.cc.clientes.IClienteCCDTOConverter;
 import es.gossan.kernel.app.cc.clientes.mapper.ClienteCCMapper;
 import es.gossan.kernel.app.cc.log.business.ILogCCBusiness;
 import es.gossan.kernel.app.cc.log.business.LogCCBusiness;
@@ -63,7 +58,6 @@ import es.gossan.kernel.app.co.cobros.business.ICarteraCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IReferenciasRemesaCOBusiness;
 import es.gossan.kernel.app.co.cobros.dto.CarteraUpdatePayInfoDTO;
 import es.gossan.kernel.app.ge.data.business.IOperacionesLogGEBusiness;
-import es.gossan.kernel.app.ge.direccion.business.ITipoCalleCCBusiness;
 import es.gossan.kernel.app.it.avatel.atenea.GetUpdateCustomerRequest;
 import es.gossan.kernel.app.it.avatel.atenea.ICreateAteneaFactory;
 import es.gossan.kernel.app.it.intranet.business.IUserIntranetBusiness;
@@ -76,7 +70,6 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
-import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
@@ -144,7 +137,6 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     private IClienteAtributoCCBusiness clienteAtributoCCBusiness;
     private transient ILuceneClientBusiness luceneClientBusiness;
     private IClientesBIBusiness clientesBIBusiness;
-    private ITipoCalleCCBusiness tipoCalleCCBusiness;
     private IOperacionesLogGEBusiness operacionesLogGEBusiness;
     private IParamGSBusiness paramGSBusiness;
     private IReferenciasRemesaCOBusiness referenciasRemesaCOBusiness;
@@ -154,6 +146,8 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     private IMessageMQBusiness messageMQBusiness;
     private transient IValidarClienteCCBusiness validarClienteCCBusiness;
     private transient IConfigureClienteCCBusiness configureClienteCCBusiness;
+    private transient IPersonalizeClienteCCBusiness personalizeClienteCCBusiness;
+    private transient IClienteCCDTOConverter clienteCCDTOConverter;
 
     @Override
     public void init() {
@@ -229,42 +223,9 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     @Override
     protected void afterCreate(ClienteCCDTO dto, ClienteCCDTO created) throws RuleException, BusinessException, ApiException {
 
-        if (dto.getDirecciones() != null && !dto.getDirecciones().isEmpty()) {
-            for (DireccionClienteCCDTO item : dto.getDirecciones()) {
-                if (item.getDireccion().getTipoDireccion().getId().longValue() == TipoDireccionEnum.FACTURACION.getValue()) {
-                    dto.setDireccion(item.getDireccion());
-                }
-                item.setCliente(new ClienteCCDTO(created.getId()));
-                direccionClienteCCBusiness.create(item);
-            }
-        }
-
         atributosPersistir(created);
 
-        if (dto.getCodClienteP() != null) {
-            ClienteCCDTO cliente = new ClienteCCDTO();
-            cliente.setCodClienteP(dto.getCodClienteP());
-            cliente.setCodTipcliente(TipoHerenciaClienteEnum.CON_HIJOS.getValue());
-            try {
-                getDao().updateSubnivel(cliente);
-            } catch (GossanMapperException | SQLException e) {
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-            }
-        }
-
-        createBICliente(dto);
-
-        if (StringUtils.equalsIgnoreCase(systemConfig.value(Constantes.SystemConfig.CLIENTE_ID), ClientList.GRANOLLERS.name())
-                || StringUtils.equalsIgnoreCase(systemConfig.value(Constantes.SystemConfig.CLIENTE_ID), ClientList.ESTABANELL.name())) {
-            // En Granolles si la forma de pago del cliente es domiciliación, la referencia de la remesa se crea en la creación/edición del cliente y
-            // no en el momento de la facturación
-            if (dto.getFormapago() != null && dto.getFormapago().getCodN19() != null && dto.getFormapago().getCodN19().getValue() > 0) {
-                ReferenciasRemesaCODTO rrco = new ReferenciasRemesaCODTO();
-                rrco.setCodCliente(dto.getId());
-                rrco.setTxtCtaAct(dto.getTxtNumformatopago());
-                referenciasRemesaCOBusiness.create(rrco);
-            }
-        }
+        personalizeClienteCCBusiness.personalizeForNew(dto, created);
 
         if (dto.getAlarmas() != null) {
             for (AlarmasRADTO a : dto.getAlarmas()) {
@@ -286,122 +247,6 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
         // Creo el usuario en la intranet, lo hago en este punto para evitar inconsistencia de datos por rollback
         userIntranetBusiness.create(new UserIntranetDTO(created.getTxtUsuarioWeb()));
-    }
-
-    private void createBICliente(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException {
-        // cliente
-        ClientesBIDTO bicliente = toBIDTO(dto);
-        try {
-            List<PeriodosBIDTO> list = null;
-            list = getDao().obtenerPeriodoCliente(dto);
-            if (list != null && !list.isEmpty()) {
-                PeriodosBIDTO p = list.get(0);
-                bicliente.setCodPeriodo(p.getId());
-                bicliente.setFecHasta(p.getFecHasta());
-                bicliente.setFecDesde(p.getFecDesde());
-            }
-
-            clientesBIBusiness.create(bicliente);
-
-            GregorianCalendar gc = new GregorianCalendar();
-            gc.setTime(dto.getFecDesde());
-            gc.add(Calendar.MONTH, +1);
-
-            ClienteCCDTO filtro = new ClienteCCDTO();
-            filtro.setCodCliente(dto.getCodCliente());
-            filtro.setFecDesde(gc.getTime());
-            filtro.setFecHasta(null);
-
-            filtro.setCiclo(new CiclosBIDTO(dto.getCiclo().getId()));
-
-            list = getDao().obtenerPeriodoCliente(filtro);
-            if (list != null && !list.isEmpty()) {
-                PeriodosBIDTO p = list.get(0);
-                bicliente.setCodPeriodo(p.getId());
-                bicliente.setFecHasta(p.getFecHasta());
-                bicliente.setFecDesde(p.getFecDesde());
-            }
-            clientesBIBusiness.create(bicliente);
-        } catch (Exception e) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-        }
-    }
-
-    private ClientesBIDTO toBIDTO(final ClienteCCDTO dto) throws BusinessException, RuleException, ApiException {
-        Long vNumDiasVenc;
-
-        ClientesBIDTO cliBI = new ClientesBIDTO();
-        cliBI.setCodCliente(dto.getId());
-        cliBI.setAgrupacion(dto.getAgrupacion());
-        cliBI.setCatCliente(dto.getCatCliente());
-        cliBI.setCatImpositiva(dto.getCatImpositiva());
-        cliBI.setCodClienteP(dto.getCodClienteP());
-        cliBI.setCodTipcliente(dto.getCodTipcliente());
-        cliBI.setNumSerie(dto.getNumSerie());
-
-        cliBI.setCiclo(dto.getCiclo());
-
-        cliBI.setGrpImpresion(dto.getGrpImpresion());
-        cliBI.setTipoImpresion(dto.getTipoImpresion());
-
-        cliBI.setFormapago(dto.getFormapago());
-        cliBI.setTxtNumformatopago(dto.getTxtNumformatopago());
-        cliBI.setIndActuacion(IndicadorActuacion.ALTA_CLIENTE.getValue());
-        cliBI.setIndAlta(StringUtils.isBlank(dto.getTxtTitular()) ? 0 : 2);
-        cliBI.setIndFacturable(dto.getIndFacturable());
-        cliBI.setIndFacturado(0l);
-
-        if (paramGSBusiness.obtenerParametro(FinalParamGSEnum.CLIENTE_NUM_DIASVENC_LIBRE) != null) {
-            try {
-                vNumDiasVenc = Long.parseLong(dto.getNumDiasvenc());
-            } catch (java.lang.NumberFormatException e) {
-                vNumDiasVenc = 1l;
-            }
-
-            if (vNumDiasVenc < 0) {
-                vNumDiasVenc = -1l;
-            } else if (vNumDiasVenc == 0) {
-                vNumDiasVenc = 1l;
-            }
-
-            cliBI.setNumDiasvenc(vNumDiasVenc);
-        } else {
-            if (StringUtils.equalsIgnoreCase(dto.getNumDiasvenc(), "-1")) {
-                cliBI.setNumDiasvenc(-1l);
-            } else {
-                cliBI.setNumDiasvenc(1l);
-            }
-        }
-
-        if (dto.getDireccion() == null) {
-            Optional<DireccionClienteCCDTO> direccionFacturacionCliente = dto.getDirecciones().stream().filter(direccionCliente -> direccionCliente
-                    .getDireccion().getTipoDireccion().getId().longValue() == TipoDireccionEnum.FACTURACION.getValue()).findFirst();
-
-            if (direccionFacturacionCliente.isPresent()) {
-                dto.setDireccion(direccionFacturacionCliente.get().getDireccion());
-            } else {
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Cliente sin dirección de facturación");
-            }
-        }
-
-        cliBI.setCodPostal(dto.getDireccion().getCodPostal());
-        cliBI.setLocalidad(dto.getDireccion().getLocalidad());
-        // ojo tipo calle no tiene xq venir actualizadooo buscar en bbdd y listo.
-        dto.getDireccion().setTipoCalle(tipoCalleCCBusiness.findById(dto.getDireccion().getTipoCalle()));
-
-        cliBI.setTxtCalle(StringUtils.trim(
-                DireccionFormatter.generarCalle(dto.getDireccion(), utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_DIRECCION_CC_ABREV_NUM),
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_DIRECCION_CC_ABREV_BLQ),
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_DIRECCION_CC_ABREV_ESC),
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_DIRECCION_CC_ABREV_PIS),
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_DIRECCION_CC_ABREV_PUE))));
-
-        cliBI.setTxtNombre(StringUtils.trim(dto.getTxtNombre()));
-        cliBI.setTxtApellido(StringUtils.trim(dto.getTxtApellido()));
-        cliBI.setTxtLastApellido(StringUtils.trim(dto.getTxtLastApellido()));
-        cliBI.setTxtIndfiscal(StringUtils.trim(dto.getTxtIndfiscal()));
-
-        return cliBI;
     }
 
     @Override
@@ -444,7 +289,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         if (!clienteOriginal.equals(dto)) {
             if (clienteOriginal.getFecBaja() != null) {
                 super.doModify(dto);
-                clientesBIBusiness.modify(toBIDTO(dto));
+                clientesBIBusiness.modify(clienteCCDTOConverter.toBIDTO(dto));
             } else {
                 clienteOriginal.setFecHasta(new Date());
                 super.doModify(clienteOriginal);
@@ -456,12 +301,12 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
                 dto = super.doCreate(dto);
 
                 // ojo con las fechas
-                clientesBIBusiness.modify(toBIDTO(dto));
+                clientesBIBusiness.modify(clienteCCDTOConverter.toBIDTO(dto));
 
                 dto.setUpdated(Boolean.TRUE);
             }
         } else {
-            clientesBIBusiness.updateDir(toBIDTO(dto));
+            clientesBIBusiness.updateDir(clienteCCDTOConverter.toBIDTO(dto));
         }
         return dto;
     }
@@ -905,7 +750,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
             dto.setCodPassTokenSave(System.currentTimeMillis());
 
             getDao().save(dto);
-            clientesBIBusiness.modify(toBIDTO(dto));
+            clientesBIBusiness.modify(clienteCCDTOConverter.toBIDTO(dto));
 
             LogCCDTO logDTO = LogCCBusiness.getClienteASLogCCBusiness(dto);
             logDTO.setClass(ClienteCCBusiness.class);
@@ -1484,10 +1329,6 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         this.clientesBIBusiness = clientesBIBusiness;
     }
 
-    public void setTipoCalleCCBusiness(ITipoCalleCCBusiness tipoCalleCCBusiness) {
-        this.tipoCalleCCBusiness = tipoCalleCCBusiness;
-    }
-
     public void setOperacionesLogGEBusiness(IOperacionesLogGEBusiness operacionesLogGEBusiness) {
         this.operacionesLogGEBusiness = operacionesLogGEBusiness;
     }
@@ -1522,5 +1363,13 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
     public void setConfigureClienteCCBusiness(IConfigureClienteCCBusiness configureClienteCCBusiness) {
         this.configureClienteCCBusiness = configureClienteCCBusiness;
+    }
+
+    public void setPersonalizeClienteCCBusiness(IPersonalizeClienteCCBusiness personalizeClienteCCBusiness) {
+        this.personalizeClienteCCBusiness = personalizeClienteCCBusiness;
+    }
+
+    public void setClienteCCDTOConverter(IClienteCCDTOConverter clienteCCDTOConverter) {
+        this.clienteCCDTOConverter = clienteCCDTOConverter;
     }
 }
