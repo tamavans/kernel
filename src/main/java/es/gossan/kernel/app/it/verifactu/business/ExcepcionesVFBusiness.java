@@ -8,10 +8,7 @@ import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -34,6 +31,7 @@ import es.gossan.common.dto.app.it.verifactu.RegistroVFEstadoEnum;
 import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
+import es.gossan.common.mail.templates.NotificacionGenerico;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.helpers.network.NetworkUtils;
@@ -378,29 +376,25 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
 
     private MailDTO prepararEnvioEmail(List<ExcepcionVFDTO> lista) throws RuleException, BusinessException, ApiException {
 
-        Map<String, Object> data = new HashMap<>();
-        List<Map<String, String>> values = new ArrayList<>();
+        NotificacionGenerico template = new NotificacionGenerico();
 
-        setInfoSistema(values);
+        template.setTitle("Notificación de Excepciones Verifactu a Soporte - " + sdf.format(new Date()));
 
-        setInfoExcepciones(lista, values);
+        setInfoSistema(template);
 
-        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_TITLE,
-                "Notificación de Excepciones Verifactu a Soporte - " + sdf.format(new Date()));
-        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_VALUES, values);
+        setInfoExcepciones(lista, template);
 
         MailDTO mailConfig = new MailDTO();
         mailConfig.setSubject("Notificación de Excepciones Verifactu a Soporte");
         SettingVFDTO setting = settingsVFBusiness.recuperar();
         mailConfig.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(setting.getMailNotificacionExcepciones())));
-        mailConfig.setTemplate(new FileDTO(Constantes.Mail.Templates.NotificacionGenerico.FILE));
-        mailConfig.setParamsTemplate(data);
+        mailConfig.setTemplate(new FileDTO(template.getFile()));
+        mailConfig.setParamsTemplate(template.getParams());
         return mailConfig;
     }
 
-    private void setInfoSistema(List<Map<String, String>> values) {
+    private void setInfoSistema(NotificacionGenerico template) {
         InetAddress inetAddress = null;
-        Map<String, String> value = new LinkedHashMap<>();
 
         try {
             inetAddress = InetAddress.getLocalHost();
@@ -409,40 +403,35 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         }
 
         if (inetAddress != null) {
-            value.put("HostName", inetAddress.getHostName());
-            value.put("IP", NetworkUtils.getIpAddresses().toString());
+            template.addValue("HostName", inetAddress.getHostName());
+            template.addValue("IP", NetworkUtils.getIpAddresses().toString());
         }
 
         String aliasMaquita = System.getenv(ENVIRONMENT_VARIABLE_RA_ALIAS_MAQUINA);
         if (StringUtils.isNotBlank(aliasMaquita))
-            value.put("Alias máquina", System.getenv(ENVIRONMENT_VARIABLE_RA_ALIAS_MAQUINA));
-
-        if (!value.isEmpty())
-            values.add(value);
+            template.addValue("Alias máquina", System.getenv(ENVIRONMENT_VARIABLE_RA_ALIAS_MAQUINA));
     }
 
-    private void setInfoExcepciones(List<ExcepcionVFDTO> lista, List<Map<String, String>> values) {
+    private void setInfoExcepciones(List<ExcepcionVFDTO> lista, NotificacionGenerico template) {
 
         for (ExcepcionVFDTO ex : lista) {
-            Map<String, String> value = new LinkedHashMap<>();
-            value.put("Id", String.valueOf(ex.getId()));
-            value.put("Fecha", sdf.format(ex.getFecha()));
-            value.put("Id empresa", ex.getEmpresa().getId().toString());
-            value.put("Tipo", ex.getTipo().name());
-            value.put("Descripción", ex.getDescripcion());
+            template.addValue("Id", String.valueOf(ex.getId()));
+            template.addValue("Fecha", sdf.format(ex.getFecha()));
+            template.addValue("Id empresa", ex.getEmpresa().getId().toString());
+            template.addValue("Tipo", ex.getTipo().name());
+            template.addValue("Descripción", ex.getDescripcion());
 
             if (ex.getComunicacion() != null && ex.getComunicacion().getId() != null)
-                value.put("Id comunicación", ex.getComunicacion().getId().toString());
+                template.addValue("Id comunicación", ex.getComunicacion().getId().toString());
 
             if (ex.getEvento() != null && ex.getEvento().getId() != null)
-                value.put("Id evento", ex.getEvento().getId().toString());
+                template.addValue("Id evento", ex.getEvento().getId().toString());
 
             if (ex.getRegistro() != null && ex.getRegistro().getId() != null)
-                value.put("Id registro", ex.getRegistro().getId().toString());
+                template.addValue("Id registro", ex.getRegistro().getId().toString());
 
-            value.put("Número de ocurrencias", String.valueOf(ex.getNumeroOcurrencias().toString()));
-            value.put("Última notificación", ex.getUltimaNotificacion() != null ? sdf.format(ex.getUltimaNotificacion()) : "Nunca");
-            values.add(value);
+            template.addValue("Número de ocurrencias", String.valueOf(ex.getNumeroOcurrencias().toString()));
+            template.addValue("Última notificación", ex.getUltimaNotificacion() != null ? sdf.format(ex.getUltimaNotificacion()) : "Nunca");
         }
     }
 

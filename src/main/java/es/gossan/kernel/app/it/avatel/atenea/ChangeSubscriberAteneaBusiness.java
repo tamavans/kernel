@@ -3,9 +3,7 @@ package es.gossan.kernel.app.it.avatel.atenea;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 import org.apache.commons.lang3.StringUtils;
@@ -21,7 +19,7 @@ import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.pr.ProvisionEnum;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
-import es.gossan.common.utils.Constantes;
+import es.gossan.common.mail.templates.NotificacionGenerico;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.it.atenea.AteneaDataException;
 import es.gossan.it.atenea.AteneaServiceFactory;
@@ -186,25 +184,22 @@ public class ChangeSubscriberAteneaBusiness implements IChangeSubscriberAteneaBu
                 }
 
                 if (isPendingToMigration) {
+                    NotificacionGenerico template = new NotificacionGenerico();
+
+                    template.setTitle(mailMessage.getValor());
+
+                    if (nombrePerfil != null && StringUtils.isNotBlank(nombrePerfil.getValor()))
+                        template.addValue("APPId: ", nombrePerfil.getValor());
+
+                    template.addValue("Cliente origen: ", String.valueOf(origenCustomer.getId()));
+                    template.addValue("Cliente destino: ", String.valueOf(destinoCustomer.getId()));
+                    template.addValue("MSISDN Afectados: ", txtTerminals.substring(2));
+
                     MailDTO mailConfig = new MailDTO();
                     mailConfig.setSubject(mailSubject.getValor());
                     mailConfig.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(mailFrom.getValor())));
-                    mailConfig.setTemplate(new FileDTO(Constantes.Mail.Templates.NotificacionGenerico.FILE));
-
-                    Map<String, Object> data = new HashMap<>();
-                    Map<String, String> values = new HashMap<>();
-
-                    data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_TITLE, mailMessage.getValor());
-                    data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_VALUES, values);
-
-                    if (nombrePerfil != null && StringUtils.isNotBlank(nombrePerfil.getValor())) {
-                        values.put("APPId: ", nombrePerfil.getValor());
-                    }
-                    values.put("Cliente origen: ", String.valueOf(origenCustomer.getId()));
-                    values.put("Cliente destino: ", String.valueOf(destinoCustomer.getId()));
-                    values.put("MSISDN Afectados: ", txtTerminals.substring(2));
-
-                    mailConfig.setParamsTemplate(values);
+                    mailConfig.setTemplate(new FileDTO(template.getFile()));
+                    mailConfig.setParamsTemplate(template.getParams());
 
                     try {
                         mailBusiness.configFromSystem();

@@ -3,9 +3,8 @@ package es.gossan.kernel.app.it.avatel.atenea;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
 
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,6 +12,7 @@ import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
+import es.gossan.common.mail.templates.NotificacionGenerico;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.it.atenea.ITimeOutNotification;
@@ -47,33 +47,38 @@ public class TimeOutNotification implements ITimeOutNotification {
             logger.error("error", e);
         }
 
+        if (paramMail == null //
+                || StringUtils.isBlank(paramMail.getValor()) //
+                || paramSubject == null //
+                || StringUtils.isBlank(paramSubject.getValor()))
+            return;
+
+        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
+
+        NotificacionGenerico template = new NotificacionGenerico();
+
+        template.setTitle(
+                "Timeout ATENEA : Se ha recibido un timeout por parte de ATENEA a las " + sdf.format(new Date()) + " en la siguiente solicitud");
+        template.addValue("Usuario ATENEA que realiza la petición: ", ateneaUsername);
+        template.addValue("MSISDN padre: ", "-");
+        template.addValue("Línea Adicional", "NO");
+
+        if (line instanceof CreateAdditionalLine createAdditionalLine) {
+            template.addValue("Línea Adicional", "SI");
+            template.addValue("Id Cliente: ", createAdditionalLine.getCustomer().getCustomerId());
+            template.addValue("MSISDN padre: ", createAdditionalLine.getParentMsisdn());
+        } else {
+            template.addValue("Id Cliente: ", ((CreateLine) line).getCustomer().getCustomerId());
+        }
+
+        template.addValue("MSISDN Afectado: ", line.getSubscribers().getMsisdn());
+        template.addValue("offerId de la tarifa ATENEA que ha contratado: ", Long.toString(line.getSubscribers().getOfferId()));
+
         MailDTO mailConfig = new MailDTO();
         mailConfig.setSubject(paramSubject.getValor());
         mailConfig.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(paramMail.getValor())));
-        mailConfig.setTemplate(new FileDTO(Constantes.Mail.Templates.NotificacionGenerico.FILE));
-
-        Map<String, Object> data = new HashMap<>();
-        Map<String, String> values = new HashMap<>();
-        SimpleDateFormat sdf = new SimpleDateFormat(Constantes.DateFormat.EU_DATE_TIME);
-        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_TITLE,
-                "Timeout ATENEA : Se ha recibido un timeout por parte de ATENEA a las " + sdf.format(new Date()) + " en la siguiente solicitud");
-        data.put(Constantes.Mail.Templates.NotificacionGenerico.BODY_KEY_VALUES, values);
-        values.put("Usuario ATENEA que realiza la petición: ", ateneaUsername);
-        values.put("MSISDN padre: ", "-");
-        values.put("Línea Adicional", "NO");
-
-        if (line instanceof CreateAdditionalLine) {
-            values.put("Línea Adicional", "SI");
-            values.put("Id Cliente: ", ((CreateAdditionalLine) line).getCustomer().getCustomerId());
-            values.put("MSISDN padre: ", ((CreateAdditionalLine) line).getParentMsisdn());
-        } else {
-            values.put("Id Cliente: ", ((CreateLine) line).getCustomer().getCustomerId());
-        }
-
-        values.put("MSISDN Afectado: ", line.getSubscribers().getMsisdn());
-        values.put("offerId de la tarifa ATENEA que ha contratado: ", Long.toString(line.getSubscribers().getOfferId()));
-
-        mailConfig.setParamsTemplate(data);
+        mailConfig.setTemplate(new FileDTO(template.getFile()));
+        mailConfig.setParamsTemplate(template.getParams());
 
         try {
             mailBusiness.configFromSystem();
