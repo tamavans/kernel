@@ -5,12 +5,8 @@ import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
-import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.annotation.RequestScope;
 
 import es.gossan.common.dto.app.bi.facturacion.CiclosBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
@@ -31,14 +27,10 @@ import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 
-@Component
-@RequestScope
-@Lazy
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 class PersonalizeClienteCCBusiness implements IPersonalizeClienteCCBusiness {
 
-    @Autowired(required = true)
-    protected transient IUtilsMessages utilsMessages;
+    protected IUtilsMessages utilsMessages;
 
     private ClienteCCMapper clienteCCDAO;
     private IDireccionClienteCCBusiness direccionClienteCCBusiness;
