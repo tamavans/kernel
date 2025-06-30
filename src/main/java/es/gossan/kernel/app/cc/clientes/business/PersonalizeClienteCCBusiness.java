@@ -47,14 +47,14 @@ class PersonalizeClienteCCBusiness implements IPersonalizeClienteCCBusiness {
     private ContextoAccionesNuevasEntidades contextoAccionesNuevasEntidades;
 
     @Override
-    public void personalizeForNew(ClienteCCDTO dto, ClienteCCDTO created) throws BusinessException, RuleException, ApiException {
+    public void personalizeForNew(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException {
 
         if (dto.getDirecciones() != null && !dto.getDirecciones().isEmpty()) {
             for (DireccionClienteCCDTO item : dto.getDirecciones()) {
                 if (item.getDireccion().getTipoDireccion().getId().longValue() == TipoDireccionEnum.FACTURACION.getValue()) {
                     dto.setDireccion(item.getDireccion());
                 }
-                item.setCliente(new ClienteCCDTO(created.getId()));
+                item.setCliente(new ClienteCCDTO(dto.getId()));
                 direccionClienteCCBusiness.create(item);
             }
         }

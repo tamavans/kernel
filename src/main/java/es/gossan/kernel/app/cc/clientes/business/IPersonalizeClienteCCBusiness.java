@@ -7,5 +7,5 @@ import es.gossan.kernel.core.exceptions.RuleException;
 
 public interface IPersonalizeClienteCCBusiness {
 
-    void personalizeForNew(ClienteCCDTO dto, ClienteCCDTO created) throws BusinessException, RuleException, ApiException;
+    void personalizeForNew(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException;
 }

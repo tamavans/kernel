@@ -225,7 +225,9 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
         atributosPersistir(created);
 
-        personalizeClienteCCBusiness.personalizeForNew(dto, created);
+        dto.setId(created.getId());
+
+        personalizeClienteCCBusiness.personalizeForNew(dto);
 
         if (dto.getAlarmas() != null) {
             for (AlarmasRADTO a : dto.getAlarmas()) {
