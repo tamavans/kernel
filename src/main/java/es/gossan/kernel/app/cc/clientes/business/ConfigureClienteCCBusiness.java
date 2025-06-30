@@ -18,6 +18,7 @@ import es.gossan.common.dto.security.DomainDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.cc.clientes.mapper.ClienteCCMapper;
+import es.gossan.kernel.app.ge.direccion.business.ITipoCalleCCBusiness;
 import es.gossan.kernel.app.st.personalizacion.asignar.valores.ContextoAsignarValores;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -35,6 +36,7 @@ class ConfigureClienteCCBusiness implements IConfigureClienteCCBusiness {
     private ClienteCCMapper clienteCCDAO;
     private IParamGSBusiness paramGSBusiness;
     private ContextoAsignarValores contextoAsignarValores;
+    private ITipoCalleCCBusiness tipoCalleCCBusiness;
 
     @Override
     public void setUpForNew(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException {
@@ -118,6 +120,10 @@ class ConfigureClienteCCBusiness implements IConfigureClienteCCBusiness {
             }
         }
 
+        dto.setNumDiasvenc(establecerNumDiasVencimiento(dto));
+
+        dto.getDireccion().setTipoCalle(tipoCalleCCBusiness.findById(dto.getDireccion().getTipoCalle()));
+
         setupIntranet(dto);
 
         contextoAsignarValores.obtenerAsignadorValoresCliente().asignarValores(dto);
@@ -148,6 +154,30 @@ class ConfigureClienteCCBusiness implements IConfigureClienteCCBusiness {
         }
     }
 
+    private String establecerNumDiasVencimiento(ClienteCCDTO dto) throws BusinessException {
+        Long vNumDiasVenc;
+        if (paramGSBusiness.obtenerParametro(FinalParamGSEnum.CLIENTE_NUM_DIASVENC_LIBRE) != null) {
+            try {
+                vNumDiasVenc = Long.parseLong(dto.getNumDiasvenc());
+            } catch (java.lang.NumberFormatException e) {
+                vNumDiasVenc = 1l;
+            }
+
+            if (vNumDiasVenc < 0) {
+                vNumDiasVenc = -1l;
+            } else if (vNumDiasVenc == 0) {
+                vNumDiasVenc = 1l;
+            }
+        } else {
+            if (StringUtils.equalsIgnoreCase(dto.getNumDiasvenc(), "-1")) {
+                vNumDiasVenc = -1L;
+            } else {
+                vNumDiasVenc = 1l;
+            }
+        }
+        return vNumDiasVenc.toString();
+    }
+
     public void setContextApp(IContextApp contextApp) {
         this.contextApp = contextApp;
     }
@@ -162,5 +192,9 @@ class ConfigureClienteCCBusiness implements IConfigureClienteCCBusiness {
 
     public void setContextoAsignarValores(ContextoAsignarValores contextoAsignarValores) {
         this.contextoAsignarValores = contextoAsignarValores;
+    }
+
+    public void setTipoCalleCCBusiness(ITipoCalleCCBusiness tipoCalleCCBusiness) {
+        this.tipoCalleCCBusiness = tipoCalleCCBusiness;
     }
 }
