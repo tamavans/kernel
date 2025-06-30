@@ -6,14 +6,14 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.co.cobros.ReferenciasRemesaCODTO;
 import es.gossan.kernel.app.co.cobros.business.IReferenciasRemesaCOBusiness;
-import es.gossan.kernel.app.st.personalizacion.entidades.IPersonalizarEntidades;
+import es.gossan.kernel.app.st.personalizacion.acciones.IAccionesEntidades;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class PersonalizarClienteGranollers implements IPersonalizarEntidades<ClienteCCDTO> {
+public class PersonalizarClienteGranollers implements IAccionesEntidades<ClienteCCDTO> {
 
     private IReferenciasRemesaCOBusiness referenciasRemesaCOBusiness;
 

@@ -22,7 +22,7 @@ import es.gossan.common.dto.app.ge.direccion.TipoDireccionEnum;
 import es.gossan.kernel.app.bi.facturacion.business.IClientesBIBusiness;
 import es.gossan.kernel.app.cc.clientes.IClienteCCDTOConverter;
 import es.gossan.kernel.app.cc.clientes.mapper.ClienteCCMapper;
-import es.gossan.kernel.app.st.personalizacion.entidades.ContextoPersonalizacionEntidades;
+import es.gossan.kernel.app.st.personalizacion.acciones.ContextoAccionesNuevasEntidades;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
@@ -44,7 +44,7 @@ class PersonalizeClienteCCBusiness implements IPersonalizeClienteCCBusiness {
     private IDireccionClienteCCBusiness direccionClienteCCBusiness;
     private IClientesBIBusiness clientesBIBusiness;
     private IClienteCCDTOConverter clienteCCDTOConverter;
-    private ContextoPersonalizacionEntidades contextoPersonalizacionEntidades;
+    private ContextoAccionesNuevasEntidades contextoAccionesNuevasEntidades;
 
     @Override
     public void personalizeForNew(ClienteCCDTO dto, ClienteCCDTO created) throws BusinessException, RuleException, ApiException {
@@ -72,7 +72,7 @@ class PersonalizeClienteCCBusiness implements IPersonalizeClienteCCBusiness {
 
         createBICliente(dto);
 
-        contextoPersonalizacionEntidades.obtenerPersonalizadorCliente().personalizar(dto);
+        contextoAccionesNuevasEntidades.obtenerPersonalizadorCliente().personalizar(dto);
     }
 
     private void createBICliente(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException {
@@ -134,7 +134,7 @@ class PersonalizeClienteCCBusiness implements IPersonalizeClienteCCBusiness {
         this.clienteCCDTOConverter = clienteCCDTOConverter;
     }
 
-    public void setContextoPersonalizacionEntidades(ContextoPersonalizacionEntidades contextoPersonalizacionEntidades) {
-        this.contextoPersonalizacionEntidades = contextoPersonalizacionEntidades;
+    public void setContextoAccionesNuevasEntidades(ContextoAccionesNuevasEntidades contextoAccionesNuevasEntidades) {
+        this.contextoAccionesNuevasEntidades = contextoAccionesNuevasEntidades;
     }
 }

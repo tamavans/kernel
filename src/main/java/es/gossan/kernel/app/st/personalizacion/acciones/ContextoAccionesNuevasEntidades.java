@@ -1,4 +1,4 @@
-package es.gossan.kernel.app.st.personalizacion.entidades;
+package es.gossan.kernel.app.st.personalizacion.acciones;
 
 import java.util.Map;
 
@@ -7,23 +7,23 @@ import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.st.personalizacion.acciones.clientes.PersonalizarClienteEmpty;
 import es.gossan.kernel.core.ISystemConfig;
 
-public class ContextoPersonalizacionEntidades {
+public class ContextoAccionesNuevasEntidades {
     private ISystemConfig systemConfig;
 
-    private Map<String, IPersonalizarEntidades<ClienteCCDTO>> factoriesCliente;
+    private Map<String, IAccionesEntidades<ClienteCCDTO>> factoriesCliente;
 
-    public IPersonalizarEntidades<ClienteCCDTO> obtenerPersonalizadorCliente() {
-        IPersonalizarEntidades<ClienteCCDTO> personalizadorCliente = null;
+    public IAccionesEntidades<ClienteCCDTO> obtenerPersonalizadorCliente() {
+        IAccionesEntidades<ClienteCCDTO> personalizadorCliente = null;
         String cliente = systemConfig.value(Constantes.SystemConfig.CLIENTE_ID);
         personalizadorCliente = factoriesCliente.get(cliente);
         return (personalizadorCliente == null) ? new PersonalizarClienteEmpty() : personalizadorCliente;
     }
 
-    public Map<String, IPersonalizarEntidades<ClienteCCDTO>> getFactoriesCliente() {
+    public Map<String, IAccionesEntidades<ClienteCCDTO>> getFactoriesCliente() {
         return factoriesCliente;
     }
 
-    public void setFactoriesCliente(Map<String, IPersonalizarEntidades<ClienteCCDTO>> factoriesCliente) {
+    public void setFactoriesCliente(Map<String, IAccionesEntidades<ClienteCCDTO>> factoriesCliente) {
         this.factoriesCliente = factoriesCliente;
     }
 
