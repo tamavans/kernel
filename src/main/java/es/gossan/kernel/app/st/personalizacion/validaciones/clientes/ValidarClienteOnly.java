@@ -1,20 +1,10 @@
 package es.gossan.kernel.app.st.personalizacion.validaciones.clientes;
 
-import java.util.ArrayList;
-
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import es.gossan.common.dto.app.cc.clientes.ClienteAtributoCCDTO;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
-import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
-import es.gossan.common.dto.app.gs.param.ParamGSDTO;
-import es.gossan.common.dto.app.ra.alarmas.AlarmaBoolEjecutadoEnum;
-import es.gossan.common.dto.app.ra.alarmas.AlarmasRADTO;
-import es.gossan.common.dto.app.ra.alarmas.TiposAlarmasEnum;
-import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.cc.clientes.mapper.ClienteCCMapper;
 import es.gossan.kernel.app.st.personalizacion.validaciones.IValidarEntidades;
@@ -81,66 +71,6 @@ public class ValidarClienteOnly implements IValidarEntidades<ClienteCCDTO> {
 
             if (!StringUtils.isBlank(cliente.getTxtPasswordWeb()) && StringUtils.trim(cliente.getTxtPasswordWeb()).length() < 6) {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.VE_CLIENTE_ONLY_WEB_PASS));
-            }
-
-            if (!StringUtils.isBlank(cliente.getTxtUsuarioWeb()) && !StringUtils.isBlank(cliente.getTxtPasswordWeb())) {
-                AlarmasRADTO a = null;
-
-                if ((!StringUtils.isBlank(cliente.getTxtNumtelf1()) && UtilsEnum.instance.esTelefono(cliente.getTxtNumtelf1()))
-                        || (!StringUtils.isBlank(cliente.getTxtNumtelf2()) && UtilsEnum.instance.esTelefono(cliente.getTxtNumtelf1()))) {
-                    a = new AlarmasRADTO();
-                    a.setTxtDirmail(Constantes.Alarmas.PREFIJO_SMSTO
-                            + (StringUtils.isBlank(cliente.getTxtNumtelf1()) ? cliente.getTxtNumtelf2() : cliente.getTxtNumtelf1()));
-                } else {
-                    if (!StringUtils.isBlank(cliente.getTxtEmail())) {
-                        a = new AlarmasRADTO();
-                        a.setTxtDirmail(Constantes.Alarmas.PREFIJO_MAILTO + cliente.getTxtEmail());
-                    }
-                }
-
-                if (a != null) {
-
-                    boolean generarAlarma = false;
-
-                    try {
-                        Integer count = clienteCCDAO.existe(cliente);
-                        generarAlarma = count == null || count.intValue() == 0;
-                    } catch (Exception ex) {
-                        LoggerFactory.getLogger(ValidarClienteOnly.class).error(ex.getMessage(), ex);
-                    }
-
-                    if (generarAlarma) {
-
-                        String locale = "";
-
-                        if (cliente.getAtributos() != null && !cliente.getAtributos().isEmpty()) {
-                            for (ClienteAtributoCCDTO atr : cliente.getAtributos()) {
-                                if (atr.getAtributo().getId() == Constantes.Atributos.Cliente.LOCALE) {
-                                    locale = "_" + StringUtils.trim(atr.getValue());
-                                }
-                            }
-                        }
-
-                        a.setBoolEjecutadoEnum(AlarmaBoolEjecutadoEnum.SIN_PROCESAR);
-                        a.setCodTipAlarma(TiposAlarmasEnum.NOTIFICACION.getValue());
-
-                        ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ALARMA_AREA_CLIENTE_SUBJECT.getKey() + locale);
-                        if (param != null && !StringUtils.isBlank(param.getValor())) {
-                            a.setTxtSubject(param.getValor());
-                            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ALARMA_AREA_CLIENTE_BODY.getKey() + locale);
-                            if (param != null && !StringUtils.isBlank(param.getValor())) {
-                                a.setTxtTexto(param.getValor());
-                                a.setTxtTexto(StringUtils.replace(a.getTxtTexto(), "|name|", cliente.getTxtNombre()));
-                                a.setTxtTexto(StringUtils.replace(a.getTxtTexto(), "|user|", cliente.getTxtUsuarioWeb()));
-                                a.setTxtTexto(StringUtils.replace(a.getTxtTexto(), "|passwd|", cliente.getTxtPasswordWeb()));
-                                if (cliente.getAlarmas() == null)
-                                    cliente.setAlarmas(new ArrayList<>());
-                                cliente.getAlarmas().add(a);
-                            }
-                        }
-                    }
-
-                }
             }
 
             cliente.setIndFacturable(1);

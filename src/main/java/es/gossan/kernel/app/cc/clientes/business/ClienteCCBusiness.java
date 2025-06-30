@@ -38,7 +38,6 @@ import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.it.intranet.UserIntranetDTO;
 import es.gossan.common.dto.app.mk.comercial.PaquetesMKDTO;
 import es.gossan.common.dto.app.pr.ProvisionEnum;
-import es.gossan.common.dto.app.ra.alarmas.AlarmasRADTO;
 import es.gossan.common.dto.mq.ConstantesMQ;
 import es.gossan.common.dto.mq.MessageMQDTO;
 import es.gossan.common.dto.mq.QueueMQDTO;
@@ -228,13 +227,6 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         dto.setId(created.getId());
 
         personalizeClienteCCBusiness.personalizeForNew(dto);
-
-        if (dto.getAlarmas() != null) {
-            for (AlarmasRADTO a : dto.getAlarmas()) {
-                a.setCliente(new ClienteCCDTO(created.getId()));
-                alarmasRABusiness.create(a);
-            }
-        }
 
         LogCCDTO logDTO = LogCCBusiness.getClienteASLogCCBusiness(dto);
         logDTO.setClass(ClienteCCBusiness.class);
