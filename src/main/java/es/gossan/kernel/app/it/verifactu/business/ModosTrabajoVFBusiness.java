@@ -115,14 +115,22 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
 
         // Si existe una configuración previa establecemos la fecha hasta.
         if (lastDto != null) {
-            Calendar fecDesdeLastDto = Calendar.getInstance();
-            fecDesdeLastDto.setTime(lastDto.getFecDesde());
+            Calendar fecDesde = Calendar.getInstance();
+            fecDesde.setTime(dto.getFecDesde());
+
+            Calendar fecDesdeLast = Calendar.getInstance();
+            fecDesdeLast.setTime(lastDto.getFecDesde());
+
+            if (fecDesde.equals(fecDesdeLast)) {
+                fecDesde.add(Calendar.DAY_OF_YEAR, 1);
+                dto.setFecDesde(fecDesde.getTime());
+            }
 
             boolean create = true;
 
             // Si la nueva fecDesde es mayor que la del último registro tenemos que actualizar el último registro y crear uno nuevo, en
             // otro caso, actualizamos el último registro y no creamos.
-            if (dto.getFecDesde().compareTo(fecDesdeLastDto.getTime()) > 0) {
+            if (dto.getFecDesde().compareTo(fecDesdeLast.getTime()) > 0) {
 
                 // Si estamos trabajando en modo VeriFactu tenemos que completar el año para pasar a modo NO VeriFactu.
                 if (lastDto.getModoTrabajo() == ModoTrabajoVFEnum.VERIFACTU //
@@ -130,7 +138,7 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
 
                     Calendar fecDesdeNew = Calendar.getInstance();
 
-                    fecDesdeNew.set(fecDesdeLastDto.get(Calendar.YEAR) + 1, 0, 1, 0, 0, 0);
+                    fecDesdeNew.set(fecDesdeLast.get(Calendar.YEAR) + 1, 0, 1, 0, 0, 0);
 
                     dto.setFecDesde(fecDesdeNew.getTime());
                 }
@@ -174,7 +182,7 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
     }
 
     private void afterVerify(ModoTrabajoVFDTO dto) {
-        dto.setFecDesde(new Date());
+        dto.setFecDesde(UtilsEnum.instance.limpiarFecha(new Date()));
         dto.setFecHasta(null);
     }
 
