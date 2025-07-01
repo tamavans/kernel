@@ -740,10 +740,13 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
             dto.setFecBaja(null);
             dto.setFecDesde(UtilsEnum.instance.limpiarFecha(new Date()));
             dto.setFecHasta(null);
-            dto.setCodSec(dto.getCodSec() + 1); // el insert ya lo calcula, actualizamos el objeto para que esté sinc con la bbdd.
-            dto.setCodPassTokenSave(System.currentTimeMillis());
+            dto.setCodSec(dto.getCodSec() + 1); // el insert ya lo calcula a partir del último COD_SEC,
+                                                // actualizamos el objeto sincronicar con la bbdd y sevea el valor correcto en el log.
 
-            getDao().save(dto);
+            configureClienteCCBusiness.setUpForUpdate(dto, dtoBD);
+            validarClienteCCBusiness.checkForUpdate(dto, dtoBD);
+
+            getDao().save(dto); // Por como funciona la lógica del modify no podemos usarlo
             clientesBIBusiness.modify(clienteCCDTOConverter.toBIDTO(dto));
 
             LogCCDTO logDTO = LogCCBusiness.getClienteASLogCCBusiness(dto);
