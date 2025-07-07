@@ -19,7 +19,9 @@
 			CSV,
 			ESTADO,
 			PROCESO,
-			RESPUESTA_PROCESADA
+			RESPUESTA_PROCESADA,
+			REF_REQUERIMIENTO,
+			FIN_REQUERIMIENTO
 		)
 		VALUES (
 			#{id,					jdbcType=NUMERIC},
@@ -31,23 +33,27 @@
 			#{csv,					jdbcType=VARCHAR},
 			#{estado,				jdbcType=VARCHAR},
 			#{proceso,				jdbcType=NUMERIC},
-			#{respuestaProcesada,	jdbcType=TIMESTAMP}
+			#{respuestaProcesada,	jdbcType=TIMESTAMP},
+			#{refRequerimiento,		jdbcType=VARCHAR},
+			#{finRequerimiento,		jdbcType=NUMERIC}
 		)
 	</insert>
 	
 	<update id="update" parameterType="ComunicacionVFDTO">
 		UPDATE VF_COMUNICACIONES
 		SET
-			COD_COMUNICACION	=#{id,					jdbcType=NUMERIC},
-			FECHA				=#{fecha,				jdbcType=TIMESTAMP},
-			COD_EMPRESA			=#{empresa.id,			jdbcType=NUMERIC},
-			ADDRESS				=#{address,				jdbcType=VARCHAR},
-			REQUEST				=#{request,				jdbcType=CLOB},
-			RESPONSE			=#{response,			jdbcType=CLOB},
-			CSV					=#{csv,					jdbcType=VARCHAR},
-			ESTADO				=#{estado,				jdbcType=VARCHAR},
-			PROCESO				=#{proceso,				jdbcType=NUMERIC},
-			RESPUESTA_PROCESADA	=#{respuestaProcesada,	jdbcType=TIMESTAMP}
+			COD_COMUNICACION			=#{id,					jdbcType=NUMERIC},
+			FECHA						=#{fecha,				jdbcType=TIMESTAMP},
+			COD_EMPRESA					=#{empresa.id,			jdbcType=NUMERIC},
+			ADDRESS						=#{address,				jdbcType=VARCHAR},
+			REQUEST						=#{request,				jdbcType=CLOB},
+			RESPONSE					=#{response,			jdbcType=CLOB},
+			CSV							=#{csv,					jdbcType=VARCHAR},
+			ESTADO						=#{estado,				jdbcType=VARCHAR},
+			PROCESO						=#{proceso,				jdbcType=NUMERIC},
+			RESPUESTA_PROCESADA			=#{respuestaProcesada,	jdbcType=TIMESTAMP},
+			REF_REQUERIMIENTO			=#{refRequerimiento,	jdbcType=VARCHAR},
+			FIN_REQUERIMIENTO			=#{finRequerimiento,	jdbcType=NUMERIC}
 		<where>
 			COD_COMUNICACION = #{id}
 		</where>
@@ -64,7 +70,9 @@
 			CSV,
 			ESTADO,
 			PROCESO,
-			RESPUESTA_PROCESADA
+			RESPUESTA_PROCESADA,
+			REF_REQUERIMIENTO,
+			FIN_REQUERIMIENTO
 		FROM VF_COMUNICACIONES 
 		<where>
 			<if test="empresa != null or empresa.id != null">
@@ -93,7 +101,9 @@
 			CSV,
 			ESTADO,
 			PROCESO,
-			RESPUESTA_PROCESADA
+			RESPUESTA_PROCESADA,
+			REF_REQUERIMIENTO,
+			FIN_REQUERIMIENTO
 		FROM VF_COMUNICACIONES 
 		<where>
 			COD_COMUNICACION = #{id}
@@ -118,7 +128,9 @@
 			CSV,
 			ESTADO,
 			PROCESO,
-			RESPUESTA_PROCESADA
+			RESPUESTA_PROCESADA,
+			REF_REQUERIMIENTO,
+			FIN_REQUERIMIENTO
 		FROM VF_COMUNICACIONES 
 	</select>
 	
@@ -133,7 +145,9 @@
 			CSV,
 			ESTADO,
 			PROCESO,
-			RESPUESTA_PROCESADA
+			RESPUESTA_PROCESADA,
+			REF_REQUERIMIENTO,
+			FIN_REQUERIMIENTO
 		FROM VF_COMUNICACIONES 
 		<where>
 			<if test="empresa == null or empresa.id == null">
@@ -171,6 +185,10 @@
 		        property="proceso"/>
 		<result column="RESPUESTA_PROCESADA"
 		        property="respuestaProcesada"/>
+		<result column="REF_REQUERIMIENTO"
+		        property="refRequerimiento"/>
+		<result column="FIN_REQUERIMIENTO"
+		        property="finRequerimiento"/>
 		
 		<association property="empresa"
 		             javaType="EmpresaBIDTO">

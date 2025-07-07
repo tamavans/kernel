@@ -29,7 +29,8 @@
 			TXT_OBS_FACTURA					=#{txtObsFactura,					jdbcType=VARCHAR},
 			VERIFACTU_REMISION_ESTADO		=#{verifactuRemisionEstado,			jdbcType=NUMERIC},
 			VERIFACTU_REGISTRO_ESTADO		=#{verifactuRegistroEstado,			jdbcType=NUMERIC},
-			VERIFACTU_REQUERIMIENTO_ESTADO	=#{verifactuRequerimientoEstado,	jdbcType=NUMERIC}
+			VERIFACTU_REQUERIMIENTO_ESTADO	=#{verifactuRequerimientoEstado,	jdbcType=NUMERIC},
+			VERIFACTU_REF_REQUERIMIENTO		=#{verifactuRefRequerimiento,		jdbcType=VARCHAR}
 		<where>
 			num_factinterno = #{id}
 		</where>
@@ -172,7 +173,8 @@
 		parameterType="FacturaBIDTO">
 		UPDATE BI_FACTURA
 		SET
-		VERIFACTU_REQUERIMIENTO_ESTADO =#{verifactuRequerimientoEstado}
+		VERIFACTU_REQUERIMIENTO_ESTADO =#{verifactuRequerimientoEstado},
+		VERIFACTU_REF_REQUERIMIENTO =#{verifactuRefRequerimiento}
 		<where>
 			NUM_FACTINTERNO = #{id}
 		</where>
@@ -224,6 +226,7 @@
             f.VERIFACTU_REMISION_ESTADO,
             f.VERIFACTU_REGISTRO_ESTADO,
             f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF,
             c.COD_CONCEPTO,
@@ -278,6 +281,7 @@
 			f.VERIFACTU_REMISION_ESTADO,
 			f.VERIFACTU_REGISTRO_ESTADO,
 			f.VERIFACTU_REQUERIMIENTO_ESTADO,
+			f.VERIFACTU_REF_REQUERIMIENTO,
 			f.IND_MODIFICADA,
 			f.NUM_FACTREF
 		FROM BI_FACTURA f
@@ -323,6 +327,9 @@
 			</if>
 			<if test="verifactuRequerimientoEstado != null">
 				AND f.VERIFACTU_REQUERIMIENTO_ESTADO = #{verifactuRequerimientoEstado}
+			</if>
+			<if test="verifactuRefRequerimiento != null">
+				AND f.VERIFACTU_REF_REQUERIMIENTO = #{verifactuRefRequerimiento}
 			</if>
 			<if test="limit != null">
 				<![CDATA[
@@ -382,6 +389,7 @@
             f.VERIFACTU_REMISION_ESTADO,
             f.VERIFACTU_REGISTRO_ESTADO,
             f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF
         FROM BI_FACTURA f
@@ -443,6 +451,7 @@
             f.VERIFACTU_REMISION_ESTADO,
             f.VERIFACTU_REGISTRO_ESTADO,
             f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF
         FROM BI_FACTURA f
@@ -554,6 +563,7 @@
             f.VERIFACTU_REMISION_ESTADO,
             f.VERIFACTU_REGISTRO_ESTADO,
             f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF
         FROM BI_FACTURA f
@@ -639,6 +649,7 @@
             f.VERIFACTU_REMISION_ESTADO,
             f.VERIFACTU_REGISTRO_ESTADO,
             f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF
         FROM BI_FACTURA f
@@ -790,6 +801,7 @@
             f.VERIFACTU_REMISION_ESTADO,
             f.VERIFACTU_REGISTRO_ESTADO,
             f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF,
             p.COD_ISO,
@@ -845,6 +857,7 @@
             f.VERIFACTU_REMISION_ESTADO,
             f.VERIFACTU_REGISTRO_ESTADO,
             f.VERIFACTU_REQUERIMIENTO_ESTADO,
+            f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF,
             p.COD_ISO as NAC_COD_ISO,
@@ -1030,6 +1043,7 @@
         <result column="VERIFACTU_REMISION_ESTADO" property="verifactuRemisionEstado" />
         <result column="VERIFACTU_REGISTRO_ESTADO" property="verifactuRegistroEstado" />
         <result column="VERIFACTU_REQUERIMIENTO_ESTADO" property="verifactuRequerimientoEstado" />
+        <result column="VERIFACTU_REF_REQUERIMIENTO" property="verifactuRefRequerimiento" />
         <result column="IND_MODIFICADA" property="indModificada" />
 
         <association property="localidad" javaType="LocalidadGEDTO">

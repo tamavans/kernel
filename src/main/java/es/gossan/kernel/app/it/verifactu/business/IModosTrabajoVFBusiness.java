@@ -40,4 +40,13 @@ public interface IModosTrabajoVFBusiness extends IBasicBusiness<ModoTrabajoVFDTO
     @Nullable
     ModoTrabajoVFEnum modoTrabajoParaFecha(Date date) throws BusinessException, RuleException, ApiException;
 
+    /**
+     * Última fecha en la que el sistema informático actuará como «VERI*FACTU». Después de la misma, el sistema dejará de funcionar como «VERI*FACTU».
+     * Este campo forma parte del detalle de las circunstancias de generación de los registros de facturación actuales y futuros. A rellenar sólo en
+     * los casos de remisión voluntaria «VERI*FACTU» ante una futura renuncia a continuar con las remisiones voluntarias «VERI*FACTU».
+     * 
+     * @return Fecha final de remisión voluntaria, es decir, pasa de trabajar de modo Verifactu a modo NO Verifactu.
+     */
+    Date nextFechaFinRemisionVoluntaria() throws BusinessException, RuleException, ApiException;
+
 }

@@ -121,10 +121,13 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
             Calendar fecDesdeLast = Calendar.getInstance();
             fecDesdeLast.setTime(lastDto.getFecDesde());
 
-            if (fecDesde.equals(fecDesdeLast)) {
-                fecDesde.add(Calendar.DAY_OF_YEAR, 1);
-                dto.setFecDesde(fecDesde.getTime());
-            }
+            // if (fecDesde.equals(fecDesdeLast)) {
+            // fecDesde.add(Calendar.DAY_OF_YEAR, 1);
+            // dto.setFecDesde(fecDesde.getTime());
+            // }
+
+            if (lastDto.getModoTrabajo() == dto.getModoTrabajo())
+                return lastDto;
 
             boolean create = true;
 
@@ -182,7 +185,7 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
     }
 
     private void afterVerify(ModoTrabajoVFDTO dto) {
-        dto.setFecDesde(UtilsEnum.instance.limpiarFecha(new Date()));
+        dto.setFecDesde(UtilsEnum.instance.limpiarFecha(UtilsEnum.instance.addDaysToDate(new Date(), 1)));
         dto.setFecHasta(null);
     }
 
@@ -217,14 +220,7 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
 
         // Búscamos el registro cuya fecha esté entre [fecDesde,fecHasta).
         ModoTrabajoVFDTO modoTrabajo = listModoTrabajo.stream().filter(modoTrabajoLoop -> {
-
-            if (modoTrabajoLoop.getFecHasta() == null) {
-                Calendar calendar = Calendar.getInstance();
-                calendar.set(4000, 0, 1);
-                modoTrabajoLoop.setFecHasta(calendar.getTime());
-            }
-
-            return (date.compareTo(modoTrabajoLoop.getFecDesde()) >= 0 && date.compareTo(modoTrabajoLoop.getFecHasta()) < 0);
+            return dentroPeriodo(modoTrabajoLoop.getFecDesde(), modoTrabajoLoop.getFecHasta(), date);
         }).findFirst().orElse(null);
 
         // Si no existe ningún modo de trabajo el sistema no está trabajando con VeriFactu en la fecha de emisión de la factura.
@@ -241,5 +237,45 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
         } else {
             return modoTrabajo.getModoTrabajo();
         }
+    }
+
+    public boolean dentroPeriodo(Date fechaInicio, Date fechaFin, Date fecha) {
+        if (fechaFin == null) {
+            Calendar calendar = Calendar.getInstance();
+            calendar.set(4000, 0, 1);
+            fechaFin = calendar.getTime();
+        }
+
+        return (fecha.compareTo(fechaInicio) >= 0 && fecha.compareTo(fechaFin) < 0);
+    }
+
+    @Override
+    public Date nextFechaFinRemisionVoluntaria() throws BusinessException, RuleException, ApiException {
+        Date fechaFinRemisionVoluntaria = null;
+
+        List<ModoTrabajoVFDTO> listModoTrabajo = findAll(null);
+
+        // Ordeno por id ascendiente
+        listModoTrabajo.sort((ModoTrabajoVFDTO a, ModoTrabajoVFDTO b) -> a.getId().compareTo(b.getId()));
+
+        int index = 0;
+
+        // Busco el modo trabajo en vigor
+        while (index < listModoTrabajo.size()
+                && !dentroPeriodo(listModoTrabajo.get(index).getFecDesde(), listModoTrabajo.get(index).getFecHasta(), new Date())) {
+            index++;
+        }
+
+        // Desdel el modo de trabajo en vigor busco la próxima fecha final de remisión voluntaria
+        while (index < listModoTrabajo.size()) {
+            if (listModoTrabajo.get(index).getModoTrabajo() == ModoTrabajoVFEnum.VERIFACTU
+                    && (fechaFinRemisionVoluntaria == null || fechaFinRemisionVoluntaria.equals(listModoTrabajo.get(index).getFecDesde()))) {
+                fechaFinRemisionVoluntaria = listModoTrabajo.get(index).getFecHasta();
+            }
+
+            index++;
+        }
+
+        return UtilsEnum.instance.addDaysToDate(fechaFinRemisionVoluntaria, -1);
     }
 }

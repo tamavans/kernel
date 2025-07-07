@@ -24,7 +24,8 @@
             IND_M340,
             VERIFACTU_REMISION_ESTADO,
             VERIFACTU_REGISTRO_ESTADO,
-            VERIFACTU_REQUERIMIENTO_ESTADO
+            VERIFACTU_REQUERIMIENTO_ESTADO,
+            VERIFACTU_REF_REQUERIMIENTO
         FROM (
         
         SELECT
@@ -45,7 +46,8 @@
             IND_M340,
             VERIFACTU_REMISION_ESTADO,
             VERIFACTU_REGISTRO_ESTADO,
-            VERIFACTU_REQUERIMIENTO_ESTADO
+            VERIFACTU_REQUERIMIENTO_ESTADO,
+            VERIFACTU_REF_REQUERIMIENTO
         FROM BI_FACTURA
         WHERE 
             COD_CLIENTE = #{codCliente}
@@ -68,7 +70,8 @@
             IND_M340,
             NULL AS VERIFACTU_REMISION_ESTADO,
 		    NULL AS VERIFACTU_REGISTRO_ESTADO,
-		    NULL AS VERIFACTU_REQUERIMIENTO_ESTADO
+		    NULL AS VERIFACTU_REQUERIMIENTO_ESTADO,
+		    VERIFACTU_REF_REQUERIMIENTO
         FROM BI_FACTURA_SIMULACION
         WHERE 
             COD_CLIENTE = #{codCliente}
@@ -128,5 +131,6 @@
         <result column="VERIFACTU_REMISION_ESTADO" property="verifactuRemisionEstado" />
         <result column="VERIFACTU_REGISTRO_ESTADO" property="verifactuRegistroEstado" />
         <result column="VERIFACTU_REQUERIMIENTO_ESTADO" property="verifactuRequerimientoEstado" />
+        <result column="VERIFACTU_REF_REQUERIMIENTO" property="verifactuRefRequerimiento" />
     </resultMap>
 </mapper>
