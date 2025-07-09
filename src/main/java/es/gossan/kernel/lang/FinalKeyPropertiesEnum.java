@@ -1405,8 +1405,8 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_BI_CONCEPTOS_NAME_PLURAR = "es.gossan.gosbilling.bi.conceptos.name.plural";
     public static final String ES_GOSSAN_GOSBILLING_CC_ABONADOS_NAME_SINGULAR = "es.gossan.gosbilling.cc.abonados.name.singular";
     public static final String ES_GOSSAN_GOSBILLING_CC_ABONADOS_NAME_PLURAL = "es.gossan.gosbilling.cc.abonados.name.plural";
-    public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_NAME_SINGULAR = "es.gossan.gosbilling.cc.abonados.name.singular";
-    public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_NAME_PLURAL = "es.gossan.gosbilling.cc.abonados.name.plural";
+    public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_NAME_SINGULAR = "es.gossan.gosbilling.bi.empresa.name.singular";
+    public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_NAME_PLURAL = "es.gossan.gosbilling.bi.empresa.name.plural";
     public static final String ES_GOSSAN_GOSBILLING_CARGA_CDRS_TITLE = "es.gossan.gosbilling.carga.cdrs.title";
     public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_FILE = "es.gossan.core.generic.messages.file";
     public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_OPERATION_BACKGROUND = "es.gossan.core.generic.messages.operacion.background";
