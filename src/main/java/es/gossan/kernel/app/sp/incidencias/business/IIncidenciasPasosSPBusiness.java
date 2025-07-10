@@ -3,6 +3,7 @@ package es.gossan.kernel.app.sp.incidencias.business;
 import java.util.Date;
 import java.util.List;
 
+import es.gossan.common.dto.app.cc.clientes.GestionDocumentalCCDTO;
 import es.gossan.common.dto.app.sp.incidencias.IncidenciasPasosSPDTO;
 import es.gossan.kernel.app.sp.incidencias.mapper.IncidenciasPasosSPMapper;
 import es.gossan.kernel.core.IBasicBusiness;
@@ -43,8 +44,6 @@ public interface IIncidenciasPasosSPBusiness extends IBasicBusiness<IncidenciasP
 
     void loadExtraData(List<IncidenciasPasosSPDTO> list, int ini, int max) throws BusinessException;
 
-    byte[] generarParteConFirma(Long codIncidencia, byte[] firma) throws BusinessException, RuleException, ApiException;
-
     byte[] generarInforme(String informe, Long codIncidencia) throws BusinessException, RuleException, ApiException;
 
     Long incidenciasAbiertasImpagados(IncidenciasPasosSPDTO dto) throws BusinessException;
@@ -54,4 +53,6 @@ public interface IIncidenciasPasosSPBusiness extends IBasicBusiness<IncidenciasP
     Date maxFecIntroduccion() throws RuleException, BusinessException, ApiException;
 
     Date minFecIntroduccion() throws RuleException, BusinessException, ApiException;
+
+    void firmarIncidencia(GestionDocumentalCCDTO gestionDocumental) throws RuleException, BusinessException, ApiException;
 }

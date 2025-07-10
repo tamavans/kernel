@@ -44,6 +44,8 @@ import es.gossan.kernel.app.mk.business.PaquetesMKBusiness;
 import es.gossan.kernel.app.mk.business.ServiciosMKBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesSPBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesUsuariosSPBusiness;
+import es.gossan.kernel.app.sp.incidencias.business.IIncidenciasPasosSPBusiness;
+import es.gossan.kernel.app.sp.incidencias.business.IncidenciasPasosSPBusiness;
 import es.gossan.kernel.core.mail.business.FacturaMailBusiness;
 import es.gossan.kernel.security.business.GossanUserOracleDetailsManagerImpl;
 import es.gossan.kernel.system.communication.mail.business.ConfigMailBusiness;
@@ -274,7 +276,10 @@ public enum ClassIdEnum implements IClassIdEnum {
      */
     CLASS_0051("0051", ConfigMailBusiness.class.getName()),
 
-    // Importante!! Actualizar esta misma clase en el resto de proyectos (Gosbilling, be-gossan y kernel).
+    /**
+     * Class: {@link IncidenciasPasosSPBusiness}
+     */
+    CLASS_0052("0052", IncidenciasPasosSPBusiness.class.getName()),
 
     ;
 

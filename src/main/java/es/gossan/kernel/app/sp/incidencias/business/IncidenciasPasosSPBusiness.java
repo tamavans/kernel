@@ -78,6 +78,8 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.GosSecurity;
 import es.gossan.kernel.security.dto.GosUserDTO;
@@ -183,7 +185,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
         }
 
         // Verifico si es necesario un documento adjunto
-        if (dto.getEstado().getId() == EstadosSPEnum.FINAL.getValue()) {
+        if (dto.getEstado().getId().equals(EstadosSPEnum.FINAL.getValue())) {
             TiposSPDTO tipo = tiposSPBusiness.findById(new TiposSPDTO(dto.getTipo().getId()));
 
             if (tipo != null && !tipo.getbFinalizarSinDocumentos() && dto.getDocumentos().isEmpty()) {
@@ -628,8 +630,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
         return result;
     }
 
-    @Override
-    public byte[] generarParteConFirma(Long codIncidencia, byte[] firma) throws BusinessException, RuleException, ApiException {
+    private byte[] generarParteConFirma(Long codIncidencia, byte[] firma) throws BusinessException, RuleException, ApiException {
         byte[] result = null;
         ReportingDTO repoDto = new ReportingDTO();
         repoDto.setName(Constantes.App.PARTE_TRABAJO);
@@ -1238,6 +1239,35 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
             return find(dto);
         }
 
+    }
+
+    @Override
+    public void firmarIncidencia(GestionDocumentalCCDTO gestionDocumental) throws RuleException, BusinessException, ApiException {
+        if (gestionDocumental == null)
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0001);
+
+        if (gestionDocumental.getBinFichero() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "binFichero");
+
+        if (gestionDocumental.getCodIncidencia() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "codIncidencia");
+
+        byte[] file = generarParteConFirma(gestionDocumental.getCodIncidencia(), gestionDocumental.getBinFichero());
+
+        if (file == null || file.length == 0)
+            throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_FAIL);
+
+        GestionDocumentalCCDTO item = new GestionDocumentalCCDTO();
+        item.setCodCliente(0l);
+        item.setCodIncidencia(gestionDocumental.getCodIncidencia());
+        item.setBinFichero(file);
+        item.setFecFichero(new Date());
+        item.setName(StringUtils.isBlank(gestionDocumental.getName())
+                ? ("PTF" + (new SimpleDateFormat(Constantes.DateFormat.ISO_COMPACT_DATE).format(item.getFecFichero())) + ".PDF")
+                : gestionDocumental.getName());
+        item.setTipo(Constantes.ContentType.APPLICATION_PDF);
+
+        gestionDocumentalCCBusiness.create(item);
     }
 
     public void setContextApp(IContextApp contextApp) {
