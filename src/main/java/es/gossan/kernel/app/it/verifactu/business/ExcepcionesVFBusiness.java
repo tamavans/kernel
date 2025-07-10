@@ -479,32 +479,23 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     @Override
     public void reenviarFacturas(ExcepcionVFDTO excepcion) throws BusinessException {
         try {
-
-            if (findById(excepcion) == null) {
+            if (findById(excepcion) == null)
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "No se encontró excepción con ID: " + excepcion.getId());
-            }
 
-            if (excepcion.getTipo().equals(ExcepcionVFTipoEnum.REGISTRO_INCORRECTO)) {
-                RegistroVFCriteriaDTO registroCriteria = new RegistroVFCriteriaDTO();
-                registroCriteria.setComunicacion(excepcion.getComunicacion());
-                RegistroVFDTO registro = registrosVFBusiness.findById(registroCriteria);
+            if (excepcion.getTipo() == ExcepcionVFTipoEnum.REGISTRO_INCORRECTO) {
+                reenviarFacturaRegistro(registrosVFBusiness.findById(excepcion.getRegistro()));
 
-                reenviarFacturaRegistro(registro);
-            }
-
-            if (excepcion.getTipo().equals(ExcepcionVFTipoEnum.COMUNICACION_INCORRECTA)) {
+            } else if (excepcion.getTipo() == ExcepcionVFTipoEnum.COMUNICACION_INCORRECTA) {
                 RegistroVFCriteriaDTO registroCriteria = new RegistroVFCriteriaDTO();
                 registroCriteria.setComunicacion(excepcion.getComunicacion());
                 List<RegistroVFDTO> listRegistros = registrosVFBusiness.find(registroCriteria);
 
-                if (listRegistros.isEmpty()) {
+                if (listRegistros.isEmpty())
                     throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
                             "No se encontraron registros asociados a la comunicación: " + excepcion.getComunicacion().getId());
-                }
 
-                for (RegistroVFDTO registro : listRegistros) {
+                for (RegistroVFDTO registro : listRegistros)
                     reenviarFacturaRegistro(registro);
-                }
             }
         } catch (Exception e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
