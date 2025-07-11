@@ -24,11 +24,11 @@ import es.gossan.common.dto.app.bi.facturacion.NumSerieBIDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFDTO;
 import es.gossan.common.dto.app.it.verifactu.ExcepcionVFTipoEnum;
-import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFEnum;
 import es.gossan.common.dto.app.it.verifactu.RegistroVFCriteriaDTO;
 import es.gossan.common.dto.app.it.verifactu.RegistroVFDTO;
 import es.gossan.common.dto.app.it.verifactu.RegistroVFEstadoEnum;
 import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
+import es.gossan.common.dto.app.it.verifactu.VerifactuProcesoEnum;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
 import es.gossan.common.mail.templates.NotificacionGenerico;
@@ -102,7 +102,6 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     private INumSerieBIBusiness numSerieBIBusiness;
     private transient ISettingsVFBusiness settingsVFBusiness;
     private IRegistrosVFBusiness registrosVFBusiness;
-    private IModosTrabajoVFBusiness modosTrabajoVFBusiness;
     private transient IMailBusiness mailBusiness;
 
     private static final FSync<Long, ExcepcionVFDTO, ExcepcionVFDTO> updateSync = new FSync<>();
@@ -506,28 +505,26 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         if (registro.getEstado().equals(RegistroVFEstadoEnum.INCORRECTO) || registro.getEstado().equals(RegistroVFEstadoEnum.ACEPTADO_CON_ERRORES)) {
 
             // No es posible realizar la inyección con Spring ya que se produce una referencia circular
-            IFacturaBIBusiness facturaBIBusiness = ContextLoader.getCurrentWebApplicationContext().getBean("facturaBIBusiness",
-                    IFacturaBIBusiness.class);
+            IFacturaBIBusiness facturaBIBusiness = ContextLoader.getCurrentWebApplicationContext()
+                    .getBean(Constantes.ContextObjectName.FACTURA_BI_BUSINESS, IFacturaBIBusiness.class);
             FacturaBIDTO factura = facturaBIBusiness.findById(registro.getFactura());
 
-            ModoTrabajoVFEnum modoTrabajo = modosTrabajoVFBusiness.modoTrabajoParaFecha(factura.getFecEmision());
-
-            if (modoTrabajo == null)
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                        String.format(Constantes.BusinessExceptionCause.VALOR_X_NO_VALIDO_PARA_X, modoTrabajo, ModoTrabajoVFEnum.class));
-
-            switch (modoTrabajo) {
-                case NO_VERIFACTU:
+            switch (registro.getProceso()) {
+                case REGISTRO:
                     factura.setVerifactuRegistroEstado(FacturaVerifactuRegistroEstadoEnum.PENDIENTE_REGISTRAR);
                     facturaBIBusiness.actualizarVerifactuRegistroEstado(factura);
                     break;
-                case VERIFACTU:
+                case REMISION:
                     factura.setVerifactuRemisionEstado(FacturaVerifactuComunicacionEstadoEnum.PENDIENTE_REGISTRAR);
                     facturaBIBusiness.actualizarVerifactuRemisionEstado(factura);
                     break;
+                case REQUERIMIENTO:
+                    factura.setVerifactuRequerimientoEstado(FacturaVerifactuComunicacionEstadoEnum.PENDIENTE_REGISTRAR);
+                    facturaBIBusiness.actualizarVerifactuRequerimientoEstado(factura);
+                    break;
                 default:
-                    throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                            String.format(Constantes.BusinessExceptionCause.VALOR_X_NO_VALIDO_PARA_X, modoTrabajo, ModoTrabajoVFEnum.class));
+                    throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String
+                            .format(Constantes.BusinessExceptionCause.VALOR_X_NO_VALIDO_PARA_X, registro.getProceso(), VerifactuProcesoEnum.class));
             }
         } else {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
@@ -545,10 +542,6 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
 
     public void setRegistrosVFBusiness(IRegistrosVFBusiness registrosVFBusiness) {
         this.registrosVFBusiness = registrosVFBusiness;
-    }
-
-    public void setModosTrabajoVFBusiness(IModosTrabajoVFBusiness modosTrabajoVFBusiness) {
-        this.modosTrabajoVFBusiness = modosTrabajoVFBusiness;
     }
 
     public void setMailBusiness(IMailBusiness mailBusiness) {
