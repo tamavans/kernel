@@ -39,15 +39,15 @@ import es.gossan.kernel.app.it.verifactu.business.RegistrosVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.SettingsVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.VerificacionAnomaliasVFBusiness;
 import es.gossan.kernel.app.mk.business.ComercialMKBusiness;
+import es.gossan.kernel.app.mk.business.PaqueteDominioMKBusiness;
 import es.gossan.kernel.app.mk.business.PaqueteServicioMKBusiness;
 import es.gossan.kernel.app.mk.business.PaquetesMKBusiness;
 import es.gossan.kernel.app.mk.business.ServiciosMKBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesSPBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesUsuariosSPBusiness;
-import es.gossan.kernel.app.sp.incidencias.business.IIncidenciasPasosSPBusiness;
 import es.gossan.kernel.app.sp.incidencias.business.IncidenciasPasosSPBusiness;
 import es.gossan.kernel.core.mail.business.FacturaMailBusiness;
-import es.gossan.kernel.security.business.GossanUserOracleDetailsManagerImpl;
+import es.gossan.kernel.security.business.GossanUserDetailsManager;
 import es.gossan.kernel.system.communication.mail.business.ConfigMailBusiness;
 import es.gossan.kernel.system.communication.mail.business.MailBusiness;
 import es.gossan.kernel.system.communication.mail.business.MailSender;
@@ -107,10 +107,10 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link CollectionCOBusiness}
      */
     CLASS_0012("0012", CollectionCOBusiness.class.getName()),
-    // /**
-    // * Class: {@link CollectionCOBusiness}
-    // */
-    CLASS_0013("0013", GossanUserOracleDetailsManagerImpl.class.getName()),
+    /**
+     * Class: {@link CollectionCOBusiness}
+     */
+    CLASS_0013("0013", GossanUserDetailsManager.class.getName()),
     /**
      * Class: {@link FacturaBIBusiness}
      */
@@ -280,6 +280,11 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link IncidenciasPasosSPBusiness}
      */
     CLASS_0052("0052", IncidenciasPasosSPBusiness.class.getName()),
+
+    /**
+     * Class: {@link PaqueteDominioMKBusiness}
+     */
+    CLASS_0053("0053", PaqueteDominioMKBusiness.class.getName()),
 
     ;
 

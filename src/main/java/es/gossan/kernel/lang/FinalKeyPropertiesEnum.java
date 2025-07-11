@@ -301,7 +301,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String LOGIN_FAIL_AZURE_ACTIVE_DIRECTORY = "es.gossan.core.login.fail.azureActiveDirectory";
     public static final String LOGIN_FAIL_AZURE_ACTIVE_DIRECTORY_USER = "es.gossan.core.login.fail.azureActiveDirectory.user";
     public static final String LOGIN_FAIL_MESSAGE = "es.gossan.core.login.fail";
-    public static final String LOGIN_FAIL_TITLE = "es.gossan.core.login.fail.title";
     public static final String LOGIN_SUCCESS = "es.gossan.core.login.success";
     public static final String MANAGER_PTARIF_DTARIF_SERVICIOS_UN_PLAN_TARIFARIO_POR_PAQUETE = "es.gossan.gosbilling.ra.manager_ptarif_dtarif_servicios.message.un_plan_tarifario_por_paquete";
     public static final String MESSAGE_ABONADO_ARTICULO_ELIMINAR = "es.gossan.gosbilling.cc.abonado.articulo.field.delete.item";
@@ -1411,4 +1410,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_FILE = "es.gossan.core.generic.messages.file";
     public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_OPERATION_BACKGROUND = "es.gossan.core.generic.messages.operacion.background";
     public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_RESULT = "es.gossan.core.generic.messages.result";
+    public static final String ES_GOSSAN_CORE_LOGIN_USER_ACCOUNT_IS_LOCKED = "es.gossan.core.login.user.account.is.locked";
+    public static final String ES_GOSSAN_CORE_LOGIN_USER_ACCOUNT_IS_DISABLED = "es.gossan.core.login.user.account.is.disabled";
 }

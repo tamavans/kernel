@@ -72,23 +72,19 @@ public class AsignacionesUsuariosSPBusiness extends AdapterBasicBusiness<Asignac
     protected void beforeCreate(AsignacionesUsuariosSPDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeCreate(dto);
 
-        if (dto.getAsignacion() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0002, ASIGNACION);
-        }
+        if (dto.getAsignacion() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0001);
 
-        if (dto.getAsignacion().getId() == null) {
+        if (dto.getAsignacion().getId() == null)
             throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0002, ASIGNACION_ID);
-        }
 
-        if (dto.getUsuario() == null || StringUtils.isBlank(dto.getUsuario())) {
+        if (dto.getUsuario() == null || StringUtils.isBlank(dto.getUsuario()))
             throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0002, USUARIO);
-        }
 
         try {
             if (getDao().exists(dto) > 0) {
                 throw new ApiException(ClassIdEnum.CLASS_0025, ClassErrorEnum.ERROR_1001);
             }
-
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
@@ -96,6 +92,13 @@ public class AsignacionesUsuariosSPBusiness extends AdapterBasicBusiness<Asignac
 
     @Override
     protected void beforeDelete(AsignacionesUsuariosSPDTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
+        if (dto.getAsignacion() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getAsignacion().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0002, ASIGNACION_ID);
+
+        if (dto.getUsuario() == null || StringUtils.isBlank(dto.getUsuario()))
+            throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0002, USUARIO);
     }
 }
