@@ -1154,7 +1154,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_PROCESO_BUSCADOR_FACTURAS_ERROR_ENVIO = "es.gossan.gosbilling.buscar.facturas.validar.mail.error";
     public static final String MESSAGE_PROCESO_ENVIO_MAIL_CLIENTE_BUSCADOR_VALIDAR_ASUNTO = "es.gossan.gosbilling.proceso.envio.correo.buscador.field.asunto.validar";
     public static final String MESSAGE_PROCESO_ENVIO_MAIL_CLIENTE_BUSCADOR_VALIDAR_MENSAJE = "es.gossan.gosbilling.proceso.envio.correo.buscador.field.cuerpo.validar";
-    public static final String MESSAGE_PROCESO_ENVIO_MAIL_CLIENTE_BUSCADOR_VALIDAR_NOTIF = "es.gossan.gosbilling.proceso.envio.correo.buscador.field.mailNotif.validar";
+    public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_MAIL_NOTIFICACION = "es.gossan.core.generic.messages.mail.notificacion";
     public static final String MESSAGE_PROCESO_IMPRESION_MAIL_SUBJECT = "es.gossan.gosbilling.proceso.impresion.email.subject";
     public static final String MESSAGE_PROCESO_SISTEMA_ELIMINAR_SIMULACION_INFO = "es.gossan.gosbilling.procesos.sistema.operaciones.facturacion.info.eliminar.simulacion";
     public static final String MESSAGE_PROFILE_VAL_CHANGE_PASS = "es.gossan.core.profile.val.change.pass";
