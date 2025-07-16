@@ -1270,7 +1270,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_SUBSCRIBER_IS_LOCKED = "es.gossan.gosbilling.cambiar.abonado.cliente.cli.locked";
     public static final String MESSAGE_SUCCESS_CREATE = "es.gossan.core.generic.messages.create";
     public static final String MESSAGE_SUCCESS_DELETE = "es.gossan.core.generic.messages.delete";
-    public static final String MESSAGE_SUCCESS_OPERATION = "es.gossan.core.generic.messages.operacion";
     public static final String MESSAGE_SUCCESS_UPDATE = "es.gossan.core.generic.messages.update";
     public static final String MESSAGE_SUSPESION_FECHA_DESDE = "es.gossan.gosbilling.abonado.suspensiones.valid.fecdesde";
     public static final String MESSAGE_SUSPESION_FECHA_DESDE_OBLIGATORIA = "es.gossan.gosbilling.abonado.suspensiones.fecha.desde.obligatoria";
