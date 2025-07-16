@@ -1279,7 +1279,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
         item.setBinFichero(file);
         item.setFecFichero(new Date());
         item.setName(StringUtils.isBlank(gestionDocumental.getName())
-                ? ("PTF" + (new SimpleDateFormat(Constantes.DateFormat.ISO_COMPACT_DATE).format(item.getFecFichero())) + ".PDF")
+                ? ("PTF" + (new SimpleDateFormat(Constantes.DateFormat.ISO_DATE_COMPACT).format(item.getFecFichero())) + ".PDF")
                 : gestionDocumental.getName());
         item.setTipo(Constantes.ContentType.APPLICATION_PDF);
 
