@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
-import es.gossan.helpers.encryption.ReversibleEncryption;
+import es.gossan.helpers.encryption.SecureEncryptionUtils;
 import es.gossan.kernel.app.bi.facturacion.mapper.EmpresaBIMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -214,7 +214,7 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
     private void encriptCertificadoPass(EmpresaBIDTO dto) throws BusinessException {
         if (StringUtils.isNotBlank(dto.getCertificadoPass())) {
             try {
-                dto.setCertificadoPass(ReversibleEncryption.encrypt(dto.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
+                dto.setCertificadoPass(SecureEncryptionUtils.encrypt(dto.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
             } catch (Exception e) {
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
             }
@@ -236,7 +236,7 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
         if (StringUtils.isNotBlank(empresaLoop.getCertificadoPass())) {
             try {
                 empresaLoop.setCertificadoPass(
-                        ReversibleEncryption.decrypt(empresaLoop.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
+                        SecureEncryptionUtils.decrypt(empresaLoop.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
             } catch (Exception e) {
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
             }

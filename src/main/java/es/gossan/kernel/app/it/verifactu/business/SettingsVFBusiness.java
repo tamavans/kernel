@@ -1,12 +1,6 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
-import java.security.NoSuchAlgorithmException;
-
-import javax.crypto.BadPaddingException;
-import javax.crypto.IllegalBlockSizeException;
-import javax.crypto.NoSuchPaddingException;
+import java.security.GeneralSecurityException;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +11,7 @@ import org.springframework.web.context.annotation.RequestScope;
 
 import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
 import es.gossan.common.utils.Constantes;
-import es.gossan.helpers.encryption.ReversibleEncryption;
+import es.gossan.helpers.encryption.SecureEncryptionUtils;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
@@ -64,12 +58,11 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             paramGSBusiness.persistirValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST, dto.getUrlValidarFacturasNoVerificablesTest());
             paramGSBusiness.persistirValor(PARAM_CERTIFICADO_RUTA, dto.getCertificadoRuta());
             paramGSBusiness.persistirValor(PARAM_CERTIFICADO_PASS,
-                    ReversibleEncryption.encrypt(dto.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
+                    SecureEncryptionUtils.encrypt(dto.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
             paramGSBusiness.persistirValor(PARAM_NUMERO_INSTALACION, dto.getNumeroInstalacion());
             paramGSBusiness.persistirValor(PARAM_PINTAR_QR, dto.isPintarQR() ? "1" : "0");
             paramGSBusiness.persistirValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES, dto.getMailNotificacionExcepciones());
-        } catch (InvalidKeyException | NoSuchAlgorithmException | IllegalBlockSizeException | BadPaddingException | InvalidAlgorithmParameterException
-                | NoSuchPaddingException e) {
+        } catch (GeneralSecurityException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
@@ -96,7 +89,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
 
             if (StringUtils.isNotBlank(setting.getCertificadoPass()))
                 setting.setCertificadoPass(
-                        ReversibleEncryption.decrypt(setting.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
+                        SecureEncryptionUtils.decrypt(setting.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
 
             setting.setNumeroInstalacion(paramGSBusiness.obtenerValor(PARAM_NUMERO_INSTALACION));
 
@@ -110,8 +103,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             setting.setMailNotificacionExcepciones(paramGSBusiness.obtenerValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES));
 
             return setting;
-        } catch (InvalidKeyException | NoSuchAlgorithmException | IllegalBlockSizeException | BadPaddingException | InvalidAlgorithmParameterException
-                | NoSuchPaddingException e) {
+        } catch (GeneralSecurityException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
