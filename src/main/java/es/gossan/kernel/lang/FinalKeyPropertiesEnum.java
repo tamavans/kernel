@@ -438,8 +438,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_BUSINESS_SERVICIOS_FIELD_FEC_DESDE = "es.gossan.gosbilling.business.field.obl.fecha.desde";
     public static final String MESSAGE_BUSINESS_SERVICIOS_FIELD_NOMBRE = "es.gossan.gosbilling.business.field.obl.nombre";
     public static final String MESSAGE_BUSINESS_SERVICIOS_FIELD_PRODUCTO = "es.gossan.gosbilling.business.field.obl.producto";
-    public static final String MESSAGE_CALL_CALLES_VAL_NAME = "es.gossan.gosbilling.call.calles.valid.name";
-    public static final String MESSAGE_CALL_CALLES_VAL_NAME_UNICO = "es.gossan.gosbilling.call.calles.valid.name.unico";
+    public static final String ES_GOSSAN_GOSBILLING_CC_CALL_CALLES_FIELD_NAME = "es.gossan.gosbilling.cc.call.calles.field.name";
     public static final String MESSAGE_CAMBIAR_ABONADO_CLIENTE_DEST_FACT = "es.gossan.gosbilling.cambiar.abonado.cliente.dest_fact";
     public static final String MESSAGE_CAMBIAR_ABONADO_CLIENTE_INFO = "es.gossan.gosbilling.cambiar.abonado.cliente.info";
     public static final String MESSAGE_CAMBIAR_ABONADO_CLIENTE_OBL = "es.gossan.gosbilling.cambiar.abonado.cliente.cli.obl";
@@ -1393,7 +1392,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN = "es.gossan.gosbilling.co.carteras.field.txtNumformatopago.iban";
     public static final String ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_TARJETA = "es.gossan.gosbilling.co.carteras.field.txtNumformatopago.tarjeta";
     public static final String ES_GOSSAN_GOSBILLING_BI_CARGOS_NAME_SINGULAR = "es.gossan.gosbilling.bi.cargos.name.singular";
-    public static final String ES_GOSSAN_GOSBILLING_BI_CARGOS_NAME_PLUGAR = "es.gossan.gosbilling.bi.cargos.name.plugar";
+    public static final String ES_GOSSAN_GOSBILLING_BI_CARGOS_NAME_PLURAL = "es.gossan.gosbilling.bi.cargos.name.plural";
     public static final String ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_FECCARGOS = "es.gossan.gosbilling.bi.cargos.field.fecCargos";
     public static final String ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_IMPCARGO = "es.gossan.gosbilling.bi.cargos.field.impCargo";
     public static final String ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_NUMUNIDADES = "es.gossan.gosbilling.bi.cargos.field.numUnidades";

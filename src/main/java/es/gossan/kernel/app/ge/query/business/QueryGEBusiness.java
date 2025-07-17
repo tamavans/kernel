@@ -42,7 +42,6 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
-import es.gossan.kernel.core.exceptions.http.NotFoundRequestException;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.GosSecurity;
 import es.gossan.kernel.security.dto.GosUserDTO;
@@ -347,15 +346,7 @@ public class QueryGEBusiness extends AdapterBasicBusiness<QueryGEDTO, QueryGEMap
 
     @Override
     public List<FieldItemDTO> params(Long id) throws BusinessException, RuleException, ApiException {
-        QueryGEDTO query;
-
-        query = findById(new QueryGEDTO(id));
-
-        if (query != null) {
-            return this.params(query);
-        } else {
-            throw new NotFoundRequestException();
-        }
+        return params(findById(new QueryGEDTO(id)));
     }
 
     public void setGosSecurity(GosSecurity gosSecurity) {

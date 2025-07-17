@@ -28,6 +28,7 @@ import es.gossan.kernel.app.co.cobros.business.CollectionCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.CtasPagosCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IntroCarteraCOBusiness;
 import es.gossan.kernel.app.ge.comunicaciones.business.ComunicacionesBusiness;
+import es.gossan.kernel.app.ge.direccion.business.CallCallesCCBusiness;
 import es.gossan.kernel.app.ge.direccion.business.DireccionCCBusiness;
 import es.gossan.kernel.app.it.verifactu.business.ComunicacionesVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.DetectarAnomaliasRegistroEventoBusiness;
@@ -285,6 +286,11 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link PaqueteDominioMKBusiness}
      */
     CLASS_0053("0053", PaqueteDominioMKBusiness.class.getName()),
+
+    /**
+     * Class: {@link CallCallesCCBusiness}
+     */
+    CLASS_0054("0054", CallCallesCCBusiness.class.getName()),
 
     ;
 
