@@ -8,7 +8,9 @@ import es.gossan.common.dto.app.sp.incidencias.IncidenciasPasosSPDTO;
 import es.gossan.kernel.app.sp.incidencias.mapper.IncidenciasPasosSPMapper;
 import es.gossan.kernel.core.IBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.exceptions.ApiMailException;
 import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.BusinessMailException;
 import es.gossan.kernel.core.exceptions.RuleException;
 
 public interface IIncidenciasPasosSPBusiness extends IBasicBusiness<IncidenciasPasosSPDTO, IncidenciasPasosSPMapper> {
@@ -55,4 +57,7 @@ public interface IIncidenciasPasosSPBusiness extends IBasicBusiness<IncidenciasP
     Date minFecIntroduccion() throws RuleException, BusinessException, ApiException;
 
     void firmarIncidencia(GestionDocumentalCCDTO gestionDocumental) throws RuleException, BusinessException, ApiException;
+
+    void envioInformeNotificacion(IncidenciasPasosSPDTO dto)
+            throws BusinessException, RuleException, ApiException, BusinessMailException, ApiMailException;
 }

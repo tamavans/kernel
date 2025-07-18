@@ -5,11 +5,15 @@ import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 import org.apache.commons.lang3.SerializationUtils;
@@ -18,6 +22,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.context.ContextLoader;
+import org.springframework.web.context.WebApplicationContext;
 
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
 import es.gossan.common.dto.app.cc.almacen.EstadosSPEnum;
@@ -26,6 +32,7 @@ import es.gossan.common.dto.app.cc.clientes.ClienteAtributoCCDTO;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.cc.clientes.GestionDocumentalCCDTO;
 import es.gossan.common.dto.app.cc.log.LogCCDTO;
+import es.gossan.common.dto.app.co.cobros.CarteraCODTO;
 import es.gossan.common.dto.app.co.cobros.IntroCarteraCODTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
@@ -46,6 +53,7 @@ import es.gossan.common.dto.app.sp.incidencias.NotificacionesSPDTO;
 import es.gossan.common.dto.app.sp.incidencias.PDARertornoSPDTO;
 import es.gossan.common.dto.app.sp.incidencias.SubIncidenciaSPDTO;
 import es.gossan.common.dto.app.sp.incidencias.TiposSPDTO;
+import es.gossan.common.dto.app.sp.incidencias.TrabajosSPDTO;
 import es.gossan.common.dto.core.StreamDTO;
 import es.gossan.common.dto.mail.FileDTO;
 import es.gossan.common.dto.mail.MailDTO;
@@ -55,9 +63,11 @@ import es.gossan.common.utils.formatters.DireccionFormatter;
 import es.gossan.common.utils.security.GosPermisosEnum;
 import es.gossan.common.utils.validate.EmailValidator;
 import es.gossan.kernel.app.cc.clientes.business.IClienteAtributoCCBusiness;
+import es.gossan.kernel.app.cc.clientes.business.IClienteCCBusiness;
 import es.gossan.kernel.app.cc.clientes.business.IGestionDocumentalCCBusiness;
 import es.gossan.kernel.app.cc.log.business.ILogCCBusiness;
 import es.gossan.kernel.app.cc.log.business.LogCCBusiness;
+import es.gossan.kernel.app.co.cobros.business.ICarteraCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IIntroCarteraCOBusiness;
 import es.gossan.kernel.app.it.google.api.IGoogleCalendarFacade;
 import es.gossan.kernel.app.ra.alarmas.business.IAlarmasRABusiness;
@@ -73,9 +83,11 @@ import es.gossan.kernel.app.sp.incidencias.mapper.IncidenciasPasosSPMapper;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.exceptions.ApiMailException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
+import es.gossan.kernel.core.exceptions.BusinessMailException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
@@ -95,15 +107,15 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
 
     private static final Logger logger = LoggerFactory.getLogger(IncidenciasPasosSPBusiness.class);
 
-    private IContextApp contextApp;
-    private GosSecurity gosSecurity;
+    private transient IContextApp contextApp;
+    private transient GosSecurity gosSecurity;
     private IIncidenciasSPBusiness incidenciasSPBusiness;
     private IIncidenciasAsignacionesSPBusiness incidenciasAsignacionesSPBusiness;
     private IAsignacionesSPBusiness asignacionesSPBusiness;
     private INotificacionesSPBusiness notificacionesSPBusiness;
     private IAlarmasRABusiness alarmasRABusiness;
-    private IMailBusiness mailBusiness;
-    private IReportingBusiness reportingBusiness;
+    private transient IMailBusiness mailBusiness;
+    private transient IReportingBusiness reportingBusiness;
     private IParamGSBusiness paramGSBusiness;
     private IIncidenciasAtributosSPBusiness incidenciasAtributosSPBusiness;
     private IGestionDocumentalCCBusiness gestionDocumentalCCBusiness;
@@ -113,13 +125,17 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
     private IPrioridadesSPBusiness prioridadesSPBusiness;
     private IEstadosSPBusiness estadosSPBusiness;
     private IClienteAtributoCCBusiness clienteAtributoCCBusiness;
-    private ILuceneIncidenceBusiness luceneIncidenceBusiness;
+    private transient ILuceneIncidenceBusiness luceneIncidenceBusiness;
     private IIncidenciasFirmasSPBusiness incidenciasFirmasSPBusiness;
     private IPDARertornoSPBusiness pdaRertornoSPBusiness;
     private IIntroCarteraCOBusiness introCarteraCOBusiness;
     private ILogCCBusiness logCCBusiness;
     private IAsignacionesUsuariosSPBusiness asignacionesUsuariosSPBusiness;
     private IGoogleCalendarFacade googleCalendarFacade;
+
+    // Business que generan ciclos
+    private IClienteCCBusiness cicloClienteCCBusiness;
+    private ICarteraCOBusiness cicloCarteraCOBusiness;
 
     @Override
     public void init() {
@@ -1270,6 +1286,171 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
         gestionDocumentalCCBusiness.create(item);
     }
 
+    @Override
+    public void envioInformeNotificacion(IncidenciasPasosSPDTO dto)
+            throws BusinessException, RuleException, ApiException, BusinessMailException, ApiMailException {
+
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getTipo() == null || dto.getTipo().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "tipo.id");
+
+        if (dto.getTrabajo() == null || dto.getTrabajo().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "trabajo.id");
+
+        if (dto.getEstado() == null || dto.getEstado().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "estado.id");
+
+        if (dto.getIncidencia() == null || dto.getIncidencia().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.id");
+
+        if (dto.getIncidencia().getCliente() == null || dto.getIncidencia().getCliente().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.cliente.id");
+
+        if (StringUtils.isBlank(dto.getIncidencia().getCliente().getName()))
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.cliente.name");
+
+        if (StringUtils.isBlank(dto.getIncidencia().getCliente().getTxtEmail()))
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.cliente.txtEmail");
+
+        if (dto.getIncidencia().getFactura() == null || dto.getIncidencia().getFactura().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.factura.id");
+
+        if (dto.getIncidencia().getFactura().getFecEmision() == null)
+            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.factura.fecEmision");
+
+        ParamGSDTO param = null;
+
+        SimpleDateFormat ffecha = new SimpleDateFormat(Constantes.DateFormat.EU_DATE);
+        SimpleDateFormat fmesanio = new SimpleDateFormat(Constantes.DateFormat.MONTH_YEAR);
+        GregorianCalendar gc = new GregorianCalendar();
+        gc.setTime(new Date());
+        gc.add(Calendar.DAY_OF_YEAR, 15);
+        MailDTO mdto = new MailDTO();
+
+        NotificacionesSPDTO notif = new NotificacionesSPDTO();
+        notif.setTipo(new TiposSPDTO(dto.getTipo().getId()));
+        notif.setTrabajo(new TrabajosSPDTO(dto.getTrabajo().getId()));
+        notif.setEstado(new EstadosSPDTO(dto.getEstado().getId()));
+        notif = notificacionesSPBusiness.obtenerNotificacion(notif);
+
+        Objects.requireNonNull(notif, "notif");
+
+        Locale locale = getClienteCCBusiness().findLocale(dto.getIncidencia().getCliente());
+
+        String localeStr = locale == null ? "" : "_" + locale.toString();
+
+        Map<String, String> map = new HashMap<>();
+
+        if (!StringUtils.isBlank(notif.getAsunto())) {
+            mdto.setSubject(notif.getAsunto());
+        } else {
+            param = paramGSBusiness.obtenerParametro(
+                    FinalParamGSEnum.IMPAGO_NOTIF_MAIL_SUBJECT_TRABAJO.getKey() + String.valueOf(notif.getTrabajo().getId()) + localeStr);
+            if (param != null && !StringUtils.isBlank(param.getValor()))
+                mdto.setSubject(param.getValor());
+            else
+                mdto.setSubject("Impago");
+        }
+
+        param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.IMPAGO_NOTIF_MAIL_TRABAJO.getKey() + String.valueOf(notif.getTrabajo().getId()));
+
+        if (param == null || StringUtils.isBlank(param.getValor()))
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format(Constantes.BusinessExceptionCause.FALTA_PARAMETRO_X,
+                    FinalParamGSEnum.IMPAGO_NOTIF_MAIL_TRABAJO.getKey() + String.valueOf(notif.getTrabajo().getId())));
+
+        mdto.setTemplate(new FileDTO(StringUtils.replace(param.getValor(), ".vm", localeStr + ".vm")));
+
+        mdto.setMails(new ArrayList<>());
+
+        for (String mail : UtilsEnum.instance.tokenizer(dto.getIncidencia().getCliente().getTxtEmail())) {
+            if (EmailValidator.instance.validarMail(mail))
+                mdto.getMails().add(mail);
+        }
+
+        param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.IMPAGO_NOTIF_MAIL_ECERTIFICADO);
+        if (param != null && !StringUtils.isBlank(param.getValor())) {
+            mdto.setBccmails(new ArrayList<>());
+
+            for (String mail : UtilsEnum.instance.tokenizer(param.getValor())) {
+                if (EmailValidator.instance.validarMail(mail))
+                    mdto.getBccmails().add(mail);
+            }
+        }
+
+        map.put(Constantes.Mail.Templates.CartaImpago.BODY_KEY_SUBJECT, mdto.getSubject());
+        map.put(Constantes.Mail.Templates.CartaImpago.BODY_KEY_MES_ANIO, fmesanio.format(dto.getIncidencia().getFactura().getFecEmision()));
+        map.put(Constantes.Mail.Templates.CartaImpago.BODY_KEY_FECHA_PAGO, ffecha.format(gc.getTime())); // fec vencimiento
+
+        CarteraCODTO co = new CarteraCODTO();
+        co.setCodCliente(dto.getIncidencia().getCliente().getId());
+        map.put(Constantes.Mail.Templates.CartaImpago.BODY_KEY_DEUDA_ACUMULADA, UtilsEnum.instance
+                .decimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES, getCarteraCOBusiness().obtenerImporteClienteCartera(co)));
+
+        IntroCarteraCODTO intro = new IntroCarteraCODTO();
+        intro.setCodIncidencia(dto.getIncidencia().getId());
+        List<Double> valorDeuda = introCarteraCOBusiness.obtenerImporteIncidencia(intro);
+        if (valorDeuda != null && !valorDeuda.isEmpty()) {
+            map.put(Constantes.Mail.Templates.CartaImpago.BODY_KEY_DEUDA_DEVUELTA,
+                    UtilsEnum.instance.decimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES, valorDeuda.get(0)));
+        }
+
+        map.put(Constantes.Mail.Templates.CartaImpago.BODY_KEY_NOMBRE_CLIENTE, dto.getIncidencia().getCliente().getName());
+
+        FileDTO attach = null;
+        attach = new FileDTO();
+
+        param = paramGSBusiness
+                .obtenerParametro(FinalParamGSEnum.IMPAGO_NOTIF_MAIL_FNAME_TRABAJO.getKey() + String.valueOf(notif.getTrabajo().getId()) + localeStr);
+        if (param != null && !StringUtils.isBlank(param.getValor())) {
+            attach.setName(param.getValor());
+        } else {
+            attach.setName("Notificacion.pdf");
+        }
+
+        attach.setData(generarInforme(notif.getInforme().getFichero(), dto.getIncidencia().getId()));
+
+        mdto.setParamsTemplate(map);
+
+        if (attach != null) {
+            mdto.setAttachements(Collections.singletonList(attach));
+        }
+
+        param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.IMPAGO_NOTIF_MAIL_FROM);
+
+        if (param != null && !StringUtils.isBlank(param.getValor()) && EmailValidator.instance.validarMail(param.getValor())) {
+            mdto.setFrom(param.getValor());
+        }
+
+        mailBusiness.configFromCliente(dto.getIncidencia().getCliente().getId());
+        mailBusiness.sendMail(mdto);
+    }
+
+    private IClienteCCBusiness getClienteCCBusiness() {
+        if (cicloClienteCCBusiness == null) {
+            WebApplicationContext webApplicationContext = ContextLoader.getCurrentWebApplicationContext();
+
+            Objects.requireNonNull(webApplicationContext, "webApplicationContext");
+
+            cicloClienteCCBusiness = webApplicationContext.getBean(IClienteCCBusiness.class);
+        }
+
+        return cicloClienteCCBusiness;
+    }
+
+    private ICarteraCOBusiness getCarteraCOBusiness() {
+        if (cicloCarteraCOBusiness == null) {
+            WebApplicationContext webApplicationContext = ContextLoader.getCurrentWebApplicationContext();
+
+            Objects.requireNonNull(webApplicationContext, "webApplicationContext");
+
+            cicloCarteraCOBusiness = webApplicationContext.getBean(ICarteraCOBusiness.class);
+        }
+
+        return cicloCarteraCOBusiness;
+    }
+
     public void setContextApp(IContextApp contextApp) {
         this.contextApp = contextApp;
     }
@@ -1369,4 +1550,5 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
     public void setGoogleCalendarFacade(IGoogleCalendarFacade googleCalendarFacade) {
         this.googleCalendarFacade = googleCalendarFacade;
     }
+
 }
