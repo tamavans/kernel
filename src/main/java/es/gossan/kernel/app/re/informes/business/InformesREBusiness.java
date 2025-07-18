@@ -22,6 +22,8 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.dto.GosUserDTO;
 
@@ -57,11 +59,12 @@ public class InformesREBusiness extends AdapterBasicBusiness<InformesREDTO, Info
     }
 
     @Override
-    protected void beforeFindById(InformesREDTO dto) throws RuleException, BusinessException {
-        if (dto.getFichero() == null) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                    "No se informado el nombre del fichero en la consulta al dao: " + getDao().getClass().getName());
-        }
+    protected void beforeFindById(InformesREDTO dto) throws RuleException, BusinessException, ApiException {
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_0055, GenericErrorEnum.ERROR_0001);
+
+        if (StringUtils.isBlank(dto.getFichero()))
+            throw new ApiException(ClassIdEnum.CLASS_0055, GenericErrorEnum.ERROR_0002, "fichero");
     }
 
     private void validateRE(InformesREDTO dto) throws RuleException, BusinessException {
