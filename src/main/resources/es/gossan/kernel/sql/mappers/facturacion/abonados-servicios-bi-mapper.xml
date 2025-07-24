@@ -209,35 +209,7 @@
             </if>
         </where>
     </select>
-    
-    <select id="serviciosParaRehabilitar" parameterType="AbonadosServicioBIDTO" resultMap="basiAbonadoServicio">
-        SELECT  A.COD_ABONADO,
-            A.COD_SEC,
-            A.COD_SERVICIO,
-            A.FEC_DESDE,
-            A.FEC_HASTA,
-            A.NUM_CONTADOR_DESC,
-            A.NUM_CONTADOR_ORIG,
-            A.IMP_SERVICIO,
-            A.NUM_UNIDADES,
-            A.NUM_CICLOS_APLICAR_SERVICIO,
-            A.IND_PRORRATEO,
-            A.IND_TIPO_DESCUENTO,
-            A.NUM_DESCUENTO
-            FROM BI_ABONADOSERVICIO A,
-                    MK_SERVICIOS E
-            WHERE   
-                    A.COD_SEC = (    
-                                    SELECT MAX (sub.COD_SEC) 
-                                    FROM BI_ABONADOSERVICIO sub 
-                                    WHERE sub.cod_abonado = A.cod_abonado 
-                                            AND sub.cod_servicio = a.cod_servicio
-                                            AND sub.COD_ABONADO= a.COD_ABONADO
-                                  ) 
-                    AND A.COD_ABONADO    = #{codAbonado}
-                    AND A.COD_SERVICIO   = E.COD_SERVICIO
-                    AND E.IND_FACTURACION= #{tipoFacturacion}
-    </select>
+   
     
     <select id="existeServicioYNoBaja" parameterType="AbonadosServicioBIDTO" resultType="int">
         select count(1)

@@ -156,7 +156,7 @@ public class AbonadosBIBusiness extends AdapterBasicBusiness<AbonadosBIDTO, Abon
                 getDao().deletePostBajaLogica(dto);
                 getDao().eliminarAbonadosDescTarif(dto);
             }
-            abonadosServicioBIBusiness.deleteServiciosNoVinculados(new AbonadosServicioBIDTO().setCodAbonadoObject(dto.getId()));
+            abonadosServicioBIBusiness.deleteServiciosNoVinculados(AbonadosServicioBIDTO.builder().codAbonado(dto.getId()).build());
 
         } catch (Exception e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, new Exception(UtilsEnum.instance.toStringObject(dto), e));
@@ -198,7 +198,7 @@ public class AbonadosBIBusiness extends AdapterBasicBusiness<AbonadosBIDTO, Abon
             original = doFindById(dto);
             codSecNuevo = original.getCodSec();
 
-            abonadosServicioBIBusiness.rehaiblitarProrrateo(new AbonadosServicioBIDTO().setCodAbonadoObject(dto.getId()));
+            abonadosServicioBIBusiness.rehaiblitarProrrateo(AbonadosServicioBIDTO.builder().codAbonado(dto.getId()).build());
 
             // rehabilitar descuentos tarifarios
             List<AbonadosDescTarifCCDTO> list = abonadosDescTarifCCBusiness
@@ -255,7 +255,7 @@ public class AbonadosBIBusiness extends AdapterBasicBusiness<AbonadosBIDTO, Abon
                 // borramos el abonado en bi y los opcionales
                 try {
                     getDao().eliminarPorDesinstalacion(dto);
-                    abonadosServicioBIBusiness.eliminarPorAbonado(new AbonadosServicioBIDTO().setCodAbonadoObject(dto.getId()));
+                    abonadosServicioBIBusiness.eliminarPorAbonado(AbonadosServicioBIDTO.builder().codAbonado(dto.getId()).build());
                 } catch (Exception e) {
                     throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
                 }

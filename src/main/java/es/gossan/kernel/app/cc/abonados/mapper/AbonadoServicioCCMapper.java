@@ -16,11 +16,6 @@ public interface AbonadoServicioCCMapper extends BaseMapperInterface<AbonadoServ
     List<AbonadoServicioCCDTO> obtenerSuspensiones(AbonadoServicioCCDTO dto) throws SQLException, GossanMapperException;
 
     /**
-     * Obtiene el listado de servicios en base a IND_FACTURACION 0 = mensual , 1 = alta
-     */
-    List<AbonadoServicioCCDTO> serviciosParaRehabilitar(AbonadoServicioCCDTO dto) throws SQLException, GossanMapperException;
-
-    /**
      * Devuelve todos los servicios contratados por un abonado.
      */
     List<AbonadoServicioCCDTO> obtenerTodosPorAbonado(AbonadoServicioCCDTO dto) throws SQLException, GossanMapperException;

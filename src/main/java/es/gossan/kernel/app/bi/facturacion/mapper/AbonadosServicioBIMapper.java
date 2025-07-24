@@ -11,16 +11,6 @@ public interface AbonadosServicioBIMapper extends BaseMapperInterface<AbonadosSe
 
     List<AbonadosServicioBIDTO> findSinCodSec(AbonadosServicioBIDTO dto) throws SQLException, GossanMapperException;
 
-    /**
-     * Devuelve el listado de servicio por tipofacturación último codsec.
-     * 
-     * @param dto
-     * @return
-     * @throws SQLException
-     * @throws GossanMapperException
-     */
-    List<AbonadosServicioBIDTO> serviciosParaRehabilitar(AbonadosServicioBIDTO dto) throws SQLException, GossanMapperException;
-
     int existeServicioYNoBaja(AbonadosServicioBIDTO dto) throws SQLException, GossanMapperException;
 
     void eliminarPorAbonado(AbonadosServicioBIDTO dto) throws SQLException, GossanMapperException;

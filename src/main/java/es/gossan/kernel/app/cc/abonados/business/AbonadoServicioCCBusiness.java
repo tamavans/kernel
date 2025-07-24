@@ -682,7 +682,7 @@ public class AbonadoServicioCCBusiness extends AdapterBasicBusiness<AbonadoServi
         } catch (Exception ex) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
         }
-        abonadosServicioBIBusiness.eliminarSuspensionesVigenteYFuturas(new AbonadosServicioBIDTO().setCodAbonadoObject(dto.getAbonado().getId()));
+        abonadosServicioBIBusiness.eliminarSuspensionesVigenteYFuturas(AbonadosServicioBIDTO.builder().codAbonado(dto.getAbonado().getId()).build());
     }
 
     @Override
@@ -695,7 +695,7 @@ public class AbonadoServicioCCBusiness extends AdapterBasicBusiness<AbonadoServi
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
         }
 
-        abonadosServicioBIBusiness.cerrarSuspension(new AbonadosServicioBIDTO().setCodAbonadoObject(dto.getAbonado().getId()));
+        abonadosServicioBIBusiness.cerrarSuspension(AbonadosServicioBIDTO.builder().codAbonado(dto.getAbonado().getId()).build());
     }
 
     private void validarSolapeDeFechas(AbonadoServicioCCDTO dto) throws BusinessException, RuleException {

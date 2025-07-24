@@ -511,38 +511,6 @@
             ORDER BY abs.FEC_DESDE
     </select>
     
-    <select id="serviciosParaRehabilitar" parameterType="AbonadoServicioCCDTO" resultMap="mapAbonadoServicio">
-        SELECT  A.COD_SEC,
-                A.COD_ABONADO,
-                A.COD_SERVICIO,
-                A.FEC_DESDE,
-                A.FEC_HASTA,
-                A.IMP_PRECIO,
-                A.NUM_UNIDADES,
-                A.NUM_CICLOS_FACT,
-                A.NUM_CICLOS_APLICAR,
-                A.IND_FACTURABLE,
-                A.IND_PRORRATEO,
-                A.TXT_CONCEPTO,
-                A.COD_ARTICULOS,
-                A.IND_TIPO_DESCUENTO,
-                A.NUM_DESCUENTO
-        FROM CC_ABONADO_SERVICIO A,
-                MK_SERVICIOS E
-        WHERE   
-                A.COD_SEC = (    
-                                SELECT MAX (sub.COD_SEC) 
-                                FROM CC_ABONADO_SERVICIO sub 
-                                WHERE sub.cod_abonado = A.cod_abonado 
-                                        AND sub.cod_servicio = a.cod_servicio
-                                        AND sub.COD_ABONADO= a.COD_ABONADO
-                              ) 
-                AND A.COD_ABONADO    = #{abonado.id}
-                AND A.COD_SERVICIO   =E.COD_SERVICIO
-                AND E.IND_FACTURACION= #{tipoFacturacion}
-    </select>
-    
-    
     <select id="obtenerCiclosPendientes" parameterType="AbonadoServicioCCDTO" resultType="Long">
         select NUM_CICLOS_APLICAR_SERVICIO 
         from bi_abonadoservicio b 
