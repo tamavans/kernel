@@ -25,7 +25,7 @@ class ClienteCCDTOConverter implements IClienteCCDTOConverter {
     public ClientesBIDTO toBIDTO(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException {
 
         ClientesBIDTO cliBI = new ClientesBIDTO();
-        cliBI.setCodCliente(dto.getId());
+        cliBI.setId(dto.getId());
         cliBI.setAgrupacion(dto.getAgrupacion());
         cliBI.setCatCliente(dto.getCatCliente());
         cliBI.setCatImpositiva(dto.getCatImpositiva());

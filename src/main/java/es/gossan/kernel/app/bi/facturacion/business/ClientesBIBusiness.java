@@ -137,7 +137,7 @@ public class ClientesBIBusiness extends AdapterBasicBusiness<ClientesBIDTO, Clie
             generaPeriodoClienteSync.execute(getId(cliente), cliente, dto -> {
                 // duplicar cliente para el periodo de instalación
                 PeriodosBIDTO filtro = new PeriodosBIDTO();
-                filtro.setCodCliente(dto.getCodCliente());
+                filtro.setCodCliente(dto.getId());
                 filtro.setFecDesde(dto.getFecDesde());
                 filtro.setCodCiclo(dto.getCiclo().getId());
                 filtro.setFecHasta(new Date());
@@ -148,7 +148,7 @@ public class ClientesBIBusiness extends AdapterBasicBusiness<ClientesBIDTO, Clie
                 gc.setTime(dto.getFecDesde());
                 gc.add(Calendar.MONTH, -1);
                 filtro = new PeriodosBIDTO();
-                filtro.setCodCliente(dto.getCodCliente());
+                filtro.setCodCliente(dto.getId());
                 filtro.setFecDesde(gc.getTime());
                 filtro.setCodCiclo(dto.getCiclo().getId());
                 filtro.setFecHasta(new Date());
@@ -157,7 +157,7 @@ public class ClientesBIBusiness extends AdapterBasicBusiness<ClientesBIDTO, Clie
                 filtro = new PeriodosBIDTO();
                 gc.setTime(dto.getFecDesde());
                 gc.add(Calendar.MONTH, -2);
-                filtro.setCodCliente(dto.getCodCliente());
+                filtro.setCodCliente(dto.getId());
                 filtro.setFecDesde(gc.getTime());
                 filtro.setCodCiclo(dto.getCiclo().getId());
                 filtro.setFecHasta(new Date());
@@ -175,7 +175,7 @@ public class ClientesBIBusiness extends AdapterBasicBusiness<ClientesBIDTO, Clie
                     gc.add(Calendar.MONTH, 1);
                     while (UtilsEnum.instance.compararFechas(gc.getTime(), maxDate) <= 0) {
                         filtro = new PeriodosBIDTO();
-                        filtro.setCodCliente(dto.getCodCliente());
+                        filtro.setCodCliente(dto.getId());
                         filtro.setFecDesde(gc.getTime());
                         filtro.setCodCiclo(dto.getCiclo().getId());
                         addPeriodoBICliente(dto, filtro);
@@ -200,7 +200,7 @@ public class ClientesBIBusiness extends AdapterBasicBusiness<ClientesBIDTO, Clie
 
         // duplicar cliente para el periodo de instalación
         PeriodosBIDTO filtro = new PeriodosBIDTO();
-        filtro.setCodCliente(dto.getCodCliente());
+        filtro.setCodCliente(dto.getId());
         filtro.setFecDesde(dto.getFecDesde());
         filtro.setCodCiclo(dto.getCiclo().getId());
         filtro.setFecHasta(new Date());
@@ -218,7 +218,7 @@ public class ClientesBIBusiness extends AdapterBasicBusiness<ClientesBIDTO, Clie
             gc.add(Calendar.MONTH, 1);
             while (UtilsEnum.instance.compararFechas(gc.getTime(), maxDate) <= 0) {
                 filtro = new PeriodosBIDTO();
-                filtro.setCodCliente(dto.getCodCliente());
+                filtro.setCodCliente(dto.getId());
                 filtro.setFecDesde(gc.getTime());
                 filtro.setCodCiclo(dto.getCiclo().getId());
                 addPeriodoBICliente(dto, filtro);
@@ -256,7 +256,7 @@ public class ClientesBIBusiness extends AdapterBasicBusiness<ClientesBIDTO, Clie
 
         if (periodos != null && !periodos.isEmpty()) {
             ClientesBIDTO bicli = new ClientesBIDTO();
-            bicli.setId(dto.getCodCliente());
+            bicli.setId(dto.getId());
             bicli.setCiclo(dto.getCiclo());
             for (PeriodosBIDTO item : periodos) {
                 bicli.setFecDesde(item.getFecDesde());
@@ -278,7 +278,7 @@ public class ClientesBIBusiness extends AdapterBasicBusiness<ClientesBIDTO, Clie
         if (list != null && !list.isEmpty()) {
             PeriodosBIDTO periodo = list.get(0);
             try {
-                List<ClientesBIDTO> periodosClientes = getDao().find(new ClientesBIDTO(dto.getId()).setCodPeriodoObject(periodo.getId()));
+                List<ClientesBIDTO> periodosClientes = getDao().find(ClientesBIDTO.builder().id(dto.getId()).codPeriodo(periodo.getId()).build());
                 if (periodosClientes != null && !periodosClientes.isEmpty()) {
                     for (ClientesBIDTO bic : periodosClientes) {
                         if (bic.getCiclo() != null && bic.getCiclo().getId() != null && bic.getCiclo().getId().equals(dto.getCiclo().getId())) {
@@ -305,8 +305,8 @@ public class ClientesBIBusiness extends AdapterBasicBusiness<ClientesBIDTO, Clie
     }
 
     private void validarObligatoriosCreateModify(ClientesBIDTO dto) throws ApiException {
-        if (dto.getCodCliente() == null)
-            throw new ApiException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "codCliente"));
+        if (dto.getId() == null)
+            throw new ApiException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "id"));
 
         if (dto.getCatCliente() == null || dto.getCatCliente().getId() == null)
             throw new ApiException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "catCliente.id"));

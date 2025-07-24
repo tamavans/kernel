@@ -59,7 +59,7 @@ public class AbonadosBIBusiness extends AdapterBasicBusiness<AbonadosBIDTO, Abon
         super.afterCreate(dto, created);
 
         ClientesBIDTO cliente = new ClientesBIDTO();
-        cliente.setCodCliente(dto.getCodCliente());
+        cliente.setId(dto.getCodCliente());
         cliente.setCiclo(new CiclosBIDTO(dto.getCodCiclo()));
         // cod_sec=1 -> fecha de instalación
         cliente.setFecDesde(dto.getFecDesde());
@@ -124,7 +124,7 @@ public class AbonadosBIBusiness extends AdapterBasicBusiness<AbonadosBIDTO, Abon
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
         }
         ClientesBIDTO cliente = new ClientesBIDTO();
-        cliente.setCodCliente(dto.getCodCliente());
+        cliente.setId(dto.getCodCliente());
         cliente.setFecDesde(dto.getFecDesde());
         cliente.setCiclo(new CiclosBIDTO(dto.getCodCiclo()));
         clientesBIBusiness.generarPeriodosClienteCambioAbonado(cliente);

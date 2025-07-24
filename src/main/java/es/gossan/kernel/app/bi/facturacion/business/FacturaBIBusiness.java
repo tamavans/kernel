@@ -374,7 +374,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         }
 
         LogCCDTO logcc = new LogCCDTO();
-        logcc.setCodCliente(String.valueOf(clienteBI.getCodCliente()));
+        logcc.setCodCliente(String.valueOf(clienteBI.getId()));
         logcc.setCodAbonado(null);
         logcc.setTxtOperacion(operacion.name());
         logcc.setClass(FacturaBIBusiness.class);
@@ -836,7 +836,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             clienteBI.setNumDiasvenc(0l);
         }
 
-        processDTO.setCodCliente(clienteBI.getCodCliente());
+        processDTO.setCodCliente(clienteBI.getId());
         processDTO.setCodClienteP(clienteBI.getCodClienteP());
 
         if (dto.getIndFormapago() != null) {
