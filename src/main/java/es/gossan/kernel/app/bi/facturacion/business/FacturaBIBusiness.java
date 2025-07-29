@@ -1171,8 +1171,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                     } else {
 
                         if (impuestoBIBusiness.obtenerImpuestoConcepto(
-                                new ImpuestoBIDTO(item.getCodConcepto()).setCodCatImpositivaObject(dto.getCatImpositiva().getId())
-                                        .setCodZonaImpositivaObject(dto.getLocalidad().getProvinciaGEDTO().getId())) == null) {
+                                ImpuestoBIDTO.builder().codConcepto(item.getCodConcepto()).codCatImpositiva(dto.getCatImpositiva().getId())
+                                        .codZonaImpositiva(dto.getLocalidad().getProvinciaGEDTO().getId()).build()) == null) {
                             if (seleccion != null) {
                                 item.setImpConcepto(seleccion.getImpConcepto());
                                 item.setImpFacturable(seleccion.getImpFacturable());
@@ -1276,8 +1276,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                 }
 
                 // impuesto.setCodZonaImpositiva(item.getCodZonaimpositiva() !=null ? item.getCodZonaimpositiva() : dto.getCatImpositiva() )
-                impuesto = impuestoBIBusiness.obtenerImpuestoConcepto(new ImpuestoBIDTO(concepto.getId())
-                        .setCodCatImpositivaObject(dto.getCatImpositiva().getId()).setCodZonaImpositivaObject(item.getCodProvincia()));
+                impuesto = impuestoBIBusiness.obtenerImpuestoConcepto(ImpuestoBIDTO.builder().codConcepto(concepto.getId())
+                        .codCatImpositiva(dto.getCatImpositiva().getId()).codZonaImpositiva(item.getCodProvincia()).build());
 
                 if (impuesto != null) {
                     item.setCodZonaimpositiva(impuesto.getCodZonaImpositiva());
