@@ -273,7 +273,7 @@ public class ClientesBIBusiness extends AdapterBasicBusiness<ClientesBIDTO, Clie
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Es obligatorio id y ciclo");
 
         // obtener periodo actual para el cliente
-        List<PeriodosBIDTO> list = periodosBIBusiness.obtenerPeriodoActualCiclo(new PeriodosBIDTO().setCodCicloObject(dto.getCiclo().getId()));
+        List<PeriodosBIDTO> list = periodosBIBusiness.obtenerPeriodoActualCiclo(PeriodosBIDTO.builder().codCiclo(dto.getCiclo().getId()).build());
 
         if (list != null && !list.isEmpty()) {
             PeriodosBIDTO periodo = list.get(0);

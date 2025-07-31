@@ -88,7 +88,7 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
             cliente = clientesBIBusiness.findById(new ClientesBIDTO(dto.getCodCliente()));
             if (cliente != null) {
                 List<PeriodosBIDTO> listPeriodos = periodosBIBusiness
-                        .find(new PeriodosBIDTO(dto.getPeriodo().getId()).setCodCicloObject(cliente.getCiclo().getId()));
+                        .find(PeriodosBIDTO.builder().id(dto.getPeriodo().getId()).codCiclo(cliente.getCiclo().getId()).build());
                 if (listPeriodos != null && !listPeriodos.isEmpty()) {
                     PeriodosBIDTO periodo = listPeriodos.get(0);
                     if (UtilsEnum.instance.compararFechas(periodo.getFecDesde(), new Date()) <= 0) {

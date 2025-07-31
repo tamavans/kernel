@@ -1747,13 +1747,14 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
 
                     if (fechaAplicacion.toInstant().atZone(ZoneId.systemDefault()).toLocalDate().isBefore(LocalDate.now().plusMonths(1l))) {
                         cargoExtra.setPeriodo(periodosBIBusiness.obtenerSiguientePeriodoAFacturarCliente(
-                                new PeriodosBIDTO().setCodClienteObject(penalizacionAbonado.getCodCliente())));
+                                PeriodosBIDTO.builder().codCliente(penalizacionAbonado.getCodCliente()).build()));
                     } else {
 
                         List<PeriodosBIDTO> periodos = periodosBIBusiness
-                                .obtenerPeriodoFechaCliente(new PeriodosBIDTO().setCodClienteObject(penalizacionAbonado.getCodCliente())
-                                        .setFecDesdeObject(Date.from(fechaAplicacion.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
-                                                .minusMonths(1).atStartOfDay(ZoneId.systemDefault()).toInstant())));
+                                .obtenerPeriodoFechaCliente(PeriodosBIDTO.builder().codCliente(penalizacionAbonado.getCodCliente())
+                                        .fecDesde(Date.from(fechaAplicacion.toInstant().atZone(ZoneId.systemDefault()).toLocalDate().minusMonths(1)
+                                                .atStartOfDay(ZoneId.systemDefault()).toInstant()))
+                                        .build());
                         if (periodos != null && !periodos.isEmpty())
                             cargoExtra.setPeriodo(periodos.get(0));
                     }
