@@ -1229,7 +1229,7 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
         List<String> list = new ArrayList<>();
 
         if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.SMS_BUSCADOR_ADD_ABONADO))) {
-            List<String> abonadosTelefonos = abonadosCCBusiness.obtenerAbonadosTelefonos(new AbonadosCCDTO().setClienteObject(cliente));
+            List<String> abonadosTelefonos = abonadosCCBusiness.obtenerAbonadosTelefonos(AbonadosCCDTO.builder().cliente(cliente).build());
             if (abonadosTelefonos != null) {
                 for (String t : abonadosTelefonos)
                     list.add(t);

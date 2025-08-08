@@ -87,7 +87,7 @@ public class IVCTOAbonadoCCBusiness extends AdapterBasicBusiness<IVCTOAbonadoCCD
         if (dto == null || dto.getAbonado() == null || dto.getAbonado().getId() == null)
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Faltan parametros");
         try {
-            List<IVCTOAbonadoCCDTO> listaBaja = find(new IVCTOAbonadoCCDTO().add(dto.getAbonado()));
+            List<IVCTOAbonadoCCDTO> listaBaja = find(IVCTOAbonadoCCDTO.builder().abonado(dto.getAbonado()).build());
             if (listaBaja != null && !listaBaja.isEmpty()) {
                 String observaciones = "";
                 if (dto.getAbonado().getCliente() != null && dto.getAbonado().getCliente().getId() != null) {

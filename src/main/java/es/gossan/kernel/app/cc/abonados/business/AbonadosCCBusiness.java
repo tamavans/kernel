@@ -1610,7 +1610,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
             }
         }
 
-        ivCTOAbonadoCCBusiness.baja(new IVCTOAbonadoCCDTO().add(findById(abonado)));
+        ivCTOAbonadoCCBusiness.baja(IVCTOAbonadoCCDTO.builder().abonado(findById(abonado)).build());
 
         logOperacionBajaAbonado(abonado);
 

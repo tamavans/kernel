@@ -429,7 +429,7 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
                     List<IVArticulosCCDTO> listArticulosIdentificadores;
 
                     try {
-                        listArticulosIdentificadores = ivArticulosCCBusiness.find(new IVArticulosCCDTO().setIdentificadorAbonadoObject(1));
+                        listArticulosIdentificadores = ivArticulosCCBusiness.find(IVArticulosCCDTO.builder().identificadorAbonado(1).build());
                     } catch (RuleException | ApiException e) {
                         throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
                     }
