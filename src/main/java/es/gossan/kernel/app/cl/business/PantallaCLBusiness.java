@@ -139,7 +139,7 @@ public class PantallaCLBusiness extends AdapterBasicBusiness<PantallaCLDTO, Pant
 
         List<PantallaCLDTO> pantallas;
 
-        pantallas = this.find((new PantallaCLDTO()).setCodAsistenteObject(codAsistente));
+        pantallas = this.find(PantallaCLDTO.builder().codAsistente(codAsistente).build());
 
         for (PantallaCLDTO pantalla : pantallas) {
             delete(pantalla);
