@@ -31,7 +31,7 @@ public enum LuceneParserCustomer {
 
         Document document = new Document();
 
-        document.add(new StringField(GosLuCliente.COD_CLIENTE.getValue(), String.valueOf(customer.getCodCliente()), Field.Store.YES));
+        document.add(new StringField(GosLuCliente.COD_CLIENTE.getValue(), String.valueOf(customer.getId()), Field.Store.YES));
 
         document.add(new TextField(GosLuCliente.NOMBRE.getValue(), StringUtils.isBlank(customer.getTxtNombre()) ? "" : customer.getTxtNombre(),
                 Field.Store.YES));
@@ -123,7 +123,7 @@ public enum LuceneParserCustomer {
 
         try {
             value = documento.get(GosLuCliente.COD_CLIENTE.getValue());
-            cliente.setCodCliente(StringUtils.isBlank(value) ? null : Long.parseLong(value));
+            cliente.setId(StringUtils.isBlank(value) ? null : Long.parseLong(value));
         } catch (NumberFormatException nfe) {
             logger.error(nfe.getMessage(), nfe);
         }

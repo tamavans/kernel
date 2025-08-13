@@ -1778,8 +1778,8 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                     concepto.setCodConcepto(penalizacionAbonado.getPenalizacion().getCodConcepto());
                     concepto.setDesConcepto(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_PENALIZACION_TXT_PERMANENCIA_PENALIZACION,
                             penalizacionAbonado.getPenalizacion().getName()));
-                    ClientesBIDTO bcliente = clientesBIBusiness.findById(new ClientesBIDTO(dto.getCliente().getCodCliente()));
-                    factura.setCodCliente(dto.getCliente().getCodCliente());
+                    ClientesBIDTO bcliente = clientesBIBusiness.findById(new ClientesBIDTO(dto.getCliente().getId()));
+                    factura.setCodCliente(dto.getCliente().getId());
                     factura.setId(null);
                     factura.setNumFactura(null);
                     factura.setFecVencimiento(new Date());

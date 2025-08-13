@@ -486,7 +486,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
         if (dto != null) {
             dto.setDirecciones(direccionClienteCCBusiness.find(new DireccionClienteCCDTO(dto, null)));
-            dto.setAtributos(clienteAtributoCCBusiness.obtenerAtributosCliente(new ClienteAtributoCCDTO().setClienteObject(dto)));
+            dto.setAtributos(clienteAtributoCCBusiness.obtenerAtributosCliente(ClienteAtributoCCDTO.builder().cliente(dto).build()));
         }
     }
 
@@ -497,7 +497,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         if (dto.isRecuperarAtributos() || dto.isRecuperarPaquete()) {
             for (ClienteCCDTO c : list) {
                 if (dto.isRecuperarAtributos())
-                    c.setAtributos(clienteAtributoCCBusiness.obtenerAtributosCliente(new ClienteAtributoCCDTO().setClienteObject(c)));
+                    c.setAtributos(clienteAtributoCCBusiness.obtenerAtributosCliente(ClienteAtributoCCDTO.builder().cliente(c).build()));
                 if (dto.isRecuperarPaquete())
                     c.setAbonados(obtenerAbonadosPaquetesBuscador(c));
             }
@@ -1040,10 +1040,9 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
          * Establezco el atríbuto para indicar que es un cliente potencial
          */
         vClienteAtributos = new ArrayList<>();
-        vClienteAtributos.add(
-                new ClienteAtributoCCDTO(dto.getCodCliente(), dto.getCodSec(), Constantes.Atributos.Cliente.CLIENTE_POTENCIAL, (long) 1, "Si", null));
         vClienteAtributos
-                .add(new ClienteAtributoCCDTO(dto.getCodCliente(), dto.getCodSec(), Constantes.Atributos.Cliente.COMERCIAL, (long) 1, "", null));
+                .add(new ClienteAtributoCCDTO(dto.getId(), dto.getCodSec(), Constantes.Atributos.Cliente.CLIENTE_POTENCIAL, (long) 1, "Si", null));
+        vClienteAtributos.add(new ClienteAtributoCCDTO(dto.getId(), dto.getCodSec(), Constantes.Atributos.Cliente.COMERCIAL, (long) 1, "", null));
 
         dto.setAtributos(vClienteAtributos);
 

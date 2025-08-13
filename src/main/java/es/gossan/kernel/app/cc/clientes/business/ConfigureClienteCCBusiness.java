@@ -147,7 +147,7 @@ class ConfigureClienteCCBusiness implements IConfigureClienteCCBusiness {
                 if (StringUtils.equals(Constantes.AreaCliente.USUARIO_DNI, param.getValor())) {
                     dto.setTxtUsuarioWeb(dto.getTxtIndfiscal());
                 } else {
-                    dto.setTxtUsuarioWeb(String.valueOf(dto.getCodCliente()));
+                    dto.setTxtUsuarioWeb(String.valueOf(dto.getId()));
                 }
                 dto.setTxtPasswordWeb(UtilsEnum.instance.generarCadenaAleatoria(12));
             }

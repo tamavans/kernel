@@ -49,7 +49,7 @@ public class AsignarValoresAbonadoOnly implements IAsignarValoresEntidades<Abona
         List<String> valoresParametro = getValorParametro(param);
 
         if (valoresParametro.contains(codProducto.toString())) {
-            dto.setTxtTerminal(dto.getCliente().getCodCliente() + "_" + System.currentTimeMillis());
+            dto.setTxtTerminal(dto.getCliente().getId() + "_" + System.currentTimeMillis());
         }
     }
 

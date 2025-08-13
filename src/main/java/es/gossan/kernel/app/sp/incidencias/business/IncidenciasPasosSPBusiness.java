@@ -1007,7 +1007,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
         incidenciasAsignacionesSPBusiness.deleteIncidencia(dto.getIncidencia().getId());
 
         List<GestionDocumentalCCDTO> listDocumentos = gestionDocumentalCCBusiness
-                .find(new GestionDocumentalCCDTO().setCodIncidenciaObject(dto.getIncidencia().getId()));
+                .find(GestionDocumentalCCDTO.builder().codIncidencia(dto.getIncidencia().getId()).build());
         if (listDocumentos != null && !listDocumentos.isEmpty()) {
             for (GestionDocumentalCCDTO documentoLoop : listDocumentos) {
                 gestionDocumentalCCBusiness.delete(documentoLoop);

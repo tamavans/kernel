@@ -115,7 +115,7 @@ class PersonalizeClienteCCBusiness implements IPersonalizeClienteCCBusiness {
             gc.add(Calendar.MONTH, +1);
 
             ClienteCCDTO filtro = new ClienteCCDTO();
-            filtro.setCodCliente(dto.getCodCliente());
+            filtro.setId(dto.getId());
             filtro.setFecDesde(gc.getTime());
             filtro.setFecHasta(null);
 
