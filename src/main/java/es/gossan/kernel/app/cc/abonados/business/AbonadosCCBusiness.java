@@ -341,7 +341,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
             } else {
                 boolean esDireccionInstalacion = false;
                 List<DireccionClienteCCDTO> listInstalacion = direccionClienteCCBusiness.find(new DireccionClienteCCDTO(dto.getCliente(),
-                        new DireccionCCDTO().setTipoDireccionObject(new TipoDireccionCCDTO(TipoDireccionEnum.INSTALACION.getValue()))));
+                        DireccionCCDTO.builder().tipoDireccion(new TipoDireccionCCDTO(TipoDireccionEnum.INSTALACION.getValue())).build()));
                 if (listInstalacion != null && !listInstalacion.isEmpty()) {
                     for (DireccionClienteCCDTO dc : listInstalacion) {
                         if (dc.getDireccion().getId().equals(dto.getDireccion().getId())) {

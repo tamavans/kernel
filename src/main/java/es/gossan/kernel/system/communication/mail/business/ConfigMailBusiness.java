@@ -152,7 +152,7 @@ public class ConfigMailBusiness implements IConfigMailBusiness {
 
             // Buscamos el fichero de configuración mail en la empresa
             if (StringUtils.isBlank(txtXmlConfigMail)) {
-                txtXmlConfigMail = catClienteBusiness.obtenerCatCliente(new CATClienteDTO().setCodClienteObject(cliente.getId())).getTxtFichero();
+                txtXmlConfigMail = catClienteBusiness.obtenerCatCliente(CATClienteDTO.builder().codCliente(cliente.getId()).build()).getTxtFichero();
             }
 
             if (!StringUtils.isBlank(txtXmlConfigMail)) {
