@@ -39,18 +39,18 @@ public class TecnologiaGEBusiness extends AdapterBasicBusiness<TecnologiaGEDTO, 
     @Override
     protected void beforeDelete(TecnologiaGEDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeDelete(dto);
-        tecnologiaAtributoGEBusiness.delete(new TecnologiaAtributoGEDTO().setCodTecnologiaObject(dto.getId()));
+        tecnologiaAtributoGEBusiness.delete(TecnologiaAtributoGEDTO.builder().codTecnologia(dto.getId()).build());
 
     }
 
     @Override
     protected void afterModify(TecnologiaGEDTO dto) throws RuleException, BusinessException, ApiException {
         super.afterModify(dto);
-        tecnologiaAtributoGEBusiness.delete(new TecnologiaAtributoGEDTO().setCodTecnologiaObject(dto.getId()));
+        tecnologiaAtributoGEBusiness.delete(TecnologiaAtributoGEDTO.builder().codTecnologia(dto.getId()).build());
 
         if (dto.getAtributos() != null && !dto.getAtributos().isEmpty()) {
             for (AtributosDTO atr : dto.getAtributos()) {
-                tecnologiaAtributoGEBusiness.create(new TecnologiaAtributoGEDTO(dto.getId(), atr.getId()));
+                tecnologiaAtributoGEBusiness.create(TecnologiaAtributoGEDTO.builder().id(dto.getId()).codAtributo(atr.getId()).build());
             }
         }
     }
