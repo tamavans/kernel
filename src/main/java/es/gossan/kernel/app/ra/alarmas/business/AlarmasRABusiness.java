@@ -113,7 +113,7 @@ public class AlarmasRABusiness extends AdapterBasicBusiness<AlarmasRADTO, Alarma
     private void validateModifyAlarm(AlarmasRADTO dto) throws RuleException, BusinessException, ApiException {
         validateCreateAlarm(dto);
 
-        AlarmasRADTO original = findById(new AlarmasRADTO().addId(dto.getId()));
+        AlarmasRADTO original = findById(AlarmasRADTO.builder().id(dto.getId()).build());
 
         if (original.getFecEjecucion() != null) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_ALARMA_NO_EDITABLE));
