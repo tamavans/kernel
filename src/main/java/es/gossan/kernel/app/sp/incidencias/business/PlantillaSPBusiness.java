@@ -34,7 +34,7 @@ public class PlantillaSPBusiness extends AdapterBasicBusiness<PlantillaSPDTO, Pl
 
         List<PlantillaIncidenciaSPDTO> plantillasIncidencias;
 
-        plantillasIncidencias = plantillaIncidenciaSPBusiness.find((new PlantillaIncidenciaSPDTO()).setPlantillaObject(dto));
+        plantillasIncidencias = plantillaIncidenciaSPBusiness.find(PlantillaIncidenciaSPDTO.builder().plantilla(dto).build());
 
         for (PlantillaIncidenciaSPDTO plantillaIncidencia : plantillasIncidencias) {
             plantillaIncidenciaSPBusiness.delete(plantillaIncidencia);

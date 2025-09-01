@@ -954,7 +954,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
                     StringBuilder sbuild = null;
                     for (IncidenciasPasosSPDTO i : list) {
                         ntec = asignacionesSPBusiness.obtenerAsignacionesIncidencias(
-                                new AsignacionesSPDTO().setCodIncidencia(i.getIncidencia().getId()).setCodSeq(i.getCodSeq()));
+                                AsignacionesSPDTO.builder().codIncidencia(i.getIncidencia().getId()).codSeq(i.getCodSeq()).build());
                         if (ntec != null && !ntec.isEmpty()) {
                             sbuild = new StringBuilder();
                             for (AsignacionesSPDTO ele : ntec) {
@@ -964,7 +964,6 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
                             i.setAsignaciones(ntec);
                         }
                     }
-
                 }
             } catch (Exception e) {
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -1015,7 +1014,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
         }
 
         List<IncidenciasAtributosSPDTO> listAtributos = incidenciasAtributosSPBusiness
-                .find(new IncidenciasAtributosSPDTO().setIncidenciaObject(dto.getIncidencia()));
+                .find(IncidenciasAtributosSPDTO.builder().incidencia(dto.getIncidencia()).build());
         if (listAtributos != null && !listAtributos.isEmpty()) {
             for (IncidenciasAtributosSPDTO atributoLoop : listAtributos) {
                 incidenciasAtributosSPBusiness.delete(atributoLoop);
@@ -1090,7 +1089,7 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
                     if (contador >= ini && !Boolean.TRUE.equals(i.getActualizado())) {
                         // tecnicos
                         ntec = asignacionesSPBusiness.obtenerAsignacionesIncidencias(
-                                new AsignacionesSPDTO().setCodIncidencia(i.getIncidencia().getId()).setCodSeq(i.getCodSeq()));
+                                AsignacionesSPDTO.builder().codIncidencia(i.getIncidencia().getId()).codSeq(i.getCodSeq()).build());
                         if (ntec != null && !ntec.isEmpty()) {
                             sbuild = new StringBuilder();
                             for (AsignacionesSPDTO ele : ntec) {
