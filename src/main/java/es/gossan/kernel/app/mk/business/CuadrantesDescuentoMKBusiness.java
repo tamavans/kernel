@@ -6,20 +6,25 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.gossan.common.dto.app.mk.comercial.AgrupacionesIndTipoRefEnum;
+import es.gossan.common.dto.app.mk.comercial.CuadranteDescuentoIndTipoUmbralEnum;
 import es.gossan.common.dto.app.mk.comercial.CuadrantesDescuentoMKDTO;
 import es.gossan.common.dto.app.mk.comercial.RegCuadranteDescuentoMKDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.mk.mapper.CuadrantesDescuentoMKMapper;
-import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.v2.AdapterBasicBusiness;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class CuadrantesDescuentoMKBusiness extends AdapterBasicBusiness<CuadrantesDescuentoMKDTO, CuadrantesDescuentoMKMapper>
+public class CuadrantesDescuentoMKBusiness
+        extends AdapterBasicBusiness<CuadrantesDescuentoMKDTO, CuadrantesDescuentoMKDTO, CuadrantesDescuentoMKMapper>
         implements ICuadrantesDescuentoMKBusiness {
 
     private static final long serialVersionUID = -2097093800543971471L;
@@ -35,39 +40,7 @@ public class CuadrantesDescuentoMKBusiness extends AdapterBasicBusiness<Cuadrant
     protected void beforeCreate(CuadrantesDescuentoMKDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeCreate(dto);
 
-        if (dto.getIndNatural() == null) {
-            // IND_NATURAL NUMBER(1,0) No 0
-            dto.setIndNatural(0);
-        }
-
-        if (StringUtils.isBlank(dto.getIndTipoRef())) {
-            // IND_TIPO_REF VARCHAR2(1 BYTE) No 'S'
-            dto.setIndTipoRef("S");
-        }
-
-        if (StringUtils.isBlank(dto.getIndTipoUmbral())) {
-            // IND_TIPO_UMBRAL VARCHAR2(1 BYTE) No 'M'
-            dto.setIndTipoUmbral("M");
-            // BUSINESS_CUADRANTE_VAL_TUMB
-        }
-
-        if (!"V".equalsIgnoreCase(dto.getIndTipoUmbral()) && !"M".equalsIgnoreCase(dto.getIndTipoUmbral())) {
-            // business exception por ser un valor que
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_CUADRANTE_VAL_TUMB_VALORES));
-        }
-
-        if (StringUtils.isBlank(dto.getName())) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_CUADRANTE_VAL_NOMBRE));
-        }
-
-        if (dto.getServicio() == null || dto.getServicio().getId() == null) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_CUADRANTE_VAL_SERVICIO));
-        }
-
-        if (dto.getFecDesde() == null) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_CUADRANTE_VAL_FEC_DESDE));
-        }
-
+        validate(dto);
     }
 
     @Override
@@ -93,38 +66,7 @@ public class CuadrantesDescuentoMKBusiness extends AdapterBasicBusiness<Cuadrant
     protected void beforeModify(CuadrantesDescuentoMKDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeModify(dto);
 
-        if (dto.getIndNatural() == null) {
-            // IND_NATURAL NUMBER(1,0) No 0
-            dto.setIndNatural(0);
-        }
-
-        if (StringUtils.isBlank(dto.getIndTipoRef())) {
-            // IND_TIPO_REF VARCHAR2(1 BYTE) No 'S'
-            dto.setIndTipoRef("S");
-        }
-
-        if (StringUtils.isBlank(dto.getIndTipoUmbral())) {
-            // IND_TIPO_UMBRAL VARCHAR2(1 BYTE) No 'M'
-            dto.setIndTipoUmbral("M");
-            // BUSINESS_CUADRANTE_VAL_TUMB
-        }
-
-        if (!"V".equalsIgnoreCase(dto.getIndTipoUmbral()) && !"M".equalsIgnoreCase(dto.getIndTipoUmbral())) {
-            // business exception por ser un valor que
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_CUADRANTE_VAL_TUMB_VALORES));
-        }
-
-        if (StringUtils.isBlank(dto.getName())) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_CUADRANTE_VAL_NOMBRE));
-        }
-
-        if (dto.getServicio() == null || dto.getServicio().getId() == null) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_CUADRANTE_VAL_SERVICIO));
-        }
-
-        if (dto.getFecDesde() == null) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_CUADRANTE_VAL_FEC_DESDE));
-        }
+        validate(dto);
     }
 
     @Override
@@ -181,6 +123,35 @@ public class CuadrantesDescuentoMKBusiness extends AdapterBasicBusiness<Cuadrant
         } catch (Exception e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
+    }
+
+    private void validate(CuadrantesDescuentoMKDTO dto) throws RuleException {
+        if (dto.getIndNatural() == null)
+            dto.setIndNatural(0);
+
+        if (dto.getIndTipoRef() == null)
+            dto.setIndTipoRef(AgrupacionesIndTipoRefEnum.CLIENTES);
+
+        if (dto.getIndTipoUmbral() == null)
+            dto.setIndTipoUmbral(CuadranteDescuentoIndTipoUmbralEnum.MONTO);
+
+        if (StringUtils.isBlank(dto.getName()))
+            throw new RuleException(ClassIdEnum.CLASS_0056, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_MK_CUADRANTES_DESCUENTO_FIELD_NAME);
+
+        if (dto.getIndTipoRef() == AgrupacionesIndTipoRefEnum.PAQUETES) {
+            if (dto.getServicio() == null || dto.getServicio().getId() == null)
+                throw new RuleException(ClassIdEnum.CLASS_0056, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_MK_CUADRANTES_DESCUENTO_FIELD_SERVICIO);
+        } else {
+            if (dto.getConcepto() == null || dto.getConcepto().getId() == null)
+                throw new RuleException(ClassIdEnum.CLASS_0056, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_MK_CUADRANTES_DESCUENTO_FIELD_CONCEPTO);
+        }
+
+        if (dto.getFecDesde() == null)
+            throw new RuleException(ClassIdEnum.CLASS_0056, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_MK_CUADRANTES_DESCUENTO_FIELD_FECDESDE);
     }
 
     public void setRegCuadranteDescuentoMKBusiness(IRegCuadranteDescuentoMKBusiness regCuadranteDescuentoMKBusiness) {

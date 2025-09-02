@@ -1,5 +1,6 @@
 package es.gossan.kernel.error.management;
 
+import es.gossan.kernel.app.bi.facturacion.business.ClientesDescuentosBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.EmpresaBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.FacturaAbonadoBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.FacturaBIBusiness;
@@ -39,7 +40,10 @@ import es.gossan.kernel.app.it.verifactu.business.ModosTrabajoVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.RegistrosVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.SettingsVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.VerificacionAnomaliasVFBusiness;
+import es.gossan.kernel.app.mk.business.AgrupacionesDescuentosMKBusiness;
+import es.gossan.kernel.app.mk.business.AgrupacionesMKBusiness;
 import es.gossan.kernel.app.mk.business.ComercialMKBusiness;
+import es.gossan.kernel.app.mk.business.CuadrantesDescuentoMKBusiness;
 import es.gossan.kernel.app.mk.business.PaqueteDominioMKBusiness;
 import es.gossan.kernel.app.mk.business.PaqueteServicioMKBusiness;
 import es.gossan.kernel.app.mk.business.PaquetesMKBusiness;
@@ -297,6 +301,26 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link InformesREBusiness}
      */
     CLASS_0055("0055", InformesREBusiness.class.getName()),
+
+    /**
+     * Class: {@link CuadrantesDescuentoMKBusiness}
+     */
+    CLASS_0056("0056", CuadrantesDescuentoMKBusiness.class.getName()),
+
+    /**
+     * Class: {@link AgrupacionesDescuentosMKBusiness}
+     */
+    CLASS_0057("0057", AgrupacionesDescuentosMKBusiness.class.getName()),
+
+    /**
+     * Class: {@link AgrupacionesMKBusiness}
+     */
+    CLASS_0058("0058", AgrupacionesMKBusiness.class.getName()),
+
+    /**
+     * Class: {@link ClientesDescuentosBIBusiness}
+     */
+    CLASS_0059("0059", ClientesDescuentosBIBusiness.class.getName()),
 
     ;
 

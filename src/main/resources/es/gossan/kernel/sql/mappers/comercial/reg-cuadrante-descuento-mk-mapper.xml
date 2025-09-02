@@ -58,7 +58,7 @@
     <resultMap id="mapRegCuadranteDescuentoMK" type="RegCuadranteDescuentoMKDTO">
         <result column="COD_LINEA"              property="codLinea"                 javaType="Long"/>
         <result column="IMP_DESCUENTO"          property="impDescuento"             javaType="Double"/>
-        <result column="IND_TIPO_DESCUENTO"     property="indTipoDescuento"         javaType="String"/>
+        <result column="IND_TIPO_DESCUENTO"     property="indTipoDescuento"/>
         <result column="NUM_DESDE"              property="numDesde"                 javaType="Double"/>
         <result column="NUM_HASTA"              property="numHasta"                 javaType="Double"/>
                 

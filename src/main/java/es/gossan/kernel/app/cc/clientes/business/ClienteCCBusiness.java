@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import org.apache.commons.beanutils.BeanUtils;
@@ -18,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.bi.facturacion.CatImpositivaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.CiclosBIDTO;
+import es.gossan.common.dto.app.bi.facturacion.ClienteDescuentoBIDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
 import es.gossan.common.dto.app.cc.clientes.AtributosDTO;
 import es.gossan.common.dto.app.cc.clientes.CATClienteDTO;
@@ -36,6 +38,8 @@ import es.gossan.common.dto.app.ge.direccion.TipoDireccionEnum;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.it.intranet.UserIntranetDTO;
+import es.gossan.common.dto.app.mk.comercial.AgrupacionesDescuentosMKDTO;
+import es.gossan.common.dto.app.mk.comercial.AgrupacionesMKDTO;
 import es.gossan.common.dto.app.mk.comercial.PaquetesMKDTO;
 import es.gossan.common.dto.app.pr.ProvisionEnum;
 import es.gossan.common.dto.mq.ConstantesMQ;
@@ -49,6 +53,7 @@ import es.gossan.common.utils.security.GosPermisosEnum;
 import es.gossan.it.atenea.AteneaDataException;
 import es.gossan.it.atenea.AteneaServiceFactory;
 import es.gossan.kernel.app.bi.facturacion.business.IClientesBIBusiness;
+import es.gossan.kernel.app.bi.facturacion.business.IClientesDescuentosBIBusiness;
 import es.gossan.kernel.app.cc.clientes.IClienteCCDTOConverter;
 import es.gossan.kernel.app.cc.clientes.mapper.ClienteCCMapper;
 import es.gossan.kernel.app.cc.log.business.ILogCCBusiness;
@@ -60,8 +65,8 @@ import es.gossan.kernel.app.ge.data.business.IOperacionesLogGEBusiness;
 import es.gossan.kernel.app.it.avatel.atenea.GetUpdateCustomerRequest;
 import es.gossan.kernel.app.it.avatel.atenea.ICreateAteneaFactory;
 import es.gossan.kernel.app.it.intranet.business.IUserIntranetBusiness;
+import es.gossan.kernel.app.mk.business.IAgrupacionesMKBusiness;
 import es.gossan.kernel.app.pr.IProvisionStatus;
-import es.gossan.kernel.app.ra.alarmas.business.IAlarmasRABusiness;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.ISystemConfig;
@@ -139,7 +144,6 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     private IOperacionesLogGEBusiness operacionesLogGEBusiness;
     private IParamGSBusiness paramGSBusiness;
     private IReferenciasRemesaCOBusiness referenciasRemesaCOBusiness;
-    private IAlarmasRABusiness alarmasRABusiness;
     private ICarteraCOBusiness carteraCOBusiness;
     private transient IUserIntranetBusiness userIntranetBusiness;
     private IMessageMQBusiness messageMQBusiness;
@@ -147,6 +151,8 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     private transient IConfigureClienteCCBusiness configureClienteCCBusiness;
     private transient IPersonalizeClienteCCBusiness personalizeClienteCCBusiness;
     private transient IClienteCCDTOConverter clienteCCDTOConverter;
+    private IClientesDescuentosBIBusiness clientesDescuentosBIBusiness;
+    private IAgrupacionesMKBusiness agrupacionesMKBusiness;
 
     @Override
     public void init() {
@@ -236,6 +242,8 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         luceneClientBusiness.createDocument(dto);
 
         operacionesLogGEBusiness.addOperacion(IOperacionesLogGEBusiness.USERTASK.ALTA_CLIENTE);
+
+        createClientesDescuentos(dto);
 
         createMessage(dto, ConstantesMQ.Queues.CREAR_CLIENTE);
 
@@ -410,6 +418,8 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         luceneClientBusiness.createDocument(dto);
 
         operacionesLogGEBusiness.addOperacion(IOperacionesLogGEBusiness.USERTASK.EDITAR_CLIENTE);
+
+        modifyClientesDescuentos(dto, clienteOriginal);
 
         createMessage(dto, ConstantesMQ.Queues.EDITAR_CLIENTE);
 
@@ -621,9 +631,9 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     @Override
     protected void beforeDelete(ClienteCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeDelete(dto);
-        if (dto.getId().intValue() < 0) {
+
+        if (dto.getId().intValue() < 0)
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
-        }
 
         Long total = 1l;
         try {
@@ -631,9 +641,10 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         } catch (Exception e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
-        if (total != null && total.longValue() > 0) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_ELIMINAR_CLIENTE_LLAMADAS));
-        }
+
+        if (total != null && total.longValue() > 0)
+            throw new RuleException(FinalKeyPropertiesEnum.BUSINESS_ELIMINAR_CLIENTE_LLAMADAS);
+
         // limpiamos de bbdd todas las relaciones
         try {
             getDao().deleteIncidenciasPasos(dto);
@@ -669,10 +680,11 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
             getDao().deleteOrdenes(dto);
 
             getDao().deleteRefRemesa(dto);
-
         } catch (Exception ex) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
         }
+
+        deleteClientesDescuentos(dto);
     }
 
     @Override
@@ -1285,6 +1297,53 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         }
     }
 
+    private void createClientesDescuentos(ClienteCCDTO dto) throws RuleException, BusinessException, ApiException {
+        if (dto.getAgrupacion() != null && dto.getAgrupacion().getId() != null) {
+            List<AgrupacionesMKDTO> listAgrupaciones = agrupacionesMKBusiness
+                    .obtenerOfertas(AgrupacionesMKDTO.builder().id(dto.getAgrupacion().getId()).build());
+
+            if (listAgrupaciones.isEmpty())
+                throw new NoSuchElementException(String.format("Agrupacion (%s) no encontrada", dto.getAgrupacion().getId()));
+
+            if (listAgrupaciones.size() > 1)
+                throw new IllegalStateException(String.format("Se espera solo un resultado para la agrupación (%s)", dto.getAgrupacion().getId()));
+
+            for (AgrupacionesDescuentosMKDTO agrupacionDescuentoLoop : listAgrupaciones.get(0).getDescuentos()) {
+                clientesDescuentosBIBusiness.create(ClienteDescuentoBIDTO.builder() //
+                        .cliente(dto) //
+                        .agrupacion(agrupacionDescuentoLoop.getAgrupacion()) //
+                        .concepto(agrupacionDescuentoLoop.getCuadrante().getConcepto()) //
+                        .numContadorOrig(agrupacionDescuentoLoop.getNumCiclosDesc()) //
+                        .numCiclosAplicarServicio(agrupacionDescuentoLoop.getNumCiclosAplicar()) //
+                        .numContadorDesc(agrupacionDescuentoLoop.getNumCiclosDesc()) //
+                        .build());
+            }
+        }
+    }
+
+    private void modifyClientesDescuentos(ClienteCCDTO dto, ClienteCCDTO oldDto) throws RuleException, BusinessException, ApiException {
+        if (dto.getAgrupacion() != null //
+                && dto.getAgrupacion().getId() != null //
+                && oldDto.getAgrupacion() != null //
+                && oldDto.getAgrupacion().getId() != null) {
+
+            if (dto.getAgrupacion().compareTo(oldDto.getAgrupacion()) != 0) {
+                deleteClientesDescuentos(oldDto);
+                createClientesDescuentos(dto);
+            }
+        } else if (dto.getAgrupacion() != null && dto.getAgrupacion().getId() != null) {
+            createClientesDescuentos(dto);
+        } else if (oldDto.getAgrupacion() != null && oldDto.getAgrupacion().getId() != null) {
+            deleteClientesDescuentos(oldDto);
+        }
+    }
+
+    private void deleteClientesDescuentos(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException {
+        if (dto.getAgrupacion() != null) {
+            clientesDescuentosBIBusiness.delete(ClienteDescuentoBIDTO.builder().cliente(dto).build());
+        }
+    }
+
     public void setSystemConfig(ISystemConfig systemConfig) {
         this.systemConfig = systemConfig;
     }
@@ -1337,10 +1396,6 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         this.referenciasRemesaCOBusiness = referenciasRemesaCOBusiness;
     }
 
-    public void setAlarmasRABusiness(IAlarmasRABusiness alarmasRABusiness) {
-        this.alarmasRABusiness = alarmasRABusiness;
-    }
-
     public void setCarteraCOBusiness(ICarteraCOBusiness carteraCOBusiness) {
         this.carteraCOBusiness = carteraCOBusiness;
     }
@@ -1367,5 +1422,13 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
     public void setClienteCCDTOConverter(IClienteCCDTOConverter clienteCCDTOConverter) {
         this.clienteCCDTOConverter = clienteCCDTOConverter;
+    }
+
+    public void setClientesDescuentosBIBusiness(IClientesDescuentosBIBusiness clientesDescuentosBIBusiness) {
+        this.clientesDescuentosBIBusiness = clientesDescuentosBIBusiness;
+    }
+
+    public void setAgrupacionesMKBusiness(IAgrupacionesMKBusiness agrupacionesMKBusiness) {
+        this.agrupacionesMKBusiness = agrupacionesMKBusiness;
     }
 }

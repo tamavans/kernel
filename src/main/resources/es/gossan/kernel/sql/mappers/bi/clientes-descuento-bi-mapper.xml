@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="es.gossan.kernel.app.bi.facturacion.mapper.ClientesDescuentosBIMapper">
+
+	<insert
+		id="save"
+		parameterType="ClienteDescuentoBIDTO">
+		INSERT INTO BI_CLIENTES_DESCUENTOS (
+		COD_CLIENTE,
+		COD_AGRUPACION,
+		COD_CONCEPTO,
+		NUM_CONTADOR_DESC,
+		NUM_CONTADOR_ORIG,
+		NUM_CICLOS_APLICAR_SERVICIO
+		) VALUES (
+		#{cliente.id},
+		#{agrupacion.id},
+		#{concepto.id},
+		#{numContadorDesc},
+		#{numContadorOrig},
+		#{numCiclosAplicarServicio, javaType=long, jdbcType=NUMERIC}
+		)
+	</insert>
+
+	<update
+		id="update"
+		parameterType="ClienteDescuentoBIDTO">
+		UPDATE BI_CLIENTES_DESCUENTOS
+		<set>
+			NUM_CONTADOR_DESC = #{numContadorDesc},
+			NUM_CONTADOR_ORIG = #{numContadorOrig},
+			NUM_CICLOS_APLICAR_SERVICIO= #{numCiclosAplicarServicio, javaType=long, jdbcType=NUMERIC}
+		</set>
+		<where>
+			COD_CLIENTE = #{cliente.id},
+			AND COD_AGRUPACION = #{agrupacion.id},
+			AND COD_CONCEPTO = #{concepto.id}
+		</where>
+	</update>
+
+	<delete
+		id="delete"
+		parameterType="ClienteDescuentoBIDTO">
+		DELETE FROM BI_CLIENTES_DESCUENTOS
+		<where>
+			<if test="cliente != null and cliente.id != null">
+				AND COD_CLIENTE like #{cliente.id}
+			</if>
+			<if test="agrupacion != null and agrupacion.id != null">
+				AND COD_AGRUPACION = #{agrupacion.id}
+			</if>
+			<if test="concepto != null and concepto.id != null">
+				AND COD_CONCEPTO = #{concepto.id}
+			</if>
+		</where>
+	</delete>
+
+	<select
+		id="getById"
+		parameterType="ClienteDescuentoBIDTO"
+		resultMap="mapClienteDescuentoBI">
+		SELECT
+		COD_CLIENTE,
+		COD_AGRUPACION,
+		COD_CONCEPTO,
+		NUM_CONTADOR_DESC,
+		NUM_CONTADOR_ORIG,
+		NUM_CICLOS_APLICAR_SERVICIO
+		FROM BI_CLIENTES_DESCUENTOS
+		<where>
+			COD_CLIENTE = #{cliente.id},
+			AND COD_AGRUPACION = #{agrupacion.id},
+			AND COD_CONCEPTO = #{concepto.id}
+		</where>
+	</select>
+
+	<select
+		id="getAll"
+		resultMap="mapClienteDescuentoBI">
+		SELECT
+		COD_CLIENTE,
+		COD_AGRUPACION,
+		COD_CONCEPTO,
+		NUM_CONTADOR_DESC,
+		NUM_CONTADOR_ORIG,
+		NUM_CICLOS_APLICAR_SERVICIO
+		FROM BI_CLIENTES_DESCUENTOS
+	</select>
+
+	<select
+		id="find"
+		parameterType="ClienteDescuentoBIDTO"
+		resultMap="mapClienteDescuentoBI">
+		SELECT
+		COD_CLIENTE,
+		COD_AGRUPACION,
+		COD_CONCEPTO,
+		NUM_CONTADOR_DESC,
+		NUM_CONTADOR_ORIG,
+		NUM_CICLOS_APLICAR_SERVICIO
+		FROM BI_CLIENTES_DESCUENTOS
+		<where>
+			<if test="cliente != null and cliente.id != null">
+				AND COD_CLIENTE like #{cliente.id}
+			</if>
+			<if test="agrupacion != null and agrupacion.id != null">
+				AND COD_AGRUPACION = #{agrupacion.id}
+			</if>
+			<if test="concepto != null and concepto.id != null">
+				AND COD_CONCEPTO = #{concepto.id}
+			</if>
+		</where>
+	</select>
+
+	<resultMap
+		type="ClienteDescuentoBIDTO"
+		id="mapClienteDescuentoBI">
+		<id
+			property="cliente.id"
+			column="COD_CLIENTE" />
+		<id
+			property="agrupacion.id"
+			column="COD_AGRUPACION" />
+		<id
+			property="concepto.id"
+			column="COD_CONCEPTO" />
+
+		<result
+			column="NUM_CONTADOR_DESC"
+			property="numContadorDesc" />
+		<result
+			column="NUM_CONTADOR_ORIG"
+			property="numContadorOrig" />
+		<result
+			column="NUM_CICLOS_APLICAR_SERVICIO"
+			property="numCiclosAplicarServicio" />
+	</resultMap>
+</mapper>

@@ -9,7 +9,7 @@ import es.gossan.kernel.core.exceptions.RuleException;
 
 public interface IAgrupacionesDescuentosMKBusiness extends IBasicBusiness<AgrupacionesDescuentosMKDTO, AgrupacionesDescuentosMKMapper> {
 
-    void desvincularCuadrantes(AgrupacionesDescuentosMKDTO dto) throws BusinessException;
+    void desvincularCuadrantes(AgrupacionesDescuentosMKDTO dto) throws BusinessException, ApiException;
 
-    void persistirRelacion(AgrupacionesDescuentosMKDTO dto) throws BusinessException, RuleException, ApiException;
+    void persistir(AgrupacionesDescuentosMKDTO dto) throws BusinessException, RuleException, ApiException;
 }

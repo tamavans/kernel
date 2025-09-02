@@ -1,9 +1,9 @@
 package es.gossan.kernel.app.mk.business;
 
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.gossan.common.dto.app.mk.comercial.RegCuadranteDescuentoIndTipoDescuentoEnum;
 import es.gossan.common.dto.app.mk.comercial.RegCuadranteDescuentoMKDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.mk.mapper.RegCuadranteDescuentoMKMapper;
@@ -38,8 +38,8 @@ public class RegCuadranteDescuentoMKBusiness extends AdapterBasicBusiness<RegCua
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
         }
 
-        if (StringUtils.isBlank(dto.getIndTipoDescuento())
-                || (!"M".equalsIgnoreCase(dto.getIndTipoDescuento()) && !"P".equalsIgnoreCase(dto.getIndTipoDescuento()))) {
+        if (dto.getIndTipoDescuento() == null || (dto.getIndTipoDescuento() != RegCuadranteDescuentoIndTipoDescuentoEnum.MONTO)
+                && dto.getIndTipoDescuento() != RegCuadranteDescuentoIndTipoDescuentoEnum.PORCENTAJE) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
         }
 

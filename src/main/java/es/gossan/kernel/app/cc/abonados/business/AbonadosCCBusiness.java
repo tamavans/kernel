@@ -65,6 +65,7 @@ import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.mk.comercial.AgrupacionesMKDTO;
 import es.gossan.common.dto.app.mk.comercial.CuadrantesDescuentoMKDTO;
 import es.gossan.common.dto.app.mk.comercial.PaqueteServicioMKDTO;
+import es.gossan.common.dto.app.mk.comercial.RegCuadranteDescuentoIndTipoDescuentoEnum;
 import es.gossan.common.dto.app.mk.comercial.RegCuadranteDescuentoMKDTO;
 import es.gossan.common.dto.app.pr.AccionesProgramadasPRDTO;
 import es.gossan.common.dto.app.pr.ProvisionEnum;
@@ -2200,7 +2201,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
 
                 if (abonado.getAgrupaciones() != null && abonado.getAgrupaciones().getId() != null) {
                     cuadrantesDescuentosPorServicios = agrupacionesMKBusiness
-                            .obtenerOfertasPorServicio(new AgrupacionesMKDTO(abonado.getAgrupaciones().getId(), null));
+                            .obtenerOfertasPorServicio(AgrupacionesMKDTO.builder().id(abonado.getAgrupaciones().getId()).build());
                 } else {
                     cuadrantesDescuentosPorServicios = new HashMap<>();
                 }
@@ -2223,7 +2224,8 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                                 for (RegCuadranteDescuentoMKDTO regCuadranteDescuentoServicioLoop : cuadranteDescuentoServicioLoop
                                         .getRegCuadrantes()) {
 
-                                    if (StringUtils.equalsIgnoreCase("P", regCuadranteDescuentoServicioLoop.getIndTipoDescuento())) {
+                                    if (regCuadranteDescuentoServicioLoop
+                                            .getIndTipoDescuento() == RegCuadranteDescuentoIndTipoDescuentoEnum.PORCENTAJE) {
                                         totalDescontarServicio += impServicio * (regCuadranteDescuentoServicioLoop.getImpDescuento() / 100);
                                     } else {
                                         totalDescontarServicio += cuadranteDescuentoServicioLoop.getRegCuadrantes().get(0).getImpDescuento();

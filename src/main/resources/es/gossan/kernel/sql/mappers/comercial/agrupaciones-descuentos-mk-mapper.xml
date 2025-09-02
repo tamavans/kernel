@@ -36,7 +36,7 @@
         <set>
             FEC_DESDE           = #{fecDesde},
             FEC_HASTA           = #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
-            NUM_CICLOS_APLICAR  = #{numCiclosAplicar},
+            NUM_CICLOS_APLICAR  = #{numCiclosAplicar, javaType=Long, jdbcType=NUMERIC},
             NUM_CICLOS_DESC     = #{numCiclosDesc}
         </set>
         WHERE COD_AGRUPACION  = #{agrupacion.id}
@@ -92,6 +92,22 @@
                 </otherwise>
             </choose>
         </where>
+    </select>
+    
+    <select id="getById" parameterType="AgrupacionesDescuentosMKDTO" resultMap="agrupacionDescuentoMapper">
+       SELECT 
+            agd.COD_AGRUPACION,
+            agd.COD_CUADRANTE,
+            agd.COD_SEC,
+            agd.FEC_DESDE,
+            agd.FEC_HASTA,
+            agd.NUM_CICLOS_APLICAR,
+            agd.NUM_CICLOS_DESC
+        FROM MK_AGRUPACIONES_DESCUENTOS agd
+        WHERE
+            agd.COD_AGRUPACION = #{agrupacion.id}
+            AND agd.COD_CUADRANTE = #{cuadrante.id}
+            AND agd.COD_SEC = #{codSec}
     </select>
     
     <resultMap id="agrupacionDescuentoMapper" type="AgrupacionesDescuentosMKDTO">

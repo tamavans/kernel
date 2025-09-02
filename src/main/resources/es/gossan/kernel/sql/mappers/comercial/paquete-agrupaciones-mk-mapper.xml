@@ -38,11 +38,11 @@
                 INNER JOIN MK_AGRUPACIONES a ON (pa.COD_AGRUPACION = a.COD_AGRUPACION)
         <where>
             <if test="agrupacion != null and agrupacion.id != null">
-                COD_AGRUPACION = #{agrupacion.id}
+                pa.COD_AGRUPACION = #{agrupacion.id}
             </if>
             
             <if test="paquete != null and paquete.id != null">
-                AND COD_PAQUETE = #{paquete.id}
+                AND pa.COD_PAQUETE = #{paquete.id}
             </if>
         </where>
     </select>

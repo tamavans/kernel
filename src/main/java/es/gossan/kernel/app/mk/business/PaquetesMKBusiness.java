@@ -38,7 +38,6 @@ public class PaquetesMKBusiness extends AdapterBasicBusiness<PaquetesMKDTO, Paqu
     private static final String FEC_DESDE = "fecDesde";
     private static final String PRODUCTO = "producto";
     private static final String PRODUCTO_ID = "producto.id";
-    private static final String COD_AGRUPACION = "codAgrupacion";
 
     private IContextApp contextApp;
     private IPaqueteServicioMKBusiness paqueteServicioMKBusiness;
@@ -157,20 +156,6 @@ public class PaquetesMKBusiness extends AdapterBasicBusiness<PaquetesMKDTO, Paqu
         PaqueteDominioMKDTO paqueteDominioMKDTO = new PaqueteDominioMKDTO();
         paqueteDominioMKDTO.setPaquete(dto);
         paqueteDominioMKBusiness.delete(paqueteDominioMKDTO);
-    }
-
-    @Override
-    public List<PaquetesMKDTO> obtenerPaquetes4Agrupacion(PaquetesMKDTO dto) throws ApiException, BusinessException {
-        if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0022, GenericErrorEnum.ERROR_0001);
-        if (dto.getCodAgrupacion() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0022, GenericErrorEnum.ERROR_0002, COD_AGRUPACION);
-
-        try {
-            return getDao().obtenerPaquetes4Agrupacion(dto);
-        } catch (Exception e) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-        }
     }
 
     @Override

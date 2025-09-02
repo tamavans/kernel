@@ -218,29 +218,4 @@ public class PaquetesMKBusinessTest {
         Assertions.assertThat(((ApiException) error).getCode())
                 .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0022.getCode(), GenericErrorEnum.ERROR_0005.getCode()));
     }
-
-    // OPTENER PAQUETES 4 AGRUPACION
-
-    @Test
-    public void obtenerPaquetes4AgrupacionThrowExceptionWhenDTOIsNull() {
-        final PaquetesMKDTO paquete = null;
-
-        Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.obtenerPaquetes4Agrupacion(paquete));
-
-        Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
-        Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0022.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
-    }
-
-    @Test
-    public void obtenerPaquetes4AgrupacionThrowExceptionWhenCodAgrupacionIsNull() {
-        final PaquetesMKDTO paquete = new PaquetesMKDTO();
-
-        Throwable error = Assertions.catchThrowable(() -> paquetesMKBusiness.obtenerPaquetes4Agrupacion(paquete));
-
-        Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
-        Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(COD_AGRUPACION);
-        Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0022.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
-    }
 }

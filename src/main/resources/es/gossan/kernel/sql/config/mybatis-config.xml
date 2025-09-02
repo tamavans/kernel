@@ -46,6 +46,7 @@
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ViewFacturaBIDTO" alias="ViewFacturaBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ZonaImpositivaBIDTO" alias="ZonaImpositivaBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ZonaImpositivaProvinciaBIDTO" alias="ZonaImpositivaProvinciaBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ClienteDescuentoBIDTO" alias="ClienteDescuentoBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadoArticuloCCDTO" alias="AbonadoArticuloCCDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadoAtributoCCDTO" alias="AbonadoAtributoCCDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.cc.abonados.AbonadoConsumoMinimoCCDTO" alias="AbonadoConsumoMinimoCCDTO"/>
@@ -258,7 +259,10 @@
 		<typeHandler javaType="es.gossan.common.utils.dto.enums.IndAdelantadoEnum" jdbcType="NUMERIC" handler="es.gossan.common.utils.dto.enums.IndAdelantadoEnumTypeHandler"/>
 		<typeHandler javaType="es.gossan.common.utils.dto.enums.IndFacturacionEnum" jdbcType="NUMERIC" handler="es.gossan.common.utils.dto.enums.IndFacturacionEnumTypeHandler"/>
 		<typeHandler javaType="es.gossan.common.utils.dto.enums.TipoConceptoEnum" jdbcType="NUMERIC" handler="es.gossan.common.utils.dto.enums.TipoConceptoEnumTypeHandler"/>
-		<typeHandler javaType="es.gossan.common.dto.app.bi.facturacion.TipoResidenciaEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.bi.facturacion.TipoResidenciaEnumTypeHandler"/>
-		<typeHandler javaType="es.gossan.common.dto.app.bi.facturacion.TipoPersonaEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.bi.facturacion.TipoPersonaEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.bi.facturacion.TipoResidenciaEnum" jdbcType="VARCHAR" handler="es.gossan.common.dto.app.bi.facturacion.TipoResidenciaEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.bi.facturacion.TipoPersonaEnum" jdbcType="VARCHAR" handler="es.gossan.common.dto.app.bi.facturacion.TipoPersonaEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.mk.comercial.AgrupacionesIndTipoRefEnum" jdbcType="VARCHAR" handler="es.gossan.common.dto.app.mk.comercial.AgrupacionesIndTipoRefEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.mk.comercial.CuadranteDescuentoIndTipoUmbralEnum" jdbcType="VARCHAR" handler="es.gossan.common.dto.app.mk.comercial.CuadranteDescuentoIndTipoUmbralEnumTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.mk.comercial.RegCuadranteDescuentoIndTipoDescuentoEnum" jdbcType="VARCHAR" handler="es.gossan.common.dto.app.mk.comercial.RegCuadranteDescuentoIndTipoDescuentoEnumTypeHandler"/>
 	</typeHandlers>
 </configuration>

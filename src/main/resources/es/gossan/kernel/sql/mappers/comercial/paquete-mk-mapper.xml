@@ -202,17 +202,6 @@
         ORDER BY p.TXT_PAQUETE
     </select>
     
-    
-    <select id="obtenerPaquetes4Agrupacion" parameterType="PaquetesMKDTO" resultMap="mapPaqueteMK">
-         SELECT 
-            p.COD_PAQUETE,
-            p.TXT_PAQUETE
-        FROM MK_PAQUETES p 
-                LEFT JOIN MK_PAQUETE_AGRUPACIONES AGR ON (p.COD_PAQUETE = AGR.COD_PAQUETE)
-        WHERE agr.cod_agrupacion = #{codAgrupacion}
-        ORDER BY p.TXT_PAQUETE
-    </select>
-    
     <select id="comprobarPaqueteEnUso" parameterType="PaquetesMKDTO" resultType="Long"  >
        SELECT SUM(total)
         FROM (

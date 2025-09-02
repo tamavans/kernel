@@ -20,11 +20,18 @@
             TXT_CUADRANTE
         ) VALUES (
             #{id},
-            #{servicio.id},
+            <choose>
+                <when test='indTipoRef.value == "S"'>
+                    #{servicio.id},
+                </when>
+                <when test='indTipoRef.value == "C"'>
+                    #{concepto.id},
+                </when>
+            </choose>
             #{fecDesde},
             #{fecHasta, javaType=Date, jdbcType=TIMESTAMP},
             #{indNatural},
-            #{indTipoRef},
+            #{indTipoRef, jdbcType=VARCHAR},
             #{indTipoUmbral},
             #{name}
         )
@@ -45,28 +52,36 @@
     
     <delete id="eliminarPorServicio" parameterType="CuadrantesDescuentoMKDTO">
         DELETE MK_CUADRANTES_DESCUENTO
-        WHERE COD_SERVICIO is not null and COD_SERVICIO = #{servicio.id}
+        WHERE COD_SERVICIO IS NOT NULL
+          AND COD_SERVICIO = #{servicio.id}
     </delete>
     
     <select id="find" parameterType="CuadrantesDescuentoMKDTO" resultMap="mapCuadranteDescuentoMK">
-       SELECT 
-            c.COD_CUADRANTE,
-            c.COD_SERVICIO,
-            c.FEC_DESDE,
-            c.FEC_HASTA,
-            c.IND_NATURAL,
-            c.IND_TIPO_REF,
-            c.IND_TIPO_UMBRAL,
-            c.TXT_CUADRANTE,
-            reg.COD_LINEA,
-            reg.IND_TIPO_DESCUENTO,
-            reg.NUM_DESDE,
-            reg.NUM_HASTA,
-            reg.IMP_DESCUENTO,
-            serv.TXT_SERVICIO
-        FROM MK_CUADRANTES_DESCUENTO c 
-             INNER JOIN MK_SERVICIOS serv ON (c.COD_SERVICIO = serv.COD_SERVICIO)
-             INNER JOIN MK_REG_CUADRANTE_DESCUENTO reg ON (reg.COD_CUADRANTE = c.COD_CUADRANTE)
+		SELECT c.COD_CUADRANTE,
+		       c.FEC_DESDE,
+		       c.FEC_HASTA,
+		       c.IND_NATURAL,
+		       c.IND_TIPO_REF,
+		       c.IND_TIPO_UMBRAL,
+		       c.TXT_CUADRANTE,
+		       reg.COD_LINEA,
+		       reg.IND_TIPO_DESCUENTO,
+		       reg.NUM_DESDE,
+		       reg.NUM_HASTA,
+		       reg.IMP_DESCUENTO,
+		       serv.COD_SERVICIO,
+		       serv.TXT_SERVICIO,
+		       con.COD_CONCEPTO,
+		       con.TXT_CONCEPTO
+		  FROM MK_CUADRANTES_DESCUENTO  c
+		       INNER JOIN MK_REG_CUADRANTE_DESCUENTO reg
+		           ON reg.COD_CUADRANTE = c.COD_CUADRANTE
+		       LEFT JOIN MK_SERVICIOS serv
+		           ON     c.IND_TIPO_REF = 'S'
+		              AND serv.COD_SERVICIO = c.COD_SERVICIO
+		       LEFT JOIN BI_CONCEPTOS con
+		           ON     c.IND_TIPO_REF = 'C'
+		              AND con.COD_CONCEPTO = c.COD_SERVICIO
         <where>
             <if test="servicio != null and servicio.id != null">
                 c.COD_SERVICIO = #{servicio.id}
@@ -80,6 +95,12 @@
                     #{item}
                 </foreach>
             </if>
+            <if test="filtroConceptos != null and filtroConceptos.size()>0">
+                AND c.COD_SERVICIO  IN 
+                <foreach item="item" index="index" collection="filtroConceptos" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
             <if test="filtroCuad != null and filtroCuad.size()>0">
                 AND c.COD_CUADRANTE  NOT IN 
                 <foreach item="item" index="index" collection="filtroCuad" open="(" separator="," close=")">
@@ -88,6 +109,9 @@
             </if>
             <if test="fecVigencia != null">
                 AND ( c.FEC_HASTA is null OR c.FEC_HASTA > #{fecVigencia} )
+            </if>
+            <if test="indTipoRef != null">
+                AND c.IND_TIPO_REF = #{indTipoRef}
             </if>
         </where>
         ORDER BY c.COD_SERVICIO, c.TXT_CUADRANTE, reg.COD_LINEA
@@ -133,22 +157,32 @@
         <result column="FEC_DESDE"          property="fecDesde"         javaType="Date"/>
         <result column="FEC_HASTA"          property="fecHasta"         javaType="Date"/>
         <result column="IND_NATURAL"        property="indNatural"       javaType="Integer"/>
-        <result column="IND_TIPO_REF"       property="indTipoRef"       javaType="String"/>
-        <result column="IND_TIPO_UMBRAL"    property="indTipoUmbral"    javaType="String"/>
+        <result column="IND_TIPO_REF"       property="indTipoRef"/>
+        <result column="IND_TIPO_UMBRAL"    property="indTipoUmbral"/>
         <result column="TXT_CUADRANTE"      property="name"             javaType="String"/>
-                
-        <association property="servicio" javaType="ServiciosMKDTO">
-            <result column="COD_SERVICIO"         property="id"     javaType="long" />
-            <result column="TXT_SERVICIO"         property="name"   javaType="String" />
-        </association>
         
         <collection property="regCuadrantes" ofType="RegCuadranteDescuentoMKDTO" resultMap="regCuadranteMapper">
-            </collection>
+        </collection>
+        
+        <discriminator javaType="string" column="IND_TIPO_REF">
+            <case value="S">
+                <association property="servicio" javaType="ServiciosMKDTO">
+                    <result column="COD_SERVICIO"       property="id"         javaType="Long"/>
+                    <result column="TXT_SERVICIO"       property="name"       javaType="String"/>
+                </association>
+            </case>
+            <case value="C">
+                <association property="concepto" javaType="ConceptosBIDTO">
+                    <result column="COD_CONCEPTO"       property="id"         javaType="Long"/>
+                    <result column="TXT_CONCEPTO"       property="name"       javaType="String"/>
+                </association>
+            </case>
+        </discriminator>
     </resultMap>
     
     <resultMap type="RegCuadranteDescuentoMKDTO" id="regCuadranteMapper">
             <result column="COD_LINEA"              property="codLinea"             javaType="Long"/>
-            <result column="IND_TIPO_DESCUENTO"     property="indTipoDescuento"     javaType="String"/>
+            <result column="IND_TIPO_DESCUENTO"     property="indTipoDescuento"/>
             <result column="NUM_DESDE"              property="numDesde"             javaType="Double"/>
             <result column="NUM_HASTA"              property="numHasta"             javaType="Double"/>
             <result column="IMP_DESCUENTO"          property="impDescuento"         javaType="Double"/>
