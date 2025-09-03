@@ -66,7 +66,7 @@ public class ProvinciaGEBusiness extends AdapterBasicBusiness<ProvinciaGEDTO, Pr
             if (list != null && !list.isEmpty()) {
                 for (ProvinciaGEDTO item : list) {
                     if (item.getPaisGEDTO().getId().equals(dto.getPaisGEDTO().getId())) {
-                        throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_PROV_VAL_EXISTS));
+                        throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
                     }
                 }
             }
@@ -99,7 +99,7 @@ public class ProvinciaGEBusiness extends AdapterBasicBusiness<ProvinciaGEDTO, Pr
             if (list != null && !list.isEmpty()) {
                 for (ProvinciaGEDTO item : list) {
                     if (item.getPaisGEDTO().getId().equals(dto.getPaisGEDTO().getId()) && !dto.getId().equals(item.getId())) {
-                        throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_PROV_VAL_EXISTS));
+                        throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
                     }
                 }
             }

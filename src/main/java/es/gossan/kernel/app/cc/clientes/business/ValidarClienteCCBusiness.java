@@ -71,7 +71,7 @@ class ValidarClienteCCBusiness implements IValidarClienteCCBusiness {
                     throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
                 }
                 if (count != null && count.intValue() > 0) {
-                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_EDITAR_CLIENTE_COD_YA_EXISTE));
+                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
                 }
             }
         }

@@ -34,7 +34,7 @@ public class PaqueteCategoriaClienteMKBusiness extends AdapterBasicBusiness<Paqu
         try {
             Long count = getDao().exists(dto);
             if (count != null && count > 0) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_PAQUETE_CAT_CLIENTE_VAL_EXISTS));
+                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
             }
         } catch (SQLException | GossanMapperException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);

@@ -53,7 +53,7 @@ public class IVCATArticulosCCBusiness extends AdapterBasicBusiness<IVCATArticulo
         }
 
         if (count != null && count.longValue() > 0) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_CAT_ARTICULO_NAME_EXISTS));
+            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
         }
     }
 

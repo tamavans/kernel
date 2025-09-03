@@ -34,7 +34,7 @@ public class ProductoGEBusiness extends AdapterBasicBusiness<ProductoGEDTO, Prod
         }
         Long existe = existenProductosNombre(dto);
         if (existe != null && existe > 0) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_MANAGER_PRODUCT_VALID_NAME));
+            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
         }
     }
 
@@ -47,7 +47,7 @@ public class ProductoGEBusiness extends AdapterBasicBusiness<ProductoGEDTO, Prod
         }
         Long existe = existenProductosNombre(dto);
         if (existe != null && existe > 0) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_MANAGER_PRODUCT_VALID_NAME));
+            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
         }
     }
 

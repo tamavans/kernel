@@ -516,7 +516,7 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
                 validateUser(gosUser);
 
                 if (userExists(gosUser.getUsername())) {
-                    throw new RuleException(FinalKeyPropertiesEnum.CREATE_USER_VAL_USER_EXIST);
+                    throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE);
                 } else {
                     getJdbcTemplateException().update(DEF_CREATE_GOSUSER_SQL, new PreparedStatementSetter() {
                         @Override

@@ -52,7 +52,7 @@ public class PaisGEBusiness extends AdapterBasicBusiness<PaisGEDTO, PaisGEMapper
         try {
             list = getDao().exists(dto);
             if (list != null && !list.isEmpty()) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_COUNTRY_VAL_EXISTS));
+                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
             }
         } catch (GossanMapperException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -81,7 +81,7 @@ public class PaisGEBusiness extends AdapterBasicBusiness<PaisGEDTO, PaisGEMapper
 
                 for (PaisGEDTO item : list) {
                     if (StringUtils.equalsIgnoreCase(dto.getName(), item.getName()) && !dto.getId().equals(item.getId())) {
-                        throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_COUNTRY_VAL_EXISTS));
+                        throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
                     }
                 }
             }

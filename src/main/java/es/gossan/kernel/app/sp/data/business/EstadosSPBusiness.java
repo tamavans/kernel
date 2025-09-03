@@ -62,7 +62,7 @@ public class EstadosSPBusiness extends AdapterBasicBusiness<EstadosSPDTO, Estado
 
         try {
             if (getDao().exists(dto) > 0) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_SP_ESTADOS_VAL_EXISTS));
+                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
             }
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);

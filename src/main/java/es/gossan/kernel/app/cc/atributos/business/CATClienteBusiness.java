@@ -50,7 +50,7 @@ public class CATClienteBusiness extends AdapterBasicBusiness<CATClienteDTO, CATC
 
         try {
             if (getDao().exists(dto) > 0) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CAT_CLIENTE_VAL_EXISTS));
+                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
             }
         } catch (GossanMapperException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);

@@ -78,7 +78,6 @@ public class InformesREBusiness extends AdapterBasicBusiness<InformesREDTO, Info
         }
 
         if (dto.getInforme() == null) {
-            // TODO: Pendiente de definir la extensión del archivo.
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_RE_INF_VAL_FILE));
         }
 
@@ -88,7 +87,7 @@ public class InformesREBusiness extends AdapterBasicBusiness<InformesREDTO, Info
 
         try {
             if (getDao().exists(dto) > 0) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_RE_INF_VAL_EXISTS));
+                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
             }
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);

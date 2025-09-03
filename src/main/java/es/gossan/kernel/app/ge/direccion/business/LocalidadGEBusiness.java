@@ -142,13 +142,13 @@ public class LocalidadGEBusiness extends AdapterBasicBusiness<LocalidadGEDTO, Lo
                     if (item.getId() == null) {
                         if (item.getPaisGEDTO().getId().equals(dto.getPaisGEDTO().getId())
                                 && item.getProvinciaGEDTO().getId().equals(dto.getProvinciaGEDTO().getId())) {
-                            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_TOWN_VAL_EXISTS));
+                            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
                         }
                     } else {
                         if (!item.getId().equals(dto.getId()) //
                                 && item.getPaisGEDTO().getId().equals(dto.getPaisGEDTO().getId()) //
                                 && item.getProvinciaGEDTO().getId().equals(dto.getProvinciaGEDTO().getId())) {
-                            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_TOWN_VAL_EXISTS));
+                            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
                         }
                     }
                 }

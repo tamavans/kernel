@@ -61,7 +61,7 @@ public class ResultadoFinalSPBusiness extends AdapterBasicBusiness<ResultadoFina
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
         if (count != null && count.longValue() > 0) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_RESULTADOS_INCIDENCIAS_VAL_NAME_EXISTS));
+            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
         }
 
         if (dto.getTipos() != null && !dto.getTipos().isEmpty()) {

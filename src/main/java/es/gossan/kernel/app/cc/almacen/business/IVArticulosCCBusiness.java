@@ -116,12 +116,12 @@ public class IVArticulosCCBusiness extends AdapterBasicBusiness<IVArticulosCCDTO
             ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ARTICULO_ACTIVAR_VAL_UNICO_MARCA_MODELO);
             if (param == null || StringUtils.isBlank(param.getValor())) {
                 if (getDao().exists(dto) > 0) {
-                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_IV_ARTICULO_VAL_EXISTS));
+                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
                 }
             } else {
 
                 if (getDao().existsMarcaModelo(dto) > 0) {
-                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_IV_ARTICULO_VAL_EXISTS));
+                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
                 }
             }
         } catch (GossanMapperException e) {
