@@ -243,7 +243,7 @@
         ORDER BY c.IND_ORDEN
     </select>
 
-	<select id="find" parameterType="FacturaBICriterialDTO" resultMap="mapperFactura">
+	<select id="find" parameterType="FacturaBICriteriaDTO" resultMap="mapperFactura">
 		SELECT
 			f.NUM_FACTINTERNO,
 			f.NUM_FACTURA,

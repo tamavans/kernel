@@ -33,7 +33,7 @@ import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.ConceptosBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.EstadoIvaFactura;
 import es.gossan.common.dto.app.bi.facturacion.FacturaAbonadoBIDTO;
-import es.gossan.common.dto.app.bi.facturacion.FacturaBICriterialDTO;
+import es.gossan.common.dto.app.bi.facturacion.FacturaBICriteriaDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaSubvencioBIDTO;
@@ -106,7 +106,7 @@ import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import es.gossan.kernel.system.ssh.ISSHBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, FacturaBICriterialDTO, FacturaBIMapper> implements IFacturaBIBusiness {
+public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, FacturaBICriteriaDTO, FacturaBIMapper> implements IFacturaBIBusiness {
 
     public static final String TOKEN_IMP = "///IMP///";
     private static final String CONCEPTOS_ABONO = "conceptos.abono";
@@ -551,7 +551,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     private void crearAbonoValidarImportes(FacturaBIDTO dto, List<FacturaConceptoBIDTO> listConceptosOriginales)
             throws BusinessException, RuleException, ApiException {
         List<FacturaBIDTO> listAbonos = find(
-                FacturaBICriterialDTO.builder().numFactref(dto.getId()).tipDocum(TipoDocumentoEnum.ABONO.getId()).build());
+                FacturaBICriteriaDTO.builder().numFactref(dto.getId()).tipDocum(TipoDocumentoEnum.ABONO.getId()).build());
 
         crearAbonoValidarImporteTotal(dto, listAbonos, listConceptosOriginales);
 
@@ -2896,7 +2896,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    protected void afterFind(List<FacturaBIDTO> list, FacturaBICriterialDTO dto) throws RuleException, BusinessException {
+    protected void afterFind(List<FacturaBIDTO> list, FacturaBICriteriaDTO dto) throws RuleException, BusinessException {
         super.afterFind(list, dto);
 
         if (bonoSocialBIBusiness.isActive() && list != null) {

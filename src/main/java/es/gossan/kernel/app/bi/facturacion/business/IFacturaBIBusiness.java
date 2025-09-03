@@ -4,7 +4,7 @@ import java.util.Date;
 import java.util.List;
 
 import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
-import es.gossan.common.dto.app.bi.facturacion.FacturaBICriterialDTO;
+import es.gossan.common.dto.app.bi.facturacion.FacturaBICriteriaDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
@@ -16,7 +16,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.v2.IBasicBusiness;
 
-public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, FacturaBICriterialDTO> {
+public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, FacturaBICriteriaDTO> {
 
     Long facturasProcesadas(FacturaBIDTO dto) throws BusinessException;
 
