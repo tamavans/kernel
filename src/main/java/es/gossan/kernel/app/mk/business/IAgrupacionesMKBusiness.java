@@ -5,15 +5,12 @@ import java.util.Map;
 
 import es.gossan.common.dto.app.mk.comercial.AgrupacionesMKDTO;
 import es.gossan.common.dto.app.mk.comercial.CuadrantesDescuentoMKDTO;
-import es.gossan.common.dto.app.mk.comercial.PaqueteAgrupacionesMKDTO;
 import es.gossan.kernel.app.mk.mapper.AgrupacionesMKMapper;
 import es.gossan.kernel.core.IBasicBusiness;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 
 public interface IAgrupacionesMKBusiness extends IBasicBusiness<AgrupacionesMKDTO, AgrupacionesMKMapper> {
-
-    List<AgrupacionesMKDTO> obtenerAgrupacionesPaquete(PaqueteAgrupacionesMKDTO dto) throws RuleException, BusinessException;
 
     List<AgrupacionesMKDTO> obtenerOfertas(AgrupacionesMKDTO dto) throws RuleException, BusinessException;
 

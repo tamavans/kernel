@@ -17,7 +17,6 @@ import es.gossan.common.dto.app.mk.comercial.AgrupacionesDescuentosMKDTO;
 import es.gossan.common.dto.app.mk.comercial.AgrupacionesIndTipoRefEnum;
 import es.gossan.common.dto.app.mk.comercial.AgrupacionesMKDTO;
 import es.gossan.common.dto.app.mk.comercial.CuadrantesDescuentoMKDTO;
-import es.gossan.common.dto.app.mk.comercial.PaqueteAgrupacionesMKDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.app.bi.facturacion.business.IClientesDescuentosBIBusiness;
 import es.gossan.kernel.app.mk.mapper.AgrupacionesMKMapper;
@@ -53,24 +52,6 @@ public class AgrupacionesMKBusiness extends AdapterBasicBusiness<AgrupacionesMKD
             dto.setIndTipoRef(AgrupacionesIndTipoRefEnum.PAQUETES);
 
         validate(dto);
-    }
-
-    @Override
-    public List<AgrupacionesMKDTO> obtenerAgrupacionesPaquete(PaqueteAgrupacionesMKDTO dto) throws RuleException, BusinessException {
-        List<AgrupacionesMKDTO> res = null;
-
-        if (dto != null && dto.getPaquete() != null && dto.getPaquete().getId() != null) {
-            try {
-                res = getDao().obtenerAgrupacionesPaquete(dto);
-            } catch (GossanMapperException e) {
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-            } catch (SQLException sql) {
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, sql);
-            }
-        } else {
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "No se han informado los parametros obligatorios");
-        }
-        return res;
     }
 
     @Override

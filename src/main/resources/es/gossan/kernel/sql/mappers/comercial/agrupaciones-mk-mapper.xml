@@ -161,17 +161,6 @@
         ORDER BY TXT_AGRUPACION,des.COD_CUADRANTE, reg.COD_LINEA
     </select>
     
-    <select id="obtenerAgrupacionesPaquete" parameterType="PaqueteAgrupacionesMKDTO" resultType="AgrupacionesMKDTO">
-        SELECT 
-            a.COD_AGRUPACION as "id",
-            a.TXT_AGRUPACION as "name",
-            a.IND_TIPO_REF as "indTipoRef"
-        FROM MK_AGRUPACIONES a
-              INNER JOIN MK_PAQUETE_AGRUPACIONES pa ON (a.cod_agrupacion = pa.cod_agrupacion)
-        WHERE pa.cod_paquete = #{paquete.id}
-        ORDER BY a.TXT_AGRUPACION
-    </select>
-    
     <resultMap type="AgrupacionesMKDTO" id="ofertaMapper">
         <result column="COD_AGRUPACION"         property="id"           javaType="Long"/>
         <result column="IND_TIPO_REF"           property="indTipoRef"/>
