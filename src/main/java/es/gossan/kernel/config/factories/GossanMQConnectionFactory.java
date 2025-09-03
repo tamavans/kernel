@@ -50,7 +50,7 @@ public class GossanMQConnectionFactory {
         GossanMQConnector conn = null;
         try {
             IParamGSBusiness paramBusiness = (IParamGSBusiness) ContextLoader.getCurrentWebApplicationContext()
-                    .getBean(Constantes.ContextObjectName.GS_PARAM_BUSINESS);
+                    .getBean(Constantes.ContextObjectName.PARAM_GS_BUSINESS);
 
             ParamGSDTO param = paramBusiness.obtenerParametro(FinalParamGSEnum.GOSSAN_MQ_URL);
             if (param != null && !StringUtils.isBlank(param.getValor())) {

@@ -164,7 +164,7 @@ public class ReferenciasRemesaCOBusiness extends AdapterBasicBusiness<Referencia
         try {
             // No es posible realizar la inyección con Spring ya que se producen una referencia circular
             IClienteCCBusiness clienteCCBusiness = ContextLoader.getCurrentWebApplicationContext()
-                    .getBean(Constantes.ContextObjectName.CLIENTE_BUSINESS, IClienteCCBusiness.class);
+                    .getBean(Constantes.ContextObjectName.CLIENTE_CC_BUSINESS, IClienteCCBusiness.class);
 
             cliente = clienteCCBusiness.findById(new ClienteCCDTO(dto.getCodCliente()));
         } catch (Exception e) {
@@ -176,7 +176,7 @@ public class ReferenciasRemesaCOBusiness extends AdapterBasicBusiness<Referencia
 
             // No es posible realizar la inyección con Spring ya que se producen una referencia circular
             IClienteFacturasCCBusiness clienteFacturasCCBusiness = ContextLoader.getCurrentWebApplicationContext()
-                    .getBean(Constantes.ContextObjectName.CLIENTE_FACTURAS_BUSINESS, IClienteFacturasCCBusiness.class);
+                    .getBean(Constantes.ContextObjectName.CLIENTE_FACTURAS_CC_BUSINESS, IClienteFacturasCCBusiness.class);
 
             List<ClienteFacturasCCDTO> listClienteFacturas = clienteFacturasCCBusiness.find(new ClienteFacturasCCDTO(dto.getCodCliente()));
             boolean txtNumFormaPagoEncontrada = false;

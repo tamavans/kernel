@@ -48,7 +48,7 @@ public class GossanIntranetConnectionFactory {
         GossanIntranetConnector conn = null;
         try {
             IParamGSBusiness paramBusiness = (IParamGSBusiness) ContextLoader.getCurrentWebApplicationContext()
-                    .getBean(Constantes.ContextObjectName.GS_PARAM_BUSINESS);
+                    .getBean(Constantes.ContextObjectName.PARAM_GS_BUSINESS);
 
             ParamGSDTO param = paramBusiness.obtenerParametro(FinalParamGSEnum.INTRANET_URL);
             if (param != null && !StringUtils.isBlank(param.getValor())) {

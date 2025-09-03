@@ -57,7 +57,7 @@ public class VIDsignerConnectionFactory {
         VIDsignerConnector connector = null;
         try {
             IParamGSBusiness paramBusiness = (IParamGSBusiness) ContextLoader.getCurrentWebApplicationContext()
-                    .getBean(Constantes.ContextObjectName.GS_PARAM_BUSINESS);
+                    .getBean(Constantes.ContextObjectName.PARAM_GS_BUSINESS);
 
             String param = paramBusiness.obtenerValor(FinalParamGSEnum.VID_SIGNER_URL);
             if (!StringUtils.isBlank(param)) {
