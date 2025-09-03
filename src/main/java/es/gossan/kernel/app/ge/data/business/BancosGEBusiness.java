@@ -36,10 +36,10 @@ public class BancosGEBusiness extends AdapterBasicBusiness<BancosGEDTO, BancosGE
     protected void beforeFindById(BancosGEDTO dto) throws RuleException, BusinessException, ApiException {
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         if (StringUtils.isBlank(dto.getCodBanco()))
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0002, COD_BANCO);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0002, COD_BANCO);
     }
 
     @Override
@@ -74,16 +74,16 @@ public class BancosGEBusiness extends AdapterBasicBusiness<BancosGEDTO, BancosGE
     protected void beforeDelete(BancosGEDTO dto) throws RuleException, BusinessException, ApiException {
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         if (StringUtils.isBlank(dto.getCodBanco()))
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0002, COD_BANCO);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0002, COD_BANCO);
     }
 
     private void validarDatosBanco(BancosGEDTO dto) throws RuleException, BusinessException, ApiException {
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         if (StringUtils.isBlank(dto.getCodBanco()) || StringUtils.length(dto.getCodBanco()) > 10)
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_BANCO_GE_VREQ_COD_BANCO));

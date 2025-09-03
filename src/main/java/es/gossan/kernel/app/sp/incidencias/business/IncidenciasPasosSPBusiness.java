@@ -1259,13 +1259,13 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
     @Override
     public void firmarIncidencia(GestionDocumentalCCDTO gestionDocumental) throws RuleException, BusinessException, ApiException {
         if (gestionDocumental == null)
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (gestionDocumental.getBinFichero() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "binFichero");
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, "binFichero");
 
         if (gestionDocumental.getCodIncidencia() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "codIncidencia");
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, "codIncidencia");
 
         byte[] file = generarParteConFirma(gestionDocumental.getCodIncidencia(), gestionDocumental.getBinFichero());
 
@@ -1290,34 +1290,34 @@ public class IncidenciasPasosSPBusiness extends AdapterBasicBusiness<Incidencias
             throws BusinessException, RuleException, ApiException, BusinessMailException, ApiMailException {
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getTipo() == null || dto.getTipo().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "tipo.id");
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, "tipo.id");
 
         if (dto.getTrabajo() == null || dto.getTrabajo().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "trabajo.id");
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, "trabajo.id");
 
         if (dto.getEstado() == null || dto.getEstado().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "estado.id");
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, "estado.id");
 
         if (dto.getIncidencia() == null || dto.getIncidencia().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.id");
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, "incidencia.id");
 
         if (dto.getIncidencia().getCliente() == null || dto.getIncidencia().getCliente().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.cliente.id");
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, "incidencia.cliente.id");
 
         if (StringUtils.isBlank(dto.getIncidencia().getCliente().getName()))
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.cliente.name");
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, "incidencia.cliente.name");
 
         if (StringUtils.isBlank(dto.getIncidencia().getCliente().getTxtEmail()))
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.cliente.txtEmail");
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, "incidencia.cliente.txtEmail");
 
         if (dto.getIncidencia().getFactura() == null || dto.getIncidencia().getFactura().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.factura.id");
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, "incidencia.factura.id");
 
         if (dto.getIncidencia().getFactura().getFecEmision() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0052, GenericErrorEnum.ERROR_0002, "incidencia.factura.fecEmision");
+            throw new ApiException(ClassIdEnum.CLASS_INCIDENCIAS_PASOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, "incidencia.factura.fecEmision");
 
         ParamGSDTO param = null;
 

@@ -85,13 +85,13 @@ public class ClienteAtributoCCBusiness extends AdapterBasicBusiness<ClienteAtrib
 
     public ClienteAtributoCCDTO persistir(ClienteAtributoCCDTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0018, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getCliente() == null || dto.getCliente().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0018, GenericErrorEnum.ERROR_0002, "cliente");
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "cliente");
 
         if (dto.getAtributo() == null || dto.getAtributo().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0018, GenericErrorEnum.ERROR_0002, "atributo");
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "atributo");
 
         // Buscamos el clienteAtributo en la BD
         ClienteAtributoCCDTO clienteAtributoBD = new ClienteAtributoCCDTO(dto.getCliente(), dto.getAtributo());

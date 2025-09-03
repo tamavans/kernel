@@ -82,32 +82,32 @@ public class IVOrdenListaCCBusiness extends AdapterBasicBusiness<IVOrdenListaCCD
         dto.setCodSeq(checkIfOrderExistAndAssignCodSeq(dto.getCodOrden()));
 
         if (dto.getArticulo() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0004, GenericErrorEnum.ERROR_0002, ARTICULO);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDEN_LISTA_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ARTICULO);
         }
 
         if (dto.getArticulo().getId() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0004, GenericErrorEnum.ERROR_0002, ARTICULO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDEN_LISTA_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ARTICULO_ID);
         }
 
         if (dto.getNumUnidades() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0004, GenericErrorEnum.ERROR_0002, NUM_UNIDADES);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDEN_LISTA_CC_BUSINESS, GenericErrorEnum.ERROR_0002, NUM_UNIDADES);
         }
 
         if (dto.getNumUnidades().doubleValue() <= 0) {
-            throw new ApiException(ClassIdEnum.CLASS_0004, GenericErrorEnum.ERROR_0005, NUM_UNIDADES);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDEN_LISTA_CC_BUSINESS, GenericErrorEnum.ERROR_0005, NUM_UNIDADES);
         }
 
         if (dto.getArticulo().getNumAtributos() != null && dto.getArticulo().getNumAtributos() > 0
                 && (dto.getNumUnidades().doubleValue() % 1d != 0)) {
-            throw new ApiException(ClassIdEnum.CLASS_0004, ClassErrorEnum.ERROR_1001);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDEN_LISTA_CC_BUSINESS, ClassErrorEnum.ERROR_1001);
         }
 
         if (dto.getCodOrden() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0004, GenericErrorEnum.ERROR_0002, COD_ORDEN);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDEN_LISTA_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_ORDEN);
         }
 
         if (dto.getCodOrden().intValue() <= 0) {
-            throw new ApiException(ClassIdEnum.CLASS_0004, GenericErrorEnum.ERROR_0005, COD_ORDEN);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDEN_LISTA_CC_BUSINESS, GenericErrorEnum.ERROR_0005, COD_ORDEN);
         }
 
         if (dto.getEstado() == null || dto.getEstado().getId() == null) {
@@ -139,15 +139,15 @@ public class IVOrdenListaCCBusiness extends AdapterBasicBusiness<IVOrdenListaCCD
     protected void beforeModify(IVOrdenListaCCDTO dto) throws RuleException, BusinessException, ApiException {
         IVOrdenListaCCDTO old = null;
         if (dto == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0004, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDEN_LISTA_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
         }
 
         if (dto.getCodSeq() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0004, GenericErrorEnum.ERROR_0002, COD_SEQ);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDEN_LISTA_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_SEQ);
         }
 
         if (dto.getCodSeq().intValue() <= 0) {
-            throw new ApiException(ClassIdEnum.CLASS_0004, GenericErrorEnum.ERROR_0005, COD_SEQ);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDEN_LISTA_CC_BUSINESS, GenericErrorEnum.ERROR_0005, COD_SEQ);
         }
 
         if (dto.getEstado() == null || dto.getEstado().getId() == null) {

@@ -76,22 +76,22 @@ public class MailSender implements IMailSender {
 
     private void validate(MailDTO dto) throws ApiMailException {
         if (dto == null)
-            throw new ApiMailException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0001);
+            throw new ApiMailException(ClassIdEnum.CLASS_MAILS_ENDER, GenericErrorEnum.ERROR_0001);
 
         if (dto.getTemplate() == null || StringUtils.isBlank(dto.getTemplate().getName()))
-            throw new ApiMailException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "template");
+            throw new ApiMailException(ClassIdEnum.CLASS_MAILS_ENDER, GenericErrorEnum.ERROR_0002, "template");
 
         if ((dto.getMails() == null || dto.getMails().isEmpty()) //
                 && (dto.getCcmails() == null || dto.getCcmails().isEmpty()) //
                 && (dto.getBccmails() == null || dto.getBccmails().isEmpty()))
-            throw new ApiMailException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "mails");
+            throw new ApiMailException(ClassIdEnum.CLASS_MAILS_ENDER, GenericErrorEnum.ERROR_0002, "mails");
 
         if (StringUtils.isBlank(dto.getFrom()) //
                 && StringUtils.isBlank(dto.getReply()))
-            throw new ApiMailException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "from");
+            throw new ApiMailException(ClassIdEnum.CLASS_MAILS_ENDER, GenericErrorEnum.ERROR_0002, "from");
 
         if (StringUtils.isBlank(dto.getSubject()))
-            throw new ApiMailException(ClassIdEnum.CLASS_0029, GenericErrorEnum.ERROR_0002, "subject");
+            throw new ApiMailException(ClassIdEnum.CLASS_MAILS_ENDER, GenericErrorEnum.ERROR_0002, "subject");
 
     }
 

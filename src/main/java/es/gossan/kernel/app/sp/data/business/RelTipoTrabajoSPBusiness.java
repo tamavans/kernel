@@ -40,7 +40,7 @@ public class RelTipoTrabajoSPBusiness extends AdapterBasicBusiness<RelTipoTrabaj
     @Override
     protected void beforeDelete(RelTipoTrabajoSPDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
         }
     }
 }

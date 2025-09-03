@@ -147,7 +147,7 @@ public abstract class BasicBusiness<E extends BasicDTO, DAO extends BaseMapperIn
         }
 
         if (throwExceptionWhenResponseIsEmpty && find == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0004, dto.getClass().getSimpleName(), dto.toString());
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0004, dto.getClass().getSimpleName(), dto.toString());
 
         securityFindId(find);
         afterFindById(find);

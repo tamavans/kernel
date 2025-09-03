@@ -39,10 +39,10 @@ public class RegistrosVFBusiness extends AdapterBasicBusiness<RegistroVFDTO, Reg
     @Override
     public RegistroVFDTO modify(RegistroVFDTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002, "id");
+            throw new ApiException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0002, "id");
 
         // Solo es posible crear una configuración al mismo tiempo para un emisor de factura.
         return updateSync.execute(dto.getId(), dto, dtoSync -> super.modify(dtoSync, findById(dtoSync)));
@@ -63,13 +63,13 @@ public class RegistrosVFBusiness extends AdapterBasicBusiness<RegistroVFDTO, Reg
     @Override
     public RegistroVFDTO create(RegistroVFDTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002, "id");
+            throw new ApiException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0002, "id");
 
         if (dto.getEmpresa() == null || dto.getEmpresa().getId() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_FACTURA);
 
         // Solo es posible crear una configuración al mismo tiempo para un emisor de factura.
@@ -85,31 +85,31 @@ public class RegistrosVFBusiness extends AdapterBasicBusiness<RegistroVFDTO, Reg
 
     private void verify(RegistroVFDTO dto) throws RuleException {
         if (dto.getFecha() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_FECHA);
 
         if (dto.getEmpresa() == null || dto.getEmpresa().getId() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_EMPRESA);
 
         if (dto.getTipo() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_TIPO);
 
         if (dto.getFactura() == null || dto.getFactura().getId() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_FACTURA);
 
         if (StringUtils.isBlank(dto.getXml()))
-            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_XML);
 
         if (dto.getProceso() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_PROCESO);
 
         if (StringUtils.isNotBlank(dto.getDescripcionError()) && dto.getDescripcionError().length() > RegistroVFDTO.DESCRIPCION_MAX_SIZE)
-            throw new RuleException(ClassIdEnum.CLASS_0034, GenericErrorEnum.ERROR_0007,
+            throw new RuleException(ClassIdEnum.CLASS_REGISTROS_VF_BUSINESS, GenericErrorEnum.ERROR_0007,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_REGISTROS_FIELD_DESCRIPCION_ERROR,
                     dto.getDescripcionError().length(), RegistroVFDTO.DESCRIPCION_MAX_SIZE);
     }

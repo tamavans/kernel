@@ -173,13 +173,13 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
 
         try {
             if (origenPeticion == null)
-                throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0002, "origenPeticion");
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, "origenPeticion");
 
             if (factura.getId() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0002, "factura.id");
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, "factura.id");
 
             if (StringUtils.isBlank(factura.getMail()))
-                throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0002, "factura.mail");
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, "factura.mail");
 
             this.origenPeticion = origenPeticion;
             this.emailNotificacion = emailNotificacion;
@@ -209,19 +209,19 @@ public class FacturaMailBusiness implements IFacturaMailBusiness {
 
         try {
             if (origenPeticion == null)
-                throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0002, "origenPeticion");
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, "origenPeticion");
 
             if (StringUtils.isBlank(xmlProfesoImpresion))
-                throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0002, "xmlProfesoImpresion");
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, "xmlProfesoImpresion");
 
             if (!new File(xmlProfesoImpresion).exists())
-                throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0004, "xmlProfesoImpresion", xmlProfesoImpresion);
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_MAIL_BUSINESS, GenericErrorEnum.ERROR_0004, "xmlProfesoImpresion", xmlProfesoImpresion);
 
             if (codPeriodo == null)
-                throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0002, "codPeriodo");
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, "codPeriodo");
 
             if (codImpresion == null)
-                throw new ApiException(ClassIdEnum.CLASS_0031, GenericErrorEnum.ERROR_0002, "codImpresion");
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, "codImpresion");
 
             if (!sendingWait())
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_IMPRESION_PROCESO_EN_EJECUCION));

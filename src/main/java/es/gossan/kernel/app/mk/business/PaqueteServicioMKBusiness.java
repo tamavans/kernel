@@ -155,28 +155,28 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
     private void validate(PaqueteServicioMKDTO dto) throws ApiException {
         // Que hacemos con el cod sec que es el id??
         if (dto.getPaquete() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, PAQUETE);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PAQUETE);
         if (dto.getPaquete().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, PAQUETE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PAQUETE_ID);
         if (dto.getServicio() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, SERVICIO);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, SERVICIO);
         if (dto.getServicio().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, SERVICIO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, SERVICIO_ID);
         if (dto.getImpPrecio() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, IMP_PRECIO);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, IMP_PRECIO);
     }
 
     private void validarFechas(PaqueteServicioMKDTO dto, PaqueteServicioMKDTO item) throws ApiException {
         if (item.getFecHasta() == null) {
             SimpleDateFormat sdf = new SimpleDateFormat(utilsMessages.getMessage(FinalKeyPropertiesEnum.CORE_GENERIC_DATE_FORMAT_SHORT));
             DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
-            throw new ApiException(ClassIdEnum.CLASS_0024, ClassErrorEnum.ERROR_1001, // Hay un servicio vigente desde {0} con un coste {1}
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, ClassErrorEnum.ERROR_1001, // Hay un servicio vigente desde {0} con un coste {1}
                     sdf.format(item.getFecDesde()), df.format(item.getImpPrecio()), item.getServicio().getName());
         }
         if (UtilsEnum.instance.compararFechas(dto.getFecDesde(), item.getFecHasta()) <= 0) {
             SimpleDateFormat sdf = new SimpleDateFormat(utilsMessages.getMessage(FinalKeyPropertiesEnum.CORE_GENERIC_DATE_FORMAT_SHORT));
             DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
-            throw new ApiException(ClassIdEnum.CLASS_0024, ClassErrorEnum.ERROR_1002, // hay un servicio vigente hasta {0} con un coste {1}.
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, ClassErrorEnum.ERROR_1002, // hay un servicio vigente hasta {0} con un coste {1}.
                                                                                       // La fecha debe ser posterior a la fecha {2}
                     sdf.format(item.getFecDesde()), df.format(item.getImpPrecio()), item.getServicio().getName());
         }
@@ -187,7 +187,7 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
                                 && UtilsEnum.instance.compararFechas(dto.getFecDesde(), item.getServicio().getFecHasta()) > 0)) //
         ) { //
             SimpleDateFormat sdf = new SimpleDateFormat(utilsMessages.getMessage(FinalKeyPropertiesEnum.CORE_GENERIC_DATE_FORMAT_SHORT));
-            throw new ApiException(ClassIdEnum.CLASS_0024, ClassErrorEnum.ERROR_1003, //
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, ClassErrorEnum.ERROR_1003, //
                     sdf.format(item.getServicio().getFecDesde()), sdf.format(item.getServicio().getFecHasta()));
         }
     }
@@ -197,7 +197,7 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
         super.beforeModify(dto);
 
         if (dto.getFecDesde() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, FEC_DESDE);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, FEC_DESDE);
 
         validate(dto);
 
@@ -233,7 +233,7 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
         if (item != null && item.getFecHasta() != null && UtilsEnum.instance.compararFechas(dto.getFecDesde(), item.getFecHasta()) <= 0) {
             SimpleDateFormat sdf = new SimpleDateFormat(utilsMessages.getMessage(FinalKeyPropertiesEnum.CORE_GENERIC_DATE_FORMAT_SHORT));
             DecimalFormat df = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
-            throw new ApiException(ClassIdEnum.CLASS_0024, ClassErrorEnum.ERROR_1002, sdf.format(item.getFecHasta()), df.format(item.getImpPrecio()),
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, ClassErrorEnum.ERROR_1002, sdf.format(item.getFecHasta()), df.format(item.getImpPrecio()),
                     dto.getServicio().getName());
         }
     }
@@ -263,27 +263,27 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
         super.beforeDelete(dto);
 
         if (dto.getId().longValue() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0005, ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0005, ID);
 
         if (dto.getPaquete() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, PAQUETE);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PAQUETE);
 
         if (dto.getPaquete().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, PAQUETE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PAQUETE_ID);
 
         if (dto.getServicio() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, SERVICIO);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, SERVICIO);
 
         if (dto.getServicio().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, SERVICIO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, SERVICIO_ID);
 
         if (dto.getFecOperacion() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, ClassErrorEnum.ERROR_1005);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, ClassErrorEnum.ERROR_1005);
 
         boolean fecOperacionIsMinorThanFecDesde = UtilsEnum.instance.compararFechas(dto.getFecOperacion(), dto.getFecDesde()) < 0;
         if (fecOperacionIsMinorThanFecDesde) {
             SimpleDateFormat sdf = new SimpleDateFormat(utilsMessages.getMessage(FinalKeyPropertiesEnum.CORE_GENERIC_DATE_FORMAT_SHORT));
-            throw new ApiException(ClassIdEnum.CLASS_0024, ClassErrorEnum.ERROR_1004, sdf.format(dto.getFecOperacion()));
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, ClassErrorEnum.ERROR_1004, sdf.format(dto.getFecOperacion()));
         }
     }
 
@@ -301,7 +301,7 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
     @Override
     protected void beforeFindById(PaqueteServicioMKDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
     }
 
     public void modifyAll(List<PaqueteServicioMKDTO> servicios) throws BusinessException, RuleException, ApiException {
@@ -323,16 +323,16 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
     @Transactional(rollbackFor = BusinessInternalException.class)
     public void borrarPorPaquete(PaqueteServicioMKDTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getPaquete() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, PAQUETE);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PAQUETE);
 
         if (dto.getPaquete().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, PAQUETE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PAQUETE_ID);
 
         if (dto.getPaquete().getId().intValue() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0005, PAQUETE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0005, PAQUETE_ID);
 
         try {
             getDao().borrarPorPaquete(dto);
@@ -343,19 +343,19 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
 
     public List<PaqueteServicioMKDTO> findByAbonadoPackages(PaqueteServicioMKDTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         if (dto.getPaquete() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, PAQUETE);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PAQUETE);
 
         if (dto.getPaquete().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, PAQUETE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PAQUETE_ID);
 
         if (dto.getPaquete().getId().intValue() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0005, PAQUETE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0005, PAQUETE_ID);
 
         try {
             return getDao().findByAbonadoPackages(dto);
@@ -367,25 +367,25 @@ public class PaqueteServicioMKBusiness extends AdapterBasicBusiness<PaqueteServi
     @Override
     public void borrarPorPaqueteServicio(PaqueteServicioMKDTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         if (dto.getPaquete() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, PAQUETE);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PAQUETE);
 
         if (dto.getPaquete().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, PAQUETE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PAQUETE_ID);
 
         if (dto.getPaquete().getId().intValue() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0005, PAQUETE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0005, PAQUETE_ID);
 
         if (dto.getServicio() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, SERVICIO);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, SERVICIO);
 
         if (dto.getServicio().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0002, SERVICIO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0002, SERVICIO_ID);
 
         if (dto.getServicio().getId().intValue() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0024, GenericErrorEnum.ERROR_0005, SERVICIO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_SERVICIO_MK_BUSINESS, GenericErrorEnum.ERROR_0005, SERVICIO_ID);
 
         try {
             getDao().borrarPorPaqueteServicio(dto);

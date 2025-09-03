@@ -477,16 +477,16 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
         if (dto != null) {
 
             if (dto.getCodCliente() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0012, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
+                throw new ApiException(ClassIdEnum.CLASS_COLLECTION_CO_BUSINESS, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
 
             if (dto.getCodFormaPago() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0012, GenericErrorEnum.ERROR_0002, COD_FORMA_PAGO);
+                throw new ApiException(ClassIdEnum.CLASS_COLLECTION_CO_BUSINESS, GenericErrorEnum.ERROR_0002, COD_FORMA_PAGO);
 
             if (dto.getCodProceso() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0012, GenericErrorEnum.ERROR_0002, COD_PROCESO);
+                throw new ApiException(ClassIdEnum.CLASS_COLLECTION_CO_BUSINESS, GenericErrorEnum.ERROR_0002, COD_PROCESO);
 
             if (dto.getImporte() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0012, GenericErrorEnum.ERROR_0002, IMPORTE);
+                throw new ApiException(ClassIdEnum.CLASS_COLLECTION_CO_BUSINESS, GenericErrorEnum.ERROR_0002, IMPORTE);
 
             IntroCarteraCODTO intro = new IntroCarteraCODTO();
 
@@ -511,7 +511,7 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                 } else if (Objects.equals(dto.getCodProceso(), CodigoProcesoPagoEnum.PAYME.getValue())) {
                     intro.setCodOrigenIntroSubtipo((long) CodigoProcesoPagoSubTipoEnum.PAYME.getValue());
                 } else {
-                    throw new ApiException(ClassIdEnum.CLASS_0012, ClassErrorEnum.ERROR_1001);
+                    throw new ApiException(ClassIdEnum.CLASS_COLLECTION_CO_BUSINESS, ClassErrorEnum.ERROR_1001);
                 }
             } else {
                 intro.setCodOrigenIntroSubtipo((long) dto.getCodProcesoSubtipo());

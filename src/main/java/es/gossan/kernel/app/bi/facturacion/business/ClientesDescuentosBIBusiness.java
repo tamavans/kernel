@@ -48,7 +48,7 @@ public class ClientesDescuentosBIBusiness extends AdapterBasicBusiness<ClienteDe
     @Override
     protected void beforeModify(ClienteDescuentoBIDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0059, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTES_DESCUENTOS_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         validate(dto);
     }
@@ -76,7 +76,7 @@ public class ClientesDescuentosBIBusiness extends AdapterBasicBusiness<ClienteDe
     @Override
     protected void beforeDelete(ClienteDescuentoBIDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0059, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTES_DESCUENTOS_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         boolean hayFiltro = false;
 

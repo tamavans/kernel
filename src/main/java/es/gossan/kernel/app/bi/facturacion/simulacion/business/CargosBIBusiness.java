@@ -225,10 +225,10 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
     @Override
     public void rehabilitarAbonadoCargos(CargosBIDTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getCodAbonado() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_ABONADOS_NAME_SINGULAR);
 
         try {
@@ -241,14 +241,14 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
     @Override
     public void cambiarAbonadoCliente(CargosBIDTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getCodCliente() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_CLIENTES_NAME_SINGULAR);
 
         if (dto.getCodAbonado() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_ABONADOS_NAME_SINGULAR);
 
         try {
@@ -276,46 +276,46 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
 
     private void validateCargo(CargosBIDTO dto) throws ApiException, BusinessException, RuleException {
         if (dto.getFecCargos() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_FECCARGOS);
 
         if (dto.getCodCliente() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_CLIENTES_NAME_SINGULAR);
 
         if (dto.getConcepto() == null || dto.getConcepto().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CONCEPTOS_NAME_SINGULAR);
 
         if (dto.getPeriodo() == null || dto.getPeriodo().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_PERIODOS_NAME_SINGULAR);
 
         if (dto.getImpCargo() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_IMPCARGO);
 
         if (dto.getImpCargo() < 0)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0012,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0012,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_IMPCARGO);
 
         if (dto.getNumUnidades() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_NUMUNIDADES);
 
         if (dto.getNumUnidades() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0012,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0012,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_CARGOS_FIELD_NUMUNIDADES);
 
         ClientesBIDTO clienteBI = clientesBIBusiness.findById(new ClientesBIDTO(dto.getCodCliente()));
         if (clienteBI == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0012,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0012,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_CLIENTES_NAME_SINGULAR);
 
         List<PeriodosBIDTO> periodosDisponibles = periodosDisponibles(clienteBI, false);
 
         if (periodosDisponibles.stream().filter(periodo -> periodo.getId().equals(dto.getPeriodo().getId())).count() == 0)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0012,
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0012,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_PERIODOS_NAME_SINGULAR);
     }
 
@@ -396,13 +396,13 @@ public class CargosBIBusiness extends AdapterBasicBusiness<CargosBIDTO, CargosBI
     @Override
     public List<PeriodosBIDTO> periodosDisponibles(ClientesBIDTO cliente, boolean paraMostrar) throws BusinessException, RuleException, ApiException {
         if (cliente == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (cliente.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002, "cliente.id");
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "cliente.id");
 
         if (cliente.getCiclo() == null && cliente.getCiclo().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0046, GenericErrorEnum.ERROR_0002, "cliente.ciclo.id");
+            throw new ApiException(ClassIdEnum.CLASS_CARGOS_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "cliente.ciclo.id");
 
         List<PeriodosBIDTO> periodos = new ArrayList<>();
 

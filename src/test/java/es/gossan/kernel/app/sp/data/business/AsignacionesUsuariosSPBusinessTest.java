@@ -44,7 +44,7 @@ public class AsignacionesUsuariosSPBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_GENERIC.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -56,7 +56,7 @@ public class AsignacionesUsuariosSPBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ASIGNACION);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0025.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_ASIGNACIONES_USUARIOS_SP_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -69,7 +69,7 @@ public class AsignacionesUsuariosSPBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ASIGNACION_ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0025.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_ASIGNACIONES_USUARIOS_SP_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -83,7 +83,7 @@ public class AsignacionesUsuariosSPBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(USUARIO);
 
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0025.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_ASIGNACIONES_USUARIOS_SP_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -98,7 +98,7 @@ public class AsignacionesUsuariosSPBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(ClassErrorEnum.ERROR_1001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0025.getCode(), ClassErrorEnum.ERROR_1001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_ASIGNACIONES_USUARIOS_SP_BUSINESS.getCode(), ClassErrorEnum.ERROR_1001.getCode()));
     }
 
     // Delete
@@ -111,6 +111,6 @@ public class AsignacionesUsuariosSPBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_GENERIC.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 }

@@ -124,9 +124,9 @@ public class ServiciosMKBusiness extends AdapterBasicBusiness<ServiciosMKDTO, Se
         validar(dto);
 
         if (dto.getIndProvisonable() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, IND_PROVISIONABLE);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, IND_PROVISIONABLE);
         if (dto.getIndVisibleFactura() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, IND_VISIBLE_FACTURA);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, IND_VISIBLE_FACTURA);
 
         ServiciosMKDTO dtoOld = this.findById(dto);
 
@@ -244,17 +244,17 @@ public class ServiciosMKBusiness extends AdapterBasicBusiness<ServiciosMKDTO, Se
     private void validar(ServiciosMKDTO dto) throws ApiException {
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, NAME);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, NAME);
         if (dto.getFecDesde() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, FEC_DESDE);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, FEC_DESDE);
         if (dto.getProducto() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, PRODUCTO);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PRODUCTO);
         if (dto.getProducto().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, PRODUCTO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PRODUCTO_ID);
         if (dto.getIndAdelantado() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, IND_ADELANTADO);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, IND_ADELANTADO);
         if (dto.getIndFacturacion() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, IND_FACTURACION);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, IND_FACTURACION);
 
         dto.setName(StringUtils.trim(dto.getName()));
     }
@@ -453,11 +453,11 @@ public class ServiciosMKBusiness extends AdapterBasicBusiness<ServiciosMKDTO, Se
     @Override
     public List<String> obtenerPaquetes(ServiciosMKDTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0001);
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
         if (dto.getId().longValue() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0005, ID);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0005, ID);
 
         try {
             return getDao().obtenerPaquetes(dto);
@@ -469,7 +469,7 @@ public class ServiciosMKBusiness extends AdapterBasicBusiness<ServiciosMKDTO, Se
     @Override
     public List<ServiciosMKDTO> obtenerServiciosVigentes(ServiciosMKDTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0023, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_SERVICIOS_MK_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         try {
             return getDao().obtenerServiciosVigentes(dto);

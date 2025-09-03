@@ -105,7 +105,7 @@ public class ClienteFacturasCCBusiness extends AdapterBasicBusiness<ClienteFactu
     @Override
     protected void beforeDelete(ClienteFacturasCCDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0047, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_FACTURAS_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getContador() != null && dto.getContador().intValue() == 1) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CONFIGURACION_FACTURAS_DEL_GENERICO));

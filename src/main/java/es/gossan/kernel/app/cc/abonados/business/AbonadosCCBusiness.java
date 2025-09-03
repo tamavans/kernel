@@ -284,11 +284,11 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
     private void validar(AbonadosCCDTO dto, AbonadosCCDTO original) throws RuleException, BusinessException, ApiException {
 
         if (dto.getId() != null && !existe(dto)) {
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
         }
 
         if (StringUtils.isBlank(dto.getTxtTerminal())) {
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, TXT_TERMINAL);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, TXT_TERMINAL);
         }
 
         dto.setTxtTerminal(StringUtils.trim(dto.getTxtTerminal()));
@@ -303,13 +303,13 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         }
 
         if (dto.getServicios() != null && !dto.getServicios().isEmpty() && (dto.getPaquete() == null || dto.getPaquete().getId() == null)) {
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, "paquete.id");
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "paquete.id");
         }
 
         // Es una modificación
         if (original != null) {
             if (original.getFecInstalacion() == null && dto.getFecInstalacion() != null && original.getFecBaja() != null) {
-                throw new ApiException(ClassIdEnum.CLASS_0011, ClassErrorEnum.ERROR_1005);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, ClassErrorEnum.ERROR_1005);
             }
 
             if (original.getCodPassToken() != null && !original.getCodPassToken().equals(dto.getCodPassToken())) {
@@ -1667,25 +1667,25 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         if (dto.getFecBaja() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, FEC_BAJA);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, FEC_BAJA);
 
         if (dto.getAbonadoObs() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ABONADO_OBS);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_OBS);
 
         if (dto.getAbonadoObs().getMotivo() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ABONADO_OBS_MOTIVO);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_OBS_MOTIVO);
 
         if (dto.getAbonadoObs().getMotivo().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ABONADO_OBS_MOTIVO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_OBS_MOTIVO_ID);
 
         if (dto.getCodPassToken() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
 
         if (oldDto.getCodPassToken() != null && !oldDto.getCodPassToken().equals(dto.getCodPassToken()))
             throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_OUTDATED_RECORD);
@@ -1932,13 +1932,13 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
             throw new RuleException(FinalKeyPropertiesEnum.FALTAN_PERMISOS);
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         if (dto.getCodPassToken() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
 
         AbonadosCCDTO dtoBDBeforeAnularBaja = findById(new AbonadosCCDTO(dto.getId()));
 
@@ -2016,28 +2016,28 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
             throw new RuleException(FinalKeyPropertiesEnum.FALTAN_PERMISOS);
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         if (dto.getFecBaja() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, FEC_BAJA);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, FEC_BAJA);
 
         if (dto.getAbonadoObs() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ABONADO_OBS);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_OBS);
 
         if (dto.getAbonadoObs().getFecOperacion() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ABONADO_OBS_FEC_OPERACION);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_OBS_FEC_OPERACION);
 
         if (dto.getAbonadoObs().getMotivo() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ABONADO_OBS_MOTIVO);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_OBS_MOTIVO);
 
         if (dto.getAbonadoObs().getMotivo().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ABONADO_OBS_MOTIVO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_OBS_MOTIVO_ID);
 
         if (dto.getCodPassToken() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
 
         Date fecOperacion = UtilsEnum.instance.limpiarFecha(dto.getAbonadoObs().getFecOperacion());
 
@@ -2317,7 +2317,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
 
     private boolean validarExisteTxtTerminalMismoCliente(AbonadosCCDTO dto) throws BusinessException, ApiException {
         if (dto.getCliente() == null || dto.getCliente().getId() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, CLIENTE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, CLIENTE_ID);
         }
         Long numAbonadosConTxtTerminal = null;
         try {
@@ -2465,7 +2465,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
             AbonadosCCDTO original = getDao().getById(new AbonadosCCDTO(dto.getId()));
 
             if (original.getFecBaja() != null) {
-                throw new ApiException(ClassIdEnum.CLASS_0011, ClassErrorEnum.ERROR_1004);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, ClassErrorEnum.ERROR_1004);
             }
 
             abonadosBIBusiness.desinstalar(new AbonadosBIDTO(dto.getId()));
@@ -2682,10 +2682,10 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
     @Override
     public Long countSubscriberByCustomer(AbonadosCCDTO abonado) throws BusinessException, ApiException {
         if (abonado == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (abonado.getCliente() == null || abonado.getCliente().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, CLIENTE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, CLIENTE_ID);
 
         try {
             return getDao().countSubscriberByCustomer(abonado);
@@ -2697,10 +2697,10 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
     @Override
     public AbonadosCCDTO modify(AbonadosCCDTO abonado) throws BusinessException, RuleException, ApiException {
         if (abonado == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (abonado.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         return modifySync.execute(abonado.getId(), abonado, dto -> {
             AbonadosCCDTO original;
@@ -2784,10 +2784,10 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
 
     private String getTxtTerminal(AbonadosCCDTO abonado) throws ApiException {
         if (abonado == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (StringUtils.isBlank(abonado.getTxtTerminal()))
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, TXT_TERMINAL);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, TXT_TERMINAL);
 
         return abonado.getTxtTerminal();
     }
@@ -2795,19 +2795,19 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
     @Override
     public List<AbonadosCCDTO> searchByCustomerAndTxtTerminal(AbonadosCCDTO abonado) throws BusinessException, ApiException {
         if (abonado == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (abonado.getCliente() == null || abonado.getCliente().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, CLIENTE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, CLIENTE_ID);
 
         if (StringUtils.isBlank(abonado.getTxtTerminal()))
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, TXT_TERMINAL);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, TXT_TERMINAL);
 
         if (StringUtils.isBlank(abonado.getTxtAlias()))
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, "txtAlias");
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "txtAlias");
 
         if (StringUtils.isBlank(abonado.getTxtObservaciones()))
-            throw new ApiException(ClassIdEnum.CLASS_0011, GenericErrorEnum.ERROR_0002, "txtObservaciones");
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "txtObservaciones");
 
         try {
             abonado.setLimiteQuery(IAbonadosCCBusiness.LIMIT_SEARCH_BY_CUSTOMER);
@@ -2876,7 +2876,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                         if (abonadoServicioLoop.getId() != null) {
 
                             if (!mapAbonadoServicioBD.containsKey(abonadoServicioLoop.getId() + "-" + abonadoServicioLoop.getServicio().getId())) {
-                                throw new ApiException(ClassIdEnum.CLASS_0011, ClassErrorEnum.ERROR_1003,
+                                throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, ClassErrorEnum.ERROR_1003,
                                         abonadoServicioLoop.getServicio().getId().toString());
                             }
 
@@ -2938,7 +2938,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
             }
 
             if (!error.toString().isEmpty()) {
-                throw new ApiException(ClassIdEnum.CLASS_0011, ClassErrorEnum.ERROR_1006, error.toString());
+                throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, ClassErrorEnum.ERROR_1006, error.toString());
             }
         }
     }
@@ -3070,12 +3070,12 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                     }
                 }
             } else {
-                throw new ApiException(ClassIdEnum.CLASS_0011, ClassErrorEnum.ERROR_1001);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, ClassErrorEnum.ERROR_1001);
             }
 
             for (AbonadoServicioCCDTO abonadoServicioLoop : abonado.getServicios()) {
                 if (abonadoServicioLoop.getId() == null && !listServiciosOpcionales.contains(abonadoServicioLoop.getServicio().getId())) {
-                    throw new ApiException(ClassIdEnum.CLASS_0011, ClassErrorEnum.ERROR_1002, abonadoServicioLoop.getServicio().getId().toString());
+                    throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, ClassErrorEnum.ERROR_1002, abonadoServicioLoop.getServicio().getId().toString());
                 }
             }
         }

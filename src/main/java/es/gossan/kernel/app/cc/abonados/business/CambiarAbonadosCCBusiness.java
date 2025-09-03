@@ -175,13 +175,13 @@ public class CambiarAbonadosCCBusiness implements ICambiarAbonadosCCBusiness {
 
     private void validarDatosObligatorios(AbonadosCCDTO dto) throws ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0002, ID);
 
         if (dto.getCliente() == null || dto.getCliente().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0002, CLIENTE + "." + ID);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0002, CLIENTE + "." + ID);
     }
 
     private Optional<AbonadosCCDTO> getOriginalSubscriber(Long subscriberId) throws BusinessException {

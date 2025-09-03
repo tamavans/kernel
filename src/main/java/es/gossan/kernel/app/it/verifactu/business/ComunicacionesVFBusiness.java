@@ -35,10 +35,10 @@ public class ComunicacionesVFBusiness extends AdapterBasicBusiness<ComunicacionV
     @Override
     public ComunicacionVFDTO modify(ComunicacionVFDTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_VF_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002, "id");
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_VF_BUSINESS, GenericErrorEnum.ERROR_0002, "id");
 
         // Solo es posible crear una configuración al mismo tiempo para un emisor de factura.
         return updateSync.execute(dto.getId(), dto, dtoSync -> super.modify(dtoSync, findById(dtoSync)));
@@ -59,10 +59,10 @@ public class ComunicacionesVFBusiness extends AdapterBasicBusiness<ComunicacionV
     @Override
     public ComunicacionVFDTO create(ComunicacionVFDTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_VF_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getEmpresa() == null || dto.getEmpresa().getId() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_COMUNICACIONES_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_EMPRESA);
 
         // Solo es posible crear una configuración al mismo tiempo para un emisor de factura.
@@ -78,24 +78,24 @@ public class ComunicacionesVFBusiness extends AdapterBasicBusiness<ComunicacionV
 
     private void verify(ComunicacionVFDTO dto) throws RuleException {
         if (dto.getFecha() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_COMUNICACIONES_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_FECHA);
 
         if (dto.getEmpresa() == null || dto.getEmpresa().getId() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_COMUNICACIONES_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_EMPRESA);
 
         if (dto.getProceso() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_COMUNICACIONES_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_PROCESO);
 
         if (StringUtils.isNotBlank(dto.getAddress()) && dto.getAddress().length() > ComunicacionVFDTO.ADDRESS_SIZE)
-            throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0007,
+            throw new RuleException(ClassIdEnum.CLASS_COMUNICACIONES_VF_BUSINESS, GenericErrorEnum.ERROR_0007,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_ADDRESS, dto.getAddress().length(),
                     ComunicacionVFDTO.ADDRESS_SIZE);
 
         if (dto.getRespuestaProcesada() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0035, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_COMUNICACIONES_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_RESPUESTA_PROCESADA);
     }
 

@@ -136,21 +136,21 @@ public class CuadrantesDescuentoMKBusiness
             dto.setIndTipoUmbral(CuadranteDescuentoIndTipoUmbralEnum.MONTO);
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new RuleException(ClassIdEnum.CLASS_0056, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_CUADRANTES_DESCUENTO_MK_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_MK_CUADRANTES_DESCUENTO_FIELD_NAME);
 
         if (dto.getIndTipoRef() == AgrupacionesIndTipoRefEnum.PAQUETES) {
             if (dto.getServicio() == null || dto.getServicio().getId() == null)
-                throw new RuleException(ClassIdEnum.CLASS_0056, GenericErrorEnum.ERROR_0002,
+                throw new RuleException(ClassIdEnum.CLASS_CUADRANTES_DESCUENTO_MK_BUSINESS, GenericErrorEnum.ERROR_0002,
                         FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_MK_CUADRANTES_DESCUENTO_FIELD_SERVICIO);
         } else {
             if (dto.getConcepto() == null || dto.getConcepto().getId() == null)
-                throw new RuleException(ClassIdEnum.CLASS_0056, GenericErrorEnum.ERROR_0002,
+                throw new RuleException(ClassIdEnum.CLASS_CUADRANTES_DESCUENTO_MK_BUSINESS, GenericErrorEnum.ERROR_0002,
                         FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_MK_CUADRANTES_DESCUENTO_FIELD_CONCEPTO);
         }
 
         if (dto.getFecDesde() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0056, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_CUADRANTES_DESCUENTO_MK_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_MK_CUADRANTES_DESCUENTO_FIELD_FECDESDE);
     }
 

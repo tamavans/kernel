@@ -31,11 +31,11 @@ public class CallCallesCCBusiness extends AdapterBasicBusiness<CallCallesCCDTO, 
         super.beforeCreate(dto);
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new RuleException(ClassIdEnum.CLASS_0054, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_CALL_CALLES_CC_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_CALL_CALLES_FIELD_NAME);
 
         if (nombreUnico(dto))
-            throw new RuleException(ClassIdEnum.CLASS_0054, GenericErrorEnum.ERROR_0013);
+            throw new RuleException(ClassIdEnum.CLASS_CALL_CALLES_CC_BUSINESS, GenericErrorEnum.ERROR_0013);
     }
 
     private boolean nombreUnico(CallCallesCCDTO dto) throws BusinessException {
@@ -50,10 +50,10 @@ public class CallCallesCCBusiness extends AdapterBasicBusiness<CallCallesCCDTO, 
     @Override
     protected void beforeDelete(CallCallesCCDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new RuleException(ClassIdEnum.CLASS_0054, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_CALL_CALLES_CC_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_CALL_CALLES_FIELD_NAME);
     }
 }

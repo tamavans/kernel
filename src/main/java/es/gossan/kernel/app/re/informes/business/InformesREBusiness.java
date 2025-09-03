@@ -61,10 +61,10 @@ public class InformesREBusiness extends AdapterBasicBusiness<InformesREDTO, Info
     @Override
     protected void beforeFindById(InformesREDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0055, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_INFORMES_RE_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (StringUtils.isBlank(dto.getFichero()))
-            throw new ApiException(ClassIdEnum.CLASS_0055, GenericErrorEnum.ERROR_0002, "fichero");
+            throw new ApiException(ClassIdEnum.CLASS_INFORMES_RE_BUSINESS, GenericErrorEnum.ERROR_0002, "fichero");
     }
 
     private void validateRE(InformesREDTO dto) throws RuleException, BusinessException {

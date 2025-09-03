@@ -52,22 +52,22 @@ public class AgrupacionesDescuentosMKBusiness extends AdapterBasicBusiness<Agrup
 
     private void validateCreate(AgrupacionesDescuentosMKDTO dto) throws ApiException {
         if (dto.getAgrupacion() == null || dto.getAgrupacion().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0002, AGRUPACION_ID);
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, AGRUPACION_ID);
 
         if (dto.getCuadrante() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0002, CUADRANTE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, CUADRANTE_ID);
     }
 
     @Override
     public void desvincularCuadrantes(AgrupacionesDescuentosMKDTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         if (dto.getAgrupacion() == null || dto.getAgrupacion().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0002, AGRUPACION_ID);
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, AGRUPACION_ID);
 
         if (dto.getCuadranteSelected() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0002, CUADRANTE_SELECTED);
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, CUADRANTE_SELECTED);
 
         try {
             getDao().desvincularCuadrantes(dto);
@@ -79,7 +79,7 @@ public class AgrupacionesDescuentosMKBusiness extends AdapterBasicBusiness<Agrup
     @Override
     public void persistir(AgrupacionesDescuentosMKDTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         if (dto.getCodSec() == null) {
             create(dto);
@@ -91,22 +91,22 @@ public class AgrupacionesDescuentosMKBusiness extends AdapterBasicBusiness<Agrup
     @Override
     protected void beforeFindById(AgrupacionesDescuentosMKDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         if (dto.getAgrupacion() == null || dto.getAgrupacion().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0002, AGRUPACION_ID);
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, AGRUPACION_ID);
 
         if (dto.getCuadrante() == null || dto.getCuadrante().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0002, CUADRANTE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, CUADRANTE_ID);
 
         if (dto.getCodSec() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0002, "codSec");
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, "codSec");
     }
 
     @Override
     protected void beforeModify(AgrupacionesDescuentosMKDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         initializeModify(dto);
 
@@ -117,16 +117,16 @@ public class AgrupacionesDescuentosMKBusiness extends AdapterBasicBusiness<Agrup
 
     private void validateModify(AgrupacionesDescuentosMKDTO dto) throws ApiException {
         if (dto.getAgrupacion() == null || dto.getAgrupacion().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0002, AGRUPACION_ID);
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, AGRUPACION_ID);
 
         if (dto.getCuadrante() == null || dto.getCuadrante().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0002, CUADRANTE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, CUADRANTE_ID);
 
         if (dto.getCodSec() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0002, "codSec");
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, "codSec");
 
         if (dto.getFecDesde() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0002, "fecDesde");
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0002, "fecDesde");
     }
 
     private void initializeModify(AgrupacionesDescuentosMKDTO dto) {
@@ -163,7 +163,7 @@ public class AgrupacionesDescuentosMKBusiness extends AdapterBasicBusiness<Agrup
         int compare = dto.getFecDesde().compareTo(oldDto.getFecDesde());
 
         if (compare < 0) {
-            throw new ApiException(ClassIdEnum.CLASS_0057, GenericErrorEnum.ERROR_0011, "fecDesde", oldDto.getFecDesde());
+            throw new ApiException(ClassIdEnum.CLASS_AGRUPACIONES_DESCUENTOS_MK_BUSINESS, GenericErrorEnum.ERROR_0011, "fecDesde", oldDto.getFecDesde());
         } else if (compare > 0) {
             oldDto.setFecHasta(dto.getFecDesde());
 

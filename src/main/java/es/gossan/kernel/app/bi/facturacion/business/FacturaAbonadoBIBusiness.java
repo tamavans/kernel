@@ -27,7 +27,7 @@ public class FacturaAbonadoBIBusiness extends AdapterBasicBusiness<FacturaAbonad
     @Override
     protected void beforeDelete(FacturaAbonadoBIDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0049, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_ABONADO_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFactura() == null && dto.getFactura().getId() != null) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,

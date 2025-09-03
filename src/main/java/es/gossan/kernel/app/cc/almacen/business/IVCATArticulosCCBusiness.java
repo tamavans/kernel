@@ -42,7 +42,7 @@ public class IVCATArticulosCCBusiness extends AdapterBasicBusiness<IVCATArticulo
 
     private void validar(IVCATArticulosCCDTO dto) throws ApiException, RuleException, BusinessException {
         if (StringUtils.isBlank(dto.getName())) {
-            throw new ApiException(ClassIdEnum.CLASS_0008, GenericErrorEnum.ERROR_0002, NAME);
+            throw new ApiException(ClassIdEnum.CLASS_IV_CAT_ARTICULOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, NAME);
         }
 
         Long count = null;

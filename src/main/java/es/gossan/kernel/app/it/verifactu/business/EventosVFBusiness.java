@@ -38,10 +38,10 @@ public class EventosVFBusiness extends AdapterBasicBusiness<EventoVFDTO, EventoV
     @Override
     public EventoVFDTO modify(EventoVFDTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_EVENTOS_VF_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0002, "id");
+            throw new ApiException(ClassIdEnum.CLASS_EVENTOS_VF_BUSINESS, GenericErrorEnum.ERROR_0002, "id");
 
         // Solo es posible crear una configuración al mismo tiempo para un emisor de factura.
         return updateSync.execute(dto.getId(), dto, dtoSync -> super.modify(dtoSync, findById(dtoSync)));
@@ -62,10 +62,10 @@ public class EventosVFBusiness extends AdapterBasicBusiness<EventoVFDTO, EventoV
     @Override
     public EventoVFDTO create(EventoVFDTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_EVENTOS_VF_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getEmpresa() == null || dto.getEmpresa().getId() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_EVENTOS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_EMPRESA);
 
         // Solo es posible crear un evento al mismo tiempo para un emisor de factura.
@@ -81,19 +81,19 @@ public class EventosVFBusiness extends AdapterBasicBusiness<EventoVFDTO, EventoV
 
     private void verify(EventoVFDTO dto) throws RuleException {
         if (dto.getFecha() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_EVENTOS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_FECHA);
 
         if (dto.getEmpresa() == null || dto.getEmpresa().getId() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_EVENTOS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_EMPRESA);
 
         if (dto.getTipo() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_EVENTOS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_TIPO);
 
         if (StringUtils.isBlank(dto.getXml()))
-            throw new RuleException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_EVENTOS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_EVENTOS_FIELD_XML);
     }
 

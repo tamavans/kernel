@@ -73,17 +73,17 @@ public class AsignacionesUsuariosSPBusiness extends AdapterBasicBusiness<Asignac
         super.beforeCreate(dto);
 
         if (dto.getAsignacion() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_USUARIOS_SP_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getAsignacion().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0002, ASIGNACION_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_USUARIOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, ASIGNACION_ID);
 
         if (dto.getUsuario() == null || StringUtils.isBlank(dto.getUsuario()))
-            throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0002, USUARIO);
+            throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_USUARIOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, USUARIO);
 
         try {
             if (getDao().exists(dto) > 0) {
-                throw new ApiException(ClassIdEnum.CLASS_0025, ClassErrorEnum.ERROR_1001);
+                throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_USUARIOS_SP_BUSINESS, ClassErrorEnum.ERROR_1001);
             }
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -93,12 +93,12 @@ public class AsignacionesUsuariosSPBusiness extends AdapterBasicBusiness<Asignac
     @Override
     protected void beforeDelete(AsignacionesUsuariosSPDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto.getAsignacion() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_USUARIOS_SP_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getAsignacion().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0002, ASIGNACION_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_USUARIOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, ASIGNACION_ID);
 
         if (dto.getUsuario() == null || StringUtils.isBlank(dto.getUsuario()))
-            throw new ApiException(ClassIdEnum.CLASS_0025, GenericErrorEnum.ERROR_0002, USUARIO);
+            throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_USUARIOS_SP_BUSINESS, GenericErrorEnum.ERROR_0002, USUARIO);
     }
 }

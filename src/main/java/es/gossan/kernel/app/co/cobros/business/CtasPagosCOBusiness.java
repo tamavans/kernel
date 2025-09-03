@@ -36,13 +36,13 @@ public class CtasPagosCOBusiness extends AdapterBasicBusiness<CtasPagosCODTO, Ct
         validate(dto);
 
         if (existsId(dto) > 0)
-            throw new RuleException(ClassIdEnum.CLASS_0039, GenericErrorEnum.ERROR_0013);
+            throw new RuleException(ClassIdEnum.CLASS_CTASPAGOS_CO_BUSINESS, GenericErrorEnum.ERROR_0013);
 
         CtasPagosCODTO tmp = new CtasPagosCODTO();
         tmp.setName(dto.getName());
 
         if (existsName(tmp) > 0)
-            throw new RuleException(ClassIdEnum.CLASS_0039, GenericErrorEnum.ERROR_0013);
+            throw new RuleException(ClassIdEnum.CLASS_CTASPAGOS_CO_BUSINESS, GenericErrorEnum.ERROR_0013);
     }
 
     @Override
@@ -52,16 +52,16 @@ public class CtasPagosCOBusiness extends AdapterBasicBusiness<CtasPagosCODTO, Ct
         validate(dto);
 
         if (existsName(dto) > 0)
-            throw new RuleException(ClassIdEnum.CLASS_0039, GenericErrorEnum.ERROR_0013);
+            throw new RuleException(ClassIdEnum.CLASS_CTASPAGOS_CO_BUSINESS, GenericErrorEnum.ERROR_0013);
     }
 
     private void validate(CtasPagosCODTO dto) throws RuleException {
         if (dto.getId() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0039, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_CTASPAGOS_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CTAS_PAGOS_FIELD_ID);
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new RuleException(ClassIdEnum.CLASS_0039, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_CTASPAGOS_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CTAS_PAGOS_FIELD_NAME);
 
         afterValidate(dto);

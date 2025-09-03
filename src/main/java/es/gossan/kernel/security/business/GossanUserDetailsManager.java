@@ -570,7 +570,7 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
 
     private void validateUser(GosUserDTO user) throws RuleException, ApiException {
         if (user == null)
-            throw new ApiException(ClassIdEnum.CLASS_0013, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GOSSAN_USER_DETAILS_MANAGER, GenericErrorEnum.ERROR_0001);
 
         if (StringUtils.isBlank(user.getUsername()))
             throw new RuleException(FinalKeyPropertiesEnum.CREATE_USER_VAL_NAME);

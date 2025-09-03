@@ -254,10 +254,10 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     @Override
     public ClienteCCDTO modify(ClienteCCDTO cliente) throws BusinessException, RuleException, ApiException {
         if (cliente == null)
-            throw new ApiException(ClassIdEnum.CLASS_0005, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (cliente.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0005, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         return modifySync.execute(cliente.getId(), cliente, dto -> {
             ClienteCCDTO original;
@@ -695,10 +695,10 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         }
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0005, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0005, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         try {
 
@@ -734,15 +734,15 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         }
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0005, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0005, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         ClienteCCDTO dtoBD = findById(new ClienteCCDTO(dto.getId()));
 
         if (dtoBD.getFecBaja() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0005, ClassErrorEnum.ERROR_1001);
+            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, ClassErrorEnum.ERROR_1001);
 
         try {
             if (dto.getCodClienteP() != null) {

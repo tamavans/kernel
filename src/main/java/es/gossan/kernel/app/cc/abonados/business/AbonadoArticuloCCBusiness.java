@@ -135,10 +135,10 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
     public AbonadoArticuloCCDTO modify(AbonadoArticuloCCDTO dto) throws BusinessException, RuleException, ApiException {
         try {
             if (dto == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0001);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
             if (dto.getId() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ID);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ID);
 
             return super.modify(dto, getDao().getById(dto));
         } catch (GossanMapperException | SQLException e) {
@@ -219,35 +219,35 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
             super.beforeDelete(dto);
 
             if (dto.getId() <= 0)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_ID, "0");
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0008, ERROR_ID, "0");
 
             if (dto.getArticulo() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO);
 
             if (dto.getArticulo().getId() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO_ID);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO_ID);
 
             if (dto.getArticulo().getId() <= 0)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_ARTICULO_ID, "0");
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0008, ERROR_ARTICULO_ID, "0");
 
             if (dto.getAbonado() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ABONADO);
 
             if (dto.getAbonado().getId() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_ID);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_ID);
 
             if (dto.getAbonado().getId() <= 0)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_ABONADO_ID, "0");
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0008, ERROR_ABONADO_ID, "0");
 
             // ¡¡¡El cliente tiene que venir informado en el abonado, no podemos obtener el abonado, ya que se producirían ciclos!!!
             if (dto.getAbonado().getCliente() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE);
 
             if (dto.getAbonado().getCliente().getId() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE_ID);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE_ID);
 
             if (dto.getAbonado().getCliente().getId() <= 0)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_CLIENTE_ID, "0");
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0008, ERROR_CLIENTE_ID, "0");
 
             AbonadoArticuloCCDTO dtoBD = getDao().getById(dto);
 
@@ -288,10 +288,10 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
     public void actualizarProcesoEnvio(AbonadoArticuloCCDTO dto) throws BusinessException, ApiException {
         try {
             if (dto == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0001);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
             if (dto.getCodUltimaAlarma() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_COD_ULTIMA_ALARMA);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_COD_ULTIMA_ALARMA);
 
             getDao().actualizarProcesoEnvio(dto);
         } catch (GossanMapperException | SQLException e) {
@@ -303,22 +303,22 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
     public List<AbonadoArticuloCCDTO> obtenerArticulosInstalados(AbonadoArticuloCCDTO dto) throws BusinessException, ApiException {
         try {
             if (dto == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0001);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
             if (dto.getArticulosAFiltrar() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULOS_A_FILTRAR);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ARTICULOS_A_FILTRAR);
 
             if (dto.getAbonado() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ABONADO);
 
             if (dto.getAbonado().getCliente() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_CLIENTE);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_CLIENTE);
 
             if (dto.getAbonado().getCliente().getId() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_CLIENTE_ID);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_CLIENTE_ID);
 
             if (dto.getAbonado().getCliente().getId() <= 0)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_ABONADO_CLIENTE_ID, "0");
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0008, ERROR_ABONADO_CLIENTE_ID, "0");
 
             return getDao().obtenerArticulosInstalados(dto);
         } catch (GossanMapperException | SQLException e) {
@@ -333,22 +333,22 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
     public List<AbonadoArticuloCCDTO> obtenerMacClientes(AbonadoArticuloCCDTO dto) throws BusinessException, ApiException {
         try {
             if (dto == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0001);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
             if (dto.getArticulosAFiltrar() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULOS_A_FILTRAR);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ARTICULOS_A_FILTRAR);
 
             if (dto.getAbonado() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ABONADO);
 
             if (dto.getAbonado().getCliente() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_CLIENTE);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_CLIENTE);
 
             if (dto.getAbonado().getCliente().getId() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_CLIENTE_ID);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_CLIENTE_ID);
 
             if (dto.getAbonado().getCliente().getId() <= 0)
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_ABONADO_CLIENTE_ID, "0");
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0008, ERROR_ABONADO_CLIENTE_ID, "0");
 
             return getDao().obtenerMacClientes(dto);
         } catch (GossanMapperException | SQLException e) {
@@ -369,38 +369,38 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
 
     private void validarCreateModify(AbonadoArticuloCCDTO dto, boolean modify) throws BusinessException, ApiException {
         if (modify && dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ID);
 
         if (modify && dto.getId() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_ID, "0");
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0008, ERROR_ID, "0");
 
         if (dto.getArticulo() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO);
 
         if (dto.getArticulo().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ARTICULO_ID);
 
         if (dto.getArticulo().getId() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_ARTICULO_ID, "0");
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0008, ERROR_ARTICULO_ID, "0");
 
         if (dto.getAbonado() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ABONADO);
 
         if (dto.getAbonado().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_ABONADO_ID);
 
         if (dto.getAbonado().getId() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_ABONADO_ID, "0");
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0008, ERROR_ABONADO_ID, "0");
 
         // ¡¡¡El cliente tiene que venir informado en el abonado, no podemos obtener el abonado, ya que se producirían ciclos!!!
         if (dto.getAbonado().getCliente() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE);
 
         if (dto.getAbonado().getCliente().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_CLIENTE_ID);
 
         if (dto.getAbonado().getCliente().getId() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0008, ERROR_CLIENTE_ID, "0");
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0008, ERROR_CLIENTE_ID, "0");
 
         try {
             // Dependiendo del tipo de artículo se realizan unas validaciones u otras
@@ -423,7 +423,7 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
             if (dto.getArticulo().getIdentificadorAbonado() == 1) {
                 if (modify) {
                     // Un artículo identificador no puede ser modificado
-                    throw new ApiException(ClassIdEnum.CLASS_0020, ClassErrorEnum.ERROR_1001);
+                    throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, ClassErrorEnum.ERROR_1001);
                 } else {
                     // Verificamos que el abonado no tenga asignado otro artículo identificador.
                     List<IVArticulosCCDTO> listArticulosIdentificadores;
@@ -449,7 +449,7 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
                             }
 
                             if (!listAbonadoArticulo.isEmpty()) {
-                                throw new ApiException(ClassIdEnum.CLASS_0020, ClassErrorEnum.ERROR_1002);
+                                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, ClassErrorEnum.ERROR_1002);
                             }
                         }
                     }
@@ -457,7 +457,7 @@ public class AbonadoArticuloCCBusiness extends AdapterBasicBusiness<AbonadoArtic
             }
 
             if (StringUtils.isBlank(dto.getRefArticulo()))
-                throw new ApiException(ClassIdEnum.CLASS_0020, GenericErrorEnum.ERROR_0002, ERROR_REF_ARTICULO);
+                throw new ApiException(ClassIdEnum.CLASS_ABONADO_ARTICULO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ERROR_REF_ARTICULO);
 
             // Busco el equipo para determinar si existe en el almacén
             dto.setEquipo(recuperarEquipoDelAlmacen(dto));

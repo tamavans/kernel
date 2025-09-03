@@ -67,7 +67,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -80,7 +80,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(TIPO);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -93,7 +93,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(XML);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -142,7 +142,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -154,7 +154,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(XML);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -167,7 +167,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(PROCESO);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -229,7 +229,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -242,7 +242,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -317,7 +317,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -330,7 +330,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -408,7 +408,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -422,7 +422,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -526,7 +526,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -540,7 +540,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -648,7 +648,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -660,7 +660,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -673,7 +673,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FECHA);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -781,7 +781,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -793,7 +793,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -806,7 +806,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FECHA);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -908,7 +908,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -920,7 +920,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -933,7 +933,7 @@ public class DetectarAnomaliasRegistroFacturacionBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(FECHA);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0040.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test

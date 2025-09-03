@@ -97,7 +97,7 @@ public class IVProveedorCCBusiness extends AdapterBasicBusiness<IVProveedorCCDTO
     private void validate(IVProveedorCCDTO dto) throws RuleException, BusinessException, ApiException {
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new ApiException(ClassIdEnum.CLASS_0009, GenericErrorEnum.ERROR_0002, NAME);
+            throw new ApiException(ClassIdEnum.CLASS_IV_PROVEEDOR_CC_BUSINESS, GenericErrorEnum.ERROR_0002, NAME);
 
         if (!StringUtils.isBlank(dto.getTxtCcc()) && !IbanUtil.isValid(dto.getTxtCcc())) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_IV_PROVEEDOR_CC_VAL_CCC));

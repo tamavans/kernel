@@ -70,7 +70,7 @@ public class IVCTOCCBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_GENERIC.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -82,7 +82,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(TXT_REFERENCIA);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -95,7 +95,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(MODELO);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -109,7 +109,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(MODELO_ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -124,7 +124,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(DIRECCION);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -140,7 +140,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(DIRECCION_LOCALIDAD_ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -158,7 +158,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(TIPO_INSTALACION);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -177,7 +177,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(TIPO_INSTALACION_ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -197,7 +197,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(TXT_FIBRA);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -220,7 +220,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0004.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(MODELO);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0004.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0004.getCode()));
     }
 
     // Modify
@@ -233,7 +233,7 @@ public class IVCTOCCBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_GENERIC.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
     @Test
@@ -245,7 +245,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_GENERIC.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -258,7 +258,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(TXT_REFERENCIA);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -272,7 +272,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(MODELO);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -287,7 +287,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(MODELO_ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -303,7 +303,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(DIRECCION);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -320,7 +320,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(DIRECCION_LOCALIDAD_ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -339,7 +339,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(TIPO_INSTALACION);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -359,7 +359,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(TIPO_INSTALACION_ID);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     @Test
@@ -380,7 +380,7 @@ public class IVCTOCCBusinessTest {
         Assertions.assertThat(((ApiException) error).getMessage()).isEqualTo(GenericErrorEnum.ERROR_0002.getMessage());
         Assertions.assertThat(((ApiException) error).getMessageArgs()[0]).isEqualTo(TXT_FIBRA);
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0010.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS.getCode(), GenericErrorEnum.ERROR_0002.getCode()));
     }
 
     // Delete
@@ -393,7 +393,7 @@ public class IVCTOCCBusinessTest {
 
         Assertions.assertThat(error).isInstanceOf(ApiException.class).hasMessage(GenericErrorEnum.ERROR_0001.getMessage());
         Assertions.assertThat(((ApiException) error).getCode())
-                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_0000.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
+                .isEqualTo(String.format("%s%s", ClassIdEnum.CLASS_GENERIC.getCode(), GenericErrorEnum.ERROR_0001.getCode()));
     }
 
 }

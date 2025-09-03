@@ -27,21 +27,21 @@ public class PaqueteDominioMKBusiness extends AdapterBasicBusiness<PaqueteDomini
     @Override
     protected void beforeFindById(PaqueteDominioMKDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0053, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_DOMINIO_MK_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getPaquete() == null || dto.getPaquete().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0002, "paquete");
+            throw new ApiException(ClassIdEnum.CLASS_EVENTOS_VF_BUSINESS, GenericErrorEnum.ERROR_0002, "paquete");
 
         if (dto.getDominio() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0002, "dominio");
+            throw new ApiException(ClassIdEnum.CLASS_EVENTOS_VF_BUSINESS, GenericErrorEnum.ERROR_0002, "dominio");
     }
 
     @Override
     protected void beforeDelete(PaqueteDominioMKDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0053, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETE_DOMINIO_MK_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getDominio() == null && (dto.getPaquete() == null || dto.getPaquete().getId() == null))
-            throw new ApiException(ClassIdEnum.CLASS_0036, GenericErrorEnum.ERROR_0002, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
+            throw new ApiException(ClassIdEnum.CLASS_EVENTOS_VF_BUSINESS, GenericErrorEnum.ERROR_0002, Constantes.BusinessExceptionCause.FALTAN_PARAMETROS);
     }
 }

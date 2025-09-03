@@ -78,7 +78,7 @@ public class FacturaConceptoBIBusiness extends AdapterBasicBusiness<FacturaConce
     @Override
     protected void beforeDelete(FacturaConceptoBIDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0050, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_CONCEPTO_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFactura() == null && dto.getFactura().getId() != null) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,

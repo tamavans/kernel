@@ -110,38 +110,38 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
 
     private void verify(SettingVFDTO dto) throws ApiException, RuleException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0043, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (StringUtils.isBlank(dto.getUrlValidarFacturasVerificables()))
-            throw new RuleException(ClassIdEnum.CLASS_0043, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_VERIFICABLES);
 
         if (StringUtils.isBlank(dto.getUrlValidarFacturasVerificablesTest()))
-            throw new RuleException(ClassIdEnum.CLASS_0043, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST);
 
         if (StringUtils.isBlank(dto.getUrlValidarFacturasNoVerificables()))
-            throw new RuleException(ClassIdEnum.CLASS_0043, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_NO_VERIFICABLES);
 
         if (StringUtils.isBlank(dto.getUrlValidarFacturasNoVerificablesTest()))
-            throw new RuleException(ClassIdEnum.CLASS_0043, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST);
 
         if (StringUtils.isBlank(dto.getCertificadoRuta()))
-            throw new RuleException(ClassIdEnum.CLASS_0043, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_RUTA);
 
         if (StringUtils.isBlank(dto.getCertificadoPass()))
-            throw new RuleException(ClassIdEnum.CLASS_0043, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_PASS);
 
         if (StringUtils.isBlank(dto.getNumeroInstalacion()))
-            throw new RuleException(ClassIdEnum.CLASS_0043, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_NUMERO_INSTALACION);
 
         if (dto.getNumeroInstalacion().length() > SettingVFDTO.NUMERO_INSTALACION_SIZE)
-            throw new RuleException(ClassIdEnum.CLASS_0043, GenericErrorEnum.ERROR_0007,
+            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0007,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_NUMERO_INSTALACION,
                     dto.getNumeroInstalacion().length(), SettingVFDTO.NUMERO_INSTALACION_SIZE);
 

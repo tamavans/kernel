@@ -97,13 +97,13 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     protected void beforeDelete(CarteraCODTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFactura() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, FACTURA);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, FACTURA);
 
         if (dto.getFactura().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, FACTURA_ID);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, FACTURA_ID);
     }
 
     public void update(List<CarteraCODTO> dto) throws RuleException, BusinessException, ApiException {
@@ -128,7 +128,7 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
         if (list != null && !list.isEmpty()) {
             for (CarteraCODTO dto : list) {
                 if (dto.getId() == null)
-                    throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, ID);
+                    throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
                 try {
                     if (UtilsEnum.instance.compararFechas(dto.getFecGeneracion(), new Date()) > 0) {
@@ -146,10 +146,10 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public Double deudaTotalCliente(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getCodCliente() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
 
         try {
             return getDao().deudaTotalCliente(dto);
@@ -161,10 +161,10 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public Double obtenerImporteClienteCartera(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getCodCliente() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
 
         try {
             return getDao().obtenerImporteClienteCartera(dto);
@@ -176,9 +176,9 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public void deleteByIntroCartera(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         try {
             getDao().deleteByIntroCartera(dto);
@@ -191,16 +191,16 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     public void updateCambioFactura(CarteraCODTO dto) throws BusinessException, ApiException {
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFactura() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, FACTURA);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, FACTURA);
 
         if (dto.getFactura().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, FACTURA_ID);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, FACTURA_ID);
 
         if (StringUtils.isBlank(dto.getFactura().getNumFactura()))
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, FACTURA_NUM_FACTURA);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, FACTURA_NUM_FACTURA);
 
         try {
             getDao().updateCambioFactura(dto);
@@ -212,9 +212,9 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public void updateImporte(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         try {
             getDao().updateImporte(dto);
@@ -227,13 +227,13 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     public List<CarteraCODTO> obtenerDatosPago(CarteraCODTO dto) throws BusinessException, ApiException {
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFactura() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, FACTURA);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, FACTURA);
 
         if (dto.getFactura().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, FACTURA_ID);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, FACTURA_ID);
 
         try {
             CarteraCODTO intro = new CarteraCODTO() {
@@ -274,13 +274,13 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     public Long existeEnCarteraPorNumFactInterno(CarteraCODTO dto) throws BusinessException, ApiException {
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFactura() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, FACTURA);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, FACTURA);
 
         if (dto.getFactura().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, FACTURA_ID);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, FACTURA_ID);
 
         try {
             return getDao().existeEnCarteraPorNumFactInterno(dto);
@@ -293,13 +293,13 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     public List<CarteraCODTO> obtenerAbonoCarteraPorIDFactura(CarteraCODTO dto) throws BusinessException, ApiException {
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFactura() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, FACTURA);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, FACTURA);
 
         if (dto.getFactura().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, FACTURA_ID);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, FACTURA_ID);
 
         try {
             return getDao().obtenerAbonoCarteraPorIDFactura(dto);
@@ -311,10 +311,10 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public List<CarteraCODTO> obtenerAbonoCarteraPorCliente(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getCodCliente() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
 
         try {
             return getDao().obtenerAbonoCarteraPorCliente(dto);
@@ -326,10 +326,10 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public List<CarteraCODTO> obtenerDarkSideCarteraPorCliente(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getCodCliente() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
 
         try {
             return getDao().obtenerDarkSideCarteraPorCliente(dto);
@@ -341,7 +341,7 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public List<CarteraCODTO> sepa(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         try {
             return getDao().sepa(dto);
@@ -353,7 +353,7 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public List<CarteraCODTO> cargoEnTarjeta(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         try {
             return getDao().cargoEnTarjeta(dto);
@@ -365,7 +365,7 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public List<CarteraCODTO> remesaStripe(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         try {
             return getDao().remesaStripe(dto);
@@ -377,7 +377,7 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public List<CarteraCODTO> enviarFacturasElectronicas(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         try {
             return getDao().enviarFacturasElectronicas(dto);
@@ -389,9 +389,9 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public void updateFechaGeneracionCartera(CarteraCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         try {
             getDao().updateFechaGeneracionCartera(dto);
@@ -421,17 +421,17 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
     @Override
     public void cambiarSistemaPago(CarteraCODTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002, "id");
+            throw new ApiException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002, "id");
 
         if (dto.getFecGeneracion() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_FEC_GENERACION);
 
         if (dto.getIndFormapago() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMAS_PAGO_NAME_SINGULAR);
 
         FormaPagoCODTO formapago = formasPagoCOBusiness.findById(new FormaPagoCODTO(dto.getIndFormapago()));
@@ -440,15 +440,15 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
             case DEFECTO:
                 if (formapago.getCodBancoN19() != null && formapago.getCodN19() != FormaPagoCOCodN19Enum.NO_ES_N19) { // Es bancaria
                     if (StringUtils.isBlank(dto.getTxtNumformatopago()))
-                        throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
+                        throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
                                 FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
 
                     if (!IbanUtil.isValid(dto.getTxtNumformatopago()))
-                        throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0012,
+                        throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
                                 FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
 
                     if (StringUtils.isBlank(dto.getTxtTitular()))
-                        throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
+                        throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
                                 FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_TITULAR);
                 } else {
                     dto.setTxtNumformatopago(null);
@@ -457,20 +457,20 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
                 break;
             case DOMICILIACION:
                 if (StringUtils.isBlank(dto.getTxtNumformatopago()))
-                    throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
+                    throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
 
                 if (!IbanUtil.isValid(dto.getTxtNumformatopago()))
-                    throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0012,
+                    throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
 
                 if (StringUtils.isBlank(dto.getTxtTitular()))
-                    throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
+                    throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_TITULAR);
                 break;
             case TARJETA:
                 if (StringUtils.isBlank(dto.getTxtNumformatopago()))
-                    throw new RuleException(ClassIdEnum.CLASS_0016, GenericErrorEnum.ERROR_0002,
+                    throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
 
                 dto.setTxtTitular(null);

@@ -198,7 +198,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         // Verificamos si tiene permisos para eliminar
         if (!gosSecurity.tienePermiso(GosPermisosEnum.ELIMINAR_FACTURA))
-            throw new RuleException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0015);
+            throw new RuleException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0015);
 
         // Si la factura está pasada a cobros no se puede eliminar
         if (dto.getIndPacobros() == 1)
@@ -213,7 +213,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         // Verificamos si es posible eliminar por integridad referencial
         if (erasable(dto).intValue() != 0)
-            throw new RuleException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0014);
+            throw new RuleException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0014);
     }
 
     @Override
@@ -473,34 +473,34 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, "id");
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "id");
 
         if (dto.getFecEmision() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, "fecEmision");
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "fecEmision");
 
         if (dto.getConceptos() == null || dto.getConceptos().isEmpty())
-            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, "conceptos");
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "conceptos");
 
         List<FacturaConceptoBIDTO> listConceptosOriginales = facturaConceptoBIBusiness.find(new FacturaConceptoBIDTO(dto.getId()));
 
         for (FacturaConceptoBIDTO facturaConceptoLoop : dto.getConceptos()) {
             if (facturaConceptoLoop.getIndOrden() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, CONCEPTOS_IND_ORDEN);
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, CONCEPTOS_IND_ORDEN);
 
             if (facturaConceptoLoop.getIndOrden() <= 0)
-                throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0008, CONCEPTOS_IND_ORDEN, 0);
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0008, CONCEPTOS_IND_ORDEN, 0);
 
             if (StringUtils.isBlank(facturaConceptoLoop.getDesConcepto()))
-                throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, "conceptos.desConcepto");
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "conceptos.desConcepto");
 
             if (facturaConceptoLoop.getAbono() == null)
-                throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, CONCEPTOS_ABONO);
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, CONCEPTOS_ABONO);
 
             if (facturaConceptoLoop.getIndOrden() <= 0)
-                throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0008, CONCEPTOS_ABONO, 0);
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0008, CONCEPTOS_ABONO, 0);
         }
 
         // Hacemos la búsqueda por id para garantizar que la factura existe.
@@ -521,11 +521,11 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             FacturaConceptoBIDTO facturaConceptoOriginal = mapConceptosOriginalesPorIndOrden.get(facturaConceptoLoop.getIndOrden());
 
             if (facturaConceptoOriginal == null)
-                throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0004, FacturaConceptoBIDTO.class.getSimpleName(),
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0004, FacturaConceptoBIDTO.class.getSimpleName(),
                         facturaConceptoLoop.toString());
 
             if (facturaConceptoOriginal.getTipConcepto().longValue() != TipoConceptoEnum.CARGOS.getValue())
-                throw new ApiException(ClassIdEnum.CLASS_0014, ClassErrorEnum.ERROR_1001);
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, ClassErrorEnum.ERROR_1001);
 
         }
 
@@ -2920,10 +2920,10 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     @Override
     public void actualizarVerifactuRemisionEstado(FacturaBIDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null || dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getVerifactuRemisionEstado() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, "verifactuRemisionEstado");
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "verifactuRemisionEstado");
 
         try {
             getDao().actualizarVerifactuRemisionEstado(dto);
@@ -2935,10 +2935,10 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     @Override
     public void actualizarVerifactuRegistroEstado(FacturaBIDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null || dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getVerifactuRegistroEstado() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, "verifactuRegistroEstado");
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "verifactuRegistroEstado");
 
         try {
             getDao().actualizarVerifactuRegistroEstado(dto);
@@ -2950,10 +2950,10 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     @Override
     public void actualizarVerifactuRequerimientoEstado(FacturaBIDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null || dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getVerifactuRequerimientoEstado() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0014, GenericErrorEnum.ERROR_0002, "verifactuRequerimientoEstado");
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "verifactuRequerimientoEstado");
 
         try {
             getDao().actualizarVerifactuRequerimientoEstado(dto);

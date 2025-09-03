@@ -39,13 +39,13 @@ public class DetectarAnomaliasRegistroFacturacionBusiness implements IDetectarAn
     public boolean integridadHuella(RegistroVFDTO registro) throws BusinessException, RuleException, ApiException {
 
         if (registro == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (registro.getTipo() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, TIPO);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, TIPO);
 
         if (registro.getXml() == null || registro.getXml().trim().isEmpty())
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, XML);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, XML);
 
         return huellaCalculadaCoincideConHuellaRegistro(registro);
     }
@@ -88,13 +88,13 @@ public class DetectarAnomaliasRegistroFacturacionBusiness implements IDetectarAn
     public boolean integridadFirma(RegistroVFDTO registro) throws BusinessException, RuleException, ApiException {
 
         if (registro == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (registro.getXml() == null || registro.getXml().trim().isEmpty())
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, XML);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, XML);
 
         if (registro.getProceso() == null || registro.getProceso().getValue() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, PROCESO);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, PROCESO);
 
         if (VerifactuProcesoEnum.fromValue(registro.getProceso().getValue()) == VerifactuProcesoEnum.REMISION) {
             return true;
@@ -112,10 +112,10 @@ public class DetectarAnomaliasRegistroFacturacionBusiness implements IDetectarAn
     public boolean trazabilidadCadenaRegistroFaltanteRegistroAnterior(RegistroVFDTO registro) throws BusinessException, RuleException, ApiException {
 
         if (registro == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (registro.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         if (esPrimerRegistro(registro)) {
             return true;
@@ -137,10 +137,10 @@ public class DetectarAnomaliasRegistroFacturacionBusiness implements IDetectarAn
     public boolean trazabilidadCadenaRegistroFaltanteRegistroSiguiente(RegistroVFDTO registro) throws BusinessException, RuleException, ApiException {
 
         if (registro == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (registro.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         if (esUltimoRegistro(registro)) {
             return true;
@@ -162,10 +162,10 @@ public class DetectarAnomaliasRegistroFacturacionBusiness implements IDetectarAn
     public boolean trazabilidadCadenaHuellaNoCoincideRegistroAnterior(RegistroVFDTO registro) throws BusinessException, RuleException, ApiException {
 
         if (registro == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (registro.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         if (esPrimerRegistro(registro)) {
             return true;
@@ -192,10 +192,10 @@ public class DetectarAnomaliasRegistroFacturacionBusiness implements IDetectarAn
     public boolean trazabilidadCadenaHuellaNoCoincideRegistroSiguiente(RegistroVFDTO registro) throws BusinessException, RuleException, ApiException {
 
         if (registro == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (registro.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         if (esUltimoRegistro(registro)) {
             return true;
@@ -222,13 +222,13 @@ public class DetectarAnomaliasRegistroFacturacionBusiness implements IDetectarAn
     public boolean trazabilidadFechasRegistroAnterior(RegistroVFDTO registro) throws BusinessException, RuleException, ApiException {
 
         if (registro == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (registro.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         if (registro.getFecha() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, FECHA);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, FECHA);
 
         if (esPrimerRegistro(registro)) {
             return true;
@@ -251,13 +251,13 @@ public class DetectarAnomaliasRegistroFacturacionBusiness implements IDetectarAn
     public boolean trazabilidadFechasRegistroSiguiente(RegistroVFDTO registro) throws BusinessException, RuleException, ApiException {
 
         if (registro == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (registro.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         if (registro.getFecha() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, FECHA);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, FECHA);
 
         if (esUltimoRegistro(registro)) {
             return true;
@@ -280,13 +280,13 @@ public class DetectarAnomaliasRegistroFacturacionBusiness implements IDetectarAn
     public boolean trazabilidadFechasFutura(RegistroVFDTO registro) throws BusinessException, RuleException, ApiException {
 
         if (registro == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (registro.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, ID);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
         if (registro.getFecha() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0040, GenericErrorEnum.ERROR_0002, FECHA);
+            throw new ApiException(ClassIdEnum.CLASS_DETECTAR_ANOMALIAS_REGISTRO_EVENTO_BUSINESS, GenericErrorEnum.ERROR_0002, FECHA);
 
         return esFechaHusoGenRegistroValida(registro);
     }

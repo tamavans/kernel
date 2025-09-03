@@ -170,28 +170,28 @@ public class CajasCOBusiness extends AdapterBasicBusiness<CajaCODTO, CajasCOMapp
 
     private void validate(CajaCODTO dto) throws RuleException, BusinessException {
         if (StringUtils.isBlank(dto.getName()))
-            throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_CAJASCO_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_NAME);
 
         if (dto.getName().length() > CajaCODTO.NAME_SIZE)
-            throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0007,
+            throw new RuleException(ClassIdEnum.CLASS_CAJASCO_BUSINESS, GenericErrorEnum.ERROR_0007,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_NAME, dto.getName().length(), CajaCODTO.NAME_SIZE);
 
         if (!StringUtils.isBlank(dto.getDescription()) && dto.getDescription().length() > CajaCODTO.DESCRIPTION_SIZE)
-            throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0007,
+            throw new RuleException(ClassIdEnum.CLASS_CAJASCO_BUSINESS, GenericErrorEnum.ERROR_0007,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_DESCRIPTION, dto.getDescription().length(),
                     CajaCODTO.DESCRIPTION_SIZE);
 
         if (dto.getIndDefecto() != null && (dto.getIndDefecto() < CajaCODTO.IND_DEFECTO_MIN || dto.getIndDefecto() > CajaCODTO.IND_DEFECTO_MAX))
-            throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0012,
+            throw new RuleException(ClassIdEnum.CLASS_CAJASCO_BUSINESS, GenericErrorEnum.ERROR_0012,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_IND_ORDEN);
 
         if (dto.getCodCtaContable() != null && dto.getCodCtaContable() < CajaCODTO.IND_DEFECTO_MIN)
-            throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0012,
+            throw new RuleException(ClassIdEnum.CLASS_CAJASCO_BUSINESS, GenericErrorEnum.ERROR_0012,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CAJAS_CO_FIELD_COD_CTA_CONTABLE);
 
         if (existsName(dto) > 0)
-            throw new RuleException(ClassIdEnum.CLASS_0042, GenericErrorEnum.ERROR_0013);
+            throw new RuleException(ClassIdEnum.CLASS_CAJASCO_BUSINESS, GenericErrorEnum.ERROR_0013);
     }
 
     private Long existsName(CajaCODTO dto) throws BusinessException {

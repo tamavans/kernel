@@ -70,7 +70,7 @@ public class IVAlmacenCCBusiness extends AdapterBasicBusiness<IVAlmacenCCDTO, IV
     private void validateCC(IVAlmacenCCDTO dto) throws RuleException, BusinessException, ApiException {
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new ApiException(ClassIdEnum.CLASS_0006, GenericErrorEnum.ERROR_0002, NAME);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ALMACEN_CC_BUSINESS, GenericErrorEnum.ERROR_0002, NAME);
 
         try {
             if (getDao().exists(dto) > 0) {
@@ -84,9 +84,9 @@ public class IVAlmacenCCBusiness extends AdapterBasicBusiness<IVAlmacenCCDTO, IV
     @Override
     public List<IVAlmacenCCDTO> obtenerAlmacenesPorAticulo(IVAlmacenCCDTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0006, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ALMACEN_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
         if (dto.getCodArticulo() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0006, GenericErrorEnum.ERROR_0002, COD_ARTICULO);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ALMACEN_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_ARTICULO);
 
         try {
             return getDao().obtenerAlmacenesPorAticulo(dto);

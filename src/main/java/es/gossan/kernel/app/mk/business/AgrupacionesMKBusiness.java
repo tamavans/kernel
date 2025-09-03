@@ -185,11 +185,11 @@ public class AgrupacionesMKBusiness extends AdapterBasicBusiness<AgrupacionesMKD
 
     private void validate(AgrupacionesMKDTO dto) throws RuleException {
         if (StringUtils.isBlank(dto.getName()))
-            throw new RuleException(ClassIdEnum.CLASS_0058, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_AGRUPACIONES_MK_BUSINESS, GenericErrorEnum.ERROR_0002,
                     utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_MK_AGRUPACIONES_FIELD_NAME));
 
         if (dto.getIndTipoRef() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0058, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_AGRUPACIONES_MK_BUSINESS, GenericErrorEnum.ERROR_0002,
                     utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_MK_AGRUPACIONES_FIELD_INDTIPOREF));
     }
 

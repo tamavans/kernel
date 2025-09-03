@@ -111,7 +111,7 @@ public class PaquetesMKBusiness extends AdapterBasicBusiness<PaquetesMKDTO, Paqu
         super.beforeDelete(dto);
 
         if (dto.getId().longValue() <= 0)
-            throw new ApiException(ClassIdEnum.CLASS_0022, GenericErrorEnum.ERROR_0005, ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETES_MK_BUSINESS, GenericErrorEnum.ERROR_0005, ID);
 
         try {
             Long value = getDao().comprobarPaqueteEnUso(dto);
@@ -193,13 +193,13 @@ public class PaquetesMKBusiness extends AdapterBasicBusiness<PaquetesMKDTO, Paqu
 
     private void validate(PaquetesMKDTO dto) throws ApiException {
         if (StringUtils.isBlank(dto.getName()))
-            throw new ApiException(ClassIdEnum.CLASS_0022, GenericErrorEnum.ERROR_0002, NAME);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETES_MK_BUSINESS, GenericErrorEnum.ERROR_0002, NAME);
         if (dto.getFecDesde() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0022, GenericErrorEnum.ERROR_0002, FEC_DESDE);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETES_MK_BUSINESS, GenericErrorEnum.ERROR_0002, FEC_DESDE);
         if (dto.getProducto() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0022, GenericErrorEnum.ERROR_0002, PRODUCTO);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETES_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PRODUCTO);
         if (dto.getProducto().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0022, GenericErrorEnum.ERROR_0002, PRODUCTO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_PAQUETES_MK_BUSINESS, GenericErrorEnum.ERROR_0002, PRODUCTO_ID);
 
         if (dto.getIndMostrar() == null) {
             dto.setIndMostrar(true);

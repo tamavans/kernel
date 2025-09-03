@@ -107,31 +107,31 @@ public class IVCTOCCBusiness extends AdapterBasicBusiness<IVCTOCCDTO, IVCTOCCMap
 
     private void validar(IVCTOCCDTO dto) throws RuleException, ApiException {
         if (StringUtils.isBlank(dto.getTxtReferencia())) {
-            throw new ApiException(ClassIdEnum.CLASS_0010, GenericErrorEnum.ERROR_0002, TXT_REFERENCIA);
+            throw new ApiException(ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, TXT_REFERENCIA);
         }
         if (dto.getModelo() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0010, GenericErrorEnum.ERROR_0002, MODELO);
+            throw new ApiException(ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, MODELO);
         }
         if (dto.getModelo().getId() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0010, GenericErrorEnum.ERROR_0002, MODELO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, MODELO_ID);
         }
         if (dto.getDireccion() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0010, GenericErrorEnum.ERROR_0002, DIRECCION);
+            throw new ApiException(ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, DIRECCION);
         }
         if (dto.getDireccion().getLocalidad() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0010, GenericErrorEnum.ERROR_0002, DIRECCION_LOCALIDAD);
+            throw new ApiException(ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, DIRECCION_LOCALIDAD);
         }
         if (dto.getDireccion().getLocalidad().getId() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0010, GenericErrorEnum.ERROR_0002, DIRECCION_LOCALIDAD_ID);
+            throw new ApiException(ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, DIRECCION_LOCALIDAD_ID);
         }
         if (dto.getTipoInstalacion() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0010, GenericErrorEnum.ERROR_0002, TIPO_INSTALACION);
+            throw new ApiException(ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, TIPO_INSTALACION);
         }
         if (dto.getTipoInstalacion().getId() == null) {
-            throw new ApiException(ClassIdEnum.CLASS_0010, GenericErrorEnum.ERROR_0002, TIPO_INSTALACION_ID);
+            throw new ApiException(ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, TIPO_INSTALACION_ID);
         }
         if (StringUtils.isBlank(dto.getTxtFibra())) {
-            throw new ApiException(ClassIdEnum.CLASS_0010, GenericErrorEnum.ERROR_0002, TXT_FIBRA);
+            throw new ApiException(ClassIdEnum.CLASS_IV_CTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, TXT_FIBRA);
         }
 
         try {

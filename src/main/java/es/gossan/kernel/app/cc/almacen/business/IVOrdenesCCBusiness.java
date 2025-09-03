@@ -124,7 +124,7 @@ public class IVOrdenesCCBusiness extends AdapterBasicBusiness<IVOrdenesCCDTO, IV
                         dto.setClienteOrigen(clienteCCBusiness.findById(new ClienteCCDTO(dto.getCodOrigen())));
                         break;
                     default:
-                        throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0012, IND_ORDEN);
+                        throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, GenericErrorEnum.ERROR_0012, IND_ORDEN);
                 }
             }
 
@@ -140,7 +140,7 @@ public class IVOrdenesCCBusiness extends AdapterBasicBusiness<IVOrdenesCCDTO, IV
                         dto.setAlmacenDest(ivAlmacenCCBusiness.findById(new IVAlmacenCCDTO(dto.getCodDestino(), null, null)));
                         break;
                     default:
-                        throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0012, IND_ORDEN, dto.getIndOrden());
+                        throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, GenericErrorEnum.ERROR_0012, IND_ORDEN, dto.getIndOrden());
                 }
             }
         }
@@ -180,22 +180,22 @@ public class IVOrdenesCCBusiness extends AdapterBasicBusiness<IVOrdenesCCDTO, IV
         dto.setFecFin(null);
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0002, NAME);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, GenericErrorEnum.ERROR_0002, NAME);
 
         if (dto.getIndOrden() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0002, IND_ORDEN);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, GenericErrorEnum.ERROR_0002, IND_ORDEN);
 
         if (dto.getCodOrigen() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0002, COD_ORIGEN);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_ORIGEN);
 
         if (dto.getCodDestino() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0002, COD_DESTINO);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_DESTINO);
 
         if (dto.getArticulos() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0002, ARTICULOS);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ARTICULOS);
 
         if (dto.getArticulos().isEmpty())
-            throw new ApiException(ClassIdEnum.CLASS_0002, ClassErrorEnum.ERROR_1002);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, ClassErrorEnum.ERROR_1002);
 
         if (dto.getIndOrden().intValue() == TipoOrdenesEnum.PROVEEDOR_ALMACEN.getValue()) {
 
@@ -310,10 +310,10 @@ public class IVOrdenesCCBusiness extends AdapterBasicBusiness<IVOrdenesCCDTO, IV
         super.afterCreate(dto, created);
 
         if (dto.getArticulos() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0002, ARTICULOS);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ARTICULOS);
 
         if (dto.getArticulos().isEmpty())
-            throw new ApiException(ClassIdEnum.CLASS_0002, ClassErrorEnum.ERROR_1002);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, ClassErrorEnum.ERROR_1002);
 
         for (IVOrdenListaCCDTO item : dto.getArticulos()) {
             if (item.getArticulo() != null && item.getArticulo().getId() != null && item.getArticulo().getId().longValue() > 0l) {
@@ -334,13 +334,13 @@ public class IVOrdenesCCBusiness extends AdapterBasicBusiness<IVOrdenesCCDTO, IV
         dto.setFecFin(old.getFecFin());
 
         if (dto.getFecFin() != null)
-            throw new ApiException(ClassIdEnum.CLASS_0002, ClassErrorEnum.ERROR_1001);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, ClassErrorEnum.ERROR_1001);
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0002, NAME);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, GenericErrorEnum.ERROR_0002, NAME);
 
         if (dto.getIndOrden() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0002, GenericErrorEnum.ERROR_0002, IND_ORDEN);
+            throw new ApiException(ClassIdEnum.CLASS_IV_ORDENES_CC_BUSINESS, GenericErrorEnum.ERROR_0002, IND_ORDEN);
 
         eliminarArticulosNoRef(dto);
         this.cerrarOrden(dto);

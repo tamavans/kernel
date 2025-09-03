@@ -43,16 +43,16 @@ public class AbonadosDescTarifCCBusiness extends AdapterBasicBusiness<AbonadosDe
     public List<Long> descuentosPorFechas(AbonadosDescTarifCCDTO dto) throws BusinessException, ApiException {
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         if (dto.getAbonado() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0001, GenericErrorEnum.ERROR_0002, ABONADO);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_DESC_TARIF_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO);
 
         if (dto.getAbonado().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0001, GenericErrorEnum.ERROR_0002, ABONADO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_DESC_TARIF_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_ID);
 
         if (dto.getAbonado().getFecDesde() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0001, GenericErrorEnum.ERROR_0002, ABONADO_FEC_DESDE);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_DESC_TARIF_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_FEC_DESDE);
 
         try {
             return getDao().descuentosPorFechas(dto);
@@ -65,13 +65,13 @@ public class AbonadosDescTarifCCBusiness extends AdapterBasicBusiness<AbonadosDe
     public List<AbonadosDescTarifCCDTO> obtenerDescuentosAbonado(AbonadosDescTarifCCDTO dto) throws BusinessException, ApiException {
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0000, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
         if (dto.getAbonado() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0001, GenericErrorEnum.ERROR_0002, ABONADO);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_DESC_TARIF_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO);
 
         if (dto.getAbonado().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0001, GenericErrorEnum.ERROR_0002, ABONADO_ID);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_DESC_TARIF_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_ID);
 
         try {
             return getDao().obtenerDescuentosAbonado(dto);

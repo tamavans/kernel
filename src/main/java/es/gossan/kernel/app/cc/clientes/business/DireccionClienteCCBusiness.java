@@ -72,7 +72,7 @@ public class DireccionClienteCCBusiness extends AdapterBasicBusiness<DireccionCl
     @Override
     protected void beforeDelete(DireccionClienteCCDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0048, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_DIRECCION_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         direccionCCBusiness.delete(dto.getDireccion());
     }

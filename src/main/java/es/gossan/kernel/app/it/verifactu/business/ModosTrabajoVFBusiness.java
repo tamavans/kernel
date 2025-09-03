@@ -81,10 +81,10 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
     @Override
     public ModoTrabajoVFDTO create(ModoTrabajoVFDTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_MODOS_TRABAJO_VF_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getEmpresa() == null || dto.getEmpresa().getId() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_MODOS_TRABAJO_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_FIELD_EMPRESA);
 
         // Solo es posible crear una configuración al mismo tiempo para un emisor de factura.
@@ -180,7 +180,7 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
 
     private void verify(ModoTrabajoVFDTO dto) throws RuleException {
         if (dto.getModoTrabajo() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0033, GenericErrorEnum.ERROR_0002,
+            throw new RuleException(ClassIdEnum.CLASS_MODOS_TRABAJO_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_MODOS_TRABAJO_FIELD_MODO_TRABAJO);
     }
 
@@ -230,7 +230,7 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
             fecInicioVeriFactu.set(2026, 0, 1);
 
             if (date.compareTo(fecInicioVeriFactu.getTime()) >= 0)
-                throw new RuleException(ClassIdEnum.CLASS_0033, ClassErrorEnum.ERROR_1001,
+                throw new RuleException(ClassIdEnum.CLASS_MODOS_TRABAJO_VF_BUSINESS, ClassErrorEnum.ERROR_1001,
                         new SimpleDateFormat(Constantes.DateFormat.EU_DATE).format(date));
             else
                 return null;

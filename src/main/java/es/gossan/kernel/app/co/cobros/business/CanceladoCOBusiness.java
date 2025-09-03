@@ -37,10 +37,10 @@ public class CanceladoCOBusiness extends AdapterBasicBusiness<CanceladoCODTO, Ca
         Double deuda = null;
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0017, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CANCELADO_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getCodCliente() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0017, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
+            throw new ApiException(ClassIdEnum.CLASS_CANCELADO_CO_BUSINESS, GenericErrorEnum.ERROR_0002, COD_CLIENTE);
 
         try {
             deuda = getDao().totalDeudaCancelada(dto);
@@ -54,10 +54,10 @@ public class CanceladoCOBusiness extends AdapterBasicBusiness<CanceladoCODTO, Ca
     @Override
     public List<CanceladoCODTO> obtenerDeudaCancelada(CanceladoCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0017, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CANCELADO_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getCodIntroCartera() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0017, GenericErrorEnum.ERROR_0002, COD_INTRO_CARTERA);
+            throw new ApiException(ClassIdEnum.CLASS_CANCELADO_CO_BUSINESS, GenericErrorEnum.ERROR_0002, COD_INTRO_CARTERA);
 
         try {
             return getDao().obtenerDeudaCancelada(dto);
@@ -69,13 +69,13 @@ public class CanceladoCOBusiness extends AdapterBasicBusiness<CanceladoCODTO, Ca
     @Override
     public void updateCambioFactura(CanceladoCODTO dto) throws BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0017, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CANCELADO_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getNumFacInterno() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0017, GenericErrorEnum.ERROR_0002, NUM_FAC_INTERNO);
+            throw new ApiException(ClassIdEnum.CLASS_CANCELADO_CO_BUSINESS, GenericErrorEnum.ERROR_0002, NUM_FAC_INTERNO);
 
         if (StringUtils.isBlank(dto.getNumFactura()))
-            throw new ApiException(ClassIdEnum.CLASS_0017, GenericErrorEnum.ERROR_0002, NUM_FACTURA);
+            throw new ApiException(ClassIdEnum.CLASS_CANCELADO_CO_BUSINESS, GenericErrorEnum.ERROR_0002, NUM_FACTURA);
 
         try {
             getDao().updateCambioFactura(dto);
@@ -96,6 +96,6 @@ public class CanceladoCOBusiness extends AdapterBasicBusiness<CanceladoCODTO, Ca
     @Override
     protected void beforeDelete(CanceladoCODTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0017, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_CANCELADO_CO_BUSINESS, GenericErrorEnum.ERROR_0001);
     }
 }

@@ -101,7 +101,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
     @Override
     public void configFromCliente(long codCliente) throws BusinessMailException, BusinessException {
         if (codCliente < 1)
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0011, "codCliente", "0");
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, GenericErrorEnum.ERROR_0011, "codCliente", "0");
 
         if (lastConfig != ConfigEnum.CLIENTE || lastCodCliente != codCliente) {
             ConfigMailDTO configMail = configMailBusiness.fromCliente(codCliente);
@@ -121,7 +121,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
     @Override
     public void configFromProcesoImpresion(String xmlFile) throws BusinessMailException, ParserConfigurationException, IOException, SAXException {
         if (xmlFile == null)
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0010, "xmlFile");
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, GenericErrorEnum.ERROR_0010, "xmlFile");
 
         if (lastConfig != ConfigEnum.XML || !StringUtils.equals(lastXmlFile, xmlFile)) {
             configJavaMail(configMailBusiness.fromProcesoImpresion(xmlFile));
@@ -135,29 +135,29 @@ public class MailBusiness implements IMailBusiness, Serializable {
     @Override
     public void configFromProcesoImpresion(PIConfigDTO piConfig) throws BusinessMailException {
         if (piConfig == null)
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0010, "piConfig");
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, GenericErrorEnum.ERROR_0010, "piConfig");
 
         configJavaMail(configMailBusiness.fromProcesoImpresion(piConfig));
     }
 
     private void configJavaMail(ConfigMailDTO configMailDto) throws BusinessMailException {
         if (configMailDto == null)
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0010, "configMailDto");
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, GenericErrorEnum.ERROR_0010, "configMailDto");
 
         if (!configMailDto.getConfig().containsKey(Constantes.Mail.Config.HOST))
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0002, Constantes.Mail.Config.HOST);
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, Constantes.Mail.Config.HOST);
 
         if (!configMailDto.getConfig().containsKey(Constantes.Mail.Config.PORT))
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0002, Constantes.Mail.Config.PORT);
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, Constantes.Mail.Config.PORT);
 
         if (!configMailDto.getConfig().containsKey(Constantes.Mail.Config.USER))
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0002, Constantes.Mail.Config.USER);
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, Constantes.Mail.Config.USER);
 
         if (!configMailDto.getConfig().containsKey(Constantes.Mail.Config.PASS))
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0002, Constantes.Mail.Config.PASS);
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, Constantes.Mail.Config.PASS);
 
         if (!configMailDto.getConfig().containsKey(Constantes.Mail.Config.FROM))
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0002, Constantes.Mail.Config.FROM);
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, GenericErrorEnum.ERROR_0002, Constantes.Mail.Config.FROM);
 
         // Inicializo las variables globales
         from = null;
@@ -199,7 +199,7 @@ public class MailBusiness implements IMailBusiness, Serializable {
     @Override
     public IMailSender getMailSender() throws BusinessException, BusinessMailException {
         if (javaMailSender == null)
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, ClassErrorEnum.ERROR_1001);
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, ClassErrorEnum.ERROR_1001);
 
         return new MailSender(javaMailSender, velocityEngineResources, velocityEngineDisk, Constantes.Mail.Templates.PATH_RESOURCES_TEMPLATE);
     }
@@ -207,10 +207,10 @@ public class MailBusiness implements IMailBusiness, Serializable {
     @Override
     public void sendMailAsync(MailDTO mailDto) throws BusinessMailException, BusinessException, ApiMailException {
         if (mailDto == null)
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0001);
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (javaMailSender == null)
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, ClassErrorEnum.ERROR_1001);
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, ClassErrorEnum.ERROR_1001);
 
         configFrom(mailDto);
 
@@ -225,10 +225,10 @@ public class MailBusiness implements IMailBusiness, Serializable {
     @Override
     public void sendMail(MailDTO mailDto) throws BusinessMailException, BusinessException, ApiMailException {
         if (mailDto == null)
-            throw new ApiMailException(ClassIdEnum.CLASS_0030, GenericErrorEnum.ERROR_0001);
+            throw new ApiMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (javaMailSender == null)
-            throw new BusinessMailException(ClassIdEnum.CLASS_0030, ClassErrorEnum.ERROR_1001);
+            throw new BusinessMailException(ClassIdEnum.CLASS_MAIL_BUSINESS, ClassErrorEnum.ERROR_1001);
 
         configFrom(mailDto);
 

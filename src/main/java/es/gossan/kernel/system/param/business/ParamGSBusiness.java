@@ -66,17 +66,17 @@ public class ParamGSBusiness extends AdapterBasicBusiness<ParamGSDTO, ParamGSMap
     @Override
     protected void beforeModify(ParamGSDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0027, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_PARAM_GS_BUSINESS, GenericErrorEnum.ERROR_0001);
         if (dto.getKey() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0027, GenericErrorEnum.ERROR_0002, KEY);
+            throw new ApiException(ClassIdEnum.CLASS_PARAM_GS_BUSINESS, GenericErrorEnum.ERROR_0002, KEY);
     }
 
     @Override
     protected void beforeFindById(ParamGSDTO dto) throws RuleException, BusinessException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0027, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_PARAM_GS_BUSINESS, GenericErrorEnum.ERROR_0001);
         if (dto.getKey() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0027, GenericErrorEnum.ERROR_0002, KEY);
+            throw new ApiException(ClassIdEnum.CLASS_PARAM_GS_BUSINESS, GenericErrorEnum.ERROR_0002, KEY);
     }
 
     @Override

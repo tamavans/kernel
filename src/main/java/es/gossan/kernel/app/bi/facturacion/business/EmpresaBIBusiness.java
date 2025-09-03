@@ -159,12 +159,12 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
             }
 
             if (StringUtils.isNotBlank(dto.getCertificadoRuta()) && dto.getCertificadoRuta().length() > EmpresaBIDTO.CERTIFICADO_RUTA_SIZE)
-                throw new RuleException(ClassIdEnum.CLASS_0038, GenericErrorEnum.ERROR_0007,
+                throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0007,
                         FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADORUTA, dto.getCertificadoRuta().length(),
                         EmpresaBIDTO.CERTIFICADO_RUTA_SIZE);
 
             if (StringUtils.isNotBlank(dto.getCertificadoPass()) && dto.getCertificadoPass().length() > EmpresaBIDTO.CERTIFICADO_PASS_SIZE)
-                throw new RuleException(ClassIdEnum.CLASS_0038, GenericErrorEnum.ERROR_0007,
+                throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0007,
                         FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADO_PASS, dto.getCertificadoPass().length(),
                         EmpresaBIDTO.CERTIFICADO_PASS_SIZE);
 

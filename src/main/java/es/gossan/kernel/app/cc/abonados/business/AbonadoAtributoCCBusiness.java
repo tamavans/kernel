@@ -41,13 +41,13 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
 
     public AbonadoAtributoCCDTO persistir(AbonadoAtributoCCDTO dto) throws BusinessException, RuleException, ApiException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0019, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getAbonado() == null || dto.getAbonado().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0019, GenericErrorEnum.ERROR_0002, "abonado");
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "abonado");
 
         if (dto.getAtributo() == null || dto.getAtributo().getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0019, GenericErrorEnum.ERROR_0002, "atributo");
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "atributo");
 
         // Buscamos el AbonadoAtributo en la BD
         AbonadoAtributoCCDTO abonadoAtributoBD = new AbonadoAtributoCCDTO(dto.getAbonado(), dto.getAtributo());
@@ -86,7 +86,7 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
         }
 
         if (!StringUtils.isBlank(dto.getValue()) && dto.getValue().length() > MAX_LENGTH_VALUE) {
-            throw new ApiException(ClassIdEnum.CLASS_0019, GenericErrorEnum.ERROR_0007, "value", dto.getValue().length(), MAX_LENGTH_VALUE);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0007, "value", dto.getValue().length(), MAX_LENGTH_VALUE);
         }
 
         dto.setCodPassTokenSave(System.currentTimeMillis());
@@ -105,7 +105,7 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
         }
 
         if (!StringUtils.isBlank(dto.getValue()) && dto.getValue().length() > MAX_LENGTH_VALUE) {
-            throw new ApiException(ClassIdEnum.CLASS_0019, GenericErrorEnum.ERROR_0007, "value", dto.getValue().length(), MAX_LENGTH_VALUE);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0007, "value", dto.getValue().length(), MAX_LENGTH_VALUE);
         }
 
         AbonadoAtributoCCDTO dtoDb = null;

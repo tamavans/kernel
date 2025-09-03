@@ -86,11 +86,11 @@ public class AsignacionesSPBusiness extends AdapterBasicBusiness<AsignacionesSPD
 
     private void validateSP(AsignacionesSPDTO dto) throws BusinessException, ApiException {
         if (StringUtils.isBlank(dto.getName()))
-            throw new ApiException(ClassIdEnum.CLASS_0021, GenericErrorEnum.ERROR_0002, NAME);
+            throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_SP_BUSINESS, GenericErrorEnum.ERROR_0002, NAME);
 
         try {
             if (getDao().exists(dto) > 0) {
-                throw new ApiException(ClassIdEnum.CLASS_0021, ClassErrorEnum.ERROR_1002);
+                throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_SP_BUSINESS, ClassErrorEnum.ERROR_1002);
             }
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -106,22 +106,22 @@ public class AsignacionesSPBusiness extends AdapterBasicBusiness<AsignacionesSPD
         try {
 
             if (getDao().asignadoAccionAsistente(dto) > 0)
-                throw new ApiException(ClassIdEnum.CLASS_0021, ClassErrorEnum.ERROR_1001);
+                throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_SP_BUSINESS, ClassErrorEnum.ERROR_1001);
 
             if (getDao().asignadoIncidenciaAsistente(dto) > 0)
-                throw new ApiException(ClassIdEnum.CLASS_0021, ClassErrorEnum.ERROR_1001);
+                throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_SP_BUSINESS, ClassErrorEnum.ERROR_1001);
 
             if (getDao().asignadoIncidencia(dto) > 0)
-                throw new ApiException(ClassIdEnum.CLASS_0021, ClassErrorEnum.ERROR_1001);
+                throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_SP_BUSINESS, ClassErrorEnum.ERROR_1001);
 
             if (getDao().asignadoPlanIncidencia(dto) > 0)
-                throw new ApiException(ClassIdEnum.CLASS_0021, ClassErrorEnum.ERROR_1001);
+                throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_SP_BUSINESS, ClassErrorEnum.ERROR_1001);
 
             if (getDao().asignadoGeoPosition(dto) > 0)
-                throw new ApiException(ClassIdEnum.CLASS_0021, ClassErrorEnum.ERROR_1001);
+                throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_SP_BUSINESS, ClassErrorEnum.ERROR_1001);
 
             if (getDao().asignadoPaqueteIncidencia(dto) > 0)
-                throw new ApiException(ClassIdEnum.CLASS_0021, ClassErrorEnum.ERROR_1001);
+                throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_SP_BUSINESS, ClassErrorEnum.ERROR_1001);
 
             // despues de eliminar actualizamos todos los registros que en los que era responsable y lo ponemos a null.
             elist = getDao().find(new AsignacionesSPDTO(null, null, null, dto.getId()));
@@ -155,13 +155,13 @@ public class AsignacionesSPBusiness extends AdapterBasicBusiness<AsignacionesSPD
     public List<AsignacionesSPDTO> obtenerAsignacionesIncidencias(AsignacionesSPDTO dto) throws BusinessException, ApiException {
 
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0021, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_SP_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getCodIncidencia() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0021, GenericErrorEnum.ERROR_0002, COD_INCIDENCIA);
+            throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_SP_BUSINESS, GenericErrorEnum.ERROR_0002, COD_INCIDENCIA);
 
         if (dto.getCodSeq() == null)
-            throw new ApiException(ClassIdEnum.CLASS_0021, GenericErrorEnum.ERROR_0002, COD_SEQ);
+            throw new ApiException(ClassIdEnum.CLASS_ASIGNACIONES_SP_BUSINESS, GenericErrorEnum.ERROR_0002, COD_SEQ);
 
         try {
             return getDao().obtenerAsignacionesIncidencias(dto);

@@ -68,10 +68,10 @@ public class ComercialMKBusiness extends AdapterBasicBusiness<ComercialMKDTO, Co
         super.beforeCreate(dto);
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new RuleException(ClassIdEnum.CLASS_0032, ClassErrorEnum.ERROR_1001);
+            throw new RuleException(ClassIdEnum.CLASS_COMERCIAL_MK_BUSINESS, ClassErrorEnum.ERROR_1001);
 
         if (dto.getPlan() == null || dto.getPlan().getId() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0032, ClassErrorEnum.ERROR_1002);
+            throw new RuleException(ClassIdEnum.CLASS_COMERCIAL_MK_BUSINESS, ClassErrorEnum.ERROR_1002);
     }
 
     @Override
@@ -79,9 +79,9 @@ public class ComercialMKBusiness extends AdapterBasicBusiness<ComercialMKDTO, Co
         super.beforeModify(dto);
 
         if (StringUtils.isBlank(dto.getName()))
-            throw new RuleException(ClassIdEnum.CLASS_0032, ClassErrorEnum.ERROR_1001);
+            throw new RuleException(ClassIdEnum.CLASS_COMERCIAL_MK_BUSINESS, ClassErrorEnum.ERROR_1001);
 
         if (dto.getPlan() == null || dto.getPlan().getId() == null)
-            throw new RuleException(ClassIdEnum.CLASS_0032, ClassErrorEnum.ERROR_1002);
+            throw new RuleException(ClassIdEnum.CLASS_COMERCIAL_MK_BUSINESS, ClassErrorEnum.ERROR_1002);
     }
 }

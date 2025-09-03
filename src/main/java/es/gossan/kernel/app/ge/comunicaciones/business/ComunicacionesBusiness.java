@@ -793,13 +793,13 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
     public void enviarSmsBuscadorCliente(EnviarSmsBuscadorDTO dto) throws BusinessException, ApiException, RuleException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFiltroCliente() == null)
             return;
 
         if (StringUtils.isBlank(dto.getTexto()))
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "texto");
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0002, "texto");
 
         List<LogItemSend> listLogItemSend = new ArrayList<>();
 
@@ -866,13 +866,13 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
     public void enviarSmsBuscadorAbonado(EnviarSmsBuscadorDTO dto) throws BusinessException, ApiException, RuleException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFiltroAbonado() == null)
             return;
 
         if (StringUtils.isBlank(dto.getTexto()))
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "texto");
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0002, "texto");
 
         List<LogItemSend> listLogItemSend = new ArrayList<>();
 
@@ -956,19 +956,19 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
     private void enviarCorreosBuscadorCliente(EnviarCorreosBuscadorDTO dto) throws BusinessException, ApiException, RuleException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFiltroCliente() == null)
             return;
 
         if (StringUtils.isBlank(dto.getAsunto()))
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "asunto");
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0002, "asunto");
 
         if (StringUtils.isBlank(dto.getCuerpo()))
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "cuerpo");
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0002, "cuerpo");
 
         if (dto.getPlantilla() != null && StringUtils.isBlank(dto.getPlantilla().getName()))
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "plantilla.name");
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0002, "plantilla.name");
 
         Map<String, String> param = new HashMap<>();
         param.put("body", dto.getCuerpo());
@@ -1038,19 +1038,19 @@ public class ComunicacionesBusiness implements IComunicacionesBusiness {
 
     private void enviarCorreosBuscadorAbonado(EnviarCorreosBuscadorDTO dto) throws BusinessException, ApiException, RuleException {
         if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0001);
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (dto.getFiltroAbonado() == null)
             return;
 
         if (StringUtils.isBlank(dto.getAsunto()))
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "asunto");
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0002, "asunto");
 
         if (StringUtils.isBlank(dto.getCuerpo()))
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "cuerpo");
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0002, "cuerpo");
 
         if (dto.getPlantilla() != null && StringUtils.isBlank(dto.getPlantilla().getName()))
-            throw new ApiException(ClassIdEnum.CLASS_0045, GenericErrorEnum.ERROR_0002, "plantilla.name");
+            throw new ApiException(ClassIdEnum.CLASS_COMUNICACIONES_BUSINESS, GenericErrorEnum.ERROR_0002, "plantilla.name");
 
         Map<String, String> param = new HashMap<>();
         param.put("body", dto.getCuerpo());
