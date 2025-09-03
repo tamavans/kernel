@@ -870,7 +870,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_GEN_PROC_CONTABLE = "es.gossan.gosbilling.gen.proceso.contable.msg";
     public static final String MESSAGE_GEN_PROC_CONTABLE_ERROR = "es.gossan.gosbilling.gen.proceso.contable.error.msg";
     public static final String MESSAGE_GENERAR_INFORME_ENVIO_DIR = "es.gossan.gosbilling.generar.informes.envio.direcciones";
-    public static final String MESSAGE_GENERAR_INFORME_ENVIO_ERROR = "es.gossan.gosbilling.generar.informes.envio.error";
     public static final String MESSAGE_GENERAR_INFORME_ERROR = "es.gossan.gosbilling.generar.informes.error.interno";
     public static final String MESSAGE_GENERAR_INFORME_FALTAN_PERMISOS = "es.gossan.gosbilling.generar.informes.faltan.permisos";
     public static final String MESSAGE_GENERAR_INFORME_VAL_FORMATO = "es.gossan.gosbilling.generar.informes.param.field.formato.obl";
