@@ -55,6 +55,7 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
     private static final String ENABLED = "ENABLED";
     private static final String PASSWORD = "PASSWORD";
     private static final String USERNAME = "USERNAME";
+    private static final String GOSSAN_USERNAME = "GOSSAN";
 
     private static final long serialVersionUID = 6036548228947503412L;
 
@@ -755,5 +756,30 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
     @Override
     public void crearDominio(final DomainDTO domain) {
         getJdbcTemplateException().update(DEF_DOMAINS, domain.getName());
+    }
+
+    @Override
+    public boolean checkIfUserCanBeEdited(GosUserDTO a, GosUserDTO b) {
+        boolean userEditedIsSystemUser = a.isSystemUser();
+        boolean userEditedIsGossanUser = StringUtils.equalsIgnoreCase(a.getUsername(), GOSSAN_USERNAME);
+        boolean userEditedIsSameAsSessionUser = StringUtils.equalsIgnoreCase(a.getUsername(), b.getUsername());
+        boolean userEditedProfileIsSameAsSessionUserProfile = StringUtils.equalsIgnoreCase(a.getConnectionProfile().name(),
+                b.getConnectionProfile().name());
+        boolean userLoggedIsGossanUser = StringUtils.equalsIgnoreCase(b.getUsername(), GOSSAN_USERNAME);
+
+        // Solo el usuario gossan puede editar usuarios de otros perfiles
+        if (!userLoggedIsGossanUser && !userEditedProfileIsSameAsSessionUserProfile) {
+            return false;
+        }
+        // Solo el usuario gossan puede editarse a sí mismo
+        if (!userLoggedIsGossanUser && userEditedIsGossanUser) {
+            return false;
+        }
+        // Solo el usuario gossan puede editar usuarios de sistema
+        if (!userLoggedIsGossanUser && userEditedIsSystemUser) {
+            return false;
+        }
+        // Solo los usuarios que no sean de sistemas pueden editarse a sí mismos excepto Gossan
+        return !(!userLoggedIsGossanUser && b.isSystemUser() && userEditedIsSameAsSessionUser);
     }
 }

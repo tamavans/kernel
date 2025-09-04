@@ -132,4 +132,9 @@ public interface IGossanUserDetailsManager extends UserDetailsManager, GroupMana
      */
     void lockUser(String username);
 
+    /**
+     * Verifica si el usuario a puede ser modificado por el usuario b.
+     */
+    boolean checkIfUserCanBeEdited(GosUserDTO a, GosUserDTO b);
+
 }
