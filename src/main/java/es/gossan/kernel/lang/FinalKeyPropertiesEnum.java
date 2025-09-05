@@ -211,7 +211,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_CC_CLIENTES_EDIT_FIELD_PERSONAL_TIPO_HERENCIA_CLIENTE = "es.gossan.gosbilling.cc.clientes.edit.field.personal.tipo.herencia.cliente_";
     public static final String ES_GOSSAN_GOSBILLING_CO_CTAS_PAGOS_FIELD_ID = "es.gossan.gosbilling.co.ctasPagos.field.id";
     public static final String ES_GOSSAN_GOSBILLING_CO_CTAS_PAGOS_FIELD_NAME = "es.gossan.gosbilling.co.ctasPagos.field.name";
-    public static final String ES_GOSSAN_GOSBILLING_CTO_LISTADO_PUERTOS_LIST_ESTADO = "es.gossan.gossbilling.cto.listado.puertos.list.estado_";
+    public static final String ES_GOSSAN_GOSBILLING_CTO_LISTADO_PUERTOS_LIST_ESTADO = "es.gossan.gosbilling.cto.listado.puertos.list.estado_";
     public static final String ES_GOSSAN_GOSBILLING_DESCUENTOS_TOTALES_CLIENTES_TIPO = "es.gossan.gosbilling.descuentos.totales.clientes.tipo_";
     public static final String ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADO_PASS = "es.gossan.gosbilling.empresas.field.certificadoPass";
     public static final String ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADORUTA = "es.gossan.gosbilling.empresas.field.certificadoRuta";
@@ -827,9 +827,9 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_FAIL_CREATE = "es.gossan.core.generic.messages.create.error.exist";
     public static final String MESSAGE_FAIL_SELECT = "es.gossan.core.generic.messages.select";
     public static final String MESSAGE_FAIL_SEND_MAIL = "es.gossan.core.generic.messages.mail.sendError";
-    public static final String MESSAGE_FELIX_CLIENTE_ERROR_OBTENER_SERVICIOS = "es.gossan.gosiblling.felix.perfil.cliente.error.obtener.servicios";
-    public static final String MESSAGE_FELIX_CLIENTE_INFO_ACTUALIZADO = "es.gossan.gosiblling.felix.perfil.cliente.actualizar.info";
-    public static final String MESSAGE_FELIX_CLIENTE_MAILBOX_LOCALE = "es.gossan.gosiblling.felix.perfil.cliente.mailbox.language_";
+    public static final String MESSAGE_FELIX_CLIENTE_ERROR_OBTENER_SERVICIOS = "es.gossan.gosbilling.felix.perfil.cliente.error.obtener.servicios";
+    public static final String MESSAGE_FELIX_CLIENTE_INFO_ACTUALIZADO = "es.gossan.gosbilling.felix.perfil.cliente.actualizar.info";
+    public static final String MESSAGE_FELIX_CLIENTE_MAILBOX_LOCALE = "es.gossan.gosbilling.felix.perfil.cliente.mailbox.language_";
     public static final String MESSAGE_FELIX_CLIENTE_NO_REGISTRADO_ASOCIAR = "es.gossan.gosbilling.alea.felix.cliente.nreg.error.asociar";
     public static final String MESSAGE_FELIX_CLIENTE_NO_REGISTRADO_E_CLI = "es.gossan.gosbilling.alea.felix.cliente.nreg.error.technical.cli";
     public static final String MESSAGE_FELIX_CLIENTE_NO_REGISTRADO_E_DIAL = "es.gossan.gosbilling.alea.felix.cliente.nreg.error.technical.dial";
@@ -1279,8 +1279,8 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGES_ATENEA_VALIDA_CHARGE_CONCEPT_NOT_AVAILABLE = "es.gossan.gosbilling.atenea.create.line.valid.charge.concept.not_available";
     public static final String MESSAGES_ATENEA_VALIDA_PACKAGE_NOT_CONFIG = "es.gossan.gosbilling.atenea.create.line.valid.package_not_config";
     public static final String MESSAGES_CAMBIO_SIM_ABONADO_BLOQUEADO = "es.gossan.gosbilling.cc.abonado.edit.abonados.cambio.sim.bloqueado";
-    public static final String MESSAGES_IV_ORDEN_VAL_SUPERA_STOCK = "es.gossan.gsobilling.business.ivordeneslistaccbusiness.val.supera.stock";
-    public static final String MESSAGES_IV_ORDEN_VAL_TOTAL_MOV = "es.gossan.gsobilling.business.ivordenesccbusiness.validar.tot.mover";
+    public static final String MESSAGES_IV_ORDEN_VAL_SUPERA_STOCK = "es.gossan.gosbilling.business.ivordeneslistaccbusiness.val.supera.stock";
+    public static final String MESSAGES_IV_ORDEN_VAL_TOTAL_MOV = "es.gossan.gosbilling.business.ivordenesccbusiness.validar.tot.mover";
     public static final String MESSAGES_PROVISION_GOLIX_MENU_CONFIRMAR_RESERVA_VALIDACION_FALTA_ABONADOS_TELEFONIA = "es.gossan.gosbilling.cc.abonado.edit.provision.golix.menu.confirmarReserva.validacion.faltaAbonadosTelefonia";
     public static final String MESSAGES_PROVISION_GOLIX_MENU_CONFIRMAR_RESERVA_VALIDACION_IDENTIFICADOR_ABONADO_NO_NUMERO_TELEFONO = "es.gossan.gosbilling.cc.abonado.edit.provision.golix.menu.confirmarReserva.validacion.identificadorAbonadoNoNumeroTelefono";
     public static final String MESSAGES_PROVISION_GOLIX_MENU_CONFIRMAR_RESERVA_VALIDACION_NO_MISMA_CONFIGURACION_PROXI_ABONADOS_TELEFONIA = "es.gossan.gosbilling.cc.abonado.edit.provision.golix.menu.confirmarReserva.validacion.noMismaConfiguracionProxiAbonadosTelefonia";
