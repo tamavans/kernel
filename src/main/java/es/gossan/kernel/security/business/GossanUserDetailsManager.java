@@ -11,9 +11,13 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import javax.sql.DataSource;
+
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.ArgumentPreparedStatementSetter;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -24,6 +28,7 @@ import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
+import org.springframework.stereotype.Service;
 
 import es.gossan.common.dto.security.DomainDTO;
 import es.gossan.common.dto.security.GroupDTO;
@@ -39,6 +44,7 @@ import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.dto.GosUserDTO;
 
+@Service
 public class GossanUserDetailsManager extends JdbcUserDetailsManager implements IGossanUserDetailsManager {
 
     private static final String DF = "DF";
@@ -307,7 +313,12 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
      */
     private static final Logger logger_ = LoggerFactory.getLogger(GossanUserDetailsManager.class);
 
-    protected GossanUserDetailsManager() {
+    @Autowired
+    protected GossanUserDetailsManager(@Qualifier("securityDataSource") DataSource dataSource) {
+        super();
+
+        setDataSource(dataSource);
+
         setInsertGroupMemberSql(INSERT_GROUP_MEMBER_SQL);
         setInsertGroupSql(INSERT_GROUP_SQL);
         setGroupAuthoritiesByUsernameQuery(GROUP_AUTHORITIES_BY_USERNAME_QUERY);
