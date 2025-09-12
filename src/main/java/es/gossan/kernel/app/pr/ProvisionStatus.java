@@ -13,58 +13,99 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.dto.app.pr.ProvisionEnum;
+import es.gossan.kernel.app.pr.business.IMikrokitConnPRBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
+import lombok.Setter;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.SUPPORTS)
 public class ProvisionStatus implements IProvisionStatus {
 
     private Logger logger = LoggerFactory.getLogger(ProvisionStatus.class);
 
+    @Setter
     private IParamGSBusiness paramGSBusiness;
+    @Setter
+    private IMikrokitConnPRBusiness mikrokitConnPRBusiness;
+
     private Set<ProvisionEnum> provisionesActivas = null;
 
     public void init() {
-        provisionesActivas = new TreeSet<>();
-
         try {
-            ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ALEA_FELIX);
-            if (param != null && !StringUtils.isBlank(param.getValor()))
+            provisionesActivas = new TreeSet<>();
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.ALEA_FELIX)))
                 provisionesActivas.add(ProvisionEnum.FELIX);
 
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.GS_KWS_URL);
-            if (param != null && !StringUtils.isBlank(param.getValor()))
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.GS_KWS_URL)))
                 provisionesActivas.add(ProvisionEnum.KRILL);
 
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.KRILL_URL);
-            if (param != null && !StringUtils.isBlank(param.getValor()))
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.KRILL_URL)))
                 provisionesActivas.add(ProvisionEnum.KRILL);
 
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ATENEA_AUTH_URL);
-            if (isActive(FinalParamGSEnum.ATENEA_AUTH_URL) && param != null && !StringUtils.isBlank(param.getValor()))
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.ATENEA_AUTH_URL)) && isActive(FinalParamGSEnum.ATENEA_AUTH_URL))
                 provisionesActivas.add(ProvisionEnum.ATENEA);
 
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.AIRE_MOVIL_WSDL);
-            if (param != null && !StringUtils.isBlank(param.getValor()))
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.AIRE_MOVIL_WSDL)))
                 provisionesActivas.add(ProvisionEnum.AIRENETWORK);
 
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.GOLIX_URL);
-            if (param != null && !StringUtils.isBlank(param.getValor()))
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.GOLIX_URL)))
                 provisionesActivas.add(ProvisionEnum.GOLIX);
 
-            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.PTV_REST_MOVIL_URL);
-            if (param != null && !StringUtils.isBlank(param.getValor()))
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.PTV_REST_MOVIL_URL)))
                 provisionesActivas.add(ProvisionEnum.PTV_MOVIL);
 
-        } catch (RuleException | BusinessException | ApiException e) {
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.TVPLUS_PKGS)))
+                provisionesActivas.add(ProvisionEnum.TVUP);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.ZAPI_URL)))
+                provisionesActivas.add(ProvisionEnum.ZAPI);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.INTEGRACION_SAGE_URL_SERVICE)))
+                provisionesActivas.add(ProvisionEnum.SAGE);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.INTEGRACION_CALIX)))
+                provisionesActivas.add(ProvisionEnum.CALIX);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.MASMOVIL_URL)))
+                provisionesActivas.add(ProvisionEnum.MASMOVIL);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.GS_MM_RESELLER_ID)))
+                provisionesActivas.add(ProvisionEnum.MASMOVIL);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.RADIUS_QUERY_STRING)))
+                provisionesActivas.add(ProvisionEnum.RADIUS);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.SEAFILE_URL)))
+                provisionesActivas.add(ProvisionEnum.SEAFILE);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.ALEA_XEMA_NOMBRE_SERV)))
+                provisionesActivas.add(ProvisionEnum.XEMA);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.CLEAR_PASS_URL)))
+                provisionesActivas.add(ProvisionEnum.CLEAR_PASS);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.CONN_SFVIEW)))
+                provisionesActivas.add(ProvisionEnum.SFVIEW);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.IPTV_CONN)))
+                provisionesActivas.add(ProvisionEnum.IPTV);
+
+            if (!mikrokitConnPRBusiness.findAll(null).isEmpty())
+                provisionesActivas.add(ProvisionEnum.MIKROKIT);
+
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.URL_CENTINELA)))
+                provisionesActivas.add(ProvisionEnum.CENTINELA);
+
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
         }
     }
 
-    public boolean isActive(FinalParamGSEnum key) throws RuleException, BusinessException, ApiException {
+    private boolean isActive(FinalParamGSEnum key) throws RuleException, BusinessException, ApiException {
         ParamGSDTO filterKey = new ParamGSDTO();
         filterKey.setKey(String.format("%s%%", key.name()));
         List<ParamGSDTO> list = paramGSBusiness.find(filterKey);
@@ -77,7 +118,4 @@ public class ProvisionStatus implements IProvisionStatus {
         return provisionesActivas.contains(provision);
     }
 
-    public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {
-        this.paramGSBusiness = paramGSBusiness;
-    }
 }

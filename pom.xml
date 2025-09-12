@@ -77,6 +77,7 @@
 		<spring-security-core-version>6.2.1</spring-security-core-version>
 		<common-gossan-version>3.1</common-gossan-version>
 		<commons-io-version>2.15.0</commons-io-version>
+		<lombok-version>1.18.30</lombok-version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -481,6 +482,12 @@
 			<artifactId>xades4j</artifactId>
 			<version>${xades4j-version}</version>
 		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>${lombok-version}</version>
+			<scope>provided</scope>
+		</dependency>
 	</dependencies>
 	<build>
 		<plugins>
@@ -514,6 +521,9 @@
 						<configuration>
 							<usedDependencies>
 							</usedDependencies>
+							<ignoredUnusedDeclaredDependencies>
+								<ignoredUnusedDeclaredDependency>org.projectlombok:lombok:jar</ignoredUnusedDeclaredDependency> <!--Lombok-->
+							</ignoredUnusedDeclaredDependencies>
 							<verbose>true</verbose>
 						</configuration>
 						<executions>

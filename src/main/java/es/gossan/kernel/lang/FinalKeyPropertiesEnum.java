@@ -461,9 +461,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_CERRAR_CAJA_VALIDAR_CAJA_VACIA = "es.gossan.gosbilling.cerrar.caja.validar.caja.vacia";
     public static final String MESSAGE_CERRAR_CAJA_VALIDAR_NUM_NEGATIVO = "es.gossan.gosbilling.cerrar.caja.validar.caja.num.negativo";
     public static final String MESSAGE_CHANGE_CUSTOMER_SUBSCRIBER_REQUIRED_FATHER = "es.gossan.gosbilling.cc.abonado.cambio.titular.required.father";
-    public static final String MESSAGE_CLEARPASS_DESHABILITADO = "es.gossan.gosbilling.clear.pass.op.deshabilitado";
-    public static final String MESSAGE_CLEARPASS_GUARDADO = "es.gossan.gosbilling.clear.pass.op.guardado";
-    public static final String MESSAGE_CLEARPASS_HABILITADO = "es.gossan.gosbilling.clear.pass.op.habilitado";
     public static final String MESSAGE_CLEARPASS_VALID_MAC_INVL = "es.gossan.gosbilling.clear.pass.validacion.mac.valid";
     public static final String MESSAGE_CLEARPASS_VALID_MAC_OBL = "es.gossan.gosbilling.clear.pass.validacion.mac.obl";
     public static final String MESSAGE_CLEARPASS_VALID_MAIL_EXIST = "es.gossan.gosbilling.clear.pass.validacion.correo.exist";
@@ -473,7 +470,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_CLEARPASS_VALID_USU_EXIST = "es.gossan.gosbilling.clear.pass.validacion.usu.exist";
     public static final String MESSAGE_CLEARPASS_VALID_USU_OBL = "es.gossan.gosbilling.clear.pass.validacion.usu.obl";
     public static final String MESSAGE_CLEARPASS_VALID_USU_VAL = "es.gossan.gosbilling.clear.pass.validacion.usu.valid";
-    public static final String MESSAGE_CLEARPASS_VINCULADO = "es.gossan.gosbilling.clear.pass.op.vinculado";
     public static final String MESSAGE_CLIENTE_BLOQUEADO_FACTURA_AVISO = "es.gossan.gosbilling.bi.factura.error.cliente.bloqueado.factura.aviso";
     public static final String MESSAGE_CLIENTE_BLOQUEO_TIPO_BLQ = "es.gossan.gosbilling.cliente.bloqueo.cc.tipo.bloqueo_";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_CANTIDAD_ABONADA_SUP_FACTURADA = "es.gossan.gosbilling.bi.factura.abono.validar.cantidad";

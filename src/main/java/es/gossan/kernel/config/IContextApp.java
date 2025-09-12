@@ -36,9 +36,14 @@ public interface IContextApp {
     boolean isValidConnectionProfile();
 
     /**
-     * Obtiene un bean a partir de su nombre.
+     * Obtiene un bean a partir de su nombre y tipo.
      */
     <T> T getBean(String name, Class<T> requiredType) throws BusinessException;
+
+    /**
+     * Obtiene un bean a partir de su tipo.
+     */
+    <T> T getBean(Class<T> requiredType) throws BusinessException;
 
     void clearSecurityContext();
 
@@ -56,4 +61,5 @@ public interface IContextApp {
      * Método para obtener información del contexto de la aplicación
      */
     Object getAttribute(String key);
+
 }
