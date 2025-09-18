@@ -29,11 +29,6 @@ public final class GosUserDTO extends User implements Serializable {
      */
     private ConnectionProfileEnum connectionProfile;
     private List<DomainDTO> dominios;
-    /**
-     * Durante el proceso de autenticación Spring establece a null la propiedad password, por tanto, utilizamos la propiedad digestPasswd, que
-     * contiene la contraseña encriptada, para poder hacer verificaciones.
-     */
-    private String digestPasswd;
     private Map<Long, DomainDTO> dominiosMap;
     private Date lastPasswordResetDate;
 
@@ -138,14 +133,6 @@ public final class GosUserDTO extends User implements Serializable {
 
     public void setSystemUser(boolean systemUser) {
         this.systemUser = systemUser;
-    }
-
-    public String getDigestPasswd() {
-        return digestPasswd;
-    }
-
-    public void setDigestPasswd(String digestPasswd) {
-        this.digestPasswd = digestPasswd;
     }
 
     public static GosUserDTO createFakeFullAuthorities(ConnectionProfileEnum sessionProfile) {

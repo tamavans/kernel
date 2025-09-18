@@ -25,8 +25,10 @@ import org.springframework.jdbc.core.PreparedStatementSetter;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.AuthorityUtils;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
 import org.springframework.stereotype.Service;
 
@@ -35,8 +37,6 @@ import es.gossan.common.dto.security.GroupDTO;
 import es.gossan.common.dto.security.UserNodeData;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.conn.ConnectionProfileEnum;
-import es.gossan.common.utils.security.DigestUtilsEnum;
-import es.gossan.common.utils.security.DigestUtilsEnum.AlgorithmDigest;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
@@ -313,11 +313,18 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
      */
     private static final Logger logger_ = LoggerFactory.getLogger(GossanUserDetailsManager.class);
 
+    private final PasswordEncoder passwordEncoder;
+
     @Autowired
-    protected GossanUserDetailsManager(@Qualifier("securityDataSource") DataSource dataSource) {
+    protected GossanUserDetailsManager(//
+            @Qualifier("securityDataSource") DataSource dataSource, //
+            PasswordEncoder passwordEncoder //
+    ) {
         super();
 
         setDataSource(dataSource);
+
+        this.passwordEncoder = passwordEncoder;
 
         setInsertGroupMemberSql(INSERT_GROUP_MEMBER_SQL);
         setInsertGroupSql(INSERT_GROUP_SQL);
@@ -373,7 +380,6 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
                 gosUser.getPersonalName());
 
         g.setAuthAzureActiveDirectory(gosUser.isAuthAzureActiveDirectory());
-        g.setDigestPasswd(DigestUtilsEnum.instance.getStringMessageDigest(passWord, AlgorithmDigest.SHA1));
 
         try {
             g.setDominios(this.dominiosDeUsuario(g));
@@ -792,5 +798,11 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
         }
         // Solo los usuarios que no sean de sistemas pueden editarse a sí mismos excepto Gossan
         return !(!userLoggedIsGossanUser && b.isSystemUser() && userEditedIsSameAsSessionUser);
+    }
+
+    @Override
+    public boolean validatePasswordForAuthenticatedUser(String rawPassword) {
+        return passwordEncoder.matches(rawPassword,
+                loadUserByUsername(SecurityContextHolder.getContext().getAuthentication().getName()).getPassword());
     }
 }

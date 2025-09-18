@@ -137,4 +137,9 @@ public interface IGossanUserDetailsManager extends UserDetailsManager, GroupMana
      */
     boolean checkIfUserCanBeEdited(GosUserDTO a, GosUserDTO b);
 
+    /**
+     * Verifica si la contraseña introducida es válida para el usuario autenticado.
+     */
+    boolean validatePasswordForAuthenticatedUser(String rawPassword);
+
 }
