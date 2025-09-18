@@ -313,7 +313,7 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
      */
     private static final Logger logger_ = LoggerFactory.getLogger(GossanUserDetailsManager.class);
 
-    private final PasswordEncoder passwordEncoder;
+    private final transient PasswordEncoder passwordEncoder;
 
     @Autowired
     protected GossanUserDetailsManager(//
@@ -540,7 +540,7 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
                         @Override
                         public void setValues(PreparedStatement ps) throws SQLException {
                             ps.setString(1, StringUtils.upperCase(gosUser.getUsername()));
-                            ps.setString(2, gosUser.getPassword());
+                            ps.setString(2, passwordEncoder.encode(gosUser.getPassword()));
                             ps.setBoolean(3, gosUser.isEnabled());
                             ps.setString(4, StringUtils.upperCase(gosUser.getConnectionProfile().name()));
                             ps.setString(5, gosUser.getPersonalName());
@@ -571,7 +571,7 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
             getJdbcTemplateException().update(UPDATE_EXTENDS_USER_SQL, new PreparedStatementSetter() {
                 @Override
                 public void setValues(PreparedStatement ps) throws SQLException {
-                    ps.setString(1, user.getPassword());
+                    ps.setString(1, passwordEncoder.encode(user.getPassword()));
                     ps.setBoolean(2, user.isEnabled());
                     ps.setString(3, StringUtils.upperCase(user.getConnectionProfile().name()));
                     ps.setString(4, user.getPersonalName());
