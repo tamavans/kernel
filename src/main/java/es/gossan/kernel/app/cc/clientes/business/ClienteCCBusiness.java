@@ -1,5 +1,6 @@
 package es.gossan.kernel.app.cc.clientes.business;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
@@ -14,6 +15,7 @@ import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -74,6 +76,7 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
+import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
@@ -85,6 +88,7 @@ import es.gossan.kernel.security.dto.GosUserDTO;
 import es.gossan.kernel.system.lucene.business.ILuceneClientBusiness;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import es.gossan.kernel.system.util.FSync;
+import lombok.Setter;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, ClienteCCMapper> implements IClienteCCBusiness {
@@ -131,27 +135,49 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
     private static final FSync<Long, ClienteCCDTO, ClienteCCDTO> modifySync = new FSync<>();
 
+    @Setter
     private transient ISystemConfig systemConfig;
+    @Setter
     private transient IContextApp contextApp;
+    @Setter
     private transient GosSecurity gosSecurity;
+    @Setter
     private ILogCCBusiness logCCBusiness;
+    @Setter
     private transient IProvisionStatus provisionStatus;
+    @Setter
     private ICreateAteneaFactory createAteneaFactory;
+    @Setter
     private IDireccionClienteCCBusiness direccionClienteCCBusiness;
+    @Setter
     private IClienteAtributoCCBusiness clienteAtributoCCBusiness;
+    @Setter
     private transient ILuceneClientBusiness luceneClientBusiness;
+    @Setter
     private IClientesBIBusiness clientesBIBusiness;
+    @Setter
     private IOperacionesLogGEBusiness operacionesLogGEBusiness;
+    @Setter
     private IParamGSBusiness paramGSBusiness;
+    @Setter
     private IReferenciasRemesaCOBusiness referenciasRemesaCOBusiness;
+    @Setter
     private ICarteraCOBusiness carteraCOBusiness;
+    @Setter
     private transient IUserIntranetBusiness userIntranetBusiness;
+    @Setter
     private IMessageMQBusiness messageMQBusiness;
+    @Setter
     private transient IValidarClienteCCBusiness validarClienteCCBusiness;
+    @Setter
     private transient IConfigureClienteCCBusiness configureClienteCCBusiness;
+    @Setter
     private transient IPersonalizeClienteCCBusiness personalizeClienteCCBusiness;
+    @Setter
     private transient IClienteCCDTOConverter clienteCCDTOConverter;
+    @Setter
     private IClientesDescuentosBIBusiness clientesDescuentosBIBusiness;
+    @Setter
     private IAgrupacionesMKBusiness agrupacionesMKBusiness;
 
     @Override
@@ -1344,91 +1370,22 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         }
     }
 
-    public void setSystemConfig(ISystemConfig systemConfig) {
-        this.systemConfig = systemConfig;
+    @Override
+    public List<ClienteCCDTO> getAllForUpdateTxtPasswordWeb() throws BusinessException, RuleException, ApiException {
+        try {
+            return getDao().getAllForUpdateTxtPasswordWeb();
+        } catch (GossanMapperException | DataAccessException | SQLException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
     }
 
-    public void setContextApp(IContextApp contextApp) {
-        this.contextApp = contextApp;
+    @Override
+    public void updateTxtPasswordWeb(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException {
+        try {
+            getDao().updateTxtPasswordWeb(dto);
+        } catch (GossanMapperException | DataAccessException | SQLException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
     }
 
-    public void setGosSecurity(GosSecurity gosSecurity) {
-        this.gosSecurity = gosSecurity;
-    }
-
-    public void setLogCCBusiness(ILogCCBusiness logCCBusiness) {
-        this.logCCBusiness = logCCBusiness;
-    }
-
-    public void setProvisionStatus(IProvisionStatus provisionStatus) {
-        this.provisionStatus = provisionStatus;
-    }
-
-    public void setCreateAteneaFactory(ICreateAteneaFactory createAteneaFactory) {
-        this.createAteneaFactory = createAteneaFactory;
-    }
-
-    public void setDireccionClienteCCBusiness(IDireccionClienteCCBusiness direccionClienteCCBusiness) {
-        this.direccionClienteCCBusiness = direccionClienteCCBusiness;
-    }
-
-    public void setClienteAtributoCCBusiness(IClienteAtributoCCBusiness clienteAtributoCCBusiness) {
-        this.clienteAtributoCCBusiness = clienteAtributoCCBusiness;
-    }
-
-    public void setLuceneClientBusiness(ILuceneClientBusiness luceneClientBusiness) {
-        this.luceneClientBusiness = luceneClientBusiness;
-    }
-
-    public void setClientesBIBusiness(IClientesBIBusiness clientesBIBusiness) {
-        this.clientesBIBusiness = clientesBIBusiness;
-    }
-
-    public void setOperacionesLogGEBusiness(IOperacionesLogGEBusiness operacionesLogGEBusiness) {
-        this.operacionesLogGEBusiness = operacionesLogGEBusiness;
-    }
-
-    public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {
-        this.paramGSBusiness = paramGSBusiness;
-    }
-
-    public void setReferenciasRemesaCOBusiness(IReferenciasRemesaCOBusiness referenciasRemesaCOBusiness) {
-        this.referenciasRemesaCOBusiness = referenciasRemesaCOBusiness;
-    }
-
-    public void setCarteraCOBusiness(ICarteraCOBusiness carteraCOBusiness) {
-        this.carteraCOBusiness = carteraCOBusiness;
-    }
-
-    public void setUserIntranetBusiness(IUserIntranetBusiness userIntranetBusiness) {
-        this.userIntranetBusiness = userIntranetBusiness;
-    }
-
-    public void setMessageMQBusiness(IMessageMQBusiness messageMQBusiness) {
-        this.messageMQBusiness = messageMQBusiness;
-    }
-
-    public void setValidarClienteCCBusiness(IValidarClienteCCBusiness validarClienteCCBusiness) {
-        this.validarClienteCCBusiness = validarClienteCCBusiness;
-    }
-
-    public void setConfigureClienteCCBusiness(IConfigureClienteCCBusiness configureClienteCCBusiness) {
-        this.configureClienteCCBusiness = configureClienteCCBusiness;
-    }
-
-    public void setPersonalizeClienteCCBusiness(IPersonalizeClienteCCBusiness personalizeClienteCCBusiness) {
-        this.personalizeClienteCCBusiness = personalizeClienteCCBusiness;
-    }
-
-    public void setClienteCCDTOConverter(IClienteCCDTOConverter clienteCCDTOConverter) {
-        this.clienteCCDTOConverter = clienteCCDTOConverter;
-    }
-
-    public void setClientesDescuentosBIBusiness(IClientesDescuentosBIBusiness clientesDescuentosBIBusiness) {
-        this.clientesDescuentosBIBusiness = clientesDescuentosBIBusiness;
-    }
-
-    public void setAgrupacionesMKBusiness(IAgrupacionesMKBusiness agrupacionesMKBusiness) {
-        this.agrupacionesMKBusiness = agrupacionesMKBusiness;
-    }
 }

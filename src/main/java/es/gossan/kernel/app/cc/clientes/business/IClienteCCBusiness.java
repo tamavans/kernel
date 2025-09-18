@@ -142,4 +142,15 @@ public interface IClienteCCBusiness extends IBasicBusiness<ClienteCCDTO, Cliente
 
     Locale findLocale(ClienteCCDTO cliente, Locale localeDefault);
 
+    /**
+     * @deprecated Utilizada en el proceso de encriptación masivo de txtPasswordWeb.
+     */
+    @Deprecated(since = "3.1", forRemoval = true)
+    List<ClienteCCDTO> getAllForUpdateTxtPasswordWeb() throws BusinessException, RuleException, ApiException;
+
+    /**
+     * @deprecated Utilizada en el proceso de encriptación masivo de txtPasswordWeb.
+     */
+    @Deprecated(since = "3.1", forRemoval = true)
+    void updateTxtPasswordWeb(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException;
 }

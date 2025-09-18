@@ -240,4 +240,16 @@ public interface ClienteCCMapper extends BaseMapperInterface<ClienteCCDTO> {
     Long maxCliente(ClienteCCDTO dto) throws SQLException, GossanMapperException;
 
     Long tieneAbonadosAtenea(ClienteCCDTO dto) throws SQLException, GossanMapperException;
+
+    /**
+     * @deprecated Utilizada en el proceso de encriptación masivo de txtPasswordWeb.
+     */
+    @Deprecated(since = "3.1", forRemoval = true)
+    List<ClienteCCDTO> getAllForUpdateTxtPasswordWeb() throws SQLException, GossanMapperException;
+
+    /**
+     * @deprecated Utilizada en el proceso de encriptación masivo de txtPasswordWeb.
+     */
+    @Deprecated(since = "3.1", forRemoval = true)
+    void updateTxtPasswordWeb(ClienteCCDTO dto) throws SQLException, GossanMapperException;
 }

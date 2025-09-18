@@ -1633,7 +1633,24 @@
 	        </if>
         </where>
     </select>
-    
+
+    <!-- Utilizada en el proceso de encriptación masivo de txtPasswordWeb -->
+    <update id="updateTxtPasswordWeb" parameterType="ClienteCCDTO">
+        UPDATE CC_CLIENTES
+        SET TXT_PASSWORD_WEB = #{txtPasswordWeb}
+        WHERE COD_CLIENTE = #{id}
+        AND COD_SEC = #{codSec}
+    </update>
+
+    <!-- Utilizada en el proceso de encriptación masivo de txtPasswordWeb -->
+    <select id="getAllForUpdateTxtPasswordWeb" resultType="ClienteCCDTO">
+        SELECT
+        COD_CLIENTE as "codCliente",
+        COD_SEC as "codSec",
+        TXT_PASSWORD_WEB as "txtPasswordWeb"
+        FROM CC_CLIENTES
+    </select>
+
     <!-- MODIFICACIONES EN EL MAPPER DE CLIENTES, si se va indexar actualizar index-clientes-cc -->
 
     <resultMap type="ClienteCCDTO" id="jerarquiaMap">
