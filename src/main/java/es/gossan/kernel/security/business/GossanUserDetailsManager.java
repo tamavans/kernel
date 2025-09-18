@@ -805,4 +805,36 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
         return passwordEncoder.matches(rawPassword,
                 loadUserByUsername(SecurityContextHolder.getContext().getAuthentication().getName()).getPassword());
     }
+
+    @Override
+    @Deprecated(since = "3.1", forRemoval = true)
+    public void updateForEncodePassword(final GosUserDTO user) {
+        getJdbcTemplateException().update(UPDATE_EXTENDS_USER_SQL, new PreparedStatementSetter() {
+            @Override
+            public void setValues(PreparedStatement ps) throws SQLException {
+                ps.setString(1, passwordEncoder.encode(user.getPassword()));
+                ps.setBoolean(2, user.isEnabled());
+                ps.setString(3, StringUtils.upperCase(user.getConnectionProfile().name()));
+                ps.setString(4, user.getPersonalName());
+                ps.setBoolean(5, user.isAuthAzureActiveDirectory());
+                ps.setBoolean(6, user.isSystemUser());
+                ps.setBoolean(7, user.isAccountNonLocked());
+                ps.setString(8, user.getUsername());
+            }
+        });
+    }
+
+    @Override
+    @Deprecated(since = "3.1", forRemoval = true)
+    public UserDetails loadUserByUsernameForEncodePassword(String username) throws UsernameNotFoundException {
+        List<UserDetails> users = loadUsersByUsername(StringUtils.upperCase(username));
+
+        if (users.isEmpty()) {
+            logger_.debug("Query returned no results for user '{}'", username);
+
+            throw new UsernameNotFoundException(messages.getMessage("JdbcDaoImpl.notFound", new Object[] { username }, "Username {0} not found"));
+        }
+
+        return users.get(0);
+    }
 }

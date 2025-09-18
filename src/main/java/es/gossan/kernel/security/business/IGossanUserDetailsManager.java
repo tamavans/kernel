@@ -3,6 +3,8 @@ package es.gossan.kernel.security.business;
 import java.io.Serializable;
 import java.util.List;
 
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.provisioning.GroupManager;
 import org.springframework.security.provisioning.UserDetailsManager;
 
@@ -141,5 +143,17 @@ public interface IGossanUserDetailsManager extends UserDetailsManager, GroupMana
      * Verifica si la contraseña introducida es válida para el usuario autenticado.
      */
     boolean validatePasswordForAuthenticatedUser(String rawPassword);
+
+    /**
+     * @deprecated Se debe de eliminar cuando el sistema esté trabajando con BCrypt.
+     */
+    @Deprecated(since = "3.1", forRemoval = true)
+    void updateForEncodePassword(GosUserDTO user);
+
+    /**
+     * @deprecated Se debe de eliminar cuando el sistema esté trabajando con BCrypt.
+     */
+    @Deprecated(since = "3.1", forRemoval = true)
+    UserDetails loadUserByUsernameForEncodePassword(String username) throws UsernameNotFoundException;
 
 }
