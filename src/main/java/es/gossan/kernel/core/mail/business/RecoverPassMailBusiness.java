@@ -1,0 +1,123 @@
+package es.gossan.kernel.core.mail.business;
+
+import java.text.SimpleDateFormat;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
+import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
+import es.gossan.common.dto.app.gs.param.ParamGSDTO;
+import es.gossan.common.dto.mail.FileDTO;
+import es.gossan.common.dto.mail.MailDTO;
+import es.gossan.common.utils.Constantes;
+import es.gossan.common.utils.UtilsEnum;
+import es.gossan.kernel.app.cc.clientes.business.IClienteAtributoCCBusiness;
+import es.gossan.kernel.app.cc.clientes.business.IClienteCCBusiness;
+import es.gossan.kernel.core.exceptions.ApiException;
+import es.gossan.kernel.core.exceptions.ApiMailException;
+import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.BusinessMailException;
+import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.utils.IUtilsMessages;
+import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
+import es.gossan.kernel.system.communication.mail.business.IMailBusiness;
+import es.gossan.kernel.system.param.business.IParamGSBusiness;
+import lombok.Setter;
+
+public class RecoverPassMailBusiness implements IRecoverPassMailBusiness {
+
+    @Setter
+    private IClienteCCBusiness clienteCCBusiness;
+    @Setter
+    private IParamGSBusiness paramGSBusiness;
+    @Setter
+    private IMailBusiness mailBusiness;
+    @Setter
+    private IClienteAtributoCCBusiness clienteAtributoCCBusiness;
+    @Setter
+    private PasswordEncoder passwordEncoder;
+    @Setter
+    private IUtilsMessages utilsMessages;
+
+    @Override
+    public void sendMail(long codCliente) throws BusinessException, RuleException, ApiException, ApiMailException, BusinessMailException {
+        ClienteCCDTO cliente = clienteCCBusiness.findById(new ClienteCCDTO(codCliente));
+
+        if (cliente != null //
+                && !StringUtils.isBlank(cliente.getTxtEmail()) //
+                && !StringUtils.isBlank(cliente.getTxtPasswordWeb())) {
+
+            MailDTO mailDto = new MailDTO();
+
+            mailDto.setMails(Arrays.asList(UtilsEnum.instance.tokenizer(cliente.getTxtEmail())));
+
+            if (!mailDto.getMails().isEmpty()) {
+                cliente.setTxtPasswordWeb(UtilsEnum.instance.generarCadenaAleatoria(8));
+
+                String idioma = clienteAtributoCCBusiness.obtenerIdiomaCliente(cliente);
+
+                mailDto.setSubject(getSubject(idioma));
+                mailDto.setTemplate(getTemplate(idioma));
+                mailDto.setParamsTemplate(getParamsTemplate(cliente));
+
+                // Codifico la contraseña y almaceno.
+                cliente.setTxtPasswordWeb(passwordEncoder.encode(cliente.getTxtPasswordWeb()));
+                clienteCCBusiness.modify(cliente);
+
+                // Envío mail al cliente con la nueva contraseña.
+                mailBusiness.configFromCliente(cliente.getId());
+                mailBusiness.sendMail(mailDto);
+            }
+        }
+    }
+
+    private Map<String, String> getParamsTemplate(ClienteCCDTO cliente) throws BusinessException {
+        Map<String, String> paramsTemplate = new HashMap<>();
+
+        paramsTemplate.put(Constantes.Mail.Templates.RecuperarPass.BODY_KEY_NAME, cliente.getName());
+        paramsTemplate.put(Constantes.Mail.Templates.RecuperarPass.BODY_KEY_COD_CLIENTE, StringUtils.trim(String.valueOf(cliente.getId())));
+        paramsTemplate.put(Constantes.Mail.Templates.RecuperarPass.BODY_KEY_PASSWD, StringUtils.trim(cliente.getTxtPasswordWeb()));
+        paramsTemplate.put(Constantes.Mail.Templates.RecuperarPass.BODY_KEY_USER, StringUtils.trim(cliente.getTxtUsuarioWeb()));
+        paramsTemplate.put(Constantes.Mail.Templates.RecuperarPass.BODY_KEY_DATE,
+                (new SimpleDateFormat(Constantes.DateFormat.EU_DATE)).format(new Date()));
+
+        ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.NOMBRE_EMPRESA);
+        if (param != null && !StringUtils.isBlank(param.getValor())) {
+            paramsTemplate.put(Constantes.Mail.Templates.RecuperarPass.BODY_KEY_COMPANY, StringUtils.trim(param.getValor()));
+        }
+
+        return paramsTemplate;
+    }
+
+    private FileDTO getTemplate(String idioma) throws BusinessException {
+        ParamGSDTO param = paramGSBusiness.obtenerParametro(String.format("%s_%s", FinalParamGSEnum.PLANTILLA_RECUPERAR_PASS, idioma));
+        if (param == null || StringUtils.isBlank(param.getValor())) {
+            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.PLANTILLA_RECUPERAR_PASS);
+        }
+
+        if (param != null && !StringUtils.isBlank(param.getValor())) {
+            return new FileDTO(param.getValor());
+        } else {
+            return new FileDTO(Constantes.Mail.Templates.RecuperarPass.FILE);
+        }
+    }
+
+    private String getSubject(String idioma) throws BusinessException {
+        ParamGSDTO param = paramGSBusiness.obtenerParametro(String.format("%s_%s", FinalParamGSEnum.ASUNTO_RECUPERAR_PASS, idioma));
+        if (param == null || StringUtils.isBlank(param.getValor())) {
+            param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.ASUNTO_RECUPERAR_PASS);
+        }
+
+        if (param != null && !StringUtils.isBlank(param.getValor())) {
+            return StringUtils.trim(param.getValor());
+        } else {
+            return utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_ENVIO_PASS_CLIENTE);
+        }
+    }
+
+}
