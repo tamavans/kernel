@@ -252,4 +252,6 @@ public interface ClienteCCMapper extends BaseMapperInterface<ClienteCCDTO> {
      */
     @Deprecated(since = "3.1", forRemoval = true)
     void updateTxtPasswordWeb(ClienteCCDTO dto) throws SQLException, GossanMapperException;
+
+    ClienteCCDTO checkCredentials(ClienteCCDTO dto) throws SQLException, GossanMapperException;
 }

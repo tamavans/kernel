@@ -153,4 +153,6 @@ public interface IClienteCCBusiness extends IBasicBusiness<ClienteCCDTO, Cliente
      */
     @Deprecated(since = "3.1", forRemoval = true)
     void updateTxtPasswordWeb(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException;
+
+    boolean checkCredentials(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException;
 }

@@ -1645,10 +1645,22 @@
     <!-- Utilizada en el proceso de encriptación masivo de txtPasswordWeb -->
     <select id="getAllForUpdateTxtPasswordWeb" resultType="ClienteCCDTO">
         SELECT
-        COD_CLIENTE as "codCliente",
-        COD_SEC as "codSec",
-        TXT_PASSWORD_WEB as "txtPasswordWeb"
+        COD_CLIENTE AS "codCliente",
+        COD_SEC AS "codSec",
+        TXT_PASSWORD_WEB AS "txtPasswordWeb"
         FROM CC_CLIENTES
+    </select>
+
+    <select id="checkCredentials" parameterType="ClienteCCDTO" resultType="ClienteCCDTO">
+		SELECT COD_CLIENTE AS "codCliente",
+		       TXT_USUARIO_WEB AS "txtUsuarioWeb",
+		       TXT_PASSWORD_WEB AS "txtPasswordWeb"
+		  FROM CC_CLIENTES C
+		 WHERE     C.COD_SEC = (SELECT MAX (C_.COD_SEC)
+		                          FROM CC_CLIENTES C_
+		                         WHERE C_.COD_CLIENTE = C.COD_CLIENTE)
+		       AND TXT_USUARIO_WEB = #{txtUsuarioWeb}
+		       AND FEC_HASTA IS NULL
     </select>
 
     <!-- MODIFICACIONES EN EL MAPPER DE CLIENTES, si se va indexar actualizar index-clientes-cc -->

@@ -16,6 +16,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -179,6 +180,8 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     private IClientesDescuentosBIBusiness clientesDescuentosBIBusiness;
     @Setter
     private IAgrupacionesMKBusiness agrupacionesMKBusiness;
+    @Setter
+    private PasswordEncoder passwordEncoder;
 
     @Override
     public void init() {
@@ -1388,4 +1391,28 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         }
     }
 
+    @Override
+    public boolean checkCredentials(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException {
+        try {
+            if (dto == null)
+                throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
+
+            if (StringUtils.isBlank(dto.getTxtUsuarioWeb()))
+                throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "txtUsuarioWeb");
+
+            if (StringUtils.isBlank(dto.getTxtPasswordWeb()))
+                throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "txtPasswordWeb");
+
+            ClienteCCDTO dtoBD = getDao().checkCredentials(dto);
+
+            if (dtoBD == null)
+                throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0004, "txtUsuarioWeb", dto.getTxtUsuarioWeb());
+
+            return passwordEncoder.matches(dto.getTxtPasswordWeb(), dtoBD.getTxtPasswordWeb());
+        } catch (GossanMapperException | DataAccessException |
+
+                SQLException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        }
+    }
 }
