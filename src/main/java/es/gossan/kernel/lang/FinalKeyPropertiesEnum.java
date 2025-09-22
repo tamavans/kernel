@@ -577,8 +577,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_CLIENTES_CC_VALID_GRUPOIMPRESION = "es.gossan.gosbilling.cc.clientes.validacion.grupoImpresion";
     public static final String MESSAGE_CLIENTES_CC_VALID_NOMBRE = "es.gossan.gosbilling.cc.clientes.validacion.nombre";
     public static final String MESSAGE_CLIENTES_CC_VALID_NUMSERIE_OBLIGATORIO = "es.gossan.gosbilling.cc.clientes.validacion.numserie.obligatorio";
-    public static final String MESSAGE_CLIENTES_CC_VALID_PASSWORD_NO_IGUALES = "es.gossan.gosbilling.cc.clientes.validacion.passwordnotequals";
-    public static final String MESSAGE_CLIENTES_CC_VALID_PASSWORD_NO_VALIDA = "es.gossan.gosbilling.cc.clientes.validacion.passwordnotvalid";
     public static final String MESSAGE_CLIENTES_CC_VALID_REPE_CCC = "es.gossan.gosbilling.cc.clientes.validacion.repe.ccc";
     public static final String MESSAGE_CLIENTES_CC_VALID_REPE_DIR = "es.gossan.gosbilling.cc.clientes.validacion.repe.dir";
     public static final String MESSAGE_CLIENTES_CC_VALID_REPE_IDFISCAL = "es.gossan.gosbilling.cc.clientes.validacion.repe.id.fiscal";
