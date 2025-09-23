@@ -58,7 +58,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             paramGSBusiness.persistirValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST, dto.getUrlValidarFacturasNoVerificablesTest());
             paramGSBusiness.persistirValor(PARAM_CERTIFICADO_RUTA, dto.getCertificadoRuta());
             paramGSBusiness.persistirValor(PARAM_CERTIFICADO_PASS,
-                    SecureEncryptionUtils.encrypt(dto.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
+                    SecureEncryptionUtils.encrypt(dto.getCertificadoPass(), Constantes.Securty.PASS_ENCRYPTION_KEY));
             paramGSBusiness.persistirValor(PARAM_NUMERO_INSTALACION, dto.getNumeroInstalacion());
             paramGSBusiness.persistirValor(PARAM_PINTAR_QR, dto.isPintarQR() ? "1" : "0");
             paramGSBusiness.persistirValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES, dto.getMailNotificacionExcepciones());
@@ -88,8 +88,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             setting.setCertificadoPass(paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_PASS));
 
             if (StringUtils.isNotBlank(setting.getCertificadoPass()))
-                setting.setCertificadoPass(
-                        SecureEncryptionUtils.decrypt(setting.getCertificadoPass(), Constantes.Verifactu.CETIFICADO_PASS_ENCRYPTION_KEY));
+                setting.setCertificadoPass(SecureEncryptionUtils.decrypt(setting.getCertificadoPass(), Constantes.Securty.PASS_ENCRYPTION_KEY));
 
             setting.setNumeroInstalacion(paramGSBusiness.obtenerValor(PARAM_NUMERO_INSTALACION));
 
