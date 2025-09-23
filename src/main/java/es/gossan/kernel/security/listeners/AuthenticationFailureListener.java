@@ -7,6 +7,7 @@ import org.springframework.context.ApplicationListener;
 import org.springframework.security.authentication.event.AuthenticationFailureBadCredentialsEvent;
 import org.springframework.stereotype.Component;
 
+import es.gossan.common.utils.Constantes;
 import es.gossan.kernel.security.business.IGossanUserDetailsManager;
 import es.gossan.kernel.security.dto.GosUserDTO;
 
@@ -36,7 +37,7 @@ public class AuthenticationFailureListener implements ApplicationListener<Authen
 
         int attempts = gossanUserBaseDetailsManagerImpl.getFailedAttempts(username);
 
-        if (attempts >= 3)
+        if (attempts >= Constantes.Security.MAX_INTENTOS_LOGIN)
             gossanUserBaseDetailsManagerImpl.lockUser(username);
     }
 }
