@@ -214,7 +214,7 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
     private void encriptCertificadoPass(EmpresaBIDTO dto) throws BusinessException {
         if (StringUtils.isNotBlank(dto.getCertificadoPass())) {
             try {
-                dto.setCertificadoPass(SecureEncryptionUtils.encrypt(dto.getCertificadoPass(), Constantes.Securty.PASS_ENCRYPTION_KEY));
+                dto.setCertificadoPass(SecureEncryptionUtils.encrypt(dto.getCertificadoPass(), Constantes.Security.PASS_ENCRYPTION_KEY));
             } catch (Exception e) {
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
             }
@@ -236,7 +236,7 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
         if (StringUtils.isNotBlank(empresaLoop.getCertificadoPass())) {
             try {
                 empresaLoop
-                        .setCertificadoPass(SecureEncryptionUtils.decrypt(empresaLoop.getCertificadoPass(), Constantes.Securty.PASS_ENCRYPTION_KEY));
+                        .setCertificadoPass(SecureEncryptionUtils.decrypt(empresaLoop.getCertificadoPass(), Constantes.Security.PASS_ENCRYPTION_KEY));
             } catch (Exception e) {
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
             }

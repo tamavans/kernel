@@ -60,7 +60,7 @@ public class GossanMQConnector {
             loginToken();
         } else {
             try {
-                Date exp = Jwts.parser().verifyWith(Keys.hmacShaKeyFor(Constantes.Securty.Jwt.SECURITY_KEY.getBytes())).build()
+                Date exp = Jwts.parser().verifyWith(Keys.hmacShaKeyFor(Constantes.Security.Jwt.SECURITY_KEY.getBytes())).build()
                         .parseSignedClaims(token).getPayload().getExpiration();
                 Date now = new Date();
 
