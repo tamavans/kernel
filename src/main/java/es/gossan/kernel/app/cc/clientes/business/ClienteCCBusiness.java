@@ -8,6 +8,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.Optional;
 
 import org.apache.commons.beanutils.BeanUtils;
@@ -317,7 +318,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
 
         dto.setUpdated(Boolean.FALSE);
 
-        if (!clienteOriginal.equals(dto)) {
+        if (crearNuevoRegistro(clienteOriginal, dto)) {
             if (clienteOriginal.getFecBaja() != null) {
                 super.doModify(dto);
                 clientesBIBusiness.modify(clienteCCDTOConverter.toBIDTO(dto));
@@ -1414,5 +1415,149 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
                 SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
+    }
+
+    /**
+     * Determina si hay que crear un nuevo registro comparando los valores que se almacena en BD.
+     * 
+     * @return <code>true</code> Si al algún valor el distinto, <code>false</code> en caso contrario.
+     */
+    private boolean crearNuevoRegistro(ClienteCCDTO dto1, ClienteCCDTO dto2) {
+        Objects.requireNonNull(dto1, "dto1");
+        Objects.requireNonNull(dto2, "dto2");
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getId(), dto2.getId()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getCodSec(), dto2.getCodSec()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getCodClienteP(), dto2.getCodClienteP()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getFecAlta(), dto2.getFecAlta()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getFecBaja(), dto2.getFecBaja()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getFecDesde(), dto2.getFecDesde()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getFecHasta(), dto2.getFecHasta()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getIndAlta(), dto2.getIndAlta()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getIndActuacion(), dto2.getIndActuacion()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsBASICDTO(dto1.getTipoImpresion(), dto2.getTipoImpresion()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getIndFacturable(), dto2.getIndFacturable()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsBASICDTO(dto1.getCatImpositiva(), dto2.getCatImpositiva()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsBASICDTO(dto1.getAgrupacion(), dto2.getAgrupacion()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getNumDiasvenc(), dto2.getNumDiasvenc()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtNombre(), dto2.getTxtNombre()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtApellido(), dto2.getTxtApellido()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtLastApellido(), dto2.getTxtLastApellido()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsBASICDTO(dto1.getFormapago(), dto2.getFormapago()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtNumformatopago(), dto2.getTxtNumformatopago()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsBASICDTO(dto1.getTipoIdentificador(), dto2.getTipoIdentificador()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtIndfiscal(), dto2.getTxtIndfiscal()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsBASICDTO(dto1.getCatCliente(), dto2.getCatCliente()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsBASICDTO(dto1.getGrpImpresion(), dto2.getGrpImpresion()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsBASICDTO(dto1.getCiclo(), dto2.getCiclo()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getCodTipcliente(), dto2.getCodTipcliente()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtNumtelf1(), dto2.getTxtNumtelf1()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtNumtelf2(), dto2.getTxtNumtelf2()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtNumfax(), dto2.getTxtNumfax()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtEmail(), dto2.getTxtEmail()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtObservaciones(), dto2.getTxtObservaciones()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtTitular(), dto2.getTxtTitular()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getDomain(), dto2.getDomain()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtObsFactura(), dto2.getTxtObsFactura()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtUsuarioWeb(), dto2.getTxtUsuarioWeb()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtPasswordWeb(), dto2.getTxtPasswordWeb()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtDesctelf1(), dto2.getTxtDesctelf1()))
+            return true;
+
+        if (!StringUtils.equals(dto1.getTxtDesctelf2(), dto2.getTxtDesctelf2()))
+            return true;
+
+        // codPassToken no se tiene en cuenta.
+        // codPassTokenSave no se tiene en cuenta.
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getIndNumIntentosWeb(), dto2.getIndNumIntentosWeb()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getFecNacimiento(), dto2.getFecNacimiento()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getIndGenero(), dto2.getIndGenero()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsObject(dto1.getIndCensado(), dto2.getIndCensado()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsBASICDTO(dto1.getNacionalidad(), dto2.getNacionalidad()))
+            return true;
+
+        if (!UtilsEnum.instance.equalsBASICDTO(dto1.getNumSerie(), dto2.getNumSerie()))
+            return true;
+
+        return !UtilsEnum.instance.equalsObject(dto1.getFecHastaNumFormatoPago(), dto2.getFecHastaNumFormatoPago());
     }
 }
