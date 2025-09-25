@@ -100,6 +100,9 @@ public class ProvisionStatus implements IProvisionStatus {
             if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.URL_CENTINELA)))
                 provisionesActivas.add(ProvisionEnum.CENTINELA);
 
+            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.INTEGRACION_SAGE_IMPAGO_URL_SERVICE)))
+                provisionesActivas.add(ProvisionEnum.SAGE_IMPAGOS);
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
         }

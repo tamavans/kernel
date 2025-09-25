@@ -79,6 +79,7 @@
 		<commons-io-version>2.15.0</commons-io-version>
 		<lombok-version>1.18.30</lombok-version>
 		<spring-security-version>6.2.1</spring-security-version>
+		<GosSage-version>2.2.0</GosSage-version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -493,6 +494,11 @@
 			<groupId>org.springframework.security</groupId>
 			<artifactId>spring-security-crypto</artifactId>
 			<version>${spring-security-version}</version>
+		</dependency>
+		<dependency>
+			<groupId>es.gossan.sage</groupId>
+			<artifactId>GosSage</artifactId>
+			<version>${GosSage-version}</version>
 		</dependency>
 	</dependencies>
 	<build>
