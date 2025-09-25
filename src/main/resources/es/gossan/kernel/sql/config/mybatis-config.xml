@@ -28,7 +28,6 @@
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ClienteDescuentoTotalBIDTO" alias="ClienteDescuentoTotalBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO" alias="ClientesBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ConceptosBIDTO" alias="ConceptosBIDTO"/>
-		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ConceptosBIDTO" alias="ConceptosBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.DatosGeneralesBIDTO" alias="DatosGeneralesBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO" alias="EmpresaBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.FacturaAbonadoBIDTO" alias="FacturaAbonadoBIDTO"/>
