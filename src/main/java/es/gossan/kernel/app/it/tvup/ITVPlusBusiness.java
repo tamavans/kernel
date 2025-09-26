@@ -1,4 +1,4 @@
-package es.gossan.kernel.it.tvup;
+package es.gossan.kernel.app.it.tvup;
 
 import java.util.List;
 

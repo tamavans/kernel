@@ -1,4 +1,4 @@
-package es.gossan.kernel.it.external;
+package es.gossan.kernel.app.it.external;
 
 import java.net.URL;
 import java.net.URLClassLoader;

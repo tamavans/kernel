@@ -1,4 +1,4 @@
-package es.gossan.kernel.it.external;
+package es.gossan.kernel.app.it.external;
 
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.common.dto.core.StreamDTO;
