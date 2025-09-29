@@ -432,6 +432,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_BUSINESS_SERVICIOS_FIELD_FEC_DESDE = "es.gossan.gosbilling.business.field.obl.fecha.desde";
     public static final String MESSAGE_BUSINESS_SERVICIOS_FIELD_NOMBRE = "es.gossan.gosbilling.business.field.obl.nombre";
     public static final String MESSAGE_BUSINESS_SERVICIOS_FIELD_PRODUCTO = "es.gossan.gosbilling.business.field.obl.producto";
+    public static final String MESSAGE_BUSINESS_SERVICIOS_FIELD_EXCLUSIVO_MES_TRIMESTRE = "es.gossan.gosbilling.business.field.exclusivo.mes.trimestre";
     public static final String ES_GOSSAN_GOSBILLING_CC_CALL_CALLES_FIELD_NAME = "es.gossan.gosbilling.cc.call.calles.field.name";
     public static final String MESSAGE_CAMBIAR_ABONADO_CLIENTE_DEST_FACT = "es.gossan.gosbilling.cambiar.abonado.cliente.dest_fact";
     public static final String MESSAGE_CAMBIAR_ABONADO_CLIENTE_INFO = "es.gossan.gosbilling.cambiar.abonado.cliente.info";

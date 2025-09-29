@@ -64,6 +64,10 @@ public enum GenericErrorEnum implements IClassErrorEnum {
      * Description: Sin permiso
      */
     ERROR_0015("0015", FinalKeyPropertiesEnum.FALTAN_PERMISOS), //
+    /**
+     * Description: El parámetro {0} y el parámetro {1} no pueden seleccionarse a la vez
+     */
+    ERROR_0016("0016", "El campo {0} y el campo {1} no pueden seleccionarse a la vez"), //
 
     ;
 
