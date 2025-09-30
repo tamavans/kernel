@@ -45,6 +45,11 @@ public interface IContextApp {
      */
     <T> T getBean(Class<T> requiredType) throws BusinessException;
 
+    /**
+     * Obtiene un bean a partir de su nombre.
+     */
+    Object getBean(String name) throws BusinessException;
+
     void clearSecurityContext();
 
     /**
