@@ -16,14 +16,14 @@ public class ContextoAccion {
         AccionEntidades<AbonadosCCDTO> validador = null;
         String cliente = systemConfig.value(Constantes.SystemConfig.CLIENTE_ID);
         validador = factoriesAltaAbonado.get(cliente);
-        return (validador == null) ? factoriesAltaAbonado.get("generico") : validador;
+        return (validador == null) ? factoriesAltaAbonado.get("default") : validador;
     }
 
     public AccionEntidades<AbonadosCCDTO> obtenerAccionBaja() {
         AccionEntidades<AbonadosCCDTO> validador = null;
         String cliente = systemConfig.value(Constantes.SystemConfig.CLIENTE_ID);
         validador = factoriesBajaAbonado.get(cliente);
-        return (validador == null) ? factoriesBajaAbonado.get("generico") : validador;
+        return (validador == null) ? factoriesBajaAbonado.get("default") : validador;
     }
 
     public Map<String, AccionEntidades<AbonadosCCDTO>> getFactoriesAltaAbonado() {
