@@ -260,7 +260,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public Long facturasProcesadas(FacturaBIDTO dto) throws BusinessException {
+    public Long facturasProcesadas(FacturaBICriteriaDTO dto) throws BusinessException {
         try {
             if (dto == null)
                 throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT);
@@ -370,7 +370,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.PASO_COBRO_AL_FACTURAR);
         if (param != null && "1".equals(param.getValor())) {
-            pasoACobros(new FacturaBIDTO(nunFactInterno));
+            pasoACobros(new FacturaBICriteriaDTO(nunFactInterno));
         }
 
         LogCCDTO logcc = new LogCCDTO();
@@ -1816,7 +1816,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public List<FacturaBIDTO> obtenerFacturaPorPeriodo(FacturaBIDTO dto) throws BusinessException {
+    public List<FacturaBIDTO> obtenerFacturaPorPeriodo(FacturaBICriteriaDTO dto) throws BusinessException {
         if (dto == null || dto.getId() == null) {
             throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT);
         }
@@ -2046,12 +2046,12 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public void pasoACobros(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+    public void pasoACobros(FacturaBICriteriaDTO dto) throws BusinessException, RuleException, ApiException {
         this.pasoACobros(dto, new Date());
     }
 
     @Override
-    public void pasoACobros(FacturaBIDTO dto, Date fechaGeneracion) throws BusinessException, RuleException, ApiException {
+    public void pasoACobros(FacturaBICriteriaDTO dto, Date fechaGeneracion) throws BusinessException, RuleException, ApiException {
         Objects.requireNonNull(dto, "dto");
 
         try {
@@ -2077,7 +2077,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     /**
      * Pasa a cobro todas las facturas de un derminado ciclo.
      */
-    private void pasoACobrosCiclo(FacturaBIDTO dto) throws SQLException, GossanMapperException, BusinessException, RuleException, ApiException {
+    private void pasoACobrosCiclo(FacturaBICriteriaDTO dto)
+            throws SQLException, GossanMapperException, BusinessException, RuleException, ApiException {
         Objects.requireNonNull(dto.getCodPeriodo(), "dto");
         Objects.requireNonNull(dto.getCodPeriodo(), "dto.codPeriodo");
 
@@ -2093,7 +2094,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                 dto.getCodClienteHasta() != null ? dto.getCodClienteHasta() : StringUtils.EMPTY));
         logCCBusiness.create(logcc);
 
-        FacturaBIDTO filter = new FacturaBIDTO();
+        FacturaBICriteriaDTO filter = new FacturaBICriteriaDTO();
         filter.setIndPacobros(0);
         filter.setCodPeriodo(dto.getCodPeriodo());
         filter.setCodCliente(dto.getCodCliente());
@@ -2489,7 +2490,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public FacturaBIDTO totalesFacturas(FacturaBIDTO dto) throws BusinessException {
+    public FacturaBIDTO totalesFacturas(FacturaBICriteriaDTO dto) throws BusinessException {
         try {
             return getDao().totalesFacturas(dto);
         } catch (Exception ex) {
@@ -2498,7 +2499,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public boolean facturacionCiclica(FacturaBIDTO factura, boolean simulacion) throws BusinessException, ApiException {
+    public boolean facturacionCiclica(FacturaBICriteriaDTO factura, boolean simulacion) throws BusinessException, ApiException {
         synchronized (FacturaBIBusiness.class) {
             if (!isActiveProcFacturacion() && !isActiveProcCobro())
                 return facturacionCiclicaMultiProceso(factura, simulacion);
@@ -2522,7 +2523,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public boolean facturacionCiclicaMultiProceso(FacturaBIDTO factura, boolean simulacion) throws BusinessException, ApiException {
+    public boolean facturacionCiclicaMultiProceso(FacturaBICriteriaDTO factura, boolean simulacion) throws BusinessException, ApiException {
         int error = -1;
         String params = "";
 
@@ -2561,7 +2562,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         return error == 0;
     }
 
-    private List<String> paramsFacturador(FacturaBIDTO factura, boolean simulacion) {
+    private List<String> paramsFacturador(FacturaBICriteriaDTO factura, boolean simulacion) {
         List<String> list = new ArrayList<>();
         list.add("-f" + factura.getCodPeriodo());
 
@@ -2776,7 +2777,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             // pasamos a cobros
             FacturaBIDTO fd = findHeader(new FacturaBIDTO(dto.getId()));
             if (fd.getIndPacobros() == null || fd.getIndPacobros().intValue() < 1)
-                pasoACobros(new FacturaBIDTO(dto.getId()));
+                pasoACobros(new FacturaBICriteriaDTO(dto.getId()));
 
             List<CarteraCODTO> list = carteraCOBusiness.find(CarteraCODTO.builder().factura(fd).build());
             if (list != null && !list.isEmpty()) {

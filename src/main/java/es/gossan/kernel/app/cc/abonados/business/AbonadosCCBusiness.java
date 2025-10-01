@@ -32,6 +32,7 @@ import es.gossan.common.dto.app.bi.facturacion.AbonadosServicioBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.CargosBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.ConceptosBIDTO;
+import es.gossan.common.dto.app.bi.facturacion.FacturaBICriteriaDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.ModoFacturaEnum;
@@ -1803,7 +1804,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                     }
                     factura = facturaBIBusiness.findHeader(new FacturaBIDTO(numf));
                     if (factura.getIndPacobros() == null || factura.getIndPacobros().intValue() < 1)
-                        facturaBIBusiness.pasoACobros(new FacturaBIDTO(numf));
+                        facturaBIBusiness.pasoACobros(new FacturaBICriteriaDTO(numf));
                 }
             }
             penalizacionAbonadoCCBusiness.delete(penalizacionAbonado);
@@ -3075,7 +3076,8 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
 
             for (AbonadoServicioCCDTO abonadoServicioLoop : abonado.getServicios()) {
                 if (abonadoServicioLoop.getId() == null && !listServiciosOpcionales.contains(abonadoServicioLoop.getServicio().getId())) {
-                    throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, ClassErrorEnum.ERROR_1002, abonadoServicioLoop.getServicio().getId().toString());
+                    throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, ClassErrorEnum.ERROR_1002,
+                            abonadoServicioLoop.getServicio().getId().toString());
                 }
             }
         }

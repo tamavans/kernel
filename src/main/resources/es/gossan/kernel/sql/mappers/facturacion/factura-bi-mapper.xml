@@ -351,7 +351,7 @@
 		</where>
 	</select>
 
-    <select id="obtenerFacturaPorPeriodo" parameterType="FacturaBIDTO" resultMap="mapperFactura">
+    <select id="obtenerFacturaPorPeriodo" parameterType="FacturaBICriteriaDTO" resultMap="mapperFactura">
         SELECT
             f.NUM_FACTINTERNO,
             f.NUM_FACTURA,
@@ -659,7 +659,7 @@
                                             AND TIP_DOCUM = 6)
     </select>
 
-    <select id="facturasProcesadas" parameterType="FacturaBIDTO" resultType="long">
+    <select id="facturasProcesadas" parameterType="FacturaBICriteriaDTO" resultType="long">
         select count(*)
         from BI_FACTURA
         <where>
@@ -931,7 +931,7 @@
         order by f.fec_emision
 	</select>
 	
-    <select id="totalesFacturas" parameterType="FacturaBIDTO" resultMap="mapperTotales">
+    <select id="totalesFacturas" parameterType="FacturaBICriteriaDTO" resultMap="mapperTotales">
         SELECT SUM(s.tot_factura) as TOTAL , MAX(s.tot_factura) as FMAX, MIN(s.tot_factura) as FMIN ,  AVG(s.tot_factura) as FMEDIA
         FROM BI_FACTURA  s 
         <where>

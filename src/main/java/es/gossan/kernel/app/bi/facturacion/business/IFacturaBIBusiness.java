@@ -18,7 +18,7 @@ import es.gossan.kernel.core.v2.IBasicBusiness;
 
 public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, FacturaBICriteriaDTO> {
 
-    Long facturasProcesadas(FacturaBIDTO dto) throws BusinessException;
+    Long facturasProcesadas(FacturaBICriteriaDTO dto) throws BusinessException;
 
     void actualizarPorDatosActuales(FacturaBIDTO dto) throws BusinessException, RuleException;
 
@@ -35,7 +35,7 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     List<FacturaBIDTO> findSearch(FacturaBIDTO dto) throws BusinessException;
 
-    List<FacturaBIDTO> obtenerFacturaPorPeriodo(FacturaBIDTO dto) throws BusinessException;
+    List<FacturaBIDTO> obtenerFacturaPorPeriodo(FacturaBICriteriaDTO dto) throws BusinessException;
 
     void actualizarPasoACobros(FacturaBIDTO dto) throws BusinessException;
 
@@ -43,7 +43,7 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     void pagar(FacturaBIDTO dto, CodigoProcesoPagoEnum modoPago, String descripcion) throws BusinessException, RuleException;
 
-    void pasoACobros(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException;
+    void pasoACobros(FacturaBICriteriaDTO dto) throws BusinessException, RuleException, ApiException;
 
     FacturaBIDTO obtenerFacturaDelAbono(FacturaBIDTO dto) throws BusinessException;
 
@@ -83,21 +83,21 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     void pasoACobrosAbono(FacturaBIDTO dto) throws BusinessException, ApiException;
 
-    boolean facturacionCiclica(FacturaBIDTO factura, boolean simulacion) throws BusinessException, ApiException;
+    boolean facturacionCiclica(FacturaBICriteriaDTO factura, boolean simulacion) throws BusinessException, ApiException;
 
     boolean isActiveProcFacturacion();
 
     boolean isActiveProcCobro();
 
-    FacturaBIDTO totalesFacturas(FacturaBIDTO dto) throws BusinessException;
+    FacturaBIDTO totalesFacturas(FacturaBICriteriaDTO dto) throws BusinessException;
 
     void actualizarFechaEnvio(FacturaBIDTO dto) throws RuleException, BusinessException;
 
     byte[] imprime(FacturaBIDTO factura, int origenPeticion) throws BusinessException, RuleException;
 
-    void pasoACobros(FacturaBIDTO dto, Date fechaGeneracion) throws BusinessException, RuleException, ApiException;
+    void pasoACobros(FacturaBICriteriaDTO dto, Date fechaGeneracion) throws BusinessException, RuleException, ApiException;
 
-    boolean facturacionCiclicaMultiProceso(FacturaBIDTO factura, boolean simulacion) throws BusinessException, ApiException;
+    boolean facturacionCiclicaMultiProceso(FacturaBICriteriaDTO factura, boolean simulacion) throws BusinessException, ApiException;
 
     byte[] imprimeElectronica(FacturaBIDTO factura) throws BusinessException, RuleException;
 

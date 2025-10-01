@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 
 import es.gossan.common.dto.app.bi.facturacion.ClientesBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.ErroresRecepcionCSBDTO;
+import es.gossan.common.dto.app.bi.facturacion.FacturaBICriteriaDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.ModoFacturaEnum;
@@ -115,9 +116,9 @@ public class FacturaInmediataDevolucionDecorator extends DevolucionAbstractDecor
                             UtilsEnum.instance.sleep(1000);
                             List<DatosGeneralesCODTO> listDatosGenerales = datosGeneralesCOBusiness.findAll(null);
                             if (listDatosGenerales.get(0).getIndRemesarDevN19() == 0) {
-                                facturaBIBusiness.pasoACobros(new FacturaBIDTO(numf), null);
+                                facturaBIBusiness.pasoACobros(new FacturaBICriteriaDTO(numf), null);
                             } else {
-                                facturaBIBusiness.pasoACobros(new FacturaBIDTO(numf));
+                                facturaBIBusiness.pasoACobros(new FacturaBICriteriaDTO(numf));
                             }
                         } catch (Exception ex) {
                             logger.error(ex.getMessage(), ex);

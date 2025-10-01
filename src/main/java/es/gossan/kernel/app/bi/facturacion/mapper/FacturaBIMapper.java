@@ -12,7 +12,7 @@ public interface FacturaBIMapper extends BaseMapperInterface<FacturaBIDTO, Factu
 
     Long numEjecucion() throws SQLException, GossanMapperException;
 
-    Long facturasProcesadas(FacturaBIDTO dto) throws SQLException, GossanMapperException;
+    Long facturasProcesadas(FacturaBICriteriaDTO dto) throws SQLException, GossanMapperException;
 
     void actualizarPorDatosActuales(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 
@@ -24,7 +24,7 @@ public interface FacturaBIMapper extends BaseMapperInterface<FacturaBIDTO, Factu
 
     List<FacturaBIDTO> findSearch(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 
-    List<FacturaBIDTO> obtenerFacturaPorPeriodo(FacturaBIDTO dto) throws SQLException, GossanMapperException;
+    List<FacturaBIDTO> obtenerFacturaPorPeriodo(FacturaBICriteriaDTO dto) throws SQLException, GossanMapperException;
 
     void actualizarPasoACobros(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 
@@ -50,7 +50,7 @@ public interface FacturaBIMapper extends BaseMapperInterface<FacturaBIDTO, Factu
 
     int actualizarFacturasLibroIva(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 
-    FacturaBIDTO totalesFacturas(FacturaBIDTO dto) throws SQLException, GossanMapperException;
+    FacturaBIDTO totalesFacturas(FacturaBICriteriaDTO dto) throws SQLException, GossanMapperException;
 
     void actualizarObservaciones(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 
