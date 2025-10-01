@@ -41,6 +41,7 @@
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.PeriodosBIDTO" alias="PeriodosBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionAbonadoBIDTO" alias="FacturaSimulacionAbonadoBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionBIDTO" alias="FacturaSimulacionBIDTO"/>
+		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionCriteriaBIDTO" alias="FacturaSimulacionCriteriaBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionConceptoBIDTO" alias="FacturaSimulacionConceptoBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ViewFacturaBIDTO" alias="ViewFacturaBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ZonaImpositivaBIDTO" alias="ZonaImpositivaBIDTO"/>

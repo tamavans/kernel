@@ -13,7 +13,7 @@
         DELETE BI_FACTURA_SIMULACION
     </delete>
     
-    <delete id="deleteCiclo" parameterType="FacturaSimulacionBIDTO">
+    <delete id="deleteCiclo" parameterType="FacturaSimulacionCriteriaBIDTO">
         DELETE BI_FACTURA_SIMULACION s
         <where>
             <if test="codPeriodo != null">
@@ -72,7 +72,7 @@
         WHERE f.NUM_FACTINTERNO = #{id}
     </select>
     
-    <select id="facturasProcesadas" parameterType="FacturaBIDTO" resultType="long">
+    <select id="facturasProcesadas" parameterType="FacturaSimulacionCriteriaBIDTO" resultType="long">
         select count(*) 
         from BI_FACTURA_SIMULACION
         <where>
@@ -251,7 +251,7 @@
         </where>
     </select>
     
-    <select id="totalesFacturas" parameterType="FacturaSimulacionBIDTO" resultMap="mapperTotales">
+    <select id="totalesFacturas" parameterType="FacturaSimulacionCriteriaBIDTO" resultMap="mapperTotales">
         SELECT SUM(s.tot_factura) as TOTAL , MAX(s.tot_factura) as FMAX, MIN(s.tot_factura) as FMIN ,  AVG(s.tot_factura) as FMEDIA
         FROM bi_factura_simulacion  s 
         <where>

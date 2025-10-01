@@ -13,23 +13,25 @@ import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionAbonadoBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionConceptoBIDTO;
+import es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionCriteriaBIDTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.security.DomainDTO;
 import es.gossan.kernel.app.bi.facturacion.simulacion.mapper.FacturaSimulacionBIMapper;
 import es.gossan.kernel.config.IContextApp;
-import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.core.v2.AdapterBasicBusiness;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.dto.GosUserDTO;
 import es.gossan.kernel.system.ssh.ISSHBusiness;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
-public class FacturaSimulacionBIBusiness extends AdapterBasicBusiness<FacturaSimulacionBIDTO, FacturaSimulacionBIMapper>
+public class FacturaSimulacionBIBusiness
+        extends AdapterBasicBusiness<FacturaSimulacionBIDTO, FacturaSimulacionCriteriaBIDTO, FacturaSimulacionBIMapper>
         implements IFacturaSimulacionBIBusiness {
 
     private static final long serialVersionUID = 7650490256948514481L;
@@ -67,7 +69,7 @@ public class FacturaSimulacionBIBusiness extends AdapterBasicBusiness<FacturaSim
     }
 
     @Override
-    public Long facturasProcesadas(FacturaSimulacionBIDTO dto) throws BusinessException {
+    public Long facturasProcesadas(FacturaSimulacionCriteriaBIDTO dto) throws BusinessException {
         try {
             if (dto == null) {
                 throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT, "Faltan parámetros");
@@ -130,7 +132,7 @@ public class FacturaSimulacionBIBusiness extends AdapterBasicBusiness<FacturaSim
     }
 
     @Override
-    public FacturaSimulacionBIDTO totalesFacturas(FacturaSimulacionBIDTO dto) throws BusinessException {
+    public FacturaSimulacionBIDTO totalesFacturas(FacturaSimulacionCriteriaBIDTO dto) throws BusinessException {
         try {
             return getDao().totalesFacturas(dto);
         } catch (SQLException | GossanMapperException e) {
@@ -139,7 +141,7 @@ public class FacturaSimulacionBIBusiness extends AdapterBasicBusiness<FacturaSim
     }
 
     @Override
-    public void deleteCiclo(FacturaSimulacionBIDTO dto) throws BusinessException {
+    public void deleteCiclo(FacturaSimulacionCriteriaBIDTO dto) throws BusinessException {
         try {
             getDao().deleteCiclo(dto);
         } catch (SQLException | GossanMapperException e) {
