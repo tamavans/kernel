@@ -24,8 +24,6 @@ public interface FacturaBIMapper extends BaseMapperInterface<FacturaBIDTO, Factu
 
     List<FacturaBIDTO> findSearch(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 
-    List<FacturaBIDTO> obtenerFacturaPorPeriodo(FacturaBICriteriaDTO dto) throws SQLException, GossanMapperException;
-
     void actualizarPasoACobros(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 
     FacturaBIDTO obtenerFacturaDelAbono(FacturaBIDTO dto) throws SQLException, GossanMapperException;

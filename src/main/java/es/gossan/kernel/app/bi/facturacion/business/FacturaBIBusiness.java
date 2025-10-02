@@ -1815,18 +1815,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         }
     }
 
-    @Override
-    public List<FacturaBIDTO> obtenerFacturaPorPeriodo(FacturaBICriteriaDTO dto) throws BusinessException {
-        if (dto == null || dto.getId() == null) {
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT);
-        }
-        try {
-            return getDao().obtenerFacturaPorPeriodo(dto);
-        } catch (Exception ex) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
-        }
-    }
-
     /**
      * 
      * @param dto
@@ -2096,17 +2084,23 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         FacturaBICriteriaDTO filter = new FacturaBICriteriaDTO();
         filter.setIndPacobros(0);
+        filter.setTipDocum(TipoDocumentoEnum.CICLICA.getId());
         filter.setCodPeriodo(dto.getCodPeriodo());
-        filter.setCodCliente(dto.getCodCliente());
-        filter.setCodClienteDesde(dto.getCodClienteDesde());
-        filter.setCodClienteHasta(dto.getCodClienteHasta());
 
-        List<FacturaBIDTO> listadoFactura = getDao().obtenerFacturaPorPeriodo(filter);
+        if (dto.getCodCliente() != null) {
+            filter.setCodCliente(dto.getCodCliente());
+        } else {
+            filter.setCodClienteDesde(dto.getCodClienteDesde());
+            filter.setCodClienteHasta(dto.getCodClienteHasta());
+        }
+
+        List<FacturaBIDTO> listadoFactura = getDao().find(filter);
 
         if (listadoFactura != null && !listadoFactura.isEmpty()) {
             for (FacturaBIDTO f : listadoFactura) {
                 try {
-                    pasarFacturaACobros(f, new Date());
+                    if (f.getTotFactura() != 0)
+                        pasarFacturaACobros(f, new Date());
                 } catch (Exception e) {
                     logcc.setDescription(String.format("ERROR PASO A COBRO ID [%s] PERIODO [%s] FACTURA ID [%s] FACTURA NÚMERO [%s]",
                             Thread.currentThread().getId(), dto.getCodPeriodo(), f.getId(), f.getNumFactura()));

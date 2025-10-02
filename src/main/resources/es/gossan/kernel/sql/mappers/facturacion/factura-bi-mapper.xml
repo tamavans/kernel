@@ -316,6 +316,9 @@
 			<if test="codCliente != null">
 				AND f.COD_CLIENTE = #{codCliente}
 			</if>
+			<if test="codClienteDesde != null and codClienteHasta != null">
+				AND f.COD_CLIENTE BETWEEN #{codClienteDesde} AND #{codClienteHasta}
+			</if>
 			<if test="numSerieBIDTO != null and numSerieBIDTO.id != null">
 				AND f.COD_NUM_SERIE = #{numSerieBIDTO.id}
 			</if>
@@ -350,63 +353,6 @@
 			</if>
 		</where>
 	</select>
-
-    <select id="obtenerFacturaPorPeriodo" parameterType="FacturaBICriteriaDTO" resultMap="mapperFactura">
-        SELECT
-            f.NUM_FACTINTERNO,
-            f.NUM_FACTURA,
-            f.TIP_DOCUM,
-            f.COD_CLIENTE,
-            f.FEC_EMISION,
-            f.FEC_VENCIMIENTO,
-            f.IND_IMPRESION,
-            f.TXT_INDFISCAL,
-            f.TXT_NOMBRE,
-            f.TXT_APELLIDO,
-            f.TXT_LAST_APELLIDO,
-            f.TXT_CALLE,
-            f.COD_LOCALIDAD,
-            f.TXT_LOCALIDAD,
-            f.COD_PROVINCIA,
-            f.TXT_PROVINCIA,
-            f.COD_PAIS,
-            f.TXT_PAIS,
-            f.COD_POSTAL,
-            f.IND_FORMAPAGO,
-            f.TXT_NUMFORMATOPAGO,
-            f.TOT_FACTURA,
-            f.TOT_NETO,
-            f.TOT_PAGAR,
-            f.ACUM_IVA,
-            f.ACUM_DESCUENTO,
-            f.IND_PACOBROS,
-            f.COD_CATIMPOSITIVA,
-            f.IND_M340,
-            f.IND_PACONTABLE,
-            f.TXT_OBS_FACTURA,
-            f.COD_NUM_SERIE,
-            f.COD_CTAFACTURACION,
-            f.VERIFACTU_REMISION_ESTADO,
-            f.VERIFACTU_REGISTRO_ESTADO,
-            f.VERIFACTU_REQUERIMIENTO_ESTADO,
-            f.VERIFACTU_REF_REQUERIMIENTO,
-            f.IND_MODIFICADA,
-            f.NUM_FACTREF
-        FROM BI_FACTURA f
-        WHERE
-            f.IND_PACOBROS = 0
-            AND f.TIP_DOCUM IN (5, 8)
-            AND f.COD_PERIODO = #{codPeriodo}
-            <![CDATA[
-                AND f.TOT_FACTURA <> 0
-            ]]>
-            <if test="codCliente != null">
-                AND f.COD_CLIENTE = #{codCliente}
-            </if>
-            <if test="codCliente == null and codClienteDesde != null and codClienteHasta != null">
-                AND f.COD_CLIENTE BETWEEN #{codClienteDesde} AND #{codClienteHasta}
-            </if>
-    </select>
 
     <select id="findSearch" parameterType="FacturaBIDTO" resultMap="mapperFactura">
         SELECT f.*,
