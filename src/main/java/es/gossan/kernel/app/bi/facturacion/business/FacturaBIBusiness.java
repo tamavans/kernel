@@ -2086,6 +2086,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         filter.setIndPacobros(0);
         filter.setTipDocum(TipoDocumentoEnum.CICLICA.getId());
         filter.setCodPeriodo(dto.getCodPeriodo());
+        filter.setFormasPago(dto.getFormasPago());
 
         if (dto.getCodCliente() != null) {
             filter.setCodCliente(dto.getCodCliente());

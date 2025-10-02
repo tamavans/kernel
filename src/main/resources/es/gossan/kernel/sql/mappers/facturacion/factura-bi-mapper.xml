@@ -351,6 +351,12 @@
 			<if test="tipDocum != null">
 				AND f.TIP_DOCUM = #{tipDocum}
 			</if>
+			<if test="formasPago != null">
+				AND f.IND_FORMAPAGO IN
+				<foreach item="item" collection="formasPago" open="(" separator="," close=")">
+					#{item.id}
+				</foreach>
+			</if>
 		</where>
 	</select>
 

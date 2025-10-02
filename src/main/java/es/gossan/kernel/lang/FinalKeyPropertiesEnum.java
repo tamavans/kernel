@@ -1123,7 +1123,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_PENALIZACION_VALID_DURACION = "es.gossan.gosbilling.penalizacion.validaciones.duracion";
     public static final String MESSAGE_PENALIZACION_VALID_DURACION_TIPO = "es.gossan.gosbilling.penalizacion.validaciones.duracion.tipo";
     public static final String MESSAGE_PENALIZACION_VALID_IMPORTE = "es.gossan.gosbilling.penalizacion.validaciones.importe";
-    public static final String MESSAGE_PROC_PASO_COBROS_VAL_PERIODO = "El campo Ciclos y Periodos es obligatorio";
     public static final String MESSAGE_PROCESO_BUSCADOR_FACTURAS_ENVIO = "es.gossan.gosbilling.buscar.facturas.validar.mail.envio";
     public static final String MESSAGE_PROCESO_BUSCADOR_FACTURAS_ERROR_ENVIO = "es.gossan.gosbilling.buscar.facturas.validar.mail.error";
     public static final String MESSAGE_PROCESO_ENVIO_MAIL_CLIENTE_BUSCADOR_VALIDAR_ASUNTO = "es.gossan.gosbilling.proceso.envio.correo.buscador.field.asunto.validar";
@@ -1378,4 +1377,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_MK_REG_CUADRANTES_DESCUENTO_ENUM_INDTIPODESCUENTO = "es.gossan.gosbilling.mk.reg-cuadrantes-descuento.enum.indTipoDescuento.";
     public static final String ES_GOSSAN_GOSBILLING_MK_AGRUPACIONES_FIELD_NAME = "es.gossan.gosbilling.mk.agrupaciones.field.name";
     public static final String ES_GOSSAN_GOSBILLING_MK_AGRUPACIONES_FIELD_INDTIPOREF = "es.gossan.gosbilling.mk.agrupaciones.field.indTipoRef";
+    public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_Y = "es.gossan.core.generic.messages.y";
+    public static final String ES_GOSSAN_GOSBILLING_BI_CICLOS_NAME_SINGULAR = "es.gossan.gosbilling.bi.ciclos.name.singular";
 }
