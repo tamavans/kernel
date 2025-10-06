@@ -214,7 +214,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_CTO_LISTADO_PUERTOS_LIST_ESTADO = "es.gossan.gosbilling.cto.listado.puertos.list.estado_";
     public static final String ES_GOSSAN_GOSBILLING_DESCUENTOS_TOTALES_CLIENTES_TIPO = "es.gossan.gosbilling.descuentos.totales.clientes.tipo_";
     public static final String ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADO_PASS = "es.gossan.gosbilling.empresas.field.certificadoPass";
-    public static final String ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADORUTA = "es.gossan.gosbilling.empresas.field.certificadoRuta";
+    public static final String ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADO_NOMBRE = "es.gossan.gosbilling.empresas.field.certificadoNombre";
     public static final String ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_TIPO_PERSONA = "es.gossan.gosbilling.empresas.field.tipo.persona_";
     public static final String ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_TIPO_RESIDENCIA = "es.gossan.gosbilling.empresas.field.tipo.residencia_";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_ENUM_ESTADO = "es.gossan.gosbilling.integration.verifactu.comunicaciones.enum.estado.";

@@ -29,7 +29,7 @@
 			,TXT_PAIS
 			,TXT_TIPO_PERSONA
 			,TXT_XML_CONFIG_MAIL
-			,CERTIFICADO_RUTA
+			,CERTIFICADO_NOMBRE
 			,CENTIFICADO_PASS
 		) VALUES (
 		    #{id,					javaType=Long,		jdbcType=NUMERIC},
@@ -51,7 +51,7 @@
 		    #{pais,					javaType=String,	jdbcType=VARCHAR},
 		    #{tipoPersona,								jdbcType=VARCHAR},
 		    #{txtXmlConfigMail,		javaType=String,	jdbcType=VARCHAR},
-		    #{certificadoRuta,							jdbcType=VARCHAR},
+		    #{certificadoNombre,						jdbcType=VARCHAR},
 		    #{certificadoPass,							jdbcType=VARCHAR}
 		)
 	</insert>
@@ -77,7 +77,7 @@
 		    TXT_PAIS = 					#{pais,					javaType=String,	jdbcType=VARCHAR},
 		    TXT_TIPO_PERSONA = 			#{tipoPersona,								jdbcType=VARCHAR},
 		    TXT_XML_CONFIG_MAIL = 		#{txtXmlConfigMail,		javaType=String,	jdbcType=VARCHAR},
-		    CERTIFICADO_RUTA =			#{certificadoRuta,							jdbcType=VARCHAR},
+		    CERTIFICADO_NOMBRE =		#{certificadoNombre,						jdbcType=VARCHAR},
 		    CENTIFICADO_PASS =			#{certificadoPass,							jdbcType=VARCHAR}
 		</set>
 		WHERE COD_EMPRESA = #{id}
@@ -104,7 +104,7 @@
 			,TXT_PAIS
 			,TXT_TIPO_PERSONA
 			,TXT_XML_CONFIG_MAIL
-			,CERTIFICADO_RUTA
+			,CERTIFICADO_NOMBRE
 			,CENTIFICADO_PASS
         FROM BI_EMPRESA 
         WHERE COD_EMPRESA = #{id}
@@ -131,7 +131,7 @@
 			,TXT_PAIS
 			,TXT_TIPO_PERSONA
 			,TXT_XML_CONFIG_MAIL
-			,CERTIFICADO_RUTA
+			,CERTIFICADO_NOMBRE
 			,CENTIFICADO_PASS
         FROM BI_EMPRESA
         <where>
@@ -170,7 +170,7 @@
 			,TXT_PAIS
 			,TXT_TIPO_PERSONA
 			,TXT_XML_CONFIG_MAIL
-			,CERTIFICADO_RUTA
+			,CERTIFICADO_NOMBRE
 			,CENTIFICADO_PASS
         FROM BI_EMPRESA
     ORDER BY TXT_RAZON_SOCIAL
@@ -224,8 +224,8 @@
 		<result column="TXT_TIPO_PERSONA"
 		        property="tipoPersona"/>
         <result column="TXT_XML_CONFIG_MAIL"    property="txtXmlConfigMail"     javaType="String"/>
-		<result column="CERTIFICADO_RUTA"
-		        property="certificadoRuta"/>
+		<result column="CERTIFICADO_NOMBRE"
+		        property="certificadoNombre"/>
 		<result column="CENTIFICADO_PASS"
 		        property="certificadoPass"/>
     </resultMap>
