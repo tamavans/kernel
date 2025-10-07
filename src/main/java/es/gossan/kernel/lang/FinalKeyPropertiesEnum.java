@@ -271,7 +271,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST = "es.gossan.gosbilling.integration.verifactu.settings.field.urlValidarFacturasVerificablesTest";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_NO_VERIFICABLES = "es.gossan.gosbilling.integration.verifactu.settings.field.urlValidarFacturasNoVerificables";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST = "es.gossan.gosbilling.integration.verifactu.settings.field.urlValidarFacturasNoVerificablesTest";
-    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_RUTA = "es.gossan.gosbilling.integration.verifactu.settings.field.certificadoRuta";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_NOMBRE = "es.gossan.gosbilling.integration.verifactu.settings.field.certificadoNombre";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_PASS = "es.gossan.gosbilling.integration.verifactu.settings.field.certificadoPass";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_NUMERO_INSTALACION = "es.gossan.gosbilling.integration.verifactu.settings.field.numeroInstalacion";
     public static final String ES_GOSSAN_GOSBILLING_INTRO_CARTERA_ORIGEN = "es.gossan.gosbilling.intro.caretera.origen_";

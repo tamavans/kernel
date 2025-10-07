@@ -1,5 +1,7 @@
 package es.gossan.kernel.app.it.verifactu.business;
 
+import java.io.InputStream;
+import java.nio.file.Path;
 import java.security.GeneralSecurityException;
 
 import org.apache.commons.lang3.StringUtils;
@@ -20,6 +22,7 @@ import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
+import es.gossan.kernel.security.IObfuscatedFileService;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
 @Component
@@ -32,22 +35,28 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
     private static final String PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST = "VERIFACTU_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST";
     private static final String PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES = "VERIFACTU_URL_VALIDAR_FACTURAS_NO_VERIFICABLES";
     private static final String PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST = "VERIFACTU_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST";
-    private static final String PARAM_CERTIFICADO_RUTA = "VERIFACTU_CERTIFICADO_RUTA";
+    private static final String PARAM_CERTIFICADO_NOMBRE = "VERIFACTU_CERTIFICADO_NOMBRE";
     private static final String PARAM_CERTIFICADO_PASS = "VERIFACTU_CERTIFICADO_PASS";
     private static final String PARAM_NUMERO_INSTALACION = "VERIFACTU_NUMERO_INSTALACION";
     private static final String PARAM_PINTAR_QR = "VERIFACTU_PINTAR_QR";
     private static final String PARAM_MAIL_NOTIFICACION_EXCEPCIONES = "VERIFACTU_MAIL_NOTIFICACION_EXCEPCIONES";
 
     private static final String MAIL_NOTIFICACION_EXCEPCIONES = "mmmadrid@gossan.es, manuel@gossan.es, soporte@gossan.es";
+
     private final IParamGSBusiness paramGSBusiness;
+    private final IObfuscatedFileService obfuscatedFileService;
 
     @Autowired
-    public SettingsVFBusiness(IParamGSBusiness paramGSBusiness) {
+    public SettingsVFBusiness( //
+            IParamGSBusiness paramGSBusiness, //
+            IObfuscatedFileService obfuscatedFileService //
+    ) {
         this.paramGSBusiness = paramGSBusiness;
+        this.obfuscatedFileService = obfuscatedFileService;
     }
 
     @Override
-    public void persistir(SettingVFDTO dto) throws RuleException, BusinessException, ApiException {
+    public void persistir(SettingVFDTO dto, InputStream certificado) throws RuleException, BusinessException, ApiException {
         try {
             verify(dto);
 
@@ -56,12 +65,26 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             paramGSBusiness.persistirValor(PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST, dto.getUrlValidarFacturasVerificablesTest());
             paramGSBusiness.persistirValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES, dto.getUrlValidarFacturasNoVerificables());
             paramGSBusiness.persistirValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST, dto.getUrlValidarFacturasNoVerificablesTest());
-            paramGSBusiness.persistirValor(PARAM_CERTIFICADO_RUTA, dto.getCertificadoRuta());
+            paramGSBusiness.persistirValor(PARAM_CERTIFICADO_NOMBRE, dto.getCertificadoNombre());
             paramGSBusiness.persistirValor(PARAM_CERTIFICADO_PASS,
                     SecureEncryptionUtils.encrypt(dto.getCertificadoPass(), Constantes.Security.PASS_ENCRYPTION_KEY));
             paramGSBusiness.persistirValor(PARAM_NUMERO_INSTALACION, dto.getNumeroInstalacion());
             paramGSBusiness.persistirValor(PARAM_PINTAR_QR, dto.isPintarQR() ? "1" : "0");
             paramGSBusiness.persistirValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES, dto.getMailNotificacionExcepciones());
+
+            if (StringUtils.isBlank(dto.getCertificadoNombre())) {
+                if (obfuscatedFileService.exists(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE))
+                    obfuscatedFileService.delete(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE);
+            } else {
+                if (certificado == null) {
+                    if (!obfuscatedFileService.exists(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE)) {
+                        throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                                String.format(Constantes.BusinessExceptionCause.FALTA_PARAMETRO_X, "certificado"));
+                    }
+                } else {
+                    obfuscatedFileService.save(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE, certificado);
+                }
+            }
         } catch (GeneralSecurityException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
@@ -83,7 +106,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             setting.setUrlValidarFacturasVerificablesTest(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST));
             setting.setUrlValidarFacturasNoVerificables(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES));
             setting.setUrlValidarFacturasNoVerificablesTest(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST));
-            setting.setCertificadoRuta(paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_RUTA));
+            setting.setCertificadoNombre(paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_NOMBRE));
 
             setting.setCertificadoPass(paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_PASS));
 
@@ -127,9 +150,9 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
                     FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST);
 
-        if (StringUtils.isBlank(dto.getCertificadoRuta()))
+        if (StringUtils.isBlank(dto.getCertificadoNombre()))
             throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_RUTA);
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_NOMBRE);
 
         if (StringUtils.isBlank(dto.getCertificadoPass()))
             throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
@@ -150,5 +173,10 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
 
         if (StringUtils.isBlank(dto.getMailNotificacionExcepciones()))
             dto.setMailNotificacionExcepciones(MAIL_NOTIFICACION_EXCEPCIONES);
+    }
+
+    @Override
+    public Path getCertificadoRuta(SettingVFDTO dto) throws BusinessException {
+        return obfuscatedFileService.getPath(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE);
     }
 }
