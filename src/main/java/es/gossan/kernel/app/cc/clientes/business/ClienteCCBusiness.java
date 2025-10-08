@@ -181,7 +181,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     @Setter
     private IAgrupacionesMKBusiness agrupacionesMKBusiness;
     @Setter
-    private PasswordEncoder passwordEncoder;
+    private transient PasswordEncoder passwordEncoder;
 
     @Override
     public void init() {
@@ -444,7 +444,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         logDTO.setTxtOperacion(ILogCCBusiness.OPERACION.MODIFICAR.name());
         logCCBusiness.create(logDTO);
 
-        luceneClientBusiness.createDocument(dto);
+        luceneClientBusiness.updateDocument(dto);
 
         operacionesLogGEBusiness.addOperacion(IOperacionesLogGEBusiness.USERTASK.EDITAR_CLIENTE);
 
@@ -1373,6 +1373,10 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         }
     }
 
+    /**
+     * @deprecated Utilizada en el proceso de encriptación masivo de txtPasswordWeb.
+     */
+    @Deprecated(since = "3.1", forRemoval = true)
     @Override
     public List<ClienteCCDTO> getAllForUpdateTxtPasswordWeb() throws BusinessException, RuleException, ApiException {
         try {
@@ -1382,6 +1386,10 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
         }
     }
 
+    /**
+     * @deprecated Utilizada en el proceso de encriptación masivo de txtPasswordWeb.
+     */
+    @Deprecated(since = "3.1", forRemoval = true)
     @Override
     public void updateTxtPasswordWeb(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException {
         try {
