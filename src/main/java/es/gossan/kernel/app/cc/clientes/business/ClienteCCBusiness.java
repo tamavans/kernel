@@ -1356,7 +1356,7 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
                 && oldDto.getAgrupacion() != null //
                 && oldDto.getAgrupacion().getId() != null) {
 
-            if (dto.getAgrupacion().compareTo(oldDto.getAgrupacion()) != 0) {
+            if (!dto.getAgrupacion().equals(oldDto.getAgrupacion())) {
                 deleteClientesDescuentos(oldDto);
                 createClientesDescuentos(dto);
             }

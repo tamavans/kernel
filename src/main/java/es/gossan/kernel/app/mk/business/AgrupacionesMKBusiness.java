@@ -210,8 +210,8 @@ public class AgrupacionesMKBusiness extends AdapterBasicBusiness<AgrupacionesMKD
 
                         for (ClienteDescuentoBIDTO clienteDescuentoLoop : clienteDescuentoList) {
                             if (clienteDescuentoLoop.getCliente().getId().equals(clienteIdLoop) //
-                                    && clienteDescuentoLoop.getAgrupacion().compareTo(dto) == 0 //
-                                    && clienteDescuentoLoop.getConcepto().compareTo(agrupacionDescuentoLoop.getCuadrante().getConcepto()) == 0) {
+                                    && clienteDescuentoLoop.getAgrupacion().equals(dto) //
+                                    && clienteDescuentoLoop.getConcepto().equals(agrupacionDescuentoLoop.getCuadrante().getConcepto())) {
                                 encontrado = true;
                                 break;
                             }
