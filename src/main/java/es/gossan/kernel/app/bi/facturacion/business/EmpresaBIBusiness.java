@@ -256,11 +256,21 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
     }
 
     @Override
+    public EmpresaBIDTO create(EmpresaBIDTO dto) throws BusinessException, RuleException, ApiException {
+        throw new UnsupportedOperationException("Usar método con firma \"EmpresaBIDTO create(EmpresaBIDTO dto, InputStream certificado)\"");
+    }
+
+    @Override
     public EmpresaBIDTO create(EmpresaBIDTO dto, InputStream certificado) throws BusinessException, RuleException, ApiException {
         EmpresaBIDTO empresa = super.create(dto);
 
-        if (StringUtils.isNotBlank(dto.getCertificadoNombre()) && certificado != null)
-            obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), certificado);
+        if (StringUtils.isNotBlank(dto.getCertificadoNombre())) {
+            if (certificado == null)
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                        String.format(Constantes.BusinessExceptionCause.FALTA_PARAMETRO_X, "certificado"));
+            else
+                obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), certificado);
+        }
 
         return empresa;
     }
@@ -274,10 +284,9 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
                 obfuscatedFileService.delete(EmpresaBIBusiness.class.getSimpleName() + empresa.getId());
         } else {
             if (certificado == null) {
-                if (!obfuscatedFileService.exists(EmpresaBIBusiness.class.getSimpleName() + empresa.getId())) {
+                if (!obfuscatedFileService.exists(EmpresaBIBusiness.class.getSimpleName() + empresa.getId()))
                     throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
                             String.format(Constantes.BusinessExceptionCause.FALTA_PARAMETRO_X, "certificado"));
-                }
             } else {
                 obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), certificado);
             }
