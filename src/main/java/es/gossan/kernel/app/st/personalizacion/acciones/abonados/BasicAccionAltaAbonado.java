@@ -43,7 +43,7 @@ public abstract class BasicAccionAltaAbonado extends AccionGenericaAbonado {
         logger.info("Dentro de Accion Alta abonado: " + ((dto.getPaquete() == null) ? "{}" : String.valueOf(dto.getPaquete().getId())));
         if (dto.getPaquete() != null && dto.getPaquete().getId() != null) {
             List<PaqueteIncidenciaMKDTO> list = paqueteIncidenciaMKBusiness
-                    .find(new PaqueteIncidenciaMKDTO().setIdObject(dto.getPaquete().getId()).setIndAccionObject(STTipoAccionEnum.ALTA.getValue()));
+                    .find(PaqueteIncidenciaMKDTO.builder().id(dto.getPaquete().getId()).indAccion(STTipoAccionEnum.ALTA.getValue()).build());
             logger.info("busqueda finalizada: " + (list == null ? "{}" : String.valueOf(list.size())));
             if (list != null) {
                 dto.setNotificaciones(new ArrayList<>());

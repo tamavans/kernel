@@ -34,7 +34,7 @@ public abstract class BasicAccionBajaAbonado extends AccionGenericaAbonado {
 
         if (dto.getPaquete() != null && dto.getPaquete().getId() != null) {
             List<PaqueteIncidenciaMKDTO> list = paqueteIncidenciaMKBusiness
-                    .find(new PaqueteIncidenciaMKDTO().setIdObject(dto.getPaquete().getId()).setIndAccionObject(tac.getValue()));
+                    .find(PaqueteIncidenciaMKDTO.builder().id(dto.getPaquete().getId()).indAccion(tac.getValue()).build());
             if (list != null) {
                 dto.setNotificaciones(new ArrayList<>());
                 for (PaqueteIncidenciaMKDTO item : list) {

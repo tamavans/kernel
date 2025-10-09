@@ -69,9 +69,10 @@ public class PaquetesMKBusiness extends AdapterBasicBusiness<PaquetesMKDTO, Paqu
         }
 
         if (dto.getImpresiones() != null) {
-            PaqueteGRPImpresionMKDTO pgrp = new PaqueteGRPImpresionMKDTO().setCodPaquete(created.getId());
+            PaqueteGRPImpresionMKDTO pgrp = PaqueteGRPImpresionMKDTO.builder().codPaquete(created.getId()).build();
             for (Long grpImp : dto.getImpresiones()) {
-                paqueteGRPImpresionMKBusiness.create(pgrp.setCodGRPImpresion(grpImp));
+                pgrp.setCodGRPImpresion(grpImp);
+                paqueteGRPImpresionMKBusiness.create(pgrp);
             }
         }
 
@@ -97,11 +98,12 @@ public class PaquetesMKBusiness extends AdapterBasicBusiness<PaquetesMKDTO, Paqu
     @Override
     protected void afterModify(PaquetesMKDTO dto) throws RuleException, BusinessException, ApiException {
         super.afterModify(dto);
-        paqueteGRPImpresionMKBusiness.deleteByPackage(new PaqueteGRPImpresionMKDTO().setCodPaquete(dto.getId()));
+        paqueteGRPImpresionMKBusiness.deleteByPackage(PaqueteGRPImpresionMKDTO.builder().codPaquete(dto.getId()).build());
         if (dto.getImpresiones() != null) {
-            PaqueteGRPImpresionMKDTO pgrp = new PaqueteGRPImpresionMKDTO().setCodPaquete(dto.getId());
+            PaqueteGRPImpresionMKDTO pgrp = PaqueteGRPImpresionMKDTO.builder().codPaquete(dto.getId()).build();
             for (Long grpImp : dto.getImpresiones()) {
-                paqueteGRPImpresionMKBusiness.create(pgrp.setCodGRPImpresion(grpImp));
+                pgrp.setCodGRPImpresion(grpImp);
+                paqueteGRPImpresionMKBusiness.create(pgrp);
             }
         }
     }
@@ -151,7 +153,7 @@ public class PaquetesMKBusiness extends AdapterBasicBusiness<PaquetesMKDTO, Paqu
         filtroAgrupacion.setPaquete(dto);
         paqueteAgrupacionesMKBusiness.borrarPorPaquete(filtroAgrupacion);
 
-        paqueteIncidenciaMKBusiness.delete(new PaqueteIncidenciaMKDTO().setIdObject(dto.getId()));
+        paqueteIncidenciaMKBusiness.delete(PaqueteIncidenciaMKDTO.builder().id(dto.getId()).build());
 
         PaqueteDominioMKDTO paqueteDominioMKDTO = new PaqueteDominioMKDTO();
         paqueteDominioMKDTO.setPaquete(dto);

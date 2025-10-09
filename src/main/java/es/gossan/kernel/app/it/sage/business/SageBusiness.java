@@ -192,7 +192,8 @@ public class SageBusiness implements ISageBusiness {
         if (sageClient.isFormaPagoBanco()) {
             try {
                 if (IbanUtil.isValid(sageClient.getIban())) {
-                    BancosGEDTO b = bancosGEBusiness.findById(new BancosGEDTO().setCodBancoObject(StringUtils.substring(sageClient.getIban(), 0, 4)));
+                    BancosGEDTO b = bancosGEBusiness
+                            .findById(BancosGEDTO.builder().codBanco(StringUtils.substring(sageClient.getIban(), 0, 4)).build());
                     sageClient.setBic(b.getTxtSWIFT());
                     sageClient.setNombreBanco(b.getName());
                 }

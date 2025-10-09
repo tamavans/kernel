@@ -1283,8 +1283,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                     item.setCodZonaimpositiva(impuesto.getCodZonaImpositiva());
                     item.setCodGrpservicio(impuesto.getCodGRPServicio());
                 } else {
-                    List<GRPServicioConceptoDTO> grp = grpServicioConceptoBusiness
-                            .find(new GRPServicioConceptoDTO().setIDConceptoObject(concepto.getId()).setSinFechaObject(Boolean.TRUE));
+                    List<GRPServicioConceptoDTO> grp = grpServicioConceptoBusiness.find(GRPServicioConceptoDTO.builder()
+                            .concepto(ConceptosBIDTO.builder().id(concepto.getId()).build()).sinFecHasta(Boolean.TRUE).build());
                     if (grp == null || grp.isEmpty()) {
                         throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
                                 "Falta grupo de servicios para el concepto: " + concepto.getId());
@@ -1361,8 +1361,9 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                         }
                         fconcepto.setCodZonaimpositiva(impuesto.getCodZonaImpositiva());
 
-                        List<GRPServicioConceptoDTO> lgrpcto = grpServicioConceptoBusiness
-                                .find(new GRPServicioConceptoDTO().setIDConceptoObject(impuesto.getCodConcepto()).setSinFechaObject(Boolean.TRUE));
+                        List<GRPServicioConceptoDTO> lgrpcto = grpServicioConceptoBusiness.find(GRPServicioConceptoDTO.builder()
+                                .concepto(ConceptosBIDTO.builder().id(impuesto.getCodConcepto()).build()).sinFecHasta(Boolean.TRUE).build());
+
                         if (lgrpcto != null && !lgrpcto.isEmpty()) {
                             fconcepto.setCodGrpservicio(lgrpcto.get(0).getGrupoServicio().getId());
                         } else {
