@@ -162,7 +162,7 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
     private NumSerieFormatoBIDTO getNumSerieFormato(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException {
         NumSerieFormatoBIDTO numSerieFormato = new NumSerieFormatoBIDTO();
         numSerieFormato.setIndTipo(factura.getTipDocum());
-        numSerieFormato.setCodNumFactura(factura.getNumSerieBIDTO().getId());
+        numSerieFormato.setNumSerie(factura.getNumSerieBIDTO());
 
         List<NumSerieFormatoBIDTO> numSerieFormatoList = find(numSerieFormato);
 
