@@ -186,6 +186,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     private IModosTrabajoVFBusiness modosTrabajoVFBusiness;
     private IExcepcionesVFBusiness excepcionesVFBusiness;
     private INumSerieFormatoBIBusiness numSerieFormatoBIBusiness;
+    private INumSerieBIBusiness numSerieBIBusiness;
 
     @Override
     public void init() {
@@ -2971,16 +2972,15 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         Objects.requireNonNull(dto.getFecEmision(), "dto.fecEmision");
         Objects.requireNonNull(dto.getNumSerieBIDTO(), "dto.numSerieBIDTO");
         Objects.requireNonNull(dto.getNumSerieBIDTO().getId(), "dto.numSerieBIDTO.id");
+        ValidationUtils.requirePositive(dto.getNumSerieBIDTO().getId(), "dto.numSerieBIDTO.id");
 
         // Obtenemos el modo de trabajo para la fecha de emisión
-        ModoTrabajoVFEnum modoTrabajo = modosTrabajoVFBusiness.modoTrabajoParaFecha(dto.getFecEmision());
+        ModoTrabajoVFEnum modoTrabajo = modosTrabajoVFBusiness.modoTrabajoParaFecha(numSerieBIBusiness.findById(dto.getNumSerieBIDTO()).getEmpresa(),
+                dto.getFecEmision());
 
         // Si no existe ningún modo de trabajo el sistema no está trabajando con VeriFactu en la fecha de emisión de la factura.
         if (modoTrabajo == null)
             return;
-
-        // Si estamos trabajando con VeriFactu es obligatorio que las facturas tengan una serie válida.
-        ValidationUtils.requirePositive(dto.getNumSerieBIDTO().getId(), "dto.numSerieBIDTO.id");
 
         // Si la serie de la factura está bloquedada detenemos el proceso.
         excepcionesVFBusiness.serieBloqueada(dto.getNumSerieBIDTO(), true);
@@ -3126,5 +3126,9 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     public void setNumSerieFormatoBIBusiness(INumSerieFormatoBIBusiness numSerieFormatoBIBusiness) {
         this.numSerieFormatoBIBusiness = numSerieFormatoBIBusiness;
+    }
+
+    public void setNumSerieBIBusiness(INumSerieBIBusiness numSerieBIBusiness) {
+        this.numSerieBIBusiness = numSerieBIBusiness;
     }
 }

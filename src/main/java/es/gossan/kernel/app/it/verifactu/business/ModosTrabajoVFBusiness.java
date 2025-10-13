@@ -5,10 +5,13 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
+import org.springframework.lang.Nullable;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO;
 import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFDTO;
 import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFEnum;
 import es.gossan.common.utils.Constantes;
@@ -121,11 +124,6 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
             Calendar fecDesdeLast = Calendar.getInstance();
             fecDesdeLast.setTime(lastDto.getFecDesde());
 
-            // if (fecDesde.equals(fecDesdeLast)) {
-            // fecDesde.add(Calendar.DAY_OF_YEAR, 1);
-            // dto.setFecDesde(fecDesde.getTime());
-            // }
-
             if (lastDto.getModoTrabajo() == dto.getModoTrabajo())
                 return lastDto;
 
@@ -212,16 +210,20 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
      *             Si no existe modo de trabajo para la fecha indicada y dicha fecha es posterior o igual 01/01/2026
      */
     @Override
-    public ModoTrabajoVFEnum modoTrabajoParaFecha(Date date) throws BusinessException, RuleException, ApiException {
-        List<ModoTrabajoVFDTO> listModoTrabajo = findAll(null);
+    public ModoTrabajoVFEnum modoTrabajoParaFecha(EmpresaBIDTO empresa, Date date) throws BusinessException, RuleException, ApiException {
+        Objects.requireNonNull(empresa, "empresa");
+        Objects.requireNonNull(empresa.getId(), "empresa.id");
+        Objects.requireNonNull(date, "date");
+
+        List<ModoTrabajoVFDTO> listModoTrabajo = find(ModoTrabajoVFDTO.builder().empresa(empresa).build());
 
         // Ordenamos de mayor a menor fecDesde.
         listModoTrabajo.sort((modoTrabajo1, modoTrabajo2) -> (modoTrabajo1.getFecDesde().compareTo(modoTrabajo2.getFecDesde())));
 
         // Búscamos el registro cuya fecha esté entre [fecDesde,fecHasta).
-        ModoTrabajoVFDTO modoTrabajo = listModoTrabajo.stream().filter(modoTrabajoLoop -> {
-            return dentroPeriodo(modoTrabajoLoop.getFecDesde(), modoTrabajoLoop.getFecHasta(), date);
-        }).findFirst().orElse(null);
+        ModoTrabajoVFDTO modoTrabajo = listModoTrabajo.stream()
+                .filter(modoTrabajoLoop -> dentroPeriodo(modoTrabajoLoop.getFecDesde(), modoTrabajoLoop.getFecHasta(), date)).findFirst()
+                .orElse(null);
 
         // Si no existe ningún modo de trabajo el sistema no está trabajando con VeriFactu en la fecha de emisión de la factura.
         if (modoTrabajo == null) {
@@ -249,6 +251,7 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
         return (fecha.compareTo(fechaInicio) >= 0 && fecha.compareTo(fechaFin) < 0);
     }
 
+    @Nullable
     @Override
     public Date nextFechaFinRemisionVoluntaria() throws BusinessException, RuleException, ApiException {
         Date fechaFinRemisionVoluntaria = null;
@@ -266,7 +269,7 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
             index++;
         }
 
-        // Desdel el modo de trabajo en vigor busco la próxima fecha final de remisión voluntaria
+        // Desde el modo de trabajo en vigor busco la próxima fecha final de remisión voluntaria
         while (index < listModoTrabajo.size()) {
             if (listModoTrabajo.get(index).getModoTrabajo() == ModoTrabajoVFEnum.VERIFACTU
                     && (fechaFinRemisionVoluntaria == null || fechaFinRemisionVoluntaria.equals(listModoTrabajo.get(index).getFecDesde()))) {
@@ -276,6 +279,6 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
             index++;
         }
 
-        return UtilsEnum.instance.addDaysToDate(fechaFinRemisionVoluntaria, -1);
+        return fechaFinRemisionVoluntaria == null ? null : UtilsEnum.instance.addDaysToDate(fechaFinRemisionVoluntaria, -1);
     }
 }

@@ -4,6 +4,7 @@ import java.util.Date;
 
 import org.springframework.lang.Nullable;
 
+import es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO;
 import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFDTO;
 import es.gossan.common.dto.app.it.verifactu.ModoTrabajoVFEnum;
 import es.gossan.kernel.app.it.verifactu.mapper.ModosTrabajoVFMapper;
@@ -31,6 +32,9 @@ public interface IModosTrabajoVFBusiness extends IBasicBusiness<ModoTrabajoVFDTO
     /**
      * Dada una fecha devuelve el modo de trabajo de VeriFactu.
      * 
+     * @param empresa
+     *            Empresa para que queremos conocer el modo de trabajo de VeriFactu.
+     * 
      * @param date
      *            Fecha para la que queremos conocer el modo de trabajo de VeriFactu.
      * 
@@ -38,7 +42,7 @@ public interface IModosTrabajoVFBusiness extends IBasicBusiness<ModoTrabajoVFDTO
      *         - <code>null</code> si no existe ningún modo configurado para la fecha indicada.
      */
     @Nullable
-    ModoTrabajoVFEnum modoTrabajoParaFecha(Date date) throws BusinessException, RuleException, ApiException;
+    ModoTrabajoVFEnum modoTrabajoParaFecha(EmpresaBIDTO empresa, Date date) throws BusinessException, RuleException, ApiException;
 
     /**
      * Última fecha en la que el sistema informático actuará como «VERI*FACTU». Después de la misma, el sistema dejará de funcionar como «VERI*FACTU».
@@ -47,6 +51,7 @@ public interface IModosTrabajoVFBusiness extends IBasicBusiness<ModoTrabajoVFDTO
      * 
      * @return Fecha final de remisión voluntaria, es decir, pasa de trabajar de modo Verifactu a modo NO Verifactu.
      */
+    @Nullable
     Date nextFechaFinRemisionVoluntaria() throws BusinessException, RuleException, ApiException;
 
 }
