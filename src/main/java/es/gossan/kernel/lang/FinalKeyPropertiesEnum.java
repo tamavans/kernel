@@ -977,7 +977,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_IV_PROVEEDOR_VAL_DELETE = "es.gossan.gosbilling.cc.vi.proveedor.validate.delete";
     public static final String MESSAGE_LANZADOR_FACTURAS_CICLICAS_CLIENTE_DESDE_HASTA = "es.gossan.gosbilling.lanzador.facturas.ciclicas.valid.codigo.cliente.desde.hasta";
     public static final String MESSAGE_LANZADOR_FACTURAS_CICLICAS_CLIENTE_MENOR = "es.gossan.gosbilling.lanzador.facturas.ciclicas.valid.codigo.cliente";
-    public static final String MESSAGE_LANZADOR_FACTURAS_CICLICAS_FECHA_FACTURA_LIMIT = "es.gossan.gosbilling.lanzador.facturas.ciclicas.valid.fecha_factura";
     public static final String MESSAGE_LANZADOR_FACTURAS_CICLICAS_PERIODO = "es.gossan.gosbilling.lanzador.facturas.ciclicas.valid.periodo";
     public static final String MESSAGE_LANZADOR_FACTURAS_CICLICAS_PROCESO_EN_EJECUCION = "es.gossan.gosbilling.lanzador.facturas.ciclicas.proceso.ejecucion";
     public static final String MESSAGE_LISTADO_OPERACION_ESTADO_PAGO_MANUAL = "es.gossan.gosbilling.listado.operaciones.estado.pago.manual";
