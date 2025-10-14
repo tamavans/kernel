@@ -24,12 +24,12 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     void actualizarPorDatosActuales(FacturaBIDTO dto) throws BusinessException, RuleException;
 
-    OperationResult<FacturaBIDTO> modificarFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException;
+    FacturaBIDTO modificarFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException;
 
     /**
      * Modifica los datos de la factura pero no conceptos.
      */
-    OperationResult<FacturaBIDTO> modificarDatosFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException;
+    FacturaBIDTO modificarDatosFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException;
 
     Long obtenerTipoDocumento(FacturaBIDTO dto) throws BusinessException;
 
@@ -43,7 +43,7 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     void pagar(FacturaBIDTO dto, CodigoProcesoPagoEnum modoPago, String descripcion) throws BusinessException, RuleException;
 
-    void pasoACobros(FacturaBICriteriaDTO dto) throws BusinessException, RuleException, ApiException;
+    OperationResult<FacturaBIDTO> pasoACobros(FacturaBICriteriaDTO dto) throws BusinessException, RuleException, ApiException;
 
     FacturaBIDTO obtenerFacturaDelAbono(FacturaBIDTO dto) throws BusinessException;
 
@@ -71,14 +71,13 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     void arrancarProceso() throws RuleException;
 
-    OperationResult<FacturaBIDTO> crearFactura(ClientesBIDTO cliente, List<FacturaConceptoBIDTO> fconceptos, ILogCCBusiness.OPERACION operacion)
+    FacturaBIDTO crearFactura(ClientesBIDTO cliente, List<FacturaConceptoBIDTO> fconceptos, ILogCCBusiness.OPERACION operacion)
             throws BusinessException, RuleException, ApiException;
 
-    OperationResult<FacturaBIDTO> crearFactura(ClientesBIDTO dto, FacturaBIDTO factura, List<FacturaConceptoBIDTO> fconceptos,
-            ILogCCBusiness.OPERACION operacion) throws BusinessException, RuleException, ApiException;
+    FacturaBIDTO crearFactura(ClientesBIDTO dto, FacturaBIDTO factura, List<FacturaConceptoBIDTO> fconceptos, ILogCCBusiness.OPERACION operacion)
+            throws BusinessException, RuleException, ApiException;
 
-    OperationResult<FacturaBIDTO> crearAbono(FacturaBIDTO factura)
-            throws BusinessException, RuleException, ApiException, GossanMapperException, SQLException;
+    FacturaBIDTO crearAbono(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException;
 
     Long pasoProformaInmediata(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException;
 
@@ -94,7 +93,7 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     byte[] imprime(FacturaBIDTO factura, int origenPeticion) throws BusinessException, RuleException;
 
-    void pasoACobros(FacturaBICriteriaDTO dto, Date fechaGeneracion) throws BusinessException, RuleException, ApiException;
+    OperationResult<FacturaBIDTO> pasoACobros(FacturaBICriteriaDTO dto, Date fechaGeneracion) throws BusinessException, RuleException, ApiException;
 
     boolean facturacionCiclicaMultiProceso(FacturaBICriteriaDTO factura, boolean simulacion) throws BusinessException, ApiException;
 

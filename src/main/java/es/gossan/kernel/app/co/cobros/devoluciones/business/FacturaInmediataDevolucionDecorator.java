@@ -108,7 +108,7 @@ public class FacturaInmediataDevolucionDecorator extends DevolucionAbstractDecor
                     concepto.setNumUnidades(1d);
                     concepto.setImpConcepto(importeDevolucion);
                     c.add(concepto);
-                    Long numf = facturaBIBusiness.crearFactura(bcliente, fd, c, LogCCBusiness.OPERACION.CREAR_FACTURA).getResult().getId();
+                    Long numf = facturaBIBusiness.crearFactura(bcliente, fd, c, LogCCBusiness.OPERACION.CREAR_FACTURA).getId();
                     if (numf != null) {
                         fd.setId(numf);
                         fd.setConceptos(c);

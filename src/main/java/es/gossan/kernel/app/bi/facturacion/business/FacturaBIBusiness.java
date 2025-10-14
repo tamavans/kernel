@@ -323,8 +323,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public OperationResult<FacturaBIDTO> crearFactura(ClientesBIDTO cliente, List<FacturaConceptoBIDTO> fconceptos,
-            ILogCCBusiness.OPERACION operacion) throws BusinessException, RuleException, ApiException {
+    public FacturaBIDTO crearFactura(ClientesBIDTO cliente, List<FacturaConceptoBIDTO> fconceptos, ILogCCBusiness.OPERACION operacion)
+            throws BusinessException, RuleException, ApiException {
 
         if (!gosSecurity.tienePermiso(GosPermisosEnum.ALTA_FACTURA_INMEDIATA))
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
@@ -337,7 +337,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public OperationResult<FacturaBIDTO> crearFactura(ClientesBIDTO clienteBI, FacturaBIDTO dto, List<FacturaConceptoBIDTO> fconceptos,
+    public FacturaBIDTO crearFactura(ClientesBIDTO clienteBI, FacturaBIDTO dto, List<FacturaConceptoBIDTO> fconceptos,
             ILogCCBusiness.OPERACION operacion) throws BusinessException, RuleException, ApiException {
 
         crearFacturaValidar(dto);
@@ -382,19 +382,11 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         logcc.setDescription(String.format("NUM FACTINT: %s; NUM FACT: %s", facturaCreada.getId(), facturaCreada.getNumFactura()));
         logCCBusiness.create(logcc);
 
-        OperationResult<FacturaBIDTO> operationResult = new OperationResult<>(facturaCreada);
-
-        // Realizamos el paso contable de la factura si procede.
-        if (!gosResourcesConn.pasoAContabilidad(operationResult.getResult())) {
-            operationResult.addIncident(ClassErrorEnum.ERROR_1002);
-        }
-
-        return operationResult;
+        return facturaCreada;
     }
 
     @Override
-    public OperationResult<FacturaBIDTO> crearAbono(FacturaBIDTO dto)
-            throws BusinessException, RuleException, ApiException, GossanMapperException, SQLException {
+    public FacturaBIDTO crearAbono(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
 
         crearAbonoValidar(dto);
 
@@ -462,14 +454,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         logcc.setDescription(String.format("NUM FACTINT: %s; NUM FACT: %s", facturaCreada.getId(), facturaCreada.getNumFactura()));
         logCCBusiness.create(logcc);
 
-        OperationResult<FacturaBIDTO> operationResult = new OperationResult<>(facturaCreada);
-
-        // Realizamos el paso contable de la factura si procede.
-        if (!gosResourcesConn.pasoAContabilidad(operationResult.getResult())) {
-            operationResult.addIncident(ClassErrorEnum.ERROR_1002);
-        }
-
-        return operationResult;
+        return facturaCreada;
     }
 
     private void crearAbonoValidar(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
@@ -1059,7 +1044,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
      * El algoritmo no tiene en cuenta los conceptos de descuentos
      */
     @Override
-    public OperationResult<FacturaBIDTO> modificarFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+    public FacturaBIDTO modificarFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
 
         if (dto.getIndPacobros() == 1) {
             throw new RuleException(
@@ -1626,14 +1611,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         logCCBusiness.create(logcc);
 
-        OperationResult<FacturaBIDTO> operationResult = new OperationResult<>(findById(dto));
-
-        // Realizamos el paso contable de la factura si procede.
-        if (!gosResourcesConn.pasoAContabilidad(operationResult.getResult())) {
-            operationResult.addIncident(ClassErrorEnum.ERROR_1002);
-        }
-
-        return operationResult;
+        return findById(dto);
     }
 
     private String toStringFacturaConceptos(FacturaConceptoBIDTO dto) {
@@ -1672,7 +1650,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public OperationResult<FacturaBIDTO> modificarDatosFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+    public FacturaBIDTO modificarDatosFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
 
         // Si la factura está pasada a cobros no se puede eliminar
         if (dto.getIndPacobros() == 1)
@@ -1704,14 +1682,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         logcc.setDescription("FACTURA [" + dto.getId() + "]");
         logCCBusiness.create(logcc);
 
-        OperationResult<FacturaBIDTO> operationResult = new OperationResult<>(findById(dto));
-
-        // Realizamos el paso contable de la factura si procede.
-        if (!gosResourcesConn.pasoAContabilidad(operationResult.getResult())) {
-            operationResult.addIncident(ClassErrorEnum.ERROR_1002);
-        }
-
-        return operationResult;
+        return findById(dto);
     }
 
     @Override
@@ -1979,12 +1950,13 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public void pasoACobros(FacturaBICriteriaDTO dto) throws BusinessException, RuleException, ApiException {
-        this.pasoACobros(dto, new Date());
+    public OperationResult<FacturaBIDTO> pasoACobros(FacturaBICriteriaDTO dto) throws BusinessException, RuleException, ApiException {
+        return pasoACobros(dto, new Date());
     }
 
     @Override
-    public void pasoACobros(FacturaBICriteriaDTO dto, Date fechaGeneracion) throws BusinessException, RuleException, ApiException {
+    public OperationResult<FacturaBIDTO> pasoACobros(FacturaBICriteriaDTO dto, Date fechaGeneracion)
+            throws BusinessException, RuleException, ApiException {
         Objects.requireNonNull(dto, "dto");
 
         try {
@@ -1994,6 +1966,14 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
                 pasarFacturaACobros(getDao().findHeader(dto), fechaGeneracion);
 
+                OperationResult<FacturaBIDTO> operationResult = new OperationResult<>(getDao().findHeader(dto));
+
+                // Realizamos el paso contable de la factura si procede.
+                if (!gosResourcesConn.pasoAContabilidad(operationResult.getResult()))
+                    operationResult.addIncident(ClassErrorEnum.ERROR_1002);
+
+                return operationResult;
+
             } else {
                 if (!gosSecurity.tienePermiso(GosPermisosEnum.PASO_COBRO))
                     throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
@@ -2001,6 +1981,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                 synchronized (FacturaBIBusiness.class) {
                     pasoACobrosCiclo(dto);
                 }
+
+                return null;
             }
         } catch (SQLException | GossanMapperException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -2222,10 +2204,9 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             return;
 
         // Solo se pueden pasar a cobros las facturas inmediatas, cíclicas y abonos
-        if (tipoDocumento.equals(TipoDocumentoEnum.NOTA_DEBITO) //
-                || tipoDocumento.equals(TipoDocumentoEnum.OTRA_LINEA_FACTURACION)//
-                || tipoDocumento.equals(TipoDocumentoEnum.NO_FACTURABLE)//
-                || tipoDocumento.equals(TipoDocumentoEnum.PROFORMA))
+        if (!(tipoDocumento.equals(TipoDocumentoEnum.CICLICA) //
+                || tipoDocumento.equals(TipoDocumentoEnum.INSTANTANEA)//
+                || tipoDocumento.equals(TipoDocumentoEnum.ABONO)))
             return;
 
         factura.setNumFactura(numSerieFormatoBIBusiness.getNumSerieFactura(factura));
@@ -2695,7 +2676,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         f.setConceptos(c);
 
         ClientesBIDTO cliente = clientesBIBusiness.findById(new ClientesBIDTO(f.getCodCliente()));
-        Long numf = crearFactura(cliente, f, f.getConceptos(), ILogCCBusiness.OPERACION.CREAR_FACTURA_BASE_PROFORMA).getResult().getId();
+        Long numf = crearFactura(cliente, f, f.getConceptos(), ILogCCBusiness.OPERACION.CREAR_FACTURA_BASE_PROFORMA).getId();
         if (numf != null) {
             f = new FacturaBIDTO(factura.getId());
             f.setTipDocum(TipoDocumentoEnum.PROFORMA.getId());

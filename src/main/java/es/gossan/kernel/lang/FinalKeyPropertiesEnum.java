@@ -559,7 +559,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_CLIENTES_CC_NIE_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.nie";
     public static final String MESSAGE_CLIENTES_CC_NIF_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.nif";
     public static final String MESSAGE_CLIENTES_CC_NUM_DIAS_VENC_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.num_venc";
-    // public static final String MESSAGE_CLIENTES_CC_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.carga";
     public static final String MESSAGE_CLIENTES_CC_PAIS_ESP_OBL = "es.gossan.gosbilling.cc.clientes.validacion.pais.esp.obl";
     public static final String MESSAGE_CLIENTES_CC_PAIS_NO_ESP_OBL = "es.gossan.gosbilling.cc.clientes.validacion.pais.noesp.obl";
     public static final String MESSAGE_CLIENTES_CC_PRIMER_APELL_OBL = "es.gossan.gosbilling.cc.clientes.validacion.primer.apellido.obl";
@@ -820,7 +819,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_FACTURA_INMEDIATA_VALID_LINEAS_UNIDADES = "es.gossan.gosbilling.bi.factura.inmediata.valid.lineas.unidades";
     public static final String MESSAGE_FACTURA_INMEDIATA_VALID_NOMBRE = "es.gossan.gosbilling.bi.factura.inmediata.valid.nombre";
     public static final String MESSAGE_FACTURAS_CLIENTE_PASO_COBROS_EN_COBRO = "es.gossan.gosbilling.bi.factura.error.paso.a.cobros.en.cobro";
-    public static final String MESSAGE_FACTURAS_CLIENTE_PASO_COBROS_NO_PROFORMA = "es.gossan.gosbilling.bi.factura.error.paso.a.cobros.no.proforma";
     public static final String MESSAGE_FAIL_CREATE = "es.gossan.core.generic.messages.create.error.exist";
     public static final String MESSAGE_FAIL_SELECT = "es.gossan.core.generic.messages.select";
     public static final String MESSAGE_FAIL_SEND_MAIL = "es.gossan.core.generic.messages.mail.sendError";
