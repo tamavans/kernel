@@ -100,8 +100,6 @@ public interface ILogCCBusiness extends IBasicBusiness<LogCCDTO, LogCCMapper> {
 
         DESINSTALAR,
 
-        PASO_COBRO_CREAR_ABONO,
-
         FACTURACION,
 
         FACTURACION_SIMULACION,

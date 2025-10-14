@@ -559,7 +559,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_CLIENTES_CC_NIE_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.nie";
     public static final String MESSAGE_CLIENTES_CC_NIF_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.nif";
     public static final String MESSAGE_CLIENTES_CC_NUM_DIAS_VENC_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.num_venc";
-    public static final String MESSAGE_CLIENTES_CC_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.carga";
+    // public static final String MESSAGE_CLIENTES_CC_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.carga";
     public static final String MESSAGE_CLIENTES_CC_PAIS_ESP_OBL = "es.gossan.gosbilling.cc.clientes.validacion.pais.esp.obl";
     public static final String MESSAGE_CLIENTES_CC_PAIS_NO_ESP_OBL = "es.gossan.gosbilling.cc.clientes.validacion.pais.noesp.obl";
     public static final String MESSAGE_CLIENTES_CC_PRIMER_APELL_OBL = "es.gossan.gosbilling.cc.clientes.validacion.primer.apellido.obl";

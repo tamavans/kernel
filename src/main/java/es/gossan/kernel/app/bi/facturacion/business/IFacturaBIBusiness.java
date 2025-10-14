@@ -82,8 +82,6 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     Long pasoProformaInmediata(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException;
 
-    void pasoACobrosAbono(FacturaBIDTO dto) throws BusinessException, ApiException;
-
     boolean facturacionCiclica(FacturaBICriteriaDTO factura, boolean simulacion) throws BusinessException, ApiException;
 
     boolean isActiveProcFacturacion();
