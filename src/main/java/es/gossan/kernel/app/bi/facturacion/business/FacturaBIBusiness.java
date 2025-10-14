@@ -392,7 +392,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public OperationResult<FacturaBIDTO> crearAbono(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+    public OperationResult<FacturaBIDTO> crearAbono(FacturaBIDTO dto)
+            throws BusinessException, RuleException, ApiException, GossanMapperException, SQLException {
 
         crearAbonoValidar(dto);
 
@@ -440,13 +441,16 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             }
         }
 
-        long nunFactInterno = processBusiness.enviarFacturas(processDTO);
+        long numFactInterno = processBusiness.enviarFacturas(processDTO);
 
-        FacturaBIDTO facturaCreada = findById(new FacturaBIDTO(nunFactInterno));
+        FacturaBIDTO facturaCreada = findById(new FacturaBIDTO(numFactInterno));
+        facturaCreada.setTipoAbono(dto.getTipoAbono());
+
+        getDao().update(facturaCreada);
 
         ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.PASO_COBRO_AL_FACTURAR);
         if (param != null && "1".equals(param.getValor())) {
-            pasoACobrosAbono(new FacturaBIDTO(nunFactInterno));
+            pasoACobrosAbono(new FacturaBIDTO(numFactInterno));
         }
 
         LogCCDTO logcc = new LogCCDTO();

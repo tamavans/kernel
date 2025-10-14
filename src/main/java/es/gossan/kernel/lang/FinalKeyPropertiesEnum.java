@@ -217,6 +217,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADO_NOMBRE = "es.gossan.gosbilling.empresas.field.certificadoNombre";
     public static final String ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_TIPO_PERSONA = "es.gossan.gosbilling.empresas.field.tipo.persona_";
     public static final String ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_TIPO_RESIDENCIA = "es.gossan.gosbilling.empresas.field.tipo.residencia_";
+    public static final String ES_GOSSAN_GOSBILLING_FACTURAS_ABONO_ENUM_TIPO_ABONO = "es.gossan.gosbilling.bi.factura.enum.tipo.abono.";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_ENUM_ESTADO = "es.gossan.gosbilling.integration.verifactu.comunicaciones.enum.estado.";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_ADDRESS = "es.gossan.gosbilling.integration.verifactu.comunicaciones.field.address";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_COMUNICACIONES_FIELD_CSV = "es.gossan.gosbilling.integration.verifactu.comunicaciones.field.csv";
@@ -475,6 +476,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_CLIENTE_BLOQUEO_TIPO_BLQ = "es.gossan.gosbilling.cliente.bloqueo.cc.tipo.bloqueo_";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_CANTIDAD_ABONADA_SUP_FACTURADA = "es.gossan.gosbilling.bi.factura.abono.validar.cantidad";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_ERROR_DATOS_SIN_CONCEPTOS = "es.gossan.gosbilling.bi.factura.abono.error.sin.conceptos";
+    public static final String MESSAGE_CLIENTE_FACTURA_ABONO_ERROR_TIPO_ABONO_OBLIGATORIO = "es.gossan.gosbilling.bi.factura.abono.error.sin.conceptos";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_ERROR_TIP_DOCUM = "es.gossan.gosbilling.bi.factura.abono.validar.tipdocum";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_IMPORTE_ABONADO_SUP_CONCEPTO = "es.gossan.gosbilling.bi.factura.abono.validar.importe.concepto";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_NDVENC = "es.gossan.gosbilling.bi.factura.inmediata.field.numdiasvenc";

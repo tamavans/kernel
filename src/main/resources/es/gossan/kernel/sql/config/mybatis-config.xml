@@ -245,6 +245,7 @@
 	</typeAliases>
 	<typeHandlers>
 		<typeHandler javaType="Boolean" jdbcType="NUMERIC" handler="es.gossan.common.utils.jackson.BooleanToIntegerTypeHandler"/>
+		<typeHandler javaType="es.gossan.common.dto.app.bi.facturacion.TipoAbonoEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.bi.facturacion.TipoAbonoEnumTypeHandler"/>
 		<typeHandler javaType="es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuComunicacionEstadoEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuComunicacionEstadoEnumTypeHandler"/>
 		<typeHandler javaType="es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuRegistroEstadoEnum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuRegistroEstadoEnumTypeHandler"/>
 		<typeHandler javaType="es.gossan.common.dto.app.co.cobros.FormaPagoCOCodN19Enum" jdbcType="NUMERIC" handler="es.gossan.common.dto.app.co.cobros.FormaPagoCOCodN19EnumTypeHandler"/>

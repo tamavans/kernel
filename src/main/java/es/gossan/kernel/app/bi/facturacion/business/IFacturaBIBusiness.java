@@ -1,5 +1,6 @@
 package es.gossan.kernel.app.bi.facturacion.business;
 
+import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 
@@ -13,6 +14,7 @@ import es.gossan.kernel.app.cc.log.business.ILogCCBusiness;
 import es.gossan.kernel.core.OperationResult;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.v2.IBasicBusiness;
 
@@ -75,7 +77,8 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
     OperationResult<FacturaBIDTO> crearFactura(ClientesBIDTO dto, FacturaBIDTO factura, List<FacturaConceptoBIDTO> fconceptos,
             ILogCCBusiness.OPERACION operacion) throws BusinessException, RuleException, ApiException;
 
-    OperationResult<FacturaBIDTO> crearAbono(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException;
+    OperationResult<FacturaBIDTO> crearAbono(FacturaBIDTO factura)
+            throws BusinessException, RuleException, ApiException, GossanMapperException, SQLException;
 
     Long pasoProformaInmediata(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException;
 

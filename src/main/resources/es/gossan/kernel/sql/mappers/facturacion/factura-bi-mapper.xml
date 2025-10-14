@@ -30,12 +30,13 @@
 			VERIFACTU_REMISION_ESTADO		=#{verifactuRemisionEstado,			jdbcType=NUMERIC},
 			VERIFACTU_REGISTRO_ESTADO		=#{verifactuRegistroEstado,			jdbcType=NUMERIC},
 			VERIFACTU_REQUERIMIENTO_ESTADO	=#{verifactuRequerimientoEstado,	jdbcType=NUMERIC},
-			VERIFACTU_REF_REQUERIMIENTO		=#{verifactuRefRequerimiento,		jdbcType=VARCHAR}
+			VERIFACTU_REF_REQUERIMIENTO		=#{verifactuRefRequerimiento,		jdbcType=VARCHAR},
+			TIPO_ABONO						=#{tipoAbono,						jdbcType=NUMERIC}
 		<where>
 			num_factinterno = #{id}
 		</where>
 	</update>
-
+	
     <update id="actualizarDatosFactura" parameterType="FacturaBIDTO">
         UPDATE bi_factura f
         SET
@@ -229,6 +230,7 @@
             f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF,
+            f.TIPO_ABONO,
             c.COD_CONCEPTO,
             c.DES_CONCEPTO,
             c.IMP_FACTURABLE,
@@ -283,7 +285,8 @@
 			f.VERIFACTU_REQUERIMIENTO_ESTADO,
 			f.VERIFACTU_REF_REQUERIMIENTO,
 			f.IND_MODIFICADA,
-			f.NUM_FACTREF
+			f.NUM_FACTREF,
+			f.TIPO_ABONO
 		FROM BI_FACTURA f
 		<where>
 			<if test="numFactura != null">
@@ -357,6 +360,9 @@
 					#{item.id}
 				</foreach>
 			</if>
+			<if test="tipoAbono != null">
+				AND f.TIPO_ABONO = #{tipoAbono}
+			</if>
 		</where>
 	</select>
 
@@ -405,7 +411,8 @@
             f.VERIFACTU_REQUERIMIENTO_ESTADO,
             f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
-            f.NUM_FACTREF
+            f.NUM_FACTREF,
+            f.TIPO_ABONO
         FROM BI_FACTURA f
         <where>
             <if test="numFactura != null">
@@ -467,6 +474,9 @@
                                     </foreach>
                     )
             </if>
+            <if test="tipoAbono != null">
+                AND f.TIPO_ABONO like #{tipoAbono}
+            </if>
         </where>
         ORDER BY f.FEC_EMISION DESC
         ) f
@@ -517,7 +527,8 @@
             f.VERIFACTU_REQUERIMIENTO_ESTADO,
             f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
-            f.NUM_FACTREF
+            f.NUM_FACTREF,
+            f.TIPO_ABONO
         FROM BI_FACTURA f
         WHERE f.NUM_FACTINTERNO = #{id}
     </select>
@@ -603,7 +614,8 @@
             f.VERIFACTU_REQUERIMIENTO_ESTADO,
             f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
-            f.NUM_FACTREF
+            f.NUM_FACTREF,
+            f.TIPO_ABONO
         FROM BI_FACTURA f
         WHERE f.NUM_FACTINTERNO = ( select NUM_FACTREF 
                                     from bi_factura 
@@ -756,6 +768,7 @@
             f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF,
+            f.TIPO_ABONO,
             p.COD_ISO,
             c.cod_cliente,
             c.COD_TIPINDFISCAL
@@ -812,6 +825,7 @@
             f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF,
+            f.TIPO_ABONO,
             p.COD_ISO as NAC_COD_ISO,
             c.cod_cliente,
             c.COD_TIPINDFISCAL,
@@ -997,6 +1011,7 @@
         <result column="VERIFACTU_REQUERIMIENTO_ESTADO" property="verifactuRequerimientoEstado" />
         <result column="VERIFACTU_REF_REQUERIMIENTO" property="verifactuRefRequerimiento" />
         <result column="IND_MODIFICADA" property="indModificada" />
+        <result column="TIPO_ABONO" property="tipoAbono" />
 
         <association property="localidad" javaType="LocalidadGEDTO">
             <result column="COD_LOCALIDAD" property="id" javaType="Long" />
