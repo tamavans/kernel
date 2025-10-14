@@ -31,7 +31,8 @@
 			VERIFACTU_REGISTRO_ESTADO		=#{verifactuRegistroEstado,			jdbcType=NUMERIC},
 			VERIFACTU_REQUERIMIENTO_ESTADO	=#{verifactuRequerimientoEstado,	jdbcType=NUMERIC},
 			VERIFACTU_REF_REQUERIMIENTO		=#{verifactuRefRequerimiento,		jdbcType=VARCHAR},
-			TIPO_ABONO						=#{tipoAbono,						jdbcType=NUMERIC}
+			TIPO_ABONO						=#{tipoAbono,						jdbcType=NUMERIC},
+			COD_NUM_SERIE					=#{numSerieBIDTO.id,				jdbcType=NUMERIC}
 		<where>
 			num_factinterno = #{id}
 		</where>

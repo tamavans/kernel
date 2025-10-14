@@ -803,22 +803,9 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             if (modoFactura.intValue() == ModoFacturaEnum.INMEDIATA.getValue()) {
                 tipDocum = TipoDocumentoEnum.INSTANTANEA;
                 simulacion = false;
-            } else {
-                if (modoFactura.intValue() == ModoFacturaEnum.SIMULACION.getValue()) {
-                    tipDocum = TipoDocumentoEnum.INSTANTANEA;
-                    simulacion = true;
-                } else {
-                    if (modoFactura.intValue() == ModoFacturaEnum.PROFORMA.getValue()) {
-                        tipDocum = TipoDocumentoEnum.PROFORMA;
-                        simulacion = false;
-                    } else {
-                        if (modoFactura.intValue() == ModoFacturaEnum.NO_FACTURABLE.getValue()) {
-                            tipDocum = TipoDocumentoEnum.NO_FACTURABLE;
-                            simulacion = false;
-                            clienteBI.setNumDiasvenc(-1l);
-                        }
-                    }
-                }
+            } else if (modoFactura.intValue() == ModoFacturaEnum.PROFORMA.getValue()) {
+                tipDocum = TipoDocumentoEnum.PROFORMA;
+                simulacion = false;
             }
         }
 
