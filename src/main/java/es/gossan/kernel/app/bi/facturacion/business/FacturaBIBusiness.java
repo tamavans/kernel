@@ -388,9 +388,15 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     @Override
     public FacturaBIDTO crearAbono(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
 
-        crearAbonoValidar(dto);
+        if (!gosSecurity.tienePermiso(GosPermisosEnum.GENERAR_ABONO))
+            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
+
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         crearAbonoConfigurar(dto);
+
+        crearAbonoValidar(dto);
 
         ProcessDTO processDTO = new ProcessDTO();
 
@@ -459,12 +465,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     private void crearAbonoValidar(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
 
-        if (!gosSecurity.tienePermiso(GosPermisosEnum.GENERAR_ABONO))
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-
-        if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
-
         if (dto.getId() == null)
             throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "id");
 
@@ -523,10 +523,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     private void crearAbonoConfigurar(FacturaBIDTO dto) {
-        dto.setFecEmision(UtilsEnum.instance.limpiarFecha(dto.getFecEmision()));
-
-        if (dto.getFecVencimiento() != null)
-            dto.setFecVencimiento(UtilsEnum.instance.limpiarFecha(dto.getFecVencimiento()));
+        dto.setFecEmision(UtilsEnum.instance.limpiarFecha(new Date()));
+        dto.setFecVencimiento(dto.getFecEmision());
     }
 
     /**
