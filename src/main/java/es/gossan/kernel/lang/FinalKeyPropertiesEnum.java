@@ -479,7 +479,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_ERROR_TIPO_ABONO_OBLIGATORIO = "es.gossan.gosbilling.bi.factura.abono.error.sin.conceptos";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_ERROR_TIP_DOCUM = "es.gossan.gosbilling.bi.factura.abono.validar.tipdocum";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_IMPORTE_ABONADO_SUP_CONCEPTO = "es.gossan.gosbilling.bi.factura.abono.validar.importe.concepto";
-    public static final String MESSAGE_CLIENTE_FACTURA_ABONO_NDVENC = "es.gossan.gosbilling.bi.factura.inmediata.field.numdiasvenc";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_PARCELA = "es.gossan.gosbilling.bi.factura.abono.field.parcela";
     public static final String MESSAGE_CLIENTE_FACTURA_CAMBIO_CLIENTE_EXITO = "es.gossan.gosbilling.bi.factura.datos.factura.cambio.cliente.exito";
     public static final String MESSAGE_CLIENTE_FACTURA_CAMBIO_CLIENTE_VAL_DEUDA_CANCELADA = "es.gossan.gosbilling.bi.factura.datos.factura.cambio.cliente.val.deuda.cancelada";

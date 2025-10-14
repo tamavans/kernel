@@ -71,10 +71,10 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     void arrancarProceso() throws RuleException;
 
-    FacturaBIDTO crearFactura(ClientesBIDTO cliente, List<FacturaConceptoBIDTO> fconceptos, ILogCCBusiness.OPERACION operacion)
+    FacturaBIDTO crearFactura(ClientesBIDTO cliente, FacturaBIDTO factura, List<FacturaConceptoBIDTO> conceptos)
             throws BusinessException, RuleException, ApiException;
 
-    FacturaBIDTO crearFactura(ClientesBIDTO dto, FacturaBIDTO factura, List<FacturaConceptoBIDTO> fconceptos, ILogCCBusiness.OPERACION operacion)
+    FacturaBIDTO crearFactura(ClientesBIDTO cliente, FacturaBIDTO factura, List<FacturaConceptoBIDTO> conceptos, ILogCCBusiness.OPERACION operacion)
             throws BusinessException, RuleException, ApiException;
 
     FacturaBIDTO crearAbono(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException;

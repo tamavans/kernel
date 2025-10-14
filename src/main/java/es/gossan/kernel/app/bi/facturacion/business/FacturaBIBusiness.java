@@ -323,22 +323,22 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public FacturaBIDTO crearFactura(ClientesBIDTO cliente, List<FacturaConceptoBIDTO> fconceptos, ILogCCBusiness.OPERACION operacion)
+    public FacturaBIDTO crearFactura(ClientesBIDTO clienteBI, FacturaBIDTO dto, List<FacturaConceptoBIDTO> conceptos)
             throws BusinessException, RuleException, ApiException {
+        return crearFactura(clienteBI, dto, conceptos, ILogCCBusiness.OPERACION.CREAR_FACTURA);
+    }
+
+    @Override
+    public FacturaBIDTO crearFactura(ClientesBIDTO clienteBI, FacturaBIDTO dto, List<FacturaConceptoBIDTO> conceptos,
+            ILogCCBusiness.OPERACION operacion) throws BusinessException, RuleException, ApiException {
+
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
         if (!gosSecurity.tienePermiso(GosPermisosEnum.ALTA_FACTURA_INMEDIATA))
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
 
-        FacturaBIDTO factura = new FacturaBIDTO();
-        factura.setModoFactura(ModoFacturaEnum.INMEDIATA.getValue());
-        factura.setFecEmision(new Date());
-        cliente = clientesBIBusiness.findById(cliente);
-        return crearFactura(cliente, factura, fconceptos, operacion);
-    }
-
-    @Override
-    public FacturaBIDTO crearFactura(ClientesBIDTO clienteBI, FacturaBIDTO dto, List<FacturaConceptoBIDTO> fconceptos,
-            ILogCCBusiness.OPERACION operacion) throws BusinessException, RuleException, ApiException {
+        crearFacturaConfigurar(dto);
 
         crearFacturaValidar(dto);
 
@@ -349,7 +349,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         List<STRegCargos> cargos = new ArrayList<>();
         processDTO.setCargos(cargos);
 
-        for (FacturaConceptoBIDTO item : fconceptos) {
+        for (FacturaConceptoBIDTO item : conceptos) {
             cargos.add(new STRegCargos(//
                     item.getCodConcepto(), //
                     item.getNumUnidades(), //
@@ -2613,20 +2613,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     private void crearFacturaValidar(FacturaBIDTO factura) throws RuleException {
-        if (!gosSecurity.tienePermiso(GosPermisosEnum.ALTA_FACTURA_INMEDIATA))
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-
-        if (!gosSecurity.tienePermiso(GosPermisosEnum.FACTURAI_EDITAR_FECHA)
-                && UtilsEnum.instance.compararFechas(factura.getFecEmision(), new Date()) != 0)
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-
-        if (!gosSecurity.tienePermiso(GosPermisosEnum.FACTURAI_EDITAR_FECHA)
-                && UtilsEnum.instance.compararFechas(factura.getFecEmision(), new Date()) != 0)
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-
-        if (!gosSecurity.tienePermiso(GosPermisosEnum.FACTURAI_EDITAR_NUMERO) && !StringUtils.isBlank(factura.getNumFactura()))
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-
         if (!comprobarEstadoProceso()) {
             arrancarProceso();
         }
@@ -2925,6 +2911,11 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
+    }
+
+    private void crearFacturaConfigurar(FacturaBIDTO dto) {
+        dto.setFecEmision(UtilsEnum.instance.limpiarFecha(new Date()));
+        dto.setFecVencimiento(dto.getFecEmision());
     }
 
     public static void setProcesoFacturacionOn(boolean procesoFacturacionOn) {

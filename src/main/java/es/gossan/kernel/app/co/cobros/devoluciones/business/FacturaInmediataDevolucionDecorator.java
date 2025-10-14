@@ -21,7 +21,6 @@ import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.kernel.app.bi.facturacion.business.IClientesBIBusiness;
-import es.gossan.kernel.app.cc.log.business.LogCCBusiness;
 import es.gossan.kernel.app.co.cobros.business.IDatosGeneralesCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IFormasPagoCOBusiness;
 import es.gossan.kernel.core.exceptions.BusinessException;
@@ -108,7 +107,7 @@ public class FacturaInmediataDevolucionDecorator extends DevolucionAbstractDecor
                     concepto.setNumUnidades(1d);
                     concepto.setImpConcepto(importeDevolucion);
                     c.add(concepto);
-                    Long numf = facturaBIBusiness.crearFactura(bcliente, fd, c, LogCCBusiness.OPERACION.CREAR_FACTURA).getId();
+                    Long numf = facturaBIBusiness.crearFactura(bcliente, fd, c).getId();
                     if (numf != null) {
                         fd.setId(numf);
                         fd.setConceptos(c);
