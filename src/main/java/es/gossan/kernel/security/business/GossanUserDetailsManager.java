@@ -8,8 +8,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import javax.sql.DataSource;
 
@@ -36,6 +34,7 @@ import es.gossan.common.dto.security.DomainDTO;
 import es.gossan.common.dto.security.GroupDTO;
 import es.gossan.common.dto.security.UserNodeData;
 import es.gossan.common.utils.Constantes;
+import es.gossan.common.utils.UtilsEnum;
 import es.gossan.common.utils.conn.ConnectionProfileEnum;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.RuleException;
@@ -605,7 +604,7 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
         if (StringUtils.isBlank(user.getPassword()))
             throw new RuleException(FinalKeyPropertiesEnum.CREATE_USER_VAL_PASS);
 
-        if (!checkPasswordWithRegex(user.getPassword()))
+        if (!UtilsEnum.instance.validPassword(user.getPassword(), true, true, true, false, 8))
             throw new RuleException(FinalKeyPropertiesEnum.CREATE_USER_VAL_PASS_REGEX);
 
         if (user.getPassword().length() > 50)
@@ -622,13 +621,6 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
 
         if (user.getConnectionProfile().equals(ConnectionProfileEnum.NOT_DEFINED))
             throw new RuleException(FinalKeyPropertiesEnum.CREATE_USER_SESSION_PROFILE_NOT_DEFINED);
-    }
-
-    private static boolean checkPasswordWithRegex(String password) {
-        String regex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$";
-        Pattern pattern = Pattern.compile(regex);
-        Matcher matcher = pattern.matcher(password);
-        return matcher.matches();
     }
 
     @Override

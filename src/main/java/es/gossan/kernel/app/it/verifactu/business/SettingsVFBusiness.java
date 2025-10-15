@@ -13,6 +13,7 @@ import org.springframework.web.context.annotation.RequestScope;
 
 import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
 import es.gossan.common.utils.Constantes;
+import es.gossan.common.utils.UtilsEnum;
 import es.gossan.helpers.encryption.SecureEncryptionUtils;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
@@ -21,6 +22,7 @@ import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
+import es.gossan.kernel.error.management.IClassErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.IObfuscatedFileService;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
@@ -29,6 +31,40 @@ import es.gossan.kernel.system.param.business.IParamGSBusiness;
 @RequestScope
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class SettingsVFBusiness implements ISettingsVFBusiness {
+
+    private enum ClassErrorEnum implements IClassErrorEnum {
+
+        /**
+         * {@link FinalKeyPropertiesEnum#ES_GOSSAN_CORE_GENERIC_MESSAGES_REQUIRED_PASS_MINUSCULA_MAYUSCULA_DIGITO_CARACTER_ESPECIAL_DIGITOS}
+         */
+        ERROR_1001("1001", FinalKeyPropertiesEnum.ES_GOSSAN_CORE_GENERIC_MESSAGES_REQUIRED_PASS_MINUSCULA_MAYUSCULA_DIGITO_CARACTER_ESPECIAL_DIGITOS), //
+
+        ;
+
+        private final String code;
+        private final String message;
+
+        private ClassErrorEnum(String code, String message) {
+            this.code = code;
+            this.message = message;
+        }
+
+        @Override
+        public String getMessage() {
+            return message;
+        }
+
+        @Override
+        public String getCode() {
+            return code;
+        }
+
+        @Override
+        public String toString() {
+            return code + ": " + message;
+        }
+
+    }
 
     private static final String PARAM_ENTORNO_PRUEBAS = "VERIFACTU_ENTORNO_PRUEBAS";
     private static final String PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES = "VERIFACTU_URL_VALIDAR_FACTURAS_VERIFICABLES";
@@ -42,6 +78,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
     private static final String PARAM_MAIL_NOTIFICACION_EXCEPCIONES = "VERIFACTU_MAIL_NOTIFICACION_EXCEPCIONES";
 
     private static final String MAIL_NOTIFICACION_EXCEPCIONES = "mmmadrid@gossan.es, manuel@gossan.es, soporte@gossan.es";
+    private static final int MIN_PASS_LENGTH = 15;
 
     private final IParamGSBusiness paramGSBusiness;
     private final IObfuscatedFileService obfuscatedFileService;
@@ -173,10 +210,15 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
 
         if (StringUtils.isBlank(dto.getMailNotificacionExcepciones()))
             dto.setMailNotificacionExcepciones(MAIL_NOTIFICACION_EXCEPCIONES);
+
+        if (!UtilsEnum.instance.validPassword(dto.getCertificadoPass(), true, true, true, true, MIN_PASS_LENGTH))
+            throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, ClassErrorEnum.ERROR_1001,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, MIN_PASS_LENGTH);
     }
 
     @Override
     public Path getCertificadoRuta(SettingVFDTO dto) throws BusinessException {
         return obfuscatedFileService.getPath(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE);
     }
+
 }

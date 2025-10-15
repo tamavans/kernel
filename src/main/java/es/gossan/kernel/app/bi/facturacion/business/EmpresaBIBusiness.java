@@ -4,8 +4,6 @@ import java.io.InputStream;
 import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
@@ -200,7 +198,7 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, dto.getCertificadoPass().length(),
                             EmpresaBIDTO.CERTIFICADO_PASS_SIZE);
 
-                if (!checkPasswordWithRegex(dto.getCertificadoPass()))
+                if (!UtilsEnum.instance.validPassword(dto.getCertificadoPass(), true, true, true, true, MIN_PASS_LENGTH))
                     throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, ClassErrorEnum.ERROR_1001,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, MIN_PASS_LENGTH);
             }
@@ -350,13 +348,6 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
     @Override
     public Path getCertificadoRuta(EmpresaBIDTO dto) throws BusinessException {
         return obfuscatedFileService.getPath(EmpresaBIBusiness.class.getSimpleName() + dto.getId());
-    }
-
-    private static boolean checkPasswordWithRegex(String password) {
-        String regex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z\\d]).{" + MIN_PASS_LENGTH + ",}$";
-        Pattern pattern = Pattern.compile(regex);
-        Matcher matcher = pattern.matcher(password);
-        return matcher.matches();
     }
 
     public void setObfuscatedFileService(IObfuscatedFileService obfuscatedFileService) {
