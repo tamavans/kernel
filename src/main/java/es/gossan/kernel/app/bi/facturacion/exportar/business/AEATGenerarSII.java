@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO;
+import es.gossan.common.dto.app.bi.facturacion.TipoAbonoEnum;
 import es.gossan.common.dto.app.bi.facturacion.TipoDocumentoEnum;
 import es.gossan.common.dto.app.cc.clientes.TipoIdentificacionEnum;
 import es.gossan.common.utils.Constantes;
@@ -132,7 +133,7 @@ public class AEATGenerarSII implements IAEATGenerarSII {
         facturaXML.getFacturaExpedida().setRefExterna(String.valueOf(facturaGossan.getId()));
 
         if (facturaGossan.getTipDocum().longValue() == TipoDocumentoEnum.ABONO.getId()) {
-            facturaXML.getFacturaExpedida().setTipoFactura(ClaveTipoFacturaType.R_1);
+            facturaXML.getFacturaExpedida().setTipoFactura(setClaveTipoFacturaType(facturaGossan));
             facturaXML.getFacturaExpedida().setTipoRectificativa("I");
             FacturaBIDTO datosFactura = facturaBIBusiness.findHeader(new FacturaBIDTO(facturaGossan.getNumFactref()));
             if (datosFactura != null) {
@@ -153,6 +154,26 @@ public class AEATGenerarSII implements IAEATGenerarSII {
 
         facturaXML.getFacturaExpedida().setClaveRegimenEspecialOTrascendencia("01");
         return facturaXML;
+    }
+
+    private static ClaveTipoFacturaType setClaveTipoFacturaType(FacturaBIDTO factura) {
+
+        // Existe 4 posibles valores R1 | R2 | R3 | R4,
+        // en https://dfb.microsoftcrmportals.com/es-ES/ARTICULO/?CODE=KA-01695 se ofrece más información.
+
+        switch (TipoAbonoEnum.valueOf(factura.getTipoAbono().toString())) {
+            case ART_80_1_80_2_ERROR_FUNDADO_EN_DERECHO:
+                return ClaveTipoFacturaType.R_1;
+            case ART_80_3:
+                return ClaveTipoFacturaType.R_2;
+            case ART_80_4:
+                return ClaveTipoFacturaType.R_3;
+            case RESTO:
+                return ClaveTipoFacturaType.R_4;
+            default:
+                throw new IllegalArgumentException(
+                        String.format("%s=%s", TipoAbonoEnum.class, TipoAbonoEnum.valueOf(factura.getTipoAbono().toString())));
+        }
     }
 
     private void actualizarImporteTotalFactura(FacturaBIDTO facturaGossan, LRfacturasEmitidasType facturaXML) {
