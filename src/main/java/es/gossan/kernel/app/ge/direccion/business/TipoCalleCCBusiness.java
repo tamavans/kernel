@@ -34,20 +34,16 @@ public class TipoCalleCCBusiness extends AdapterBasicBusiness<TipoCalleCCDTO, Ti
         try {
             int stringLength;
 
-            if (StringUtils.isBlank(dto.getName())) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_NAME)));
-            }
+            if (StringUtils.isBlank(dto.getName()))
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_TIPO_CALLE_FIELD_NAME);
 
-            if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getName())) > 10) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_NAME), String.valueOf(stringLength),
-                        String.valueOf(10)));
-            }
+            if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getName())) > 10)
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_TIPO_CALLE_FIELD_NAME, String.valueOf(stringLength), String.valueOf(10));
 
-            if (getDao().exists(dto) > 0) {
+            if (getDao().exists(dto) > 0)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
-            }
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }

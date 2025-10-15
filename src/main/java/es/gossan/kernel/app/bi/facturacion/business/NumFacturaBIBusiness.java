@@ -27,15 +27,13 @@ public class NumFacturaBIBusiness extends AdapterBasicBusiness<NumFacturaBIDTO, 
     }
 
     private void validate(NumFacturaBIDTO dto) throws RuleException {
-        if (StringUtils.isBlank(dto.getAnyo())) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_NAME)));
-        }
+        if (StringUtils.isBlank(dto.getAnyo()))
+            throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUMFACTURA_FIELD_ANYO);
 
-        if (dto.getNumFactura() == null) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_NAME)));
-        }
+        if (dto.getNumFactura() == null)
+            throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUMFACTURA_FIELD_NUMFACTURA);
     }
 
     @Override

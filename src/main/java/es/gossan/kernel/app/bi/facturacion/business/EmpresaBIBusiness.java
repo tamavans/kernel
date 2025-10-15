@@ -4,6 +4,8 @@ import java.io.InputStream;
 import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.transaction.annotation.Propagation;
@@ -23,6 +25,7 @@ import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
+import es.gossan.kernel.error.management.IClassErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.IObfuscatedFileService;
 
@@ -31,11 +34,46 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
 
     private static final long serialVersionUID = 6369479330993314307L;
 
+    private enum ClassErrorEnum implements IClassErrorEnum {
+
+        /**
+         * {@link FinalKeyPropertiesEnum#ES_GOSSAN_CORE_GENERIC_MESSAGES_REQUIRED_PASS_MINUSCULA_MAYUSCULA_DIGITO_CARACTER_ESPECIAL_DIGITOS}
+         */
+        ERROR_1001("1001", FinalKeyPropertiesEnum.ES_GOSSAN_CORE_GENERIC_MESSAGES_REQUIRED_PASS_MINUSCULA_MAYUSCULA_DIGITO_CARACTER_ESPECIAL_DIGITOS), //
+
+        ;
+
+        private final String code;
+        private final String message;
+
+        private ClassErrorEnum(String code, String message) {
+            this.code = code;
+            this.message = message;
+        }
+
+        @Override
+        public String getMessage() {
+            return message;
+        }
+
+        @Override
+        public String getCode() {
+            return code;
+        }
+
+        @Override
+        public String toString() {
+            return code + ": " + message;
+        }
+
+    }
+
     private static final String CIF_ES = "ES";
     private static final int MAX_LENGTH_10 = 10;
     private static final int MAX_LENGTH_20 = 20;
     private static final int MAX_LENGTH_200 = 200;
     private static final int MAX_LENGTH_500 = 500;
+    private static final int MIN_PASS_LENGTH = 15;
 
     private transient IObfuscatedFileService obfuscatedFileService;
 
@@ -50,116 +88,122 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
 
             if (StringUtils.isBlank(dto.getName()))
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_NAME)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_NAME)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getName())) > MAX_LENGTH_200)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_NAME), String.valueOf(stringLength),
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_NAME), String.valueOf(stringLength),
                         String.valueOf(MAX_LENGTH_200)));
 
             if (StringUtils.isBlank(dto.getCif()))
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_CIF)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CIF)));
 
             if (dto.getCif().indexOf(CIF_ES, 0) == -1)
                 dto.setCif(CIF_ES.concat(dto.getCif()));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getCif())) > MAX_LENGTH_20)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_CIF), String.valueOf(stringLength),
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CIF), String.valueOf(stringLength),
                         String.valueOf(MAX_LENGTH_20)));
 
             if (StringUtils.isBlank(dto.getDomicilio()))
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_DOMICILIO)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_DOMICILIO)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getDomicilio())) > MAX_LENGTH_500)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_DOMICILIO), String.valueOf(stringLength),
-                        String.valueOf(MAX_LENGTH_500)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_DOMICILIO),
+                        String.valueOf(stringLength), String.valueOf(MAX_LENGTH_500)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getWeb())) > MAX_LENGTH_200)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_WEB), String.valueOf(stringLength),
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_WEB), String.valueOf(stringLength),
                         String.valueOf(MAX_LENGTH_200)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getMail())) > MAX_LENGTH_200)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_MAIL), String.valueOf(stringLength),
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_MAIL), String.valueOf(stringLength),
                         String.valueOf(MAX_LENGTH_200)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getTelefono())) > MAX_LENGTH_20)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_TELEFONO), String.valueOf(stringLength),
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_TELEFONO), String.valueOf(stringLength),
                         String.valueOf(MAX_LENGTH_20)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getFax())) > MAX_LENGTH_20)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_FAX), String.valueOf(stringLength),
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_FAX), String.valueOf(stringLength),
                         String.valueOf(MAX_LENGTH_20)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getPersonaContacto())) > MAX_LENGTH_20)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_PERSONA_CONTACTO), String.valueOf(stringLength),
-                        String.valueOf(MAX_LENGTH_20)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_PERSONA_CONTACTO),
+                        String.valueOf(stringLength), String.valueOf(MAX_LENGTH_20)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getLogo())) > MAX_LENGTH_200)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_LOGO), String.valueOf(stringLength),
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_LOGO), String.valueOf(stringLength),
                         String.valueOf(MAX_LENGTH_200)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getNombreCorporativo())) > MAX_LENGTH_200)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_NOMBRE_CORPORATIVO), String.valueOf(stringLength),
-                        String.valueOf(MAX_LENGTH_200)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_NOMBRE_CORPORATIVO),
+                        String.valueOf(stringLength), String.valueOf(MAX_LENGTH_200)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getCalle())) > MAX_LENGTH_200)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_CALLE), String.valueOf(stringLength),
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CALLE), String.valueOf(stringLength),
                         String.valueOf(MAX_LENGTH_200)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getCodigoPostal())) > MAX_LENGTH_10)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_CODIGO_POSTAL), String.valueOf(stringLength),
-                        String.valueOf(MAX_LENGTH_10)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CODIGO_POSTAL),
+                        String.valueOf(stringLength), String.valueOf(MAX_LENGTH_10)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getProvincia())) > MAX_LENGTH_20)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_PROVINCIA), String.valueOf(stringLength),
-                        String.valueOf(MAX_LENGTH_20)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_PROVINCIA),
+                        String.valueOf(stringLength), String.valueOf(MAX_LENGTH_20)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getLocalidad())) > MAX_LENGTH_20)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_LOCALIDAD), String.valueOf(stringLength),
-                        String.valueOf(MAX_LENGTH_20)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_LOCALIDAD),
+                        String.valueOf(stringLength), String.valueOf(MAX_LENGTH_20)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getPais())) > MAX_LENGTH_20)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_PAIS), String.valueOf(stringLength),
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_PAIS), String.valueOf(stringLength),
                         String.valueOf(MAX_LENGTH_20)));
 
             if ((stringLength = UtilsEnum.instance.stringLengthUTF8(dto.getTxtXmlConfigMail())) > MAX_LENGTH_500)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_CONFIGURACION_MAIL), String.valueOf(stringLength),
-                        String.valueOf(MAX_LENGTH_500)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CONFIGURACION_MAIL),
+                        String.valueOf(stringLength), String.valueOf(MAX_LENGTH_500)));
 
             if (StringUtils.isNotBlank(dto.getCertificadoNombre()) && StringUtils.isBlank(dto.getCertificadoPass()))
                 throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
-                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADO_PASS);
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS);
 
             if (StringUtils.isBlank(dto.getCertificadoNombre()) && StringUtils.isNotBlank(dto.getCertificadoPass()))
                 throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
-                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADO_NOMBRE);
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_NOMBRE);
 
             if (StringUtils.isNotBlank(dto.getCertificadoNombre()) && dto.getCertificadoNombre().length() > EmpresaBIDTO.CERTIFICADO_NAME_SIZE)
                 throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0007,
-                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADO_NOMBRE, dto.getCertificadoNombre().length(),
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_NOMBRE, dto.getCertificadoNombre().length(),
                         EmpresaBIDTO.CERTIFICADO_NAME_SIZE);
 
-            if (StringUtils.isNotBlank(dto.getCertificadoPass()) && dto.getCertificadoPass().length() > EmpresaBIDTO.CERTIFICADO_PASS_SIZE)
-                throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0007,
-                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_EMPRESAS_FIELD_CERTIFICADO_PASS, dto.getCertificadoPass().length(),
-                        EmpresaBIDTO.CERTIFICADO_PASS_SIZE);
+            if (StringUtils.isNotBlank(dto.getCertificadoPass())) {
+                if (dto.getCertificadoPass().length() > EmpresaBIDTO.CERTIFICADO_PASS_SIZE)
+                    throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0007,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, dto.getCertificadoPass().length(),
+                            EmpresaBIDTO.CERTIFICADO_PASS_SIZE);
+
+                if (!checkPasswordWithRegex(dto.getCertificadoPass()))
+                    throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, ClassErrorEnum.ERROR_1001,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, MIN_PASS_LENGTH);
+            }
 
             if (getDao().exists(dto) > 0)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
@@ -306,6 +350,13 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
     @Override
     public Path getCertificadoRuta(EmpresaBIDTO dto) throws BusinessException {
         return obfuscatedFileService.getPath(EmpresaBIBusiness.class.getSimpleName() + dto.getId());
+    }
+
+    private static boolean checkPasswordWithRegex(String password) {
+        String regex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z\\d]).{" + MIN_PASS_LENGTH + ",}$";
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(password);
+        return matcher.matches();
     }
 
     public void setObfuscatedFileService(IObfuscatedFileService obfuscatedFileService) {

@@ -44,33 +44,28 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
 
             if (StringUtils.isBlank(dto.getName())) {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_SERIES_FORMATO_FIELD_NOMBRE)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NAME)));
             }
 
             if (!isFormatoValido(dto.getName())) {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_SERIES_FORMATO_INVALID,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_SERIES_FORMATO_FIELD_NOMBRE)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NAME)));
             }
 
             if ((stringLength = stringLengthUTF8(dto.getName())) > 200) {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_SERIES_FORMATO_FIELD_NOMBRE), String.valueOf(stringLength),
-                        String.valueOf(200)));
-            }
-
-            if (dto.getIndTipo() == null) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_NAME)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NAME),
+                        String.valueOf(stringLength), String.valueOf(200)));
             }
 
             if (dto.getTipo() == null) {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_SERIES_FORMATO_FIELD_TIPO)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_TIPO)));
             }
 
             if (dto.getCodNumFactura() == null) {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_SERIES_FORMATO_FIELD_NUMERACION)));
+                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NUMERACION)));
             }
 
             if (getDao().exists(dto) > 0) {

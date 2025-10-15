@@ -29,14 +29,12 @@ public class NumSerieBIBusiness extends AdapterBasicBusiness<NumSerieBIDTO, NumS
 
     private void validate(NumSerieBIDTO dto) throws RuleException, BusinessException {
         try {
-            if (StringUtils.isBlank(dto.getName())) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_EMPRESAS_FIELD_NAME)));
-            }
+            if (StringUtils.isBlank(dto.getName()))
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUMSERIE_FIELD_NAME);
 
-            if (getDao().exists(dto) > 0) {
+            if (getDao().exists(dto) > 0)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
-            }
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
