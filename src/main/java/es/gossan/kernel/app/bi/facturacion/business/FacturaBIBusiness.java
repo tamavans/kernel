@@ -445,11 +445,11 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         FacturaBIDTO facturaCreada = findById(new FacturaBIDTO(numFactInterno));
         facturaCreada.setTipoAbono(dto.getTipoAbono());
 
-        getDao().update(facturaCreada);
+        modify(facturaCreada);
 
         ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.PASO_COBRO_AL_FACTURAR);
         if (param != null && "1".equals(param.getValor())) {
-            pasoACobros(new FacturaBICriteriaDTO(nunFactInterno));
+            pasoACobros(new FacturaBICriteriaDTO(numFactInterno));
         }
 
         LogCCDTO logcc = new LogCCDTO();
