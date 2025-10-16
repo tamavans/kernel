@@ -41,6 +41,7 @@ import es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuComunicacionEstad
 import es.gossan.common.dto.app.bi.facturacion.FacturaVerifactuRegistroEstadoEnum;
 import es.gossan.common.dto.app.bi.facturacion.ImpuestoBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.ModoFacturaEnum;
+import es.gossan.common.dto.app.bi.facturacion.TipoAbonoEnum;
 import es.gossan.common.dto.app.bi.facturacion.TipoDocumentoEnum;
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.cc.clientes.DireccionClienteCCDTO;
@@ -525,6 +526,9 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     private void crearAbonoConfigurar(FacturaBIDTO dto) {
         dto.setFecEmision(UtilsEnum.instance.limpiarFecha(new Date()));
         dto.setFecVencimiento(dto.getFecEmision());
+
+        if (dto.getTipoAbono() == null)
+            dto.setTipoAbono(TipoAbonoEnum.ART_80_1_80_2_ERROR_FUNDADO_EN_DERECHO);
     }
 
     /**

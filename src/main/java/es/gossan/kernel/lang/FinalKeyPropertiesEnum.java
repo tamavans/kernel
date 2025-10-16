@@ -1382,4 +1382,5 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_BI_NUMFACTURA_FIELD_NUMFACTURA = "es.gossan.gosbilling.bi.numFactura.field.numFactura";
     public static final String ES_GOSSAN_GOSBILLING_BI_NUMSERIE_FIELD_NAME = "es.gossan.gosbilling.bi.numSerie.field.name";
     public static final String ES_GOSSAN_GOSBILLING_CC_TIPO_CALLE_FIELD_NAME = "es.gossan.gosbilling.cc.tipoCalle.field.name";
+    public static final String ES_GOSSAN_GOSBILLING_BI_FACTURA_FIELD_TIPO_ABONO = "es.gossan.gosbilling.bi.factura.field.tipoAbono";
 }
