@@ -476,7 +476,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_CLIENTE_BLOQUEO_TIPO_BLQ = "es.gossan.gosbilling.cliente.bloqueo.cc.tipo.bloqueo_";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_CANTIDAD_ABONADA_SUP_FACTURADA = "es.gossan.gosbilling.bi.factura.abono.validar.cantidad";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_ERROR_DATOS_SIN_CONCEPTOS = "es.gossan.gosbilling.bi.factura.abono.error.sin.conceptos";
-    public static final String MESSAGE_CLIENTE_FACTURA_ABONO_ERROR_TIPO_ABONO_OBLIGATORIO = "es.gossan.gosbilling.bi.factura.abono.error.sin.conceptos";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_ERROR_TIP_DOCUM = "es.gossan.gosbilling.bi.factura.abono.validar.tipdocum";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_IMPORTE_ABONADO_SUP_CONCEPTO = "es.gossan.gosbilling.bi.factura.abono.validar.importe.concepto";
     public static final String MESSAGE_CLIENTE_FACTURA_ABONO_PARCELA = "es.gossan.gosbilling.bi.factura.abono.field.parcela";
