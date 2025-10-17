@@ -63,6 +63,4 @@ public interface FacturaBIMapper extends BaseMapperInterface<FacturaBIDTO, Factu
     void actualizarVerifactuRequerimientoEstado(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 
     Integer erasable(FacturaBIDTO dto) throws GossanMapperException, SQLException;
-
-    void actualizarNumFactura(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 }

@@ -1,5 +1,6 @@
 package es.gossan.kernel.error.management;
 
+import es.gossan.kernel.app.bi.facturacion.business.ClientesBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.ClientesDescuentosBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.EmpresaBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.FacturaAbonadoBIBusiness;
@@ -321,6 +322,11 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link ClientesDescuentosBIBusiness}
      */
     CLASS_CLIENTES_DESCUENTOS_BI_BUSINESS("0059", ClientesDescuentosBIBusiness.class.getName()),
+
+    /**
+     * Class: {@link ClientesBIBusiness}
+     */
+    CLASS_CLIENTES_BI_BUSINESS("0060", ClientesBIBusiness.class.getName()),
 
     ;
 

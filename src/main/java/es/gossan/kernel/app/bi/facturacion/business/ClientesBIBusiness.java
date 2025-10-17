@@ -96,25 +96,6 @@ public class ClientesBIBusiness extends AdapterBasicBusiness<ClientesBIDTO, Clie
     }
 
     @Override
-    public void bajaCliente(ClientesBIDTO dto) throws BusinessException {
-        if (dto == null || dto.getId() == null || dto.getFecBaja() == null || dto.getFecDesde() == null) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Faltan parámetros");
-        }
-        try {
-            Long codPeriodo = getDao().obtenerPeriodoCliente(dto);
-            if (codPeriodo != null) {
-                dto.setCodPeriodo(codPeriodo);
-                getDao().actualizarActuacionEnBaja(dto);
-                getDao().bajaCliente(dto);
-            } else {
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Falta código de periodo");
-            }
-        } catch (SQLException | GossanMapperException ex) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
-        }
-    }
-
-    @Override
     public void duplicarCliente(ClientesBIDTO dto) throws BusinessException {
         if (dto == null || dto.getCodPeriodo() == null || dto.getFecDesde() == null || dto.getFecHasta() == null || dto.getCiclo() == null
                 || dto.getCiclo().getId() == null || dto.getId() == null) {

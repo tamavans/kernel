@@ -341,7 +341,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         crearFacturaConfigurar(dto);
 
-        crearFacturaValidar(dto);
+        crearFacturaValidar();
 
         ProcessDTO processDTO = new ProcessDTO();
 
@@ -1888,8 +1888,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         }
     }
 
-    @Override
-    public void actualizarPasoACobros(FacturaBIDTO dto) throws BusinessException {
+    private void actualizarPasoACobros(FacturaBIDTO dto) throws BusinessException {
         if (dto == null || dto.getId() == null) {
             throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT);
         }
@@ -2035,36 +2034,27 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     /**
-     * Pasa una factura a cobro. Crear el primer movimiento en co_intro_cartera en introduce la deuda en cartera.
+     * Pasa una factura a cobro y aplica las propiedades relacionadas con el paso a cobro a la factura.
      */
     private CarteraCODTO moverFacturaACobros(FacturaBIDTO factura, Date fechaGeneracion) throws BusinessException, ApiException {
         CarteraCODTO cartera = null;
+
         TipoDocumentoEnum tdoc = TipoDocumentoEnum.inverse(factura.getTipDocum());
-        if (tdoc.equals(TipoDocumentoEnum.INSTANTANEA) || tdoc.equals(TipoDocumentoEnum.CICLICA)
-                || tdoc.equals(TipoDocumentoEnum.OTRA_LINEA_FACTURACION) || tdoc.equals(TipoDocumentoEnum.ABONO)) {
-            try {
-                IntroCarteraCODTO intro = null;
-                ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.PASO_COBRO_MODIFICA_TIPDOCUM);
-                if (param != null //
-                        && !StringUtils.isBlank(param.getValor()) //
-                        && factura.getTipDocum() != null && factura.getTipDocum().longValue() == TipoDocumentoEnum.OTRA_LINEA_FACTURACION.getId()) {
-                    factura.setTipDocum(TipoDocumentoEnum.CICLICA.getId());
-                }
 
-                intro = crearIntroCartera(factura);
-                introCarteraCOBusiness.create(intro);
-                cartera = carteraCOBusiness.create(crearCartera(intro, factura, fechaGeneracion));
-                factura.setIndPacobros(Constantes.Facturas.EN_COBRO);
-                getDao().actualizarPasoACobros(factura);
+        if (!(tdoc.equals(TipoDocumentoEnum.INSTANTANEA) || tdoc.equals(TipoDocumentoEnum.CICLICA) || tdoc.equals(TipoDocumentoEnum.ABONO)))
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format("TipoDocumentoEnum %s no soportado", tdoc));
 
-                createMessagePasoACobros(factura);
+        try {
+            IntroCarteraCODTO intro = crearIntroCartera(factura);
+            introCarteraCOBusiness.create(intro);
+            cartera = carteraCOBusiness.create(crearCartera(intro, factura, fechaGeneracion));
+            factura.setIndPacobros(Constantes.Facturas.EN_COBRO);
 
-            } catch (RuleException | SQLException | GossanMapperException ex) {
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
-            }
-        } else {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Tipo no soportado");
+            createMessagePasoACobros(factura);
+        } catch (RuleException ex) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
         }
+
         return cartera;
     }
 
@@ -2175,8 +2165,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     /**
      * Pasa una factura a cobro. Si no es un abono y se ha configurado la factura se pagará automáticamente, si no se paga se intenta amortizar.
      */
-    private void pasarFacturaACobros(FacturaBIDTO factura, Date fechaGeneracion)
-            throws BusinessException, ApiException, RuleException, SQLException, GossanMapperException {
+    private void pasarFacturaACobros(FacturaBIDTO factura, Date fechaGeneracion) throws BusinessException, ApiException, RuleException {
         Objects.requireNonNull(factura, "factura");
         Objects.requireNonNull(factura.getId(), "factura.id");
         Objects.requireNonNull(factura.getCodCliente(), "factura.codCliente");
@@ -2198,9 +2187,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                 || tipoDocumento.equals(TipoDocumentoEnum.ABONO)))
             return;
 
-        factura.setNumFactura(numSerieFormatoBIBusiness.getNumSerieFactura(factura));
-        getDao().actualizarNumFactura(factura);
-
         // Creamos el log
         LogCCDTO logcc = new LogCCDTO();
         logcc.setCodCliente(String.valueOf(factura.getCodCliente()));
@@ -2211,9 +2197,24 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                 factura.getId(), factura.getNumFactura()));
         logCCBusiness.create(logcc);
 
+        // Asignamos fecha de emisión y vencimiento.
+        pasarFacturaACobrosSetFecEmision(factura);
+
+        // Asignamos número a la factura.
+        factura.setNumFactura(numSerieFormatoBIBusiness.getNumSerieFactura(factura));
+
+        // Establecemos las propiedades para la remisión o registro en VeriFactu.
         pasarFacturaACobrosVeriFactu(factura);
 
+        // Movemos la factura a cobros.
         CarteraCODTO cartera = moverFacturaACobros(factura, fechaGeneracion);
+
+        // Actualizamos la factura en base de datos para persistir los cambios relacionados con:
+        // - Asignación de número de factura.
+        // - Asignación de fecha de emisión y vencimiento.
+        // - VeriFactu.
+        // - Paso a cobros.
+        actualizarPasoACobros(factura);
 
         if (tipoDocumento.equals(TipoDocumentoEnum.ABONO)) {
 
@@ -2616,7 +2617,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         }
     }
 
-    private void crearFacturaValidar(FacturaBIDTO factura) throws RuleException {
+    private void crearFacturaValidar() throws RuleException {
         if (!comprobarEstadoProceso()) {
             arrancarProceso();
         }
@@ -2874,7 +2875,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     /**
-     * Aplica las propiedades necesarios para tratar la factura por VeriFactu.
+     * Aplica las propiedades necesarias para tratar la factura por VeriFactu.
      */
     private void pasarFacturaACobrosVeriFactu(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
         Objects.requireNonNull(dto, "dto");
@@ -2897,11 +2898,11 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         switch (modoTrabajo) {
             case NO_VERIFACTU:
                 dto.setVerifactuRegistroEstado(FacturaVerifactuRegistroEstadoEnum.PENDIENTE_REGISTRAR);
-                actualizarVerifactuRegistroEstado(dto);
+                dto.setVerifactuRemisionEstado(null);
                 break;
             case VERIFACTU:
+                dto.setVerifactuRegistroEstado(null);
                 dto.setVerifactuRemisionEstado(FacturaVerifactuComunicacionEstadoEnum.PENDIENTE_REGISTRAR);
-                actualizarVerifactuRemisionEstado(dto);
                 break;
             default:
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
@@ -2920,6 +2921,62 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     private void crearFacturaConfigurar(FacturaBIDTO dto) {
         dto.setFecEmision(UtilsEnum.instance.limpiarFecha(new Date()));
         dto.setFecVencimiento(dto.getFecEmision());
+    }
+
+    /**
+     * Asigna las fechas de emisión y vencimiento a una factura según la configuración del cliente BI asociado.
+     *
+     * @param dto
+     *            Objeto {@link FacturaBIDTO} que representa la factura a procesar. <br>
+     *            Propiedades obligatorias:
+     *            <ul>
+     *            <li>{@code codCliente} – Identificador único del cliente asociado a la factura.</li>
+     *            </ul>
+     *            Propiedades opcionales:
+     *            <ul>
+     *            <li>{@code codPeriodo} – Código del periodo para obtener la información de cliente BI. Si no se indica, se obtiene a partir de la
+     *            fecha actual.</li>
+     *            </ul>
+     *            Al finalizar la ejecución, se actualizan las siguientes propiedades del objeto:
+     *            <ul>
+     *            <li>{@code fecEmision} – Fecha de emisión, establecida con la fecha actual.</li>
+     *            <li>{@code fecVencimiento} – Fecha de vencimiento calculada en función de los días de vencimiento del cliente BI.</li>
+     *            </ul>
+     *
+     * @throws BusinessException
+     *             Si ocurre un error interno durante la operación, como la inexistencia o duplicidad del cliente BI.
+     * @throws ApiException
+     *             Si el objeto {@code dto} o alguna de sus propiedades obligatorias es {@code null}.
+     */
+    private void pasarFacturaACobrosSetFecEmision(FacturaBIDTO dto) throws BusinessException, ApiException {
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getCodCliente() == null)
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "codCliente");
+
+        // Fecha de emisión, fecha actual.
+        dto.setFecEmision(UtilsEnum.instance.limpiarFecha(new Date()));
+
+        // Obtenemos el número de días de vencimiento.
+        ClientesBIDTO clienteBI = new ClientesBIDTO(dto.getCodCliente());
+
+        if (dto.getCodPeriodo() == null)
+            clienteBI.setFecFind(dto.getFecEmision());
+        else
+            clienteBI.setCodPeriodo(dto.getCodPeriodo());
+
+        List<ClientesBIDTO> listClienteBI = clientesBIBusiness.findBasic(clienteBI);
+
+        if (listClienteBI.isEmpty())
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format("ClienteBI no encontrado: %s", clienteBI));
+        else if (listClienteBI.size() > 1)
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format("Se esperaba solo un ClienteBI: %s", clienteBI));
+
+        clienteBI = listClienteBI.get(0);
+
+        // Establezco la fecha de vencimiento
+        dto.setFecVencimiento(UtilsEnum.instance.addDate(dto.getFecEmision(), clienteBI.getNumDiasvenc().intValue()));
     }
 
     public static void setProcesoFacturacionOn(boolean procesoFacturacionOn) {

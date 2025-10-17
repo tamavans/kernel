@@ -189,20 +189,6 @@
                                  )
     </update>
     
-    <update id="actualizarActuacionEnBaja" parameterType="ClientesBIDTO">
-        UPDATE BI_CLIENTES
-        SET IND_ACTUACION = 2
-        WHERE COD_CLIENTE= #{id}
-                AND COD_PERIODO=#{codPeriodo}
-                AND FEC_HASTA >= #{fecBaja}
-    </update>
-    
-    <update id ="bajaCliente" parameterType="ClientesBIDTO">
-      UPDATE BI_CLIENTES SET
-        FEC_HASTA=#{fecBaja}
-      WHERE COD_CLIENTE= #{id} AND COD_PERIODO=#{codPeriodo}
-    </update>
-    
     <select id="getById" parameterType="ClientesBIDTO" resultMap="basicCliente">
         SELECT * 
         FROM(
@@ -353,7 +339,6 @@
         ORDER BY TXT_NOMBRE, TXT_APELLIDO, TXT_LAST_APELLIDO
     </select>
     
-    
     <select id="findBasic" parameterType="ClientesBIDTO" resultMap="basicCliente">
          SELECT
             cli.FEC_DESDE
@@ -396,6 +381,12 @@
             <if test="codPeriodo != null">
                 AND cli.COD_PERIODO = #{codPeriodo}
             </if>
+            <if test="fecFind != null">
+                <![CDATA[
+                  AND cli.FEC_DESDE <= #{fecFind} 
+                  AND cli.FEC_HASTA > #{fecFind} 
+                ]]>
+            </if>
         </where>
         ORDER BY TXT_NOMBRE, TXT_APELLIDO, TXT_LAST_APELLIDO
     </select>
@@ -412,16 +403,6 @@
 		select count(1) 
 		from bi_clientes 
 		where cod_cliente =#{id} and COD_PERIODO =#{codPeriodo} AND IND_FACTURADO=1
-    </select>
-    
-    <select id="obtenerPeriodoCliente" parameterType="ClientesBIDTO" resultType="Long">
-        SELECT COD_PERIODO
-        FROM BI_PERIODOS
-        WHERE COD_CICLO= #{ciclo.id}
-        <![CDATA[
-                AND FEC_DESDE<= #{fecDesde} 
-                AND FEC_HASTA> #{fecDesde} 
-        ]]>
     </select>
 
     <resultMap type="ClientesBIDTO" id="basicCliente">

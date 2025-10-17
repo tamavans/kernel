@@ -46,12 +46,8 @@
         f.TXT_APELLIDO = #{txtApellido, javaType=String, jdbcType=VARCHAR},
         f.TXT_LAST_APELLIDO = #{txtLastApellido, javaType=String, jdbcType=VARCHAR},
         f.TXT_INDFISCAL = #{txtIndfiscal},
-
         f.IND_FORMAPAGO = #{indFormapago},
         f.TXT_NUMFORMATOPAGO = #{txtNumformatopago, javaType=String, jdbcType=VARCHAR},
-
-        f.FEC_EMISION = #{fecEmision},
-        f.FEC_VENCIMIENTO = #{fecVencimiento},
         f.TXT_OBS_FACTURA=#{txtObsFactura, javaType=String, jdbcType=VARCHAR}
         WHERE f.num_factinterno = #{id}
     </update>
@@ -102,10 +98,15 @@
 
     <update id="actualizarPasoACobros" parameterType="FacturaBIDTO">
         UPDATE BI_FACTURA 
-        SET IND_PACOBROS = #{indPacobros}, 
-            FEC_INIDATCOBROS = SYSDATE 
+        SET IND_PACOBROS				= #{indPacobros}, 
+            FEC_INIDATCOBROS			= SYSDATE,
+            VERIFACTU_REGISTRO_ESTADO	= #{verifactuRegistroEstado,	jdbcType=NUMERIC},
+            VERIFACTU_REMISION_ESTADO	= #{verifactuRemisionEstado,	jdbcType=NUMERIC},
+            NUM_FACTURA					= #{numFactura},
+            FEC_EMISION					= #{fecEmision},
+            FEC_VENCIMIENTO				= #{fecVencimiento}
         WHERE
-            num_factinterno = #{id}
+            NUM_FACTINTERNO = #{id}
     </update>
    
     <update id="actualizarFechaEnvio" parameterType="FacturaBIDTO">
@@ -960,13 +961,6 @@
 		       WHERE NUM_FACTINTERNO = #{id}
 		)
 	</select>
-    
-    <update id="actualizarNumFactura" parameterType="FacturaBIDTO">
-        UPDATE BI_FACTURA 
-        SET NUM_FACTURA = #{numFactura}
-        WHERE
-            num_factinterno = #{id}
-    </update>
 
     <resultMap type="FacturaBIDTO" id="mapperFactura">
         <id column="NUM_FACTINTERNO" property="id" javaType="long" />
