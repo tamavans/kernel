@@ -11,6 +11,8 @@ import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class FacturaSimulacionAbonadoBIBusiness extends AdapterBasicBusiness<FacturaSimulacionAbonadoBIDTO, FacturaSimulacionAbonadoBIMapper>
@@ -25,11 +27,14 @@ public class FacturaSimulacionAbonadoBIBusiness extends AdapterBasicBusiness<Fac
 
     @Override
     protected void beforeDelete(FacturaSimulacionAbonadoBIDTO dto) throws RuleException, BusinessException, ApiException {
-        super.beforeDelete(dto);
-        if (dto.getFactura() == null && dto.getFactura().getId() != null) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                    "No se informado el dto.id de entrada - dao: " + getDao().getClass().getName());
-        }
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_SIMULACION_ABONADO_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getFactura() == null)
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_SIMULACION_ABONADO_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "factura");
+
+        if (dto.getFactura().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_SIMULACION_ABONADO_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "factura.id");
     }
 
     @Override

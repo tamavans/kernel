@@ -7,7 +7,6 @@ import es.gossan.common.dto.app.bi.facturacion.FacturaAbonadoBIDTO;
 import es.gossan.kernel.app.bi.facturacion.mapper.FacturaAbonadoBIMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
-import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
@@ -29,9 +28,10 @@ public class FacturaAbonadoBIBusiness extends AdapterBasicBusiness<FacturaAbonad
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_FACTURA_ABONADO_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
-        if (dto.getFactura() == null && dto.getFactura().getId() != null) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                    "No se informado el dto.id de entrada - dao: " + getDao().getClass().getName());
-        }
+        if (dto.getFactura() == null)
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_ABONADO_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "factura");
+
+        if (dto.getFactura().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_ABONADO_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "factura.id");
     }
 }

@@ -7,6 +7,8 @@ import es.gossan.kernel.app.bi.facturacion.business.FacturaAbonadoBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.FacturaBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.business.FacturaConceptoBIBusiness;
 import es.gossan.kernel.app.bi.facturacion.simulacion.business.CargosBIBusiness;
+import es.gossan.kernel.app.bi.facturacion.simulacion.business.FacturaSimulacionAbonadoBIBusiness;
+import es.gossan.kernel.app.bi.facturacion.simulacion.business.FacturaSimulacionConceptoBIBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadoArticuloCCBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadoAtributoCCBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadosCCBusiness;
@@ -327,6 +329,16 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link ClientesBIBusiness}
      */
     CLASS_CLIENTES_BI_BUSINESS("0060", ClientesBIBusiness.class.getName()),
+
+    /**
+     * Class: {@link FacturaSimulacionAbonadoBIBusiness}
+     */
+    CLASS_FACTURA_SIMULACION_ABONADO_BI_BUSINESS("0061", FacturaSimulacionAbonadoBIBusiness.class.getName()),
+
+    /**
+     * Class: {@link FacturaSimulacionConceptoBIBusiness}
+     */
+    CLASS_FACTURA_SIMULACION_CONCEPTO_BI_BUSINESS("0062", FacturaSimulacionConceptoBIBusiness.class.getName()),
 
     ;
 

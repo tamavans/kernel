@@ -80,10 +80,11 @@ public class FacturaConceptoBIBusiness extends AdapterBasicBusiness<FacturaConce
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_FACTURA_CONCEPTO_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
 
-        if (dto.getFactura() == null && dto.getFactura().getId() != null) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                    "No se informado el dto.id de entrada - dao: " + getDao().getClass().getName());
-        }
+        if (dto.getFactura() == null)
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_CONCEPTO_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "factura");
+
+        if (dto.getFactura().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_FACTURA_CONCEPTO_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "factura.id");
     }
 
     private void revisarTXTRelacion(FacturaConceptoBIDTO dto) {
