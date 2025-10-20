@@ -183,7 +183,7 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
     }
 
     private void afterVerify(ModoTrabajoVFDTO dto) {
-        dto.setFecDesde(UtilsEnum.instance.limpiarFecha(UtilsEnum.instance.addDaysToDate(new Date(), 1)));
+        dto.setFecDesde(UtilsEnum.instance.limpiarFecha(UtilsEnum.instance.addDate(new Date(), 1)));
         dto.setFecHasta(null);
     }
 
@@ -279,6 +279,6 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
             index++;
         }
 
-        return fechaFinRemisionVoluntaria == null ? null : UtilsEnum.instance.addDaysToDate(fechaFinRemisionVoluntaria, -1);
+        return fechaFinRemisionVoluntaria == null ? null : UtilsEnum.instance.addDate(fechaFinRemisionVoluntaria, -1);
     }
 }
