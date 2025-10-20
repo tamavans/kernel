@@ -14,11 +14,20 @@ import java.security.NoSuchAlgorithmException;
 import org.springframework.stereotype.Service;
 
 import es.gossan.common.utils.Constantes;
+import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 
 @Service
 public class ObfuscatedFileService implements IObfuscatedFileService {
+
+    private final IContextApp contextApp;
+
+    public ObfuscatedFileService(IContextApp contextApp) {
+        super();
+
+        this.contextApp = contextApp;
+    }
 
     @Override
     public boolean exists(String id) throws BusinessException {
@@ -110,7 +119,7 @@ public class ObfuscatedFileService implements IObfuscatedFileService {
                 throw new IllegalArgumentException("id no puede ser nulo o vacío");
 
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hashBytes = digest.digest(id.getBytes(StandardCharsets.UTF_8));
+            byte[] hashBytes = digest.digest((contextApp.getProfile().name() + id).getBytes(StandardCharsets.UTF_8));
 
             // Convertir hash a hexadecimal
             StringBuilder hex = new StringBuilder(hashBytes.length * 2);
