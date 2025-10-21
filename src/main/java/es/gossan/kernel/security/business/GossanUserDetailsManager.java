@@ -23,6 +23,7 @@ import org.springframework.jdbc.core.PreparedStatementSetter;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.AuthorityUtils;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -46,6 +47,13 @@ import es.gossan.kernel.security.dto.GosUserDTO;
 @Service
 public class GossanUserDetailsManager extends JdbcUserDetailsManager implements IGossanUserDetailsManager {
 
+    private static final long serialVersionUID = 6036548228947503412L;
+
+    /*
+     * Evitamos usar el logger de la clase padre ya que usan org.apache.commons.logging.Log
+     */
+    private static final Logger logger_ = LoggerFactory.getLogger(GossanUserDetailsManager.class);
+
     private static final String DF = "DF";
     private static final String DOMAIN_ID = "DOMAIN_ID";
     private static final String NAME = "NAME";
@@ -61,8 +69,6 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
     private static final String PASSWORD = "PASSWORD";
     private static final String USERNAME = "USERNAME";
     private static final String GOSSAN_USERNAME = "GOSSAN";
-
-    private static final long serialVersionUID = 6036548228947503412L;
 
     private static final String COMODIN_SQL = "%";
 
@@ -307,11 +313,6 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
              WHERE UPPER (USERNAME) = UPPER (?)
                         """;
 
-    /*
-     * Evitamos usar el logger de la clase padre ya que usan org.apache.commons.logging.Log
-     */
-    private static final Logger logger_ = LoggerFactory.getLogger(GossanUserDetailsManager.class);
-
     private final transient PasswordEncoder passwordEncoder;
 
     @Autowired
@@ -351,7 +352,7 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
 
         List<GrantedAuthority> dbAuths = new ArrayList<>(dbAuthsSet);
 
-        addCustomAuthorities(gosUser.getUsername(), dbAuths);
+        addCustomAuthorities(gosUser, dbAuths);
 
         if (dbAuths.isEmpty()) {
             logger_.debug("User '{}' has no authorities and will be treated as 'not found'", username);
@@ -440,7 +441,10 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
 
         dbAuthsSet.addAll(loadUserAuthorities(userWithoutAuthorities.getUsername()));
         dbAuthsSet.addAll(loadGroupAuthorities(userWithoutAuthorities.getUsername()));
+
         List<GrantedAuthority> dbAuths = new ArrayList<>(dbAuthsSet);
+
+        addCustomAuthorities(userWithoutAuthorities, dbAuths);
 
         GosUserDTO gosUser = new GosUserDTO(userWithoutAuthorities.getUsername(), //
                 userWithoutAuthorities.getPassword(), //
@@ -828,5 +832,13 @@ public class GossanUserDetailsManager extends JdbcUserDetailsManager implements 
         }
 
         return users.get(0);
+    }
+
+    protected void addCustomAuthorities(GosUserDTO gosUser, List<GrantedAuthority> authorities) {
+        addCustomAuthorities(gosUser.getUsername(), authorities);
+
+        if (gosUser.isSystemUser()) {
+            authorities.add(new SimpleGrantedAuthority(getRolePrefix() + Constantes.Security.SYSTEM_USER_AUTHORITY));
+        }
     }
 }
