@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.lang.Nullable;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -192,20 +193,21 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
                         utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CONFIGURACION_MAIL),
                         String.valueOf(stringLength), String.valueOf(MAX_LENGTH_500)));
 
-            if (StringUtils.isNotBlank(dto.getCertificadoNombre()) && StringUtils.isBlank(dto.getCertificadoPass()))
-                throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
-                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS);
+            // En UserData almacenamos el certificado
+            if (dto.getUserData() != null) {
+                if (StringUtils.isBlank(dto.getCertificadoNombre()))
+                    throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_NOMBRE);
 
-            if (StringUtils.isBlank(dto.getCertificadoNombre()) && StringUtils.isNotBlank(dto.getCertificadoPass()))
-                throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
-                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_NOMBRE);
+                if (StringUtils.isBlank(dto.getCertificadoPass()))
+                    throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0002,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS);
 
-            if (StringUtils.isNotBlank(dto.getCertificadoNombre()) && dto.getCertificadoNombre().length() > EmpresaBIDTO.CERTIFICADO_NAME_SIZE)
-                throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0007,
-                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_NOMBRE, dto.getCertificadoNombre().length(),
-                        EmpresaBIDTO.CERTIFICADO_NAME_SIZE);
+                if (dto.getCertificadoNombre().length() > EmpresaBIDTO.CERTIFICADO_NAME_SIZE)
+                    throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0007,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_NOMBRE, dto.getCertificadoNombre().length(),
+                            EmpresaBIDTO.CERTIFICADO_NAME_SIZE);
 
-            if (StringUtils.isNotBlank(dto.getCertificadoPass())) {
                 if (dto.getCertificadoPass().length() > EmpresaBIDTO.CERTIFICADO_PASS_SIZE)
                     throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, GenericErrorEnum.ERROR_0007,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, dto.getCertificadoPass().length(),
@@ -214,13 +216,13 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
                 if (!UtilsEnum.instance.validPassword(dto.getCertificadoPass(), true, true, true, true, MIN_PASS_LENGTH))
                     throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, ClassErrorEnum.ERROR_1001,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, MIN_PASS_LENGTH);
+
+                if (!CertUtils.validatePKCS12((byte[]) dto.getUserData(), dto.getCertificadoPass()))
+                    throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1002);
             }
 
             if (getDao().exists(dto) > 0)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
-
-            if (dto.getUserData() != null && !CertUtils.validatePKCS12((byte[]) dto.getUserData(), dto.getCertificadoPass()))
-                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1002);
 
         } catch (GossanMapperException | SQLException | KeyStoreException | NoSuchAlgorithmException | CertificateException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -233,14 +235,18 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
     protected void beforeCreate(EmpresaBIDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeCreate(dto);
 
+        initialize(dto, null);
+
         validate(dto);
 
         afterValidate(dto);
     }
 
     @Override
-    protected void beforeModify(EmpresaBIDTO dto) throws RuleException, BusinessException, ApiException {
+    protected void beforeModify(EmpresaBIDTO dto, EmpresaBIDTO oldDto) throws RuleException, BusinessException, ApiException {
         super.beforeModify(dto);
+
+        initialize(dto, null);
 
         validate(dto);
 
@@ -322,6 +328,8 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
 
     @Override
     public EmpresaBIDTO create(EmpresaBIDTO dto, byte[] certificado) throws BusinessException, RuleException, ApiException {
+        dto.setUserData(certificado);
+
         EmpresaBIDTO empresa = super.create(dto);
 
         if (StringUtils.isNotBlank(dto.getCertificadoNombre())) {
@@ -331,6 +339,8 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
             else
                 obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), new ByteArrayInputStream(certificado));
         }
+
+        dto.setUserData(null);
 
         return empresa;
     }
@@ -344,7 +354,7 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
     public EmpresaBIDTO modify(EmpresaBIDTO dto, byte[] certificado) throws BusinessException, RuleException, ApiException {
         dto.setUserData(certificado);
 
-        EmpresaBIDTO empresa = super.modify(dto);
+        EmpresaBIDTO empresa = super.modify(dto, findById(dto));
 
         if (StringUtils.isBlank(dto.getCertificadoNombre())) {
             if (obfuscatedFileService.exists(EmpresaBIBusiness.class.getSimpleName() + empresa.getId()))
@@ -370,6 +380,24 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
 
         if (obfuscatedFileService.exists(EmpresaBIBusiness.class.getSimpleName() + dto.getId()))
             obfuscatedFileService.delete(EmpresaBIBusiness.class.getSimpleName() + dto.getId());
+    }
+
+    private void initialize(EmpresaBIDTO dto, @Nullable EmpresaBIDTO oldDto) {
+        // Create
+        if (oldDto == null) {
+            // En UserData almacenamos el certificado
+            if (dto.getUserData() == null) {
+                dto.setCertificadoNombre(null);
+                dto.setCertificadoPass(null);
+            }
+        } else {
+            // En UserData almacenamos el certificado
+            if (dto.getUserData() == null
+                    && (StringUtils.isNotBlank(dto.getCertificadoNombre()) || StringUtils.isNotBlank(dto.getCertificadoPass()))) {
+                dto.setCertificadoNombre(oldDto.getCertificadoNombre());
+                dto.setCertificadoPass(oldDto.getCertificadoPass());
+            }
+        }
     }
 
     @Override
