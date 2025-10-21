@@ -1,7 +1,11 @@
 package es.gossan.kernel.app.bi.facturacion.business;
 
-import java.io.InputStream;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.nio.file.Path;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.cert.CertificateException;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -12,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
+import es.gossan.helpers.cert.CertUtils;
 import es.gossan.helpers.encryption.SecureEncryptionUtils;
 import es.gossan.kernel.app.bi.facturacion.mapper.EmpresaBIMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
@@ -38,6 +43,14 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
          * {@link FinalKeyPropertiesEnum#ES_GOSSAN_CORE_GENERIC_MESSAGES_REQUIRED_PASS_MINUSCULA_MAYUSCULA_DIGITO_CARACTER_ESPECIAL_DIGITOS}
          */
         ERROR_1001("1001", FinalKeyPropertiesEnum.ES_GOSSAN_CORE_GENERIC_MESSAGES_REQUIRED_PASS_MINUSCULA_MAYUSCULA_DIGITO_CARACTER_ESPECIAL_DIGITOS), //
+        /**
+         * {@link FinalKeyPropertiesEnum#ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_VALIDATE_CERTIFICADO_NO_VALIDO}
+         */
+        ERROR_1002("1002", FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_VALIDATE_CERTIFICADO_NO_VALIDO), //
+        /**
+         * {@link FinalKeyPropertiesEnum#ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_VALIDATE_CERTIFICADO_O_CONTRASENIA_NO_VALIDOS}
+         */
+        ERROR_1003("1003", FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_VALIDATE_CERTIFICADO_O_CONTRASENIA_NO_VALIDOS), //
 
         ;
 
@@ -206,8 +219,13 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
             if (getDao().exists(dto) > 0)
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
 
-        } catch (GossanMapperException | SQLException e) {
+            if (dto.getUserData() != null && !CertUtils.validatePKCS12((byte[]) dto.getUserData(), dto.getCertificadoPass()))
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1002);
+
+        } catch (GossanMapperException | SQLException | KeyStoreException | NoSuchAlgorithmException | CertificateException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
+        } catch (IOException e) {
+            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1003);
         }
     }
 
@@ -299,11 +317,11 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
 
     @Override
     public EmpresaBIDTO create(EmpresaBIDTO dto) throws BusinessException, RuleException, ApiException {
-        throw new UnsupportedOperationException("Usar método con firma \"EmpresaBIDTO create(EmpresaBIDTO dto, InputStream certificado)\"");
+        throw new UnsupportedOperationException("Usar método con firma \"EmpresaBIDTO create(EmpresaBIDTO dto, byte[] certificado)\"");
     }
 
     @Override
-    public EmpresaBIDTO create(EmpresaBIDTO dto, InputStream certificado) throws BusinessException, RuleException, ApiException {
+    public EmpresaBIDTO create(EmpresaBIDTO dto, byte[] certificado) throws BusinessException, RuleException, ApiException {
         EmpresaBIDTO empresa = super.create(dto);
 
         if (StringUtils.isNotBlank(dto.getCertificadoNombre())) {
@@ -311,14 +329,21 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
                         String.format(Constantes.BusinessExceptionCause.FALTA_PARAMETRO_X, "certificado"));
             else
-                obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), certificado);
+                obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), new ByteArrayInputStream(certificado));
         }
 
         return empresa;
     }
 
     @Override
-    public EmpresaBIDTO modify(EmpresaBIDTO dto, InputStream certificado) throws BusinessException, RuleException, ApiException {
+    public EmpresaBIDTO modify(EmpresaBIDTO dto) throws BusinessException, RuleException, ApiException {
+        throw new UnsupportedOperationException("Usar método con firma \"EmpresaBIDTO modify(EmpresaBIDTO dto, byte[] certificado)\"");
+    }
+
+    @Override
+    public EmpresaBIDTO modify(EmpresaBIDTO dto, byte[] certificado) throws BusinessException, RuleException, ApiException {
+        dto.setUserData(certificado);
+
         EmpresaBIDTO empresa = super.modify(dto);
 
         if (StringUtils.isBlank(dto.getCertificadoNombre())) {
@@ -330,9 +355,11 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
                     throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
                             String.format(Constantes.BusinessExceptionCause.FALTA_PARAMETRO_X, "certificado"));
             } else {
-                obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), certificado);
+                obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), new ByteArrayInputStream(certificado));
             }
         }
+
+        dto.setUserData(null);
 
         return empresa;
     }

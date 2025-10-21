@@ -1382,4 +1382,8 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_BI_NUMSERIE_FIELD_NAME = "es.gossan.gosbilling.bi.numSerie.field.name";
     public static final String ES_GOSSAN_GOSBILLING_CC_TIPO_CALLE_FIELD_NAME = "es.gossan.gosbilling.cc.tipoCalle.field.name";
     public static final String ES_GOSSAN_GOSBILLING_BI_FACTURA_FIELD_TIPO_ABONO = "es.gossan.gosbilling.bi.factura.field.tipoAbono";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_VALIDATE_CERTIFICADO_NO_VALIDO = "es.gossan.gosbilling.integration.verifactu.settings.validate.certificado-no-valido";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_VALIDATE_CERTIFICADO_O_CONTRASENIA_NO_VALIDOS = "es.gossan.gosbilling.integration.verifactu.settings.validate.certificado-o-contrasenia-no-validos";
+    public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_VALIDATE_CERTIFICADO_NO_VALIDO = "es.gossan.gosbilling.bi.empresa.validate.certificado-no-valido";
+    public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_VALIDATE_CERTIFICADO_O_CONTRASENIA_NO_VALIDOS = "es.gossan.gosbilling.bi.empresa.validate.certificado-o-contrasenia-no-validos";
 }
