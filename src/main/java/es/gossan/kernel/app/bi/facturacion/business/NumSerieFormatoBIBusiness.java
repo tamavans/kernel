@@ -3,7 +3,6 @@ package es.gossan.kernel.app.bi.facturacion.business;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -14,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.bi.facturacion.FacturaBIDTO;
 import es.gossan.common.dto.app.bi.facturacion.NumFacturaBIDTO;
-import es.gossan.common.dto.app.bi.facturacion.NumSerieFormatoBIDTO;
+import es.gossan.common.dto.model.bi.facturacion.NumSerieFormatoBIDTO;
 import es.gossan.kernel.app.bi.facturacion.mapper.NumSerieFormatoBIMapper;
 import es.gossan.kernel.core.AdapterBasicBusiness;
 import es.gossan.kernel.core.exceptions.ApiException;
@@ -31,6 +30,14 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
 
     private static final long serialVersionUID = 8501843165070621216L;
 
+    public static final String YY_FORMAT = "%YY%";
+    public static final String YYYY_FORMAT = "%YYYY%";
+    public static final String YYMM_FORMAT = "%YYMM%";
+    /**
+     * N es el número de dígitos.
+     */
+    public static final String LD_FORMAT = "%0Nld";
+
     private INumFacturaBIBusiness numFacturaBIBusiness;
 
     @Override
@@ -42,35 +49,32 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
         try {
             int stringLength;
 
-            if (StringUtils.isBlank(dto.getName())) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NAME)));
-            }
+            if (StringUtils.isBlank(dto.getName()))
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NAME);
 
-            if (!isFormatoValido(dto.getName())) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_SERIES_FORMATO_INVALID,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NAME)));
-            }
+            if (!isFormatoValido(dto.getName()))
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_SERIES_FORMATO_INVALID);
 
-            if ((stringLength = stringLengthUTF8(dto.getName())) > 200) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NAME),
-                        String.valueOf(stringLength), String.valueOf(200)));
-            }
+            if ((stringLength = stringLengthUTF8(dto.getName())) > NumSerieFormatoBIDTO.NAME_SIZE)
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_LENGTH,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NAME, String.valueOf(stringLength),
+                        String.valueOf(NumSerieFormatoBIDTO.NAME_SIZE));
 
-            if (dto.getTipo() == null) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_TIPO)));
-            }
+            if (dto.getTipo() == null)
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_TIPO);
 
-            if (dto.getCodNumFactura() == null) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NUMERACION)));
-            }
+            if (dto.getCodNumFactura() == null)
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NUMERACION);
 
-            if (getDao().exists(dto) > 0) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE));
-            }
+            if (dto.getIndReinicio() == null)
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_IND_REINICIO);
+
+            if (getDao().exists(dto) > 0)
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_YA_EXISTE);
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
@@ -107,6 +111,14 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
             countMatchAnio++;
         }
 
+        // Validación año y mes 2 dígitos
+        pattern = Pattern.compile("%Y{2}M{2}%");
+        matcher = pattern.matcher(formato);
+
+        while (matcher.find()) {
+            countMatchAnio++;
+        }
+
         return countMatchNumber == 1 && countMatchAnio < 2;
     }
 
@@ -130,7 +142,7 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
 
         try {
             if (getDao().erasable(dto).intValue() != 0) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_ELIMINAR_EN_USO));
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_RECURSO_ELIMINAR_EN_USO);
             }
         } catch (GossanMapperException | SQLException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -141,11 +153,15 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
     public String getNumSerieFactura(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException {
         NumSerieFormatoBIDTO numSerieFormato = getNumSerieFormato(factura);
 
-        int anyoFechaEmision = getAnyoFromFecha(factura.getFecEmision());
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(factura.getFecEmision());
+        int anyoFechaEmision = cal.get(Calendar.YEAR);
+        int monthFechaEmision = cal.get(Calendar.MONTH) + 1;
 
-        NumFacturaBIDTO numFactura = getNumFactura(anyoFechaEmision, numSerieFormato);
+        NumFacturaBIDTO numFactura = getNumFactura(anyoFechaEmision, monthFechaEmision, numSerieFormato);
 
-        String numFacturaFortameado = formatearNumeroFactura(numSerieFormato.getName(), anyoFechaEmision, numFactura.getNumFactura());
+        String numFacturaFortameado = formatearNumeroFactura(numSerieFormato.getName(), anyoFechaEmision, monthFechaEmision,
+                numFactura.getNumFactura());
 
         numFactura.setNumFactura(numFactura.getNumFactura() + 1);
 
@@ -174,49 +190,77 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
         return numSerieFormatoList.get(0);
     }
 
-    private NumFacturaBIDTO getNumFactura(int anyoFechaEmision, NumSerieFormatoBIDTO numSerieFormato)
+    /**
+     * <p>
+     * Recupera el registro de numeración de factura asociado a un tipo de proceso, el año y el mes, dependiendo de la política de reinicio definida.
+     * </p>
+     *
+     * <p>
+     * Si no se encuentra un registro existente, crea uno nuevo con el número de factura inicial '1'.
+     * </p>
+     *
+     * <p>
+     * La lógica de búsqueda se ajusta según el indicador de reinicio (`indReinicio`):
+     * <ul>
+     * <li>{@code ANUAL}: La búsqueda incluye el año y el mes '99'.</li>
+     * <li>{@code MENSUAL}: La búsqueda incluye el año y el mes (formateado con dos dígitos).</li>
+     * <li>{@code NO}: La búsqueda utiliza el año '9999' y el mes '99' (numeración continua global).</li>
+     * </ul>
+     * </p>
+     * 
+     * @param anyoFechaEmision
+     *            El año de la fecha de emisión (ej: 2025). Utilizado para reinicios ANUAL o MENSUAL.
+     * @param mesFechaEmision
+     *            El mes de la fecha de emisión (ej: 1 a 12). Utilizado solo para reinicios MENSUAL.
+     * @param numSerieFormato
+     *            El DTO que contiene el tipo de proceso (`CodNumFactura`) y la política de reinicio (`IndReinicio`).
+     * @return El objeto {@link NumFacturaBIDTO} encontrado o recién creado, que contiene el último número de factura asignado para el contexto
+     *         definido.
+     */
+    private NumFacturaBIDTO getNumFactura(int anyoFechaEmision, int mesFechaEmision, NumSerieFormatoBIDTO numSerieFormato)
             throws BusinessException, RuleException, ApiException {
 
         NumFacturaBIDTO numFactura = new NumFacturaBIDTO();
-        numFactura.setTipProceso(numSerieFormato.getCodNumFactura().intValue());
-        numFactura.setAnyo(numSerieFormato.getIndReinicio() == 1 ? String.valueOf(anyoFechaEmision) : "9999");
+        numFactura.setId(numSerieFormato.getCodNumFactura());
 
-        List<NumFacturaBIDTO> numFacturaList = numFacturaBIBusiness.find(numFactura);
-
-        if (numFacturaList != null && numFacturaList.size() > 1) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                    "No debe haber más de un numero de factura para un tipo de formato de numero de serie");
+        switch (numSerieFormato.getIndReinicio()) {
+            case ANUAL:
+                numFactura.setAnyo(String.valueOf(anyoFechaEmision));
+                numFactura.setMes("99");
+                break;
+            case MENSUAL:
+                numFactura.setAnyo(String.valueOf(anyoFechaEmision));
+                numFactura.setMes(StringUtils.leftPad(String.valueOf(mesFechaEmision), 2, '0'));
+                break;
+            case NO:
+                numFactura.setAnyo("9999");
+                numFactura.setMes("99");
+                break;
         }
 
-        if (numFacturaList == null || numFacturaList.isEmpty()) {
-            numFactura = new NumFacturaBIDTO();
-            numFactura.setTipProceso(numSerieFormato.getCodNumFactura().intValue());
-            numFactura.setAnyo(numSerieFormato.getIndReinicio() == 1 ? String.valueOf(anyoFechaEmision) : "9999");
+        NumFacturaBIDTO numFacturaBD = numFacturaBIBusiness.findByIdForUpdate(numFactura);
+
+        if (numFacturaBD == null) {
             numFactura.setNumFactura(1L);
 
             return numFacturaBIBusiness.create(numFactura);
         } else {
-            return numFacturaList.get(0);
+            return numFacturaBD;
         }
     }
 
-    private int getAnyoFromFecha(Date fechaEmision) {
-        Calendar cal = Calendar.getInstance();
-        cal.setTime(fechaEmision);
-        return cal.get(Calendar.YEAR);
-    }
-
-    private String formatearNumeroFactura(String formato, int anyoFechaEmision, Long numFactura) {
-
-        if (formato.contains("%YYYY%")) {
-            formato = formato.replace("%YYYY%", String.valueOf(anyoFechaEmision));
-        } else if (formato.contains("%YY%")) {
-            formato = formato.replace("%YY%", String.valueOf(anyoFechaEmision).substring(2));
-        }
+    public static String formatearNumeroFactura(String formato, int anyoFechaEmision, int mesFechaEmision, Long numFactura) {
+        if (formato.contains(YYYY_FORMAT))
+            formato = formato.replace(YYYY_FORMAT, String.valueOf(anyoFechaEmision));
+        else if (formato.contains(YY_FORMAT))
+            formato = formato.replace(YY_FORMAT, StringUtils.right(String.valueOf(anyoFechaEmision), 2));
+        else if (formato.contains(YYMM_FORMAT))
+            formato = formato.replace(YYMM_FORMAT,
+                    StringUtils.right(String.valueOf(anyoFechaEmision), 2) + StringUtils.leftPad(String.valueOf(mesFechaEmision), 2, '0'));
 
         // En Java no se admite %0Nld donde N es el número de dígitos.
         // Corrijo el formato si es necesario.
-        formato = formato.replaceAll("%0(\\d+)ld", "%0$1d");
+        formato = formato.replaceAll(LD_FORMAT.replace("N", "(\\d+)"), LD_FORMAT.replace("Nl", "$1"));
 
         return String.format(formato, numFactura);
     }

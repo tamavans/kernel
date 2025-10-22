@@ -23,7 +23,7 @@
 	        #{name,					jdbcType=VARCHAR},  
 	        #{indTipo,				jdbcType=NUMERIC}, 
 	        #{codNumFactura,		jdbcType=NUMERIC}, 
-	        #{indReinicio,			jdbcType=NUMERIC}
+	        #{indReinicio}
         )
     </insert>
     
@@ -35,7 +35,7 @@
         	TXT_FORMATO = #{name,					jdbcType=VARCHAR}, 
         	IND_TIPO = #{indTipo,					jdbcType=NUMERIC}, 
         	COD_NUM_FACTURA = #{codNumFactura,		jdbcType=NUMERIC}, 
-        	IND_REINICIO = #{indReinicio,			jdbcType=NUMERIC}
+        	IND_REINICIO = #{indReinicio}
         </set>
         WHERE ID = #{id}
     </update>
@@ -121,7 +121,7 @@
         <result column="TXT_FORMATO"           	property="name"             	javaType="String"/>
         <result column="IND_TIPO"            	property="indTipo"           	javaType="Long"/>
         <result column="COD_NUM_FACTURA"  		property="codNumFactura"  		javaType="Long"/>
-        <result column="IND_REINICIO"  			property="indReinicio"  		javaType="Integer"/>
+        <result column="IND_REINICIO"  			property="indReinicio"/>
         
         <association property="numSerie" javaType="NumSerieBIDTO">
             <id property="id" column="COD_NUM_SERIE" />

@@ -36,7 +36,6 @@
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.FacturaConceptoBIDTO" alias="FacturaConceptoBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.ImpuestoBIDTO" alias="ImpuestoBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.NumSerieBIDTO" alias="NumSerieBIDTO"/>
-		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.NumSerieFormatoBIDTO" alias="NumSerieFormatoBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.NumFacturaBIDTO" alias="NumFacturaBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.PeriodosBIDTO" alias="PeriodosBIDTO"/>
 		<typeAlias type="es.gossan.common.dto.app.bi.facturacion.simulacion.FacturaSimulacionAbonadoBIDTO" alias="FacturaSimulacionAbonadoBIDTO"/>
@@ -242,6 +241,7 @@
 		<typeAlias type="es.gossan.kernel.clients.parlem.dto.ParlemCatalogPRDTO" alias="ParlemCatalogPRDTO"/>
 		<typeAlias type="es.gossan.kernel.clients.parlem.dto.ParlemPimServiciosPRDTO" alias="ParlemPimServiciosPRDTO"/>
 		<typeAlias type="es.gossan.kernel.versiones.dto.VersionesDTO" alias="VersionesDTO"/>
+		<package name="es.gossan.common.dto.model"/>
 	</typeAliases>
 	<typeHandlers>
 		<typeHandler javaType="Boolean" jdbcType="NUMERIC" handler="es.gossan.common.utils.jackson.BooleanToIntegerTypeHandler"/>
@@ -265,5 +265,6 @@
 		<typeHandler javaType="es.gossan.common.dto.app.mk.comercial.AgrupacionesIndTipoRefEnum" jdbcType="VARCHAR" handler="es.gossan.common.dto.app.mk.comercial.AgrupacionesIndTipoRefEnumTypeHandler"/>
 		<typeHandler javaType="es.gossan.common.dto.app.mk.comercial.CuadranteDescuentoIndTipoUmbralEnum" jdbcType="VARCHAR" handler="es.gossan.common.dto.app.mk.comercial.CuadranteDescuentoIndTipoUmbralEnumTypeHandler"/>
 		<typeHandler javaType="es.gossan.common.dto.app.mk.comercial.RegCuadranteDescuentoIndTipoDescuentoEnum" jdbcType="VARCHAR" handler="es.gossan.common.dto.app.mk.comercial.RegCuadranteDescuentoIndTipoDescuentoEnumTypeHandler"/>
+		<package name="es.gossan.kernel.core.mybatis.typehandlers"/>
 	</typeHandlers>
 </configuration>

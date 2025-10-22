@@ -31,7 +31,7 @@ public abstract class AdapterBasicBusiness<E extends BasicDTO, F extends BasicDT
     protected transient IUtilsMessages utilsMessages;
 
     private static final long serialVersionUID = -2927415315100850308L;
-    private static final String ID = "id";
+    protected static final String ID = "id";
 
     /**
      * Constructor protegido para evitar instanciación directa.

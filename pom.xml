@@ -36,6 +36,7 @@
 		DEPENDENCIAS
 		===========================================================================================
 		-->
+		<mybatis-version>3.5.15</mybatis-version>
 		<aeat-verifactu-version>1.0.0</aeat-verifactu-version>
 		<xades4j-version>2.4.0</xades4j-version>
 		<itext-version>2.1.7.js6</itext-version>
@@ -499,6 +500,11 @@
 			<groupId>es.gossan.sage</groupId>
 			<artifactId>GosSage</artifactId>
 			<version>${GosSage-version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.mybatis</groupId>
+			<artifactId>mybatis</artifactId>
+			<version>${mybatis-version}</version>
 		</dependency>
 	</dependencies>
 	<build>

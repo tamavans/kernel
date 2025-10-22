@@ -1377,8 +1377,8 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_Y = "es.gossan.core.generic.messages.y";
     public static final String ES_GOSSAN_GOSBILLING_BI_CICLOS_NAME_SINGULAR = "es.gossan.gosbilling.bi.ciclos.name.singular";
     public static final String ES_GOSSAN_CORE_GENERIC_MESSAGES_REQUIRED_PASS_MINUSCULA_MAYUSCULA_DIGITO_CARACTER_ESPECIAL_DIGITOS = "es.gossan.core.generic.messages.required-pass.minuscula-mayuscula-digito-caracterEspecial-digitos";
-    public static final String ES_GOSSAN_GOSBILLING_BI_NUMFACTURA_FIELD_ANYO = "es.gossan.gosbilling.bi.numFactura.field.anyo";
-    public static final String ES_GOSSAN_GOSBILLING_BI_NUMFACTURA_FIELD_NUMFACTURA = "es.gossan.gosbilling.bi.numFactura.field.numFactura";
+    public static final String ES_GOSSAN_GOSBILLING_BI_NUM_FACTURA_FIELD_ANYO = "es.gossan.gosbilling.bi.numFactura.field.anyo";
+    public static final String ES_GOSSAN_GOSBILLING_BI_NUM_FACTURA_FIELD_NUMFACTURA = "es.gossan.gosbilling.bi.numFactura.field.numFactura";
     public static final String ES_GOSSAN_GOSBILLING_BI_NUMSERIE_FIELD_NAME = "es.gossan.gosbilling.bi.numSerie.field.name";
     public static final String ES_GOSSAN_GOSBILLING_CC_TIPO_CALLE_FIELD_NAME = "es.gossan.gosbilling.cc.tipoCalle.field.name";
     public static final String ES_GOSSAN_GOSBILLING_BI_FACTURA_FIELD_TIPO_ABONO = "es.gossan.gosbilling.bi.factura.field.tipoAbono";
@@ -1386,4 +1386,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_VALIDATE_CERTIFICADO_O_CONTRASENIA_NO_VALIDOS = "es.gossan.gosbilling.integration.verifactu.settings.validate.certificado-o-contrasenia-no-validos";
     public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_VALIDATE_CERTIFICADO_NO_VALIDO = "es.gossan.gosbilling.bi.empresa.validate.certificado-no-valido";
     public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_VALIDATE_CERTIFICADO_O_CONTRASENIA_NO_VALIDOS = "es.gossan.gosbilling.bi.empresa.validate.certificado-o-contrasenia-no-validos";
+    public static final String ES_GOSSAN_GOSBILLING_BI_NUMSERIEFORMATO_ENUM_IND_REINICIO = "es.gossan.gosbilling.bi.numSerieFormato.enum.indReinicio.";
+    public static final String ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_IND_REINICIO = "es.gossan.gosbilling.bi.numSerieFormato.field.indReinicio";
+    public static final String ES_GOSSAN_GOSBILLING_BI_NUM_FACTURA_FIELD_MES = "es.gossan.gosbilling.bi.numFactura.field.mes";
 }
