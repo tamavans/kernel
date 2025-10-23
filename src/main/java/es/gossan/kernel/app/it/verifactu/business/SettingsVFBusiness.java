@@ -203,10 +203,6 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
                         FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_NUMERO_INSTALACION,
                         dto.getNumeroInstalacion().length(), SettingVFDTO.NUMERO_INSTALACION_SIZE);
 
-            // Si estamos trabajando en el entorno de producción es obligatorio que se pinte el QR
-            if (!dto.isEntornoPruebas())
-                dto.setPintarQR(true);
-
             if (StringUtils.isBlank(dto.getMailNotificacionExcepciones()))
                 dto.setMailNotificacionExcepciones(MAIL_NOTIFICACION_EXCEPCIONES);
 
