@@ -332,13 +332,8 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
 
         EmpresaBIDTO empresa = super.create(dto);
 
-        if (StringUtils.isNotBlank(dto.getCertificadoNombre())) {
-            if (certificado == null)
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                        String.format(Constantes.BusinessExceptionCause.FALTA_PARAMETRO_X, "certificado"));
-            else
-                obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), new ByteArrayInputStream(certificado));
-        }
+        if (certificado != null)
+            obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), new ByteArrayInputStream(certificado));
 
         dto.setUserData(null);
 
@@ -356,17 +351,12 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
 
         EmpresaBIDTO empresa = super.modify(dto, findById(dto));
 
-        if (StringUtils.isBlank(dto.getCertificadoNombre())) {
-            if (obfuscatedFileService.exists(EmpresaBIBusiness.class.getSimpleName() + empresa.getId()))
+        if (certificado == null) {
+            if (StringUtils.isBlank(dto.getCertificadoNombre())
+                    && obfuscatedFileService.exists(EmpresaBIBusiness.class.getSimpleName() + empresa.getId()))
                 obfuscatedFileService.delete(EmpresaBIBusiness.class.getSimpleName() + empresa.getId());
         } else {
-            if (certificado == null) {
-                if (!obfuscatedFileService.exists(EmpresaBIBusiness.class.getSimpleName() + empresa.getId()))
-                    throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                            String.format(Constantes.BusinessExceptionCause.FALTA_PARAMETRO_X, "certificado"));
-            } else {
-                obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), new ByteArrayInputStream(certificado));
-            }
+            obfuscatedFileService.save(EmpresaBIBusiness.class.getSimpleName() + empresa.getId(), new ByteArrayInputStream(certificado));
         }
 
         dto.setUserData(null);

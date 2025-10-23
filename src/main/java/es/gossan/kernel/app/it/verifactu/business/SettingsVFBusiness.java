@@ -10,6 +10,7 @@ import java.security.cert.CertificateException;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -108,6 +109,11 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
     @Override
     public void persistir(SettingVFDTO dto, byte[] certificado) throws RuleException, BusinessException, ApiException {
         try {
+            if (dto == null)
+                throw new ApiException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0001);
+
+            initialize(dto, certificado);
+
             verify(dto, certificado);
 
             paramGSBusiness.persistirValor(PARAM_ENTORNO_PRUEBAS, dto.isEntornoPruebas() ? "1" : "0");
@@ -122,19 +128,13 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             paramGSBusiness.persistirValor(PARAM_PINTAR_QR, dto.isPintarQR() ? "1" : "0");
             paramGSBusiness.persistirValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES, dto.getMailNotificacionExcepciones());
 
-            if (StringUtils.isBlank(dto.getCertificadoNombre())) {
-                if (obfuscatedFileService.exists(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE))
+            if (certificado == null) {
+                if (StringUtils.isBlank(dto.getCertificadoNombre())
+                        && obfuscatedFileService.exists(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE))
                     obfuscatedFileService.delete(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE);
             } else {
-                if (certificado == null) {
-                    if (!obfuscatedFileService.exists(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE)) {
-                        throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
-                                String.format(Constantes.BusinessExceptionCause.FALTA_PARAMETRO_X, "certificado"));
-                    }
-                } else {
-                    obfuscatedFileService.save(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE,
-                            new ByteArrayInputStream(certificado));
-                }
+                obfuscatedFileService.save(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE,
+                        new ByteArrayInputStream(certificado));
             }
         } catch (GeneralSecurityException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
@@ -158,12 +158,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             setting.setUrlValidarFacturasNoVerificables(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES));
             setting.setUrlValidarFacturasNoVerificablesTest(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST));
             setting.setCertificadoNombre(paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_NOMBRE));
-
-            setting.setCertificadoPass(paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_PASS));
-
-            if (StringUtils.isNotBlank(setting.getCertificadoPass()))
-                setting.setCertificadoPass(SecureEncryptionUtils.decrypt(setting.getCertificadoPass(), Constantes.Security.PASS_ENCRYPTION_KEY));
-
+            setting.setCertificadoPass(obtenerCertificadoPass());
             setting.setNumeroInstalacion(paramGSBusiness.obtenerValor(PARAM_NUMERO_INSTALACION));
 
             valor = paramGSBusiness.obtenerValor(PARAM_PINTAR_QR);
@@ -181,57 +176,56 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
         }
     }
 
-    private void verify(SettingVFDTO dto, byte[] certificado) throws ApiException, RuleException, BusinessException {
-        if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0001);
-
-        if (StringUtils.isBlank(dto.getUrlValidarFacturasVerificables()))
-            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_VERIFICABLES);
-
-        if (StringUtils.isBlank(dto.getUrlValidarFacturasVerificablesTest()))
-            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST);
-
-        if (StringUtils.isBlank(dto.getUrlValidarFacturasNoVerificables()))
-            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_NO_VERIFICABLES);
-
-        if (StringUtils.isBlank(dto.getUrlValidarFacturasNoVerificablesTest()))
-            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST);
-
-        if (StringUtils.isBlank(dto.getCertificadoNombre()))
-            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_NOMBRE);
-
-        if (StringUtils.isBlank(dto.getCertificadoPass()))
-            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_PASS);
-
-        if (StringUtils.isBlank(dto.getNumeroInstalacion()))
-            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_NUMERO_INSTALACION);
-
-        if (dto.getNumeroInstalacion().length() > SettingVFDTO.NUMERO_INSTALACION_SIZE)
-            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0007,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_NUMERO_INSTALACION,
-                    dto.getNumeroInstalacion().length(), SettingVFDTO.NUMERO_INSTALACION_SIZE);
-
-        // Si estamos trabajando en el entorno de producción es obligatorio que se pinte el QR
-        if (!dto.isEntornoPruebas())
-            dto.setPintarQR(true);
-
-        if (StringUtils.isBlank(dto.getMailNotificacionExcepciones()))
-            dto.setMailNotificacionExcepciones(MAIL_NOTIFICACION_EXCEPCIONES);
-
-        if (!UtilsEnum.instance.validPassword(dto.getCertificadoPass(), true, true, true, true, MIN_PASS_LENGTH))
-            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1001,
-                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, MIN_PASS_LENGTH);
-
+    private void verify(SettingVFDTO dto, byte[] certificado) throws RuleException, BusinessException {
         try {
-            if (!CertUtils.validatePKCS12(certificado, dto.getCertificadoPass()))
-                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1002);
+            if (StringUtils.isBlank(dto.getUrlValidarFacturasVerificables()))
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_VERIFICABLES);
+
+            if (StringUtils.isBlank(dto.getUrlValidarFacturasVerificablesTest()))
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST);
+
+            if (StringUtils.isBlank(dto.getUrlValidarFacturasNoVerificables()))
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_NO_VERIFICABLES);
+
+            if (StringUtils.isBlank(dto.getUrlValidarFacturasNoVerificablesTest()))
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST);
+
+            if (StringUtils.isBlank(dto.getNumeroInstalacion()))
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_NUMERO_INSTALACION);
+
+            if (dto.getNumeroInstalacion().length() > SettingVFDTO.NUMERO_INSTALACION_SIZE)
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0007,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_NUMERO_INSTALACION,
+                        dto.getNumeroInstalacion().length(), SettingVFDTO.NUMERO_INSTALACION_SIZE);
+
+            // Si estamos trabajando en el entorno de producción es obligatorio que se pinte el QR
+            if (!dto.isEntornoPruebas())
+                dto.setPintarQR(true);
+
+            if (StringUtils.isBlank(dto.getMailNotificacionExcepciones()))
+                dto.setMailNotificacionExcepciones(MAIL_NOTIFICACION_EXCEPCIONES);
+
+            if (certificado != null) {
+                if (StringUtils.isBlank(dto.getCertificadoNombre()))
+                    throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_NOMBRE);
+
+                if (StringUtils.isBlank(dto.getCertificadoPass()))
+                    throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_PASS);
+
+                if (!UtilsEnum.instance.validPassword(dto.getCertificadoPass(), true, true, true, true, MIN_PASS_LENGTH))
+                    throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1001,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, MIN_PASS_LENGTH);
+
+                if (!CertUtils.validatePKCS12(certificado, dto.getCertificadoPass()))
+                    throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1002);
+            }
         } catch (KeyStoreException | NoSuchAlgorithmException | CertificateException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         } catch (IOException e) {
@@ -244,4 +238,20 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
         return obfuscatedFileService.getPath(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE);
     }
 
+    private void initialize(SettingVFDTO dto, byte[] certificado) throws BusinessException, GeneralSecurityException {
+        if (certificado == null) {
+            dto.setCertificadoNombre(paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_NOMBRE));
+            dto.setCertificadoPass(obtenerCertificadoPass());
+        }
+    }
+
+    @Nullable
+    private String obtenerCertificadoPass() throws BusinessException, GeneralSecurityException {
+        String pass = paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_PASS);
+
+        if (StringUtils.isNotBlank(pass))
+            return SecureEncryptionUtils.decrypt(pass, Constantes.Security.PASS_ENCRYPTION_KEY);
+        else
+            return null;
+    }
 }
