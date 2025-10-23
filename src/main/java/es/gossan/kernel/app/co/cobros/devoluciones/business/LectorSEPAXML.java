@@ -7,8 +7,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -29,6 +27,7 @@ import org.xml.sax.SAXException;
 import es.gossan.common.dto.app.co.cobros.ContextoDevolucionDTO;
 import es.gossan.common.dto.app.co.cobros.DevolucionDTO;
 import es.gossan.common.dto.core.WrapperDTO;
+import es.gossan.common.utils.UtilsEnum;
 
 public class LectorSEPAXML {
 
@@ -66,7 +65,7 @@ public class LectorSEPAXML {
         String sremesa = null;
         try {
             sremesa = xPath.compile("//Document/CstmrPmtStsRpt/OrgnlGrpInfAndSts/OrgnlMsgId").evaluate(doc);
-            codRemesa = Long.parseLong(obtenerSoloDigitos(sremesa)); // TODO MOVER obtenerSoloDigitos A UTILS ENUM
+            codRemesa = Long.parseLong(UtilsEnum.instance.obtenerSoloDigitos(sremesa));
         } catch (Exception ex) {
             logger.warn(ex.getMessage());
             if (!StringUtils.isBlank(sremesa)) {
@@ -110,12 +109,6 @@ public class LectorSEPAXML {
         }
 
         return devoluciones;
-    }
-
-    public static String obtenerSoloDigitos(String cadenaOriginal) {
-        Pattern patronDigitos = Pattern.compile("\\D");
-        Matcher matcher = patronDigitos.matcher(cadenaOriginal);
-        return matcher.replaceAll("");
     }
 
     private String recuperarNumFactura(final String concepto) {

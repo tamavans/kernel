@@ -18,8 +18,7 @@ public class ParlemPimServiciosPRBusiness extends AdapterBasicBusiness<ParlemPim
     @PostConstruct
     @Override
     public void init() {
-        // TODO Auto-generated method stub
-
+        // Nada que hacer
     }
 
 }

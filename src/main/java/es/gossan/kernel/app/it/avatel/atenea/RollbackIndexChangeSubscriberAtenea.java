@@ -13,12 +13,6 @@ public class RollbackIndexChangeSubscriberAtenea implements IRollbackIndexChange
     private IProvisionStatus provisionStatus;
     private ILuceneClientBusiness luceneClientBusiness;
 
-    /*
-     * TODO: Rollback Atenea Cambio de cliente: OJO! esto debería pertenecer a la capa de negocio de abonados, pero a su vez estar fuera de la
-     * transacción, para ello se plantea para futuro la posibilidad de usar applicationEventPublisher.publishEvent / @TransactionalEventListener(phase
-     * = TransactionPhase.AFTER_ROLLBACK)
-     */
-
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public void rollbackIndexlucene(long origenCliente, long destinoCliente) {
         if (provisionStatus.isActive(ProvisionEnum.ATENEA)) {

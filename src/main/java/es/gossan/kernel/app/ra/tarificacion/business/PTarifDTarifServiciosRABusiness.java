@@ -54,7 +54,6 @@ public class PTarifDTarifServiciosRABusiness extends AdapterBasicBusiness<PTarif
 
     @Override
     protected void beforeCreate(PTarifDTarifServiciosRADTO dto) throws RuleException, BusinessException, ApiException {
-        // TODO Auto-generated method stub
         super.beforeCreate(dto);
 
         validarObligatorios(dto);
@@ -62,7 +61,6 @@ public class PTarifDTarifServiciosRABusiness extends AdapterBasicBusiness<PTarif
 
     @Override
     protected void beforeModify(PTarifDTarifServiciosRADTO dto) throws RuleException, BusinessException, ApiException {
-        // TODO Auto-generated method stub
         super.beforeModify(dto);
 
         validarObligatorios(dto);
