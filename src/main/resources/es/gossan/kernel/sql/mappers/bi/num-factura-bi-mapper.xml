@@ -9,20 +9,17 @@
         INSERT INTO BI_NUMFACTURA (TIP_PROCESO,
                                   ANYO,
                                   NUM_FACTURA,
-                                  COD_LOCALIDAD,
                                   MES) 
                           VALUES (#{id},
                                   #{anyo},
                                   #{numFactura},
-                                  #{codLocalidad,	jdbcType=NUMERIC},
                                   #{mes})
     </insert>
 
     <update id="update" parameterType="NumFacturaBIDTO">
         UPDATE BI_NUMFACTURA
         <set>
-             NUM_FACTURA 	= #{numFactura},
-             COD_LOCALIDAD 	= #{codLocalidad, jdbcType=NUMERIC}
+             NUM_FACTURA 	= #{numFactura}
         </set>
         WHERE TIP_PROCESO = #{id}
           AND ANYO = #{anyo}
@@ -33,7 +30,6 @@
         SELECT TIP_PROCESO,
                ANYO,
                NUM_FACTURA,
-               COD_LOCALIDAD,
                MES
           FROM BI_NUMFACTURA 
         <where>
@@ -46,9 +42,6 @@
             <if test="anyo != null">
                 AND ANYO = #{anyo}
             </if>
-            <if test="codLocalidad != null">
-                AND COD_LOCALIDAD = #{codLocalidad}
-            </if>
             <if test="mes != null">
                 AND MES = #{mes}
             </if>
@@ -59,7 +52,6 @@
         SELECT TIP_PROCESO,
                ANYO,
                NUM_FACTURA,
-               COD_LOCALIDAD,
                MES
           FROM BI_NUMFACTURA 
          WHERE TIP_PROCESO = #{id}
@@ -71,7 +63,6 @@
         SELECT TIP_PROCESO,
                ANYO,
                NUM_FACTURA,
-               COD_LOCALIDAD,
                MES
           FROM BI_NUMFACTURA 
          WHERE TIP_PROCESO = #{id}
@@ -85,7 +76,6 @@
      	<result column="TIP_PROCESO"           	property="id"/>
         <result column="ANYO"            		property="anyo"/>
         <result column="NUM_FACTURA"  			property="numFactura"/>
-        <result column="COD_LOCALIDAD"          property="codLocalidad"/>
         <result column="MES"                    property="mes"/>
     </resultMap>
 </mapper>
