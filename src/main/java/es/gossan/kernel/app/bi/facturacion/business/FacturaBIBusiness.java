@@ -1,5 +1,6 @@
 package es.gossan.kernel.app.bi.facturacion.business;
 
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.net.URL;
@@ -109,13 +110,16 @@ import es.gossan.kernel.system.ssh.ISSHBusiness;
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, FacturaBICriteriaDTO, FacturaBIMapper> implements IFacturaBIBusiness {
 
-    public static final String TOKEN_IMP = "///IMP///";
-    private static final String CONCEPTOS_ABONO = "conceptos.abono";
-    private static final String CONCEPTOS_IND_ORDEN = "conceptos.indOrden";
-
     private static final long serialVersionUID = -3602068811953034520L;
 
     private static final Logger logger = LoggerFactory.getLogger(FacturaBIBusiness.class);
+
+    public static final String TOKEN_IMP = "///IMP///";
+    private static final String CONCEPTOS_ABONO = "conceptos.abono";
+    private static final String CONCEPTOS_IND_ORDEN = "conceptos.indOrden";
+    private static final String DTO = "dto";
+    private static final String DTO_ID = "dto.id";
+    private static final String DTO_IND_PACOBROS = "dto.indPacobros";
 
     public enum ClassErrorEnum implements IClassErrorEnum {
 
@@ -1722,14 +1726,14 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                 && bonoSocial.esAplicable(new RangoFechas(factura.getFecVencimiento(), factura.getFecVencimiento()));
     }
 
-    @Override
-    public boolean validarDescargaFactura(FacturaBIDTO dto) throws BusinessException {
-        if (dto == null || dto.getId() == null) {
-            throw new BusinessException(BusinessErrorCode.ILLEGAL_ARGUMENT);
-        }
-        Long result = null;
+    private void validarDescargaFacturaPorDominios(FacturaBIDTO dto) throws BusinessException, RuleException {
         try {
+            Objects.requireNonNull(dto, DTO);
+            Objects.requireNonNull(dto.getId(), DTO_ID);
+
+            // Validación si la factura es visible atendiendo a los dominios asignados al usuario
             GosUserDTO gu = contextApp.getUser();
+
             FacturaBIDTO f = new FacturaBIDTO() {
                 private static final long serialVersionUID = 3452353736665350703L;
 
@@ -1741,11 +1745,13 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
             BeanUtils.copyProperties(f, dto);
 
-            result = getDao().validarDescargaFactura(f);
-        } catch (Exception e) {
+            Long result = getDao().validarDescargaFacturaPorDominios(f);
+
+            if (result == null || result.longValue() == 0)
+                throw new RuleException(FinalKeyPropertiesEnum.FALTAN_PERMISOS);
+        } catch (SQLException | GossanMapperException | IllegalAccessException | InvocationTargetException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
-        return result != null && result.longValue() > 0;
     }
 
     @Override
@@ -1865,8 +1871,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     @Override
     public void actualizarPorDatosActuales(FacturaBIDTO dto) throws BusinessException, RuleException {
-        Objects.requireNonNull(dto, "dto");
-        Objects.requireNonNull(dto.getId(), "dto.id");
+        Objects.requireNonNull(dto, DTO);
+        Objects.requireNonNull(dto.getId(), DTO_ID);
 
         if (dto.getIndPacobros() == 1)
             throw new RuleException(
@@ -1945,7 +1951,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     @Override
     public OperationResult<FacturaBIDTO> pasoACobros(FacturaBICriteriaDTO dto, Date fechaGeneracion)
             throws BusinessException, RuleException, ApiException {
-        Objects.requireNonNull(dto, "dto");
+        Objects.requireNonNull(dto, DTO);
 
         try {
             if (dto.getId() != null) {
@@ -1982,7 +1988,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
      */
     private void pasoACobrosCiclo(FacturaBICriteriaDTO dto)
             throws SQLException, GossanMapperException, BusinessException, RuleException, ApiException {
-        Objects.requireNonNull(dto.getCodPeriodo(), "dto");
+        Objects.requireNonNull(dto.getCodPeriodo(), DTO);
         Objects.requireNonNull(dto.getCodPeriodo(), "dto.codPeriodo");
 
         LogCCDTO logcc = new LogCCDTO();
@@ -2724,15 +2730,15 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public byte[] imprime(FacturaBIDTO factura, int origenPeticion) throws BusinessException, RuleException {
+    public byte[] imprime(FacturaBIDTO dto, int origenPeticion) throws BusinessException, RuleException {
+        Objects.requireNonNull(dto, DTO);
+        Objects.requireNonNull(dto.getId(), DTO_ID);
+
+        validarDescargaFacturaPorDominios(dto);
 
         byte[] facturaPDF = null;
 
         StringBuilder urlFile = new StringBuilder();
-
-        if (!validarDescargaFactura(factura)) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-        }
 
         ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.SERVICIOS_EXTERNOS);
         if (param != null) {
@@ -2742,7 +2748,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             }
         }
 
-        urlFile.append("&origenPeticion=").append(origenPeticion).append("&GetBill=").append(factura.getId());
+        urlFile.append("&origenPeticion=").append(origenPeticion).append("&GetBill=").append(dto.getId());
 
         param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.FACTURA_IMPR_PERSONALIZADA);
         if (param != null && !StringUtils.isBlank(param.getValor())) {
@@ -2761,22 +2767,18 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     }
 
     @Override
-    public byte[] imprimeElectronica(FacturaBIDTO factura) throws BusinessException, RuleException {
+    public byte[] imprimeElectronica(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+        Objects.requireNonNull(dto, DTO);
+        Objects.requireNonNull(dto.getId(), DTO_ID);
+        Objects.requireNonNull(dto.getIndPacobros(), DTO_IND_PACOBROS);
+
+        if (dto.getIndPacobros() == 0)
+            throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_NO);
+
+        validarDescargaFacturaPorDominios(dto);
 
         byte[] facturaElectronica = null;
-
         StringBuilder urlFile = new StringBuilder();
-
-        if (factura.getIndPacobros() == 0) {
-            throw new RuleException(
-                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTE_FACTURA_OPERACION_NO_PERMITIDA_FACTURA_PASO_COBROS_NO));
-        }
-
-        if (!validarDescargaFactura(factura)) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-        }
-
-        // find by id factura y comprobar indPacobros si 0 throw rule exception
 
         ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.SERVICIOS_EXTERNOS);
         if (param != null) {
@@ -2786,7 +2788,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             }
         }
 
-        urlFile.append("&GetEFactura=").append(factura.getId());
+        urlFile.append("&GetEFactura=").append(dto.getId());
 
         if (!StringUtils.isBlank(urlFile)) {
             try {
@@ -2878,7 +2880,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
      * Aplica las propiedades necesarias para tratar la factura por VeriFactu.
      */
     private void pasarFacturaACobrosVeriFactu(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
-        Objects.requireNonNull(dto, "dto");
+        Objects.requireNonNull(dto, DTO);
         Objects.requireNonNull(dto.getFecEmision(), "dto.fecEmision");
         Objects.requireNonNull(dto.getNumSerieBIDTO(), "dto.numSerieBIDTO");
         Objects.requireNonNull(dto.getNumSerieBIDTO().getId(), "dto.numSerieBIDTO.id");

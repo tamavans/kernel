@@ -28,7 +28,7 @@ public interface FacturaBIMapper extends BaseMapperInterface<FacturaBIDTO, Factu
 
     FacturaBIDTO obtenerFacturaDelAbono(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 
-    Long validarDescargaFactura(FacturaBIDTO dto) throws SQLException, GossanMapperException;
+    Long validarDescargaFacturaPorDominios(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 
     Long facturasEnCobroPorPeriodo(FacturaBIDTO dto) throws SQLException, GossanMapperException;
 

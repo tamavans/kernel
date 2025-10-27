@@ -535,7 +535,7 @@
         WHERE f.NUM_FACTINTERNO = #{id}
     </select>
     
-    <select id="validarDescargaFactura" parameterType="FacturaBIDTO" resultType="Long">
+    <select id="validarDescargaFacturaPorDominios" parameterType="FacturaBIDTO" resultType="Long">
         SELECT COUNT (1)
         from (
           (

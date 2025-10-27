@@ -43,8 +43,6 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     FacturaBIDTO obtenerFacturaDelAbono(FacturaBIDTO dto) throws BusinessException;
 
-    boolean validarDescargaFactura(FacturaBIDTO dto) throws BusinessException;
-
     Long facturasEnCobroPorPeriodo(FacturaBIDTO dto) throws BusinessException;
 
     Long facturasEnRemesas(FacturaBIDTO dto) throws BusinessException;
@@ -93,7 +91,7 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     boolean facturacionCiclicaMultiProceso(FacturaBICriteriaDTO factura, boolean simulacion) throws BusinessException, ApiException;
 
-    byte[] imprimeElectronica(FacturaBIDTO factura) throws BusinessException, RuleException;
+    byte[] imprimeElectronica(FacturaBIDTO factura) throws BusinessException, RuleException, ApiException;
 
     void pararProceso() throws RuleException;
 
