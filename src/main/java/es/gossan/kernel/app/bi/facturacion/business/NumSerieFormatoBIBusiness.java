@@ -36,7 +36,7 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
     /**
      * N es el número de dígitos.
      */
-    public static final String LD_FORMAT = "%0Nld";
+    public static final String LD_FORMAT = "%[flags][width]ld";
 
     private INumFacturaBIBusiness numFacturaBIBusiness;
 
@@ -258,9 +258,9 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
             formato = formato.replace(YYMM_FORMAT,
                     StringUtils.right(String.valueOf(anyoFechaEmision), 2) + StringUtils.leftPad(String.valueOf(mesFechaEmision), 2, '0'));
 
-        // En Java no se admite %0Nld donde N es el número de dígitos.
-        // Corrijo el formato si es necesario.
-        formato = formato.replaceAll(LD_FORMAT.replace("N", "(\\d+)"), LD_FORMAT.replace("Nl", "$1"));
+        // En Java no se admite %ld y sus variantes, se admite %d y sus variantes.
+        // Eliminamos la l asociada a la d.
+        formato = formato.replaceAll("l(?=d)", "");
 
         return String.format(formato, numFactura);
     }
