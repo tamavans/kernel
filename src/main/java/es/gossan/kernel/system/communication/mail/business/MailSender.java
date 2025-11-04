@@ -86,8 +86,7 @@ public class MailSender implements IMailSender {
                 && (dto.getBccmails() == null || dto.getBccmails().isEmpty()))
             throw new ApiMailException(ClassIdEnum.CLASS_MAILS_ENDER, GenericErrorEnum.ERROR_0002, "mails");
 
-        if (StringUtils.isBlank(dto.getFrom()) //
-                && StringUtils.isBlank(dto.getReply()))
+        if (StringUtils.isBlank(dto.getFrom()))
             throw new ApiMailException(ClassIdEnum.CLASS_MAILS_ENDER, GenericErrorEnum.ERROR_0002, "from");
 
         if (StringUtils.isBlank(dto.getSubject()))
@@ -104,18 +103,18 @@ public class MailSender implements IMailSender {
 
                 message.setSubject(dto.getSubject());
 
-                if (StringUtils.isNotBlank(dto.getReply())) {
+                if (!StringUtils.isBlank(dto.getReply())) {
                     if (!StringUtils.isBlank(dto.getReplyName())) {
-                        message.setFrom(dto.getReply(), dto.getReplyName());
+                        message.setReplyTo(dto.getReply(), dto.getReplyName());
                     } else {
-                        message.setFrom(dto.getReply());
+                        message.setReplyTo(dto.getReply());
                     }
+                }
+
+                if (!StringUtils.isBlank(dto.getFromName())) {
+                    message.setFrom(dto.getFrom(), dto.getFromName());
                 } else {
-                    if (!StringUtils.isBlank(dto.getFromName())) {
-                        message.setFrom(dto.getFrom(), dto.getFromName());
-                    } else {
-                        message.setFrom(dto.getFrom());
-                    }
+                    message.setFrom(dto.getFrom());
                 }
 
                 // Adjuntos
