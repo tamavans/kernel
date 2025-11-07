@@ -85,41 +85,28 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
     }
 
     public static boolean isFormatoValido(String formato) {
-        // Validación número de factura
-        int countMatchNumber = 0;
-        Pattern pattern = Pattern.compile("%([a-zA-Z0-9\\s][1-9]\\d*)?l?d");
-        Matcher matcher = pattern.matcher(formato);
+        // 1️ Validación número (exactamente 1)
+        int countNumber = contarOcurrencias(formato, "%([a-zA-Z0-9\\s][1-9]\\d*)?l?d");
+        if (countNumber != 1)
+            return false;
 
-        while (matcher.find()) {
-            countMatchNumber++;
-        }
+        // 2️ Validación año/mes (0 o 1)
+        int countFecha = contarOcurrencias(formato, "%(?:YY|YYYY|YYMM)%");
+        if (countFecha > 1)
+            return false;
 
-        // Validación año 4 dígitos
-        int countMatchAnio = 0;
-        pattern = Pattern.compile("%Y{4}%");
-        matcher = pattern.matcher(formato);
+        // 3️ Verificar que no hay % desconocidos
+        // Eliminamos los patrones válidos y comprobamos si queda algún '%'
+        String resto = formato.replaceAll("%(?:YY|YYYY|YYMM)%", "").replaceAll("%([a-zA-Z0-9\\s][1-9]\\d*)?l?d", "");
+        return !resto.contains("%");
+    }
 
-        while (matcher.find()) {
-            countMatchAnio++;
-        }
-
-        // Validación año 2 dígitos
-        pattern = Pattern.compile("%Y{2}%");
-        matcher = pattern.matcher(formato);
-
-        while (matcher.find()) {
-            countMatchAnio++;
-        }
-
-        // Validación año y mes 2 dígitos
-        pattern = Pattern.compile("%Y{2}M{2}%");
-        matcher = pattern.matcher(formato);
-
-        while (matcher.find()) {
-            countMatchAnio++;
-        }
-
-        return countMatchNumber == 1 && countMatchAnio < 2;
+    private static int contarOcurrencias(String texto, String regex) {
+        Matcher m = Pattern.compile(regex).matcher(texto);
+        int count = 0;
+        while (m.find())
+            count++;
+        return count;
     }
 
     @Override
@@ -162,6 +149,11 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
 
         String numFacturaFortameado = formatearNumeroFactura(numSerieFormato.getName(), anyoFechaEmision, monthFechaEmision,
                 numFactura.getNumFactura());
+
+        // Verificamos que el número de factura a asociar no tiene un %, en caso afirmativo debe de existir un problema con el formato
+        if (numFacturaFortameado.contains("%"))
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO,
+                    String.format("Número de factura [%s] no válido para la factura %s", numFacturaFortameado, factura));
 
         numFactura.setNumFactura(numFactura.getNumFactura() + 1);
 
