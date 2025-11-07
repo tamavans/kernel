@@ -133,6 +133,11 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
          */
         ERROR_1002("1002", "Error al ejecutar el paso contable."), //
 
+        /**
+         * Description: La factura no está en cobros.
+         */
+        ERROR_1003("1003", "La factura no está en cobros."), //
+
         ;
 
         private final String code;
@@ -374,11 +379,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         facturaCreada = findById(new FacturaBIDTO(nunFactInterno));
 
-        ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.PASO_COBRO_AL_FACTURAR);
-        if (param != null && "1".equals(param.getValor())) {
-            pasoACobros(new FacturaBICriteriaDTO(nunFactInterno));
-        }
-
         LogCCDTO logcc = new LogCCDTO();
         logcc.setCodCliente(String.valueOf(clienteBI.getId()));
         logcc.setCodAbonado(null);
@@ -451,11 +451,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         facturaCreada.setTipoAbono(dto.getTipoAbono());
 
         modify(facturaCreada);
-
-        ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.PASO_COBRO_AL_FACTURAR);
-        if (param != null && "1".equals(param.getValor())) {
-            pasoACobros(new FacturaBICriteriaDTO(numFactInterno));
-        }
 
         LogCCDTO logcc = new LogCCDTO();
         logcc.setCodCliente(String.valueOf(dto.getCodCliente()));
@@ -2479,11 +2474,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             procesoPasoCobrosON();
 
             logFacturacion(factura.getNomUsuarora(), simulacion, params);
-
-            if (!simulacion && factura.getIndPacobros() != null && factura.getIndPacobros().intValue() == 1 && factura.getCodPeriodo() != null) {
-                pasoACobrosCiclo(factura);
-            }
-        } catch (SQLException | GossanMapperException | RuleException ex) {
+        } catch (RuleException ex) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
         } finally {
             procesoPasoCobrosOFF();
@@ -2691,10 +2682,10 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         if (modoPago == null || modoPago.equals(CodigoProcesoPagoEnum.NO_ESPECIFICADO))
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_FALTAN_PARAMETROS));
         try {
-            // pasamos a cobros
             FacturaBIDTO fd = findHeader(new FacturaBIDTO(dto.getId()));
+
             if (fd.getIndPacobros() == null || fd.getIndPacobros().intValue() < 1)
-                pasoACobros(new FacturaBICriteriaDTO(dto.getId()));
+                throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, ClassErrorEnum.ERROR_1003);
 
             List<CarteraCODTO> list = carteraCOBusiness.find(CarteraCODTO.builder().factura(fd).build());
             if (list != null && !list.isEmpty()) {
