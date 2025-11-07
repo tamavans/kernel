@@ -67,7 +67,7 @@ public class NumSerieFormatoBIBusiness extends AdapterBasicBusiness<NumSerieForm
 
             if (dto.getCodNumFactura() == null)
                 throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NUMERACION);
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_COD_NUM_FACTURA);
 
             if (dto.getIndReinicio() == null)
                 throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,

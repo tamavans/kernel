@@ -1203,7 +1203,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_SEARCH_CLIENTE_FBAJA = "es.gossan.gosbilling.search.cliente.fecha_baja.fecha_hasta";
     public static final String MESSAGE_SEARCH_CLIENTE_FINIFIN = "es.gossan.gosbilling.search.cliente.fecha_ini_fin";
     public static final String ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NAME = "es.gossan.gosbilling.bi.numSerieFormato.field.name";
-    public static final String ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_NUMERACION = "es.gossan.gosbilling.bi.numSerieFormato.field.numeracion";
+    public static final String ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_COD_NUM_FACTURA = "es.gossan.gosbilling.bi.numSerieFormato.field.codNumFactura";
     public static final String ES_GOSSAN_GOSBILLING_BI_NUM_SERIE_FORMATO_FIELD_TIPO = "es.gossan.gosbilling.bi.numSerieFormato.field.tipo";
     public static final String MESSAGE_SERIES_FORMATO_INVALID = "es.gossan.gosbilling.series.formato.invalid";
     public static final String MESSAGE_SII_TIPO_COMUNICACION = "es.gossan.gosbilling.sii.tipo.comunicacion.tipo_";
