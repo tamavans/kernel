@@ -30,6 +30,7 @@ import es.gossan.kernel.app.co.cobros.business.CanceladoCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.CarteraCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.CollectionCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.CtasPagosCOBusiness;
+import es.gossan.kernel.app.co.cobros.business.FormasPagoCOBusiness;
 import es.gossan.kernel.app.co.cobros.business.IntroCarteraCOBusiness;
 import es.gossan.kernel.app.ge.comunicaciones.business.ComunicacionesBusiness;
 import es.gossan.kernel.app.ge.direccion.business.CallCallesCCBusiness;
@@ -339,6 +340,11 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link FacturaSimulacionConceptoBIBusiness}
      */
     CLASS_FACTURA_SIMULACION_CONCEPTO_BI_BUSINESS("0062", FacturaSimulacionConceptoBIBusiness.class.getName()),
+
+    /**
+     * Class: {@link FormasPagoCOBusiness}
+     */
+    CLASS_FORMAS_PAGO_CO_BUSINESS("0065", FormasPagoCOBusiness.class.getName()),
 
     ;
 

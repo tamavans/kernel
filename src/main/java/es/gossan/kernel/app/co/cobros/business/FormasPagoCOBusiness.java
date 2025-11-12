@@ -1,7 +1,6 @@
 package es.gossan.kernel.app.co.cobros.business;
 
 import java.sql.SQLException;
-import java.util.Objects;
 
 import org.apache.commons.lang3.StringUtils;
 import org.iban4j.IbanUtil;
@@ -21,6 +20,8 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
@@ -37,41 +38,9 @@ public class FormasPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, F
     protected void beforeCreate(FormaPagoCODTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeCreate(dto);
 
+        initialice(dto);
+
         validate(dto);
-
-        if (dto.getIndTipo() != FormaPagoEnum.DOMICILIACION && dto.getIndTipo() != FormaPagoEnum.DEFECTO) {
-            dto.setCodN19(FormaPagoCOCodN19Enum.NO_ES_N19);
-        }
-
-        if (StringUtils.isBlank(dto.getName())) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_NOMBRE));
-        }
-
-        if (dto.getCodN19() == null) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_COD_N19));
-        }
-
-        if (dto.getIndPagoCobrado() == null) {
-            dto.setIndPagoCobrado(1);
-        }
-        if (dto.getCodBancoN19() == null) {
-            dto.setCodBancoN19(0);
-        }
-        if (dto.getCodOficinaN19() == null) {
-            dto.setCodOficinaN19(0);
-        }
-        if (dto.getIndTipo() == null) {
-            dto.setIndTipo(FormaPagoEnum.DEFECTO);
-        }
-
-        if (dto.getCodN19().getValue() > 0 && (StringUtils.isBlank(dto.getTxtDescripcionDefecto()))) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_DESC));
-
-        }
-
-        if (dto.getIndTipo() == FormaPagoEnum.TRANSFERENCIA && StringUtils.isBlank(dto.getCodCCCCobro())) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_IBAN_TRANSFERENCIA));
-        }
     }
 
     @Override
@@ -91,72 +60,166 @@ public class FormasPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, F
     protected void beforeModify(FormaPagoCODTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeModify(dto);
 
+        initialice(dto);
+
         validate(dto);
-
-        if (dto.getIndTipo() == null) {
-            dto.setIndTipo(FormaPagoEnum.DEFECTO);
-        }
-
-        if (dto.getIndTipo() != FormaPagoEnum.DOMICILIACION && dto.getIndTipo() != FormaPagoEnum.DEFECTO) {
-            dto.setCodN19(FormaPagoCOCodN19Enum.NO_ES_N19);
-        }
-
-        if (StringUtils.isBlank(dto.getName())) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_NOMBRE));
-        }
-
-        if (dto.getCodN19() == null) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_COD_N19));
-        }
-
-        if (dto.getCodN19().getValue() > 0 && (StringUtils.isBlank(dto.getTxtDescripcionDefecto()))) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_DESC));
-
-        }
-
-        if (dto.getIndTipo() == FormaPagoEnum.TRANSFERENCIA && StringUtils.isBlank(dto.getCodCCCCobro())) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_OBL_IBAN_TRANSFERENCIA));
-        }
     }
 
     private void validate(FormaPagoCODTO dto) throws RuleException {
-        if (dto.getIndTipo() == FormaPagoEnum.DEFECTO || dto.getIndTipo() == FormaPagoEnum.DOMICILIACION) {
+        if (StringUtils.isBlank(dto.getName()))
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_NAME);
 
-            if (!validateIBAN(dto.getCodCCCCobro())) {
-                throw new RuleException(utilsMessages.getMessage( //
-                        FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_FIELD_INVALID, //
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.FORMA_PAGO_FIELD_CCC)));
-            }
+        if (dto.getCodN19() == null)
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_CODN19);
 
-            if (!validateIndFiscal(dto.getIndFiscal())) {
-                throw new RuleException(utilsMessages.getMessage( //
-                        FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_FIELD_INVALID, //
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_FIELD_IND_FISCAL)));
-            }
+        if (dto.getIndTipo() == null)
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_TIPO);
 
-            if (!StringUtils.isBlank(dto.getIndFiscalAlter()) && !validateIndFiscal(dto.getIndFiscalAlter())) {
-                throw new RuleException(utilsMessages.getMessage( //
-                        FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_FIELD_INVALID, //
-                        utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_FIELD_IND_FISCAL_ALTER)));
-            }
-        }
+        if (dto.getIndVisible() < 0 || dto.getIndVisible() > 1)
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_VISIBLE);
 
-        if (Objects.equals(dto.getIndTipo(), FormaPagoEnum.TRANSFERENCIA) && !validateIBAN(dto.getCodCCCCobro())) {
-            throw new RuleException(utilsMessages.getMessage( //
-                    FinalKeyPropertiesEnum.MESSAGE_FORMA_PAGO_FIELD_INVALID, //
-                    utilsMessages.getMessage(FinalKeyPropertiesEnum.FORMA_PAGO_FIELD_TRANSFERENCIA_IBAN)));
+        if (dto.getIndPagoCobrado() < 0 || dto.getIndPagoCobrado() > 1)
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_PAGO_COBRADO);
+
+        switch (dto.getIndTipo()) {
+            case TRANSFERENCIA:
+                if (StringUtils.isBlank(dto.getCodCCCCobro()))
+                    throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_COD_CCC_COBRO);
+
+                if (!IbanUtil.isValid(dto.getCodCCCCobro()))
+                    throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
+                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_COD_CCC_COBRO);
+                break;
+
+            case DEFECTO:
+                if (dto.getCodN19().getValue() != 0)
+                    validateDomiciliacion(dto);
+                break;
+
+            case DOMICILIACION:
+                validateDomiciliacion(dto);
+                break;
+
+            default:
+                // Nada que hacer
+                break;
         }
     }
 
     private boolean validateIndFiscal(String indFiscal) {
-        indFiscal = UtilsEnum.cleanSpacesAndDashes(indFiscal);
-
         return (ValidateCIFNIF.instance.validateNIF(indFiscal) || //
                 ValidateCIFNIF.instance.validateCIF(indFiscal) || //
                 ValidateCIFNIF.instance.validateNIE(indFiscal));
     }
 
-    private boolean validateIBAN(String iban) {
-        return IbanUtil.isValid(iban);
+    private void initialice(FormaPagoCODTO dto) {
+        if (dto.getIndTipo() == null)
+            dto.setIndTipo(FormaPagoEnum.DEFECTO);
+
+        if (dto.getIndTipo() != FormaPagoEnum.DOMICILIACION && dto.getIndTipo() != FormaPagoEnum.DEFECTO)
+            dto.setCodN19(FormaPagoCOCodN19Enum.NO_ES_N19);
+
+        if (dto.getIndPagoCobrado() == null)
+            dto.setIndPagoCobrado(0);
+
+        if (dto.getIndVisible() == null)
+            dto.setIndVisible(1);
+
+        if (dto.getIndPersona() == null)
+            dto.setIndPersona(0); // Empresa
+
+        if (dto.getIndFinanciacion() == null)
+            dto.setIndFinanciacion(0);
+
+        if (dto.getIndFiscal() != null)
+            dto.setIndFiscal(UtilsEnum.cleanSpacesAndDashes(dto.getIndFiscal()));
+
+        if (dto.getIndFiscalAlter() != null)
+            dto.setIndFiscalAlter(UtilsEnum.cleanSpacesAndDashes(dto.getIndFiscalAlter()));
+
+        if (dto.getCodCCCCobro() != null)
+            dto.setCodCCCCobro(UtilsEnum.cleanSpacesAndDashes(dto.getCodCCCCobro()));
+    }
+
+    private void validateDomiciliacion(FormaPagoCODTO dto) throws RuleException {
+        if (dto.getCodN19().getValue() == 0)
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_CODN19);
+
+        if (StringUtils.isBlank(dto.getCodCCCCobro()))
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_COD_CCC_COBRO);
+
+        if (!IbanUtil.isValid(dto.getCodCCCCobro()))
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_COD_CCC_COBRO);
+
+        if (StringUtils.isBlank(dto.getIndFiscal()))
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_FISCAL);
+
+        if (!validateIndFiscal(dto.getIndFiscal()))
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_FISCAL);
+
+        if (StringUtils.isBlank(dto.getIndSufijoEnvio()))
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_SUFIJO_ENVIO);
+
+        if (StringUtils.isBlank(dto.getTxtPresentador()))
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_TXT_PRESENTADOR);
+
+        if (StringUtils.isBlank(dto.getTxtDescripcionDefecto()))
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_TXT_DESCRIPCION_DEFECTO);
+
+        if (dto.getCodOficinaN19() == null)
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_COD_OFICINA_N19);
+
+        if (dto.getCodBancoN19() == null)
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_COD_BANCO_N19);
+
+        if (StringUtils.isBlank(dto.getBic()))
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_BIC);
+
+        if (dto.getIndFinanciacion() < 0 || dto.getIndFinanciacion() > 1)
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_FINANCIACION);
+
+        if (dto.getIndPersona() < 0 || dto.getIndPersona() > 1)
+            throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
+                    FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_PERSONA);
+
+        if (!StringUtils.isBlank(dto.getIndFiscalAlter())) {
+            if (StringUtils.isBlank(dto.getTxtPresentadorAlter()))
+                throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_TXT_PRESENTADOR_ALTER);
+
+            if (!validateIndFiscal(dto.getIndFiscalAlter()))
+                throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_FISCAL_ALTER);
+
+            if (StringUtils.isBlank(dto.getIndSufijoAlter()))
+                throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_SUFIJO_ALTER);
+
+            if (dto.getIndPersonaAlter() == null)
+                throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_PERSONA_ALTER);
+
+            if (dto.getIndPersonaAlter() < 0 || dto.getIndPersonaAlter() > 1)
+                throw new RuleException(ClassIdEnum.CLASS_FORMAS_PAGO_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_PERSONA_ALTER);
+        }
     }
 }
