@@ -604,21 +604,14 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         // Recorremos los impuestos y para los cargos a abonar calculamos el importe que se abona teniendo en cuenta el impuesto asociado
         if (!listImpuestosOriginales.isEmpty()) {
             double totalImpuesto;
-            StringBuilder txtRelacion = new StringBuilder();
 
             for (FacturaConceptoBIDTO impuestoLoop : listImpuestosOriginales) {
 
                 totalImpuesto = 0d;
 
-                if (!StringUtils.isBlank(impuestoLoop.getTxtRelacion()))
-                    txtRelacion.append(impuestoLoop.getTxtRelacion());
+                if (!StringUtils.isBlank(impuestoLoop.getTxtRelacion())) {
 
-                if (!StringUtils.isBlank(impuestoLoop.getTxtRelacion2()))
-                    txtRelacion.append(impuestoLoop.getTxtRelacion2());
-
-                if (!StringUtils.isBlank(txtRelacion.toString())) {
-
-                    for (String orden : StringUtils.split(txtRelacion.toString(), Constantes.App.FACTURA_TOKEN_IMP)) {
+                    for (String orden : StringUtils.split(impuestoLoop.getTxtRelacion(), Constantes.App.FACTURA_TOKEN_IMP)) {
 
                         if (!StringUtils.isBlank(orden)) {
 

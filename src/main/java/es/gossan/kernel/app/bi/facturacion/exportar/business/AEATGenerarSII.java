@@ -366,13 +366,7 @@ public class AEATGenerarSII implements IAEATGenerarSII {
     }
 
     private Long[] conceptosAplicables(FacturaConceptoBIDTO impuestoConcepto) {
-        String relacionConceptos = impuestoConcepto.getTxtRelacion();
-
-        if (!StringUtils.isBlank(impuestoConcepto.getTxtRelacion2())) {
-            relacionConceptos += impuestoConcepto.getTxtRelacion2();
-        }
-
-        String[] slineas = StringUtils.split(relacionConceptos, Constantes.App.FACTURA_TOKEN_IMP);
+        String[] slineas = StringUtils.split(impuestoConcepto.getTxtRelacion(), Constantes.App.FACTURA_TOKEN_IMP);
         if (slineas.length > 0) {
             Long[] idConceptos = new Long[slineas.length];
             for (int i = 0; i < slineas.length; i++)
