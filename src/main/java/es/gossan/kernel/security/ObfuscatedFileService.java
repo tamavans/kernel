@@ -21,6 +21,8 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 @Service
 public class ObfuscatedFileService implements IObfuscatedFileService {
 
+    private static final String ARCHIVO_SEGURO_NO_ENCONTRADO_S_CON_PATH_S = "Archivo seguro no encontrado [%s] con path [%s]";
+
     private final IContextApp contextApp;
 
     public ObfuscatedFileService(IContextApp contextApp) {
@@ -31,6 +33,7 @@ public class ObfuscatedFileService implements IObfuscatedFileService {
 
     @Override
     public boolean exists(String id) throws BusinessException {
+        id = idForProfile(id);
         Path path = obfuscatePath(id);
         return Files.exists(path);
     }
@@ -38,6 +41,7 @@ public class ObfuscatedFileService implements IObfuscatedFileService {
     @Override
     public void save(String id, InputStream input) throws BusinessException {
         try {
+            id = idForProfile(id);
             Path path = obfuscatePath(id);
 
             // Crear directorios padre si no existen
@@ -52,10 +56,11 @@ public class ObfuscatedFileService implements IObfuscatedFileService {
     @Override
     public InputStream recover(String id) throws BusinessException {
         try {
+            id = idForProfile(id);
             Path path = obfuscatePath(id);
 
             if (!Files.exists(path))
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Archivo seguro no encontrado: " + id);
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format(ARCHIVO_SEGURO_NO_ENCONTRADO_S_CON_PATH_S, id, path));
 
             byte[] content = Files.readAllBytes(path);
             return new ByteArrayInputStream(content);
@@ -68,11 +73,11 @@ public class ObfuscatedFileService implements IObfuscatedFileService {
     @Override
     public void delete(String id) throws BusinessException {
         try {
+            id = idForProfile(id);
             Path path = obfuscatePath(id);
 
-            if (!Files.exists(path)) {
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Archivo seguro no encontrado: " + id);
-            }
+            if (!Files.exists(path))
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format(ARCHIVO_SEGURO_NO_ENCONTRADO_S_CON_PATH_S, id, path));
 
             // Borrar el archivo
             Files.delete(path);
@@ -97,10 +102,11 @@ public class ObfuscatedFileService implements IObfuscatedFileService {
 
     @Override
     public Path getPath(String id) throws BusinessException {
+        id = idForProfile(id);
         Path path = obfuscatePath(id);
 
         if (!Files.exists(path))
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Archivo seguro no encontrado: " + id);
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format(ARCHIVO_SEGURO_NO_ENCONTRADO_S_CON_PATH_S, id, path));
 
         return path;
     }
@@ -119,7 +125,7 @@ public class ObfuscatedFileService implements IObfuscatedFileService {
                 throw new IllegalArgumentException("id no puede ser nulo o vacío");
 
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hashBytes = digest.digest((contextApp.getProfile().name() + id).getBytes(StandardCharsets.UTF_8));
+            byte[] hashBytes = digest.digest(id.getBytes(StandardCharsets.UTF_8));
 
             // Convertir hash a hexadecimal
             StringBuilder hex = new StringBuilder(hashBytes.length * 2);
@@ -144,5 +150,9 @@ public class ObfuscatedFileService implements IObfuscatedFileService {
         try (var entries = Files.newDirectoryStream(dir)) {
             return !entries.iterator().hasNext();
         }
+    }
+
+    private String idForProfile(String id) {
+        return contextApp.getProfile().name() + id;
     }
 }
