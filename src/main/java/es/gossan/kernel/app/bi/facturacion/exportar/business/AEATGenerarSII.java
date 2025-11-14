@@ -372,7 +372,7 @@ public class AEATGenerarSII implements IAEATGenerarSII {
             relacionConceptos += impuestoConcepto.getTxtRelacion2();
         }
 
-        String[] slineas = StringUtils.split(relacionConceptos, "///IMP///");
+        String[] slineas = StringUtils.split(relacionConceptos, Constantes.App.FACTURA_TOKEN_IMP);
         if (slineas.length > 0) {
             Long[] idConceptos = new Long[slineas.length];
             for (int i = 0; i < slineas.length; i++)

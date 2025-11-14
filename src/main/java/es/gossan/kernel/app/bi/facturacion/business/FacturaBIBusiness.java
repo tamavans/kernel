@@ -114,7 +114,6 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     private static final Logger logger = LoggerFactory.getLogger(FacturaBIBusiness.class);
 
-    public static final String TOKEN_IMP = "///IMP///";
     private static final String CONCEPTOS_ABONO = "conceptos.abono";
     private static final String CONCEPTOS_IND_ORDEN = "conceptos.indOrden";
     private static final String DTO = "dto";
