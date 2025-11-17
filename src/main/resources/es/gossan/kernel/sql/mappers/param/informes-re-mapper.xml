@@ -6,8 +6,20 @@
 <mapper namespace="es.gossan.kernel.app.re.informes.mapper.InformesREMapper">
 
     <insert id="save" parameterType="InformesREDTO">
-        INSERT INTO RE_INFORMES (TXT_FICHERO, TXT_DESCRIPCION, CLB_FICHERO, IND_DESCATALOGADO, COD_TIPO) 
-        VALUES (#{fichero}, #{description}, #{informe, jdbcType=CLOB}, #{indDescatalogado}, #{tipo.id})
+        INSERT INTO RE_INFORMES (
+        	TXT_FICHERO,
+        	TXT_DESCRIPCION,
+        	CLB_FICHERO,
+        	IND_DESCATALOGADO,
+        	COD_TIPO
+        ) 
+        VALUES (
+        	#{fichero},
+        	#{description},
+        	#{informe, jdbcType=CLOB, typeHandler=es.gossan.kernel.core.mybatis.typehandlers.ClobTypeHandler},
+        	#{indDescatalogado},
+        	#{tipo.id}
+        )
     </insert>
     
     <update id="update" parameterType="InformesREDTO">
@@ -111,7 +123,7 @@
         <id column="TXT_FICHERO" property="fichero" />
         <result column="TXT_FICHERO" property="fichero" javaType="String"/>
         <result column="TXT_DESCRIPCION" property="description" javaType="String"/>
-        <result column="CLB_FICHERO" property="informe" jdbcType="CLOB" />
+        <result column="CLB_FICHERO" property="informe" />
         <result column="IND_DESCATALOGADO" property="indDescatalogado" javaType="int"/>
         <result column="TXT_PERMISO" property="txtPermiso" javaType="String"/>
         

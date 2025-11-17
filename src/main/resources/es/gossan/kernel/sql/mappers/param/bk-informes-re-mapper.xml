@@ -5,8 +5,26 @@
 
 <mapper namespace="es.gossan.kernel.app.re.informes.mapper.BKInformesREMapper">
 
-    <insert id="save" parameterType="BKInformesREDTO">
-        INSERT INTO RE_INFORMES_BKUP (TXT_FICHERO, TXT_DESCRIPCION, CLB_FICHERO, IND_DESCATALOGADO, COD_TIPO, FEC_OPERACION, TXT_USUARIO, TXT_PERMISO) 
-        VALUES (#{fichero}, #{description}, #{informe, jdbcType=CLOB}, #{indDescatalogado}, #{tipo.id}, #{fechOperacion}, #{username}, #{txtPermiso, jdbcType=VARCHAR})
-    </insert>
+	<insert id="save" parameterType="BKInformesREDTO">
+		INSERT INTO RE_INFORMES_BKUP (
+			TXT_FICHERO,
+			TXT_DESCRIPCION,
+			CLB_FICHERO,
+			IND_DESCATALOGADO,
+			COD_TIPO,
+			FEC_OPERACION,
+			TXT_USUARIO,
+			TXT_PERMISO
+		) 
+		VALUES (
+			#{fichero},
+			#{description},
+			#{informe, jdbcType=CLOB, typeHandler=es.gossan.kernel.core.mybatis.typehandlers.ClobTypeHandler},
+			#{indDescatalogado},
+			#{tipo.id},
+			#{fechOperacion},
+			#{username},
+			#{txtPermiso, jdbcType=VARCHAR}
+		)
+	</insert>
 </mapper>
