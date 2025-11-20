@@ -309,7 +309,8 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
         boolean serieBloqueada = listSeriesBloqueadas.stream().anyMatch(numSerieLoop -> numSerieLoop.getId().equals(numSerie.getId()));
 
         if (serieBloqueada && throwException)
-            throw new RuleException(ClassIdEnum.CLASS_EXCEPCIONES_VF_BUSINESS, ClassErrorEnum.ERROR_1001, StringUtils.defaultString(numSerie.getName()));
+            throw new RuleException(ClassIdEnum.CLASS_EXCEPCIONES_VF_BUSINESS, ClassErrorEnum.ERROR_1001,
+                    StringUtils.defaultString(numSerie.getName()));
 
         return serieBloqueada;
     }
@@ -414,11 +415,10 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
     private void setInfoExcepciones(List<ExcepcionVFDTO> lista, NotificacionGenerico template) {
 
         for (ExcepcionVFDTO ex : lista) {
+            template.addBlockValues();
             template.addValue("Id", String.valueOf(ex.getId()));
             template.addValue("Fecha", sdf.format(ex.getFecha()));
             template.addValue("Id empresa", ex.getEmpresa().getId().toString());
-            template.addValue("Tipo", ex.getTipo().name());
-            template.addValue("Descripción", ex.getDescripcion());
 
             if (ex.getComunicacion() != null && ex.getComunicacion().getId() != null)
                 template.addValue("Id comunicación", ex.getComunicacion().getId().toString());
@@ -431,6 +431,25 @@ public class ExcepcionesVFBusiness extends AdapterBasicBusiness<ExcepcionVFDTO, 
 
             template.addValue("Número de ocurrencias", String.valueOf(ex.getNumeroOcurrencias().toString()));
             template.addValue("Última notificación", ex.getUltimaNotificacion() != null ? sdf.format(ex.getUltimaNotificacion()) : "Nunca");
+            template.addValue("Tipo", ex.getTipo().name());
+            template.addValue("Descripción", ex.getDescripcion());
+
+            if (StringUtils.isNotBlank(ex.getDetalle())) {
+                String detalle;
+
+                if (ex.getTipo() == ExcepcionVFTipoEnum.REGISTRO_INCORRECTO) {
+                    detalle = ex.getDetalle();
+                } else {
+                    int length = ex.getDetalle().length();
+
+                    if (length <= 500)
+                        detalle = ex.getDetalle();
+                    else
+                        detalle = ex.getDetalle().substring(0, 250) + " ... " + ex.getDetalle().substring(length - 250);
+                }
+
+                template.addValue("Detalle", detalle);
+            }
         }
     }
 
