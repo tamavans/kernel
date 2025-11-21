@@ -59,42 +59,44 @@ public class SystemInfoBusiness implements ISystemInfoBusiness {
     @Override
     public List<DiskDTO> loadDiskData() throws BusinessException {
         List<DiskDTO> discos = new ArrayList<>();
-        try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
 
-                BufferedReader breader = new BufferedReader(new InputStreamReader(new ByteArrayInputStream(baos.toByteArray())));) {
+            if (sshBusiness.createConexionSSH("df -Ph", baos) == 0) {
 
-            sshBusiness.createConexionSSH("df -Ph", baos);
+                try (BufferedReader breader = new BufferedReader(new InputStreamReader(new ByteArrayInputStream(baos.toByteArray())))) {
 
-            String salida = "";
-            boolean lineaUno = false;
-            String[] contenido = null;
-            DiskDTO item = null;
-            Double porcentaje = null;
-            DecimalFormat dfmt = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
+                    String salida = "";
+                    boolean lineaUno = false;
+                    String[] contenido = null;
+                    DiskDTO item = null;
+                    Double porcentaje = null;
+                    DecimalFormat dfmt = new DecimalFormat(Constantes.DecimalFormat.DECIMAL_TWO_PLACES);
 
-            while ((salida = breader.readLine()) != null) {
+                    while ((salida = breader.readLine()) != null) {
 
-                logger.info(salida);
+                        logger.info(salida);
 
-                if (lineaUno) {
-                    // 0 1 2 3 4 5
-                    // /dev/xvde1 20G 8.4G 11G 45% /
-                    contenido = StringUtils.split(salida, " ");
-                    if (contenido != null && contenido.length > 5) {
-                        item = new DiskDTO(contenido[5], contenido[1], contenido[2], contenido[3]);
-                        try {
-                            porcentaje = Double.parseDouble(contenido[4].substring(0, contenido[4].length() - 1));
-                            setEstatus(item, porcentaje);
-                            item.setPorcentaje(dfmt.format(porcentaje));
-                        } catch (Exception e) {
-                            logger.error(e.getMessage(), e);
-                            item.setSatus(DiskStatusEnum.RIESGO_EXTREMO.getValue());
+                        if (lineaUno) {
+                            // 0 1 2 3 4 5
+                            // /dev/xvde1 20G 8.4G 11G 45% /
+                            contenido = StringUtils.split(salida, " ");
+                            if (contenido != null && contenido.length > 5) {
+                                item = new DiskDTO(contenido[5], contenido[1], contenido[2], contenido[3]);
+                                try {
+                                    porcentaje = Double.parseDouble(contenido[4].substring(0, contenido[4].length() - 1));
+                                    setEstatus(item, porcentaje);
+                                    item.setPorcentaje(dfmt.format(porcentaje));
+                                } catch (Exception e) {
+                                    logger.error(e.getMessage(), e);
+                                    item.setSatus(DiskStatusEnum.RIESGO_EXTREMO.getValue());
+                                }
+                                discos.add(item);
+                            }
+
+                        } else {
+                            lineaUno = true;
                         }
-                        discos.add(item);
                     }
-
-                } else {
-                    lineaUno = true;
                 }
             }
         } catch (IOException e) {
