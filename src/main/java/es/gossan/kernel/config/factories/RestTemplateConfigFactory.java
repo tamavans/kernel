@@ -28,8 +28,14 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
+import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.web.client.ResponseErrorHandler;
 import org.springframework.web.client.RestTemplate;
+
+import com.fasterxml.jackson.core.JsonFactory;
+import com.fasterxml.jackson.core.StreamReadConstraints;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Configuration
 public class RestTemplateConfigFactory {
@@ -80,6 +86,31 @@ public class RestTemplateConfigFactory {
                 throw new IOException(String.valueOf(response.getStatusCode().value()));
             }
         });
+
+        // Personalizamos el ObjectMapper para evitar dos problemas comunes:
+        //
+        // 1. StreamConstraintsException: Jackson tiene un límite por defecto de 20.000.000 caracteres para cadenas JSON, lo que puede provocar
+        // errores si la respuesta contiene campos muy grandes (por ejemplo, archivos codificados en Base64). Con StreamReadConstraints aumentamos el
+        // límite a 50.000.000 para permitir procesar respuestas más voluminosas.
+        //
+        // 2. Campos desconocidos en el JSON: al crear un ObjectMapper desde cero, se pierde la configuración por defecto de Spring (que ignora
+        // propiedades desconocidas). Por eso añadimos mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false) para evitar errores
+        // si el servidor añade nuevos campos que no están en nuestras clases.
+        //
+        // Finalmente, reemplazamos el MappingJackson2HttpMessageConverter por uno que use este ObjectMapper personalizado, asegurando que
+        // RestTemplate aplique estas configuraciones en todas las peticiones
+
+        StreamReadConstraints constraints = StreamReadConstraints.builder().maxStringLength(50_000_000).build();
+
+        JsonFactory factory = JsonFactory.builder().streamReadConstraints(constraints).build();
+
+        ObjectMapper mapper = new ObjectMapper(factory);
+        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+
+        MappingJackson2HttpMessageConverter converter = new MappingJackson2HttpMessageConverter(mapper);
+
+        restTemplate.getMessageConverters().removeIf(MappingJackson2HttpMessageConverter.class::isInstance);
+        restTemplate.getMessageConverters().add(converter);
 
         return restTemplate;
     }
