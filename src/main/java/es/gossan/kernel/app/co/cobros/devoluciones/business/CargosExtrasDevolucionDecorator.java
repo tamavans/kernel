@@ -28,15 +28,20 @@ import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.param.business.IParamGSBusiness.Filters;
+import lombok.Setter;
 
 public class CargosExtrasDevolucionDecorator extends DevolucionAbstractDecorator {
 
     private static final Logger logger = LoggerFactory.getLogger(CargosExtrasDevolucionDecorator.class);
     private static final String NUM_FACTURA = "#NUM_FACTURA#";
 
+    @Setter
     private IPeriodosBIBusiness periodosBIBusiness;
+    @Setter
     private ICargosBIBusiness cargosBIBusiness;
+    @Setter
     private IUtilsMessages utilsMessages;
+    @Setter
     private IClienteAtributoCCBusiness clienteAtributoCCBusiness;
 
     private Filters paramFilters;
@@ -226,21 +231,5 @@ public class CargosExtrasDevolucionDecorator extends DevolucionAbstractDecorator
         }
 
         return descConcepto;
-    }
-
-    public void setPeriodosBIBusiness(IPeriodosBIBusiness periodosBIBusiness) {
-        this.periodosBIBusiness = periodosBIBusiness;
-    }
-
-    public void setCargosBIBusiness(ICargosBIBusiness cargosBIBusiness) {
-        this.cargosBIBusiness = cargosBIBusiness;
-    }
-
-    public void setUtilsMessages(IUtilsMessages utilsMessages) {
-        this.utilsMessages = utilsMessages;
-    }
-
-    public void setClienteAtributoCCBusiness(IClienteAtributoCCBusiness clienteAtributoCCBusiness) {
-        this.clienteAtributoCCBusiness = clienteAtributoCCBusiness;
     }
 }

@@ -29,17 +29,22 @@ import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.param.business.IParamGSBusiness.Filters;
 import es.gossan.kernel.system.ssh.ISSHBusiness;
-import jakarta.annotation.PostConstruct;
+import lombok.Setter;
 
 public class FacturaInmediataDevolucionDecorator extends DevolucionAbstractDecorator {
 
     private static final Logger logger = LoggerFactory.getLogger(FacturaInmediataDevolucionDecorator.class);
     private static final String NUM_FACTURA = "#NUM_FACTURA#";
 
+    @Setter
     private ISSHBusiness sshBusiness;
+    @Setter
     private IDatosGeneralesCOBusiness datosGeneralesCOBusiness;
+    @Setter
     private IFormasPagoCOBusiness formasPagoCOBusiness;
+    @Setter
     private IClientesBIBusiness clientesBIBusiness;
+    @Setter
     private IUtilsMessages utilsMessages;
 
     private Long codConcepto = null;
@@ -48,7 +53,6 @@ public class FacturaInmediataDevolucionDecorator extends DevolucionAbstractDecor
     private Long indFormaPago = null;
     private boolean checkUpCachem = false;
 
-    @PostConstruct
     public void init() {
         try {
             cargarSeriesFacturacionListaNegra(FinalParamGSEnum.GESTIONDEUDA_FACTURA_INMEDIATA_SERIES_FACTURACION_LISTA_NEGRA);

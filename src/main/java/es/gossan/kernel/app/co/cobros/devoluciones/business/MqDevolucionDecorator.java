@@ -19,12 +19,15 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.mq.business.IMessageMQBusiness;
 import es.gossan.kernel.system.param.business.IParamGSBusiness.Filters;
+import lombok.Setter;
 
 public class MqDevolucionDecorator extends DevolucionAbstractDecorator {
 
     private static final Logger logger = LoggerFactory.getLogger(MqDevolucionDecorator.class);
 
+    @Setter
     private IMessageMQBusiness messageMQBusiness;
+    @Setter
     private ObjectMapper objectMapper;
 
     public void init() {
@@ -53,13 +56,5 @@ public class MqDevolucionDecorator extends DevolucionAbstractDecorator {
     @Override
     protected void cargarParametros(Filters paramFilters) {
         // No existen parámetros a caggar
-    }
-
-    public void setMessageMQBusiness(IMessageMQBusiness messageMQBusiness) {
-        this.messageMQBusiness = messageMQBusiness;
-    }
-
-    public void setObjectMapper(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
     }
 }

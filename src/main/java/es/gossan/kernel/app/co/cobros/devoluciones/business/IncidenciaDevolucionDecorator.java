@@ -28,13 +28,16 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness.Filters;
+import lombok.Setter;
 
 @Scope("prototype")
 public class IncidenciaDevolucionDecorator extends DevolucionAbstractDecorator {
 
     private static final Logger logger = LoggerFactory.getLogger(IncidenciaDevolucionDecorator.class);
 
+    @Setter
     private IIntroCarteraCOBusiness introCarteraCOBusiness;
+    @Setter
     private IIncidenciasPasosSPBusiness incidenciasPasosSPBusiness;
 
     private Long estado = null;
@@ -156,13 +159,5 @@ public class IncidenciaDevolucionDecorator extends DevolucionAbstractDecorator {
         } catch (Exception ex) {
             logger.warn(ex.getMessage(), ex);
         }
-    }
-
-    public void setIntroCarteraCOBusiness(IIntroCarteraCOBusiness introCarteraCOBusiness) {
-        this.introCarteraCOBusiness = introCarteraCOBusiness;
-    }
-
-    public void setIncidenciasPasosSPBusiness(IIncidenciasPasosSPBusiness incidenciasPasosSPBusiness) {
-        this.incidenciasPasosSPBusiness = incidenciasPasosSPBusiness;
     }
 }

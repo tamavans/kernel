@@ -18,19 +18,21 @@ import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.param.business.IParamGSBusiness.Filters;
-import jakarta.annotation.PostConstruct;
+import lombok.Setter;
 
 public class CargoDirectoDevolucionDecorator extends DevolucionAbstractDecorator {
 
     private static final Logger logger = LoggerFactory.getLogger(CargoDirectoDevolucionDecorator.class);
 
+    @Setter
     private ICarteraCOBusiness carteraCOBusiness;
+    @Setter
     private IIntroCarteraCOBusiness introCarteraCOBusiness;
+    @Setter
     private IUtilsMessages utilsMessages;
 
     private Double cargoPorDevolucion = null;
 
-    @PostConstruct
     public void init() {
         try {
             cargarSeriesFacturacionListaNegra(FinalParamGSEnum.GESTIONDEUDA_CARGO_DIRECTO_SERIES_FACTURACION_LISTA_NEGRA);
@@ -75,17 +77,5 @@ public class CargoDirectoDevolucionDecorator extends DevolucionAbstractDecorator
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
         }
-    }
-
-    public void setCarteraCOBusiness(ICarteraCOBusiness carteraCOBusiness) {
-        this.carteraCOBusiness = carteraCOBusiness;
-    }
-
-    public void setIntroCarteraCOBusiness(IIntroCarteraCOBusiness introCarteraCOBusiness) {
-        this.introCarteraCOBusiness = introCarteraCOBusiness;
-    }
-
-    public void setUtilsMessages(IUtilsMessages utilsMessages) {
-        this.utilsMessages = utilsMessages;
     }
 }

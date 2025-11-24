@@ -20,15 +20,20 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import es.gossan.kernel.system.param.business.IParamGSBusiness.Filters;
+import lombok.Setter;
 
 public abstract class DevolucionAbstractDecorator implements IDevolucionesBancarias {
 
     private static final Logger logger = LoggerFactory.getLogger(DevolucionAbstractDecorator.class);
 
+    @Setter
     protected IParamGSBusiness paramGSBusiness;
+    @Setter
     protected IFacturaBIBusiness facturaBIBusiness;
+    @Setter
     protected IClienteCCBusiness clienteCCBusiness;
 
+    @Setter
     private IDevolucionesBancarias componenteDevolucion;
 
     protected List<Long> seriesFacturacionListaNegra = new ArrayList<>();
@@ -132,21 +137,5 @@ public abstract class DevolucionAbstractDecorator implements IDevolucionesBancar
         }
 
         return false;
-    }
-
-    public void setComponenteDevolucion(IDevolucionesBancarias componenteDevolucion) {
-        this.componenteDevolucion = componenteDevolucion;
-    }
-
-    public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {
-        this.paramGSBusiness = paramGSBusiness;
-    }
-
-    public void setFacturaBIBusiness(IFacturaBIBusiness facturaBIBusiness) {
-        this.facturaBIBusiness = facturaBIBusiness;
-    }
-
-    public void setClienteCCBusiness(IClienteCCBusiness clienteCCBusiness) {
-        this.clienteCCBusiness = clienteCCBusiness;
     }
 }
