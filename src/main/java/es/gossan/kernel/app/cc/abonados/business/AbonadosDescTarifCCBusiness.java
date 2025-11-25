@@ -12,6 +12,7 @@ import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
+import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.error.management.ClassIdEnum;
 import es.gossan.kernel.error.management.GenericErrorEnum;
 
@@ -24,6 +25,9 @@ public class AbonadosDescTarifCCBusiness extends AdapterBasicBusiness<AbonadosDe
     private static final String ABONADO = "abonado";
     private static final String ABONADO_ID = "abonado.id";
     private static final String ABONADO_FEC_DESDE = "abonado.fecDesde";
+    private static final String ABONADO_COD_SEC = "abonado.codSec";
+    private static final String DESCUENTO = "descuento";
+    private static final String DESCUENTO_ID = "descuento.id";
 
     @Override
     public void init() {
@@ -41,7 +45,6 @@ public class AbonadosDescTarifCCBusiness extends AdapterBasicBusiness<AbonadosDe
 
     @Override
     public List<Long> descuentosPorFechas(AbonadosDescTarifCCDTO dto) throws BusinessException, ApiException {
-
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
@@ -63,7 +66,6 @@ public class AbonadosDescTarifCCBusiness extends AdapterBasicBusiness<AbonadosDe
 
     @Override
     public List<AbonadosDescTarifCCDTO> obtenerDescuentosAbonado(AbonadosDescTarifCCDTO dto) throws BusinessException, ApiException {
-
         if (dto == null)
             throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
 
@@ -78,5 +80,26 @@ public class AbonadosDescTarifCCBusiness extends AdapterBasicBusiness<AbonadosDe
         } catch (Exception ex) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
         }
+    }
+
+    @Override
+    protected void beforeDelete(AbonadosDescTarifCCDTO dto) throws RuleException, BusinessException, ApiException {
+        if (dto == null)
+            throw new ApiException(ClassIdEnum.CLASS_GENERIC, GenericErrorEnum.ERROR_0001);
+
+        if (dto.getAbonado() == null)
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_DESC_TARIF_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO);
+
+        if (dto.getAbonado().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_DESC_TARIF_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_ID);
+
+        if (dto.getAbonado().getCodSec() == null)
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_DESC_TARIF_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_COD_SEC);
+
+        if (dto.getDescuento() == null)
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_DESC_TARIF_CC_BUSINESS, GenericErrorEnum.ERROR_0002, DESCUENTO);
+
+        if (dto.getDescuento().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_DESC_TARIF_CC_BUSINESS, GenericErrorEnum.ERROR_0002, DESCUENTO_ID);
     }
 }
