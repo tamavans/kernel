@@ -40,9 +40,6 @@ public class ProvisionStatus implements IProvisionStatus {
             if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.ALEA_FELIX)))
                 provisionesActivas.add(ProvisionEnum.FELIX);
 
-            if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.GS_KWS_URL)))
-                provisionesActivas.add(ProvisionEnum.KRILL);
-
             if (!StringUtils.isBlank(paramGSBusiness.obtenerValor(FinalParamGSEnum.KRILL_URL)))
                 provisionesActivas.add(ProvisionEnum.KRILL);
 
