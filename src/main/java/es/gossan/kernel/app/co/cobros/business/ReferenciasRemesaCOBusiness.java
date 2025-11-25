@@ -139,25 +139,22 @@ public class ReferenciasRemesaCOBusiness extends AdapterBasicBusiness<Referencia
      */
     @Override
     public void establecerMandato(ReferenciasRemesaCODTO dto) throws BusinessException, RuleException, ApiException {
-        if (dto == null) {
+        if (dto == null)
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "El parámetro dto es obligatorio");
-        }
 
-        if (dto.getCodCliente() == null) {
+        if (dto.getCodCliente() == null)
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "codCliente"));
-        }
 
-        if (StringUtils.isBlank(dto.getTxtCtaAct())) {
+        if (StringUtils.isBlank(dto.getTxtCtaAct()))
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "txtCtaAct"));
-        }
 
-        if (StringUtils.isBlank(dto.getRefRemesa())) {
+        if (StringUtils.isBlank(dto.getRefRemesa()))
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "refRemesa"));
-        }
 
-        if (!IbanUtil.isValid(dto.getTxtCtaAct())) {
+        dto.setTxtCtaAct(dto.getTxtCtaAct().toUpperCase());
+
+        if (!IbanUtil.isValid(dto.getTxtCtaAct()))
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALOR_NO_VALIDO, "txtCtaAct"));
-        }
 
         ClienteCCDTO cliente;
 

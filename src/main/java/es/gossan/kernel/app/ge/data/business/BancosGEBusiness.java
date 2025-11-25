@@ -121,6 +121,7 @@ public class BancosGEBusiness extends AdapterBasicBusiness<BancosGEDTO, BancosGE
     }
 
     public String calcularCodigoBanco(String iban) throws RuleException {
+        iban = StringUtils.upperCase(iban);
 
         if (!IbanUtil.isValid(iban))
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_BANCO_GE_VREQ_IBAN_INVALID));

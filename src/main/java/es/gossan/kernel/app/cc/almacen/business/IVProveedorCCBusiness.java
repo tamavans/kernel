@@ -60,7 +60,11 @@ public class IVProveedorCCBusiness extends AdapterBasicBusiness<IVProveedorCCDTO
     @Override
     protected void beforeCreate(IVProveedorCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeCreate(dto);
+
+        setup(dto);
+
         validate(dto);
+
         if (dto.getDireccion() != null && dto.getDireccion().getLocalidad() != null && dto.getDireccion().getLocalidad().getId() != null
                 && dto.getDireccion().getLocalidad().getId().longValue() > 0) {
             direccionCCBusiness.create(dto.getDireccion());
@@ -70,7 +74,11 @@ public class IVProveedorCCBusiness extends AdapterBasicBusiness<IVProveedorCCDTO
     @Override
     protected void beforeModify(IVProveedorCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeModify(dto);
+
+        setup(dto);
+
         validate(dto);
+
         if (dto.getDireccion() != null && dto.getDireccion().getLocalidad() != null && dto.getDireccion().getLocalidad().getId() != null
                 && dto.getDireccion().getLocalidad().getId().longValue() > 0) {
             if (dto.getDireccion().getId() != null && dto.getDireccion().getId().longValue() > 0) {
@@ -111,6 +119,10 @@ public class IVProveedorCCBusiness extends AdapterBasicBusiness<IVProveedorCCDTO
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
 
+    }
+
+    private void setup(IVProveedorCCDTO dto) {
+        dto.setTxtCcc(StringUtils.upperCase(dto.getTxtCcc()));
     }
 
     public void setDireccionCCBusiness(IDireccionCCBusiness direccionCCBusiness) {

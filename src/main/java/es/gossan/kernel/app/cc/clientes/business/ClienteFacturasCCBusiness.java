@@ -64,8 +64,11 @@ public class ClienteFacturasCCBusiness extends AdapterBasicBusiness<ClienteFactu
         if (formaPago.getCodN19() != null && formaPago.getCodN19().getValue() > 0) {
             if (StringUtils.isBlank(dto.getTxtNumformatopago())) {
                 throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTES_CC_CCC_OBLIGATORIO));
-            } else if (!IbanUtil.isValid(dto.getTxtNumformatopago())) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTES_CC_CCC_NVALID));
+            } else {
+                dto.setTxtNumformatopago(dto.getTxtNumformatopago().toUpperCase());
+
+                if (!IbanUtil.isValid(dto.getTxtNumformatopago()))
+                    throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTES_CC_CCC_NVALID));
             }
         }
 

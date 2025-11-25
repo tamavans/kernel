@@ -443,6 +443,8 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
                         throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
                                 FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
 
+                    dto.setTxtNumformatopago(dto.getTxtNumformatopago().toUpperCase());
+
                     if (!IbanUtil.isValid(dto.getTxtNumformatopago()))
                         throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0012,
                                 FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
@@ -459,6 +461,8 @@ public class CarteraCOBusiness extends AdapterBasicBusiness<CarteraCODTO, Carter
                 if (StringUtils.isBlank(dto.getTxtNumformatopago()))
                     throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0002,
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_CARTERAS_FIELD_TXT_NUM_FORMATO_PAGO_IBAN);
+
+                dto.setTxtNumformatopago(dto.getTxtNumformatopago().toUpperCase());
 
                 if (!IbanUtil.isValid(dto.getTxtNumformatopago()))
                     throw new RuleException(ClassIdEnum.CLASS_CARTERA_CO_BUSINESS, GenericErrorEnum.ERROR_0012,

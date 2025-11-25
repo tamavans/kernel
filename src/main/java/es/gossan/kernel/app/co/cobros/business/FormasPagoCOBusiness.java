@@ -143,8 +143,10 @@ public class FormasPagoCOBusiness extends AdapterBasicBusiness<FormaPagoCODTO, F
         if (dto.getIndFiscalAlter() != null)
             dto.setIndFiscalAlter(UtilsEnum.cleanSpacesAndDashes(dto.getIndFiscalAlter()));
 
-        if (dto.getCodCCCCobro() != null)
+        if (dto.getCodCCCCobro() != null) {
             dto.setCodCCCCobro(UtilsEnum.cleanSpacesAndDashes(dto.getCodCCCCobro()));
+            dto.setCodCCCCobro(dto.getCodCCCCobro().toUpperCase());
+        }
     }
 
     private void validateDomiciliacion(FormaPagoCODTO dto) throws RuleException {

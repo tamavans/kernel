@@ -923,8 +923,11 @@ public class CollectionCOBusiness implements ICollectionCOBusiness {
                                 utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CO_FORMAS_PAGO_NAME_SINGULAR)));
                     }
 
-                    if (formapago.getCodBancoN19() != null && formapago.getCodN19().getValue() > 0 && !IbanUtil.isValid(dto.getTxtFormaPago())) {
-                        throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "NCC"));
+                    if (formapago.getCodBancoN19() != null && formapago.getCodN19().getValue() > 0) {
+                        dto.setTxtFormaPago(StringUtils.upperCase(dto.getTxtFormaPago()));
+
+                        if (!IbanUtil.isValid(dto.getTxtFormaPago()))
+                            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "NCC"));
                     }
 
                     Double total = 0.0;
