@@ -2194,7 +2194,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         pasarFacturaACobrosSetFecEmision(factura);
 
         // Asignamos número a la factura.
-        factura.setNumFactura(numSerieFormatoBIBusiness.getNumSerieFactura(factura));
+        pasarFacturaACobrosSetNumFactura(factura);
 
         // Establecemos las propiedades para la remisión o registro en VeriFactu.
         pasarFacturaACobrosVeriFactu(factura);
@@ -2962,6 +2962,17 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
         // Establezco la fecha de vencimiento
         dto.setFecVencimiento(UtilsEnum.instance.addDate(dto.getFecEmision(), clienteBI.getNumDiasvenc().intValue()));
+    }
+
+    /**
+     * Establece el número a la factura si éste es blanco o coincide con el número establecido por el facturador ("PRE-" concatenado con el id de la
+     * factura).<br>
+     * Pueden existir facturas creadas por el facturador y no pasadas a cobros.
+     */
+    private void pasarFacturaACobrosSetNumFactura(FacturaBIDTO dto) throws BusinessException, RuleException, ApiException {
+        if (StringUtils.isBlank(dto.getNumFactura()) || dto.getNumFactura().trim().equals(String.format("PRE-%d", dto.getId()))) {
+            dto.setNumFactura(numSerieFormatoBIBusiness.getNumSerieFactura(dto));
+        }
     }
 
     public static void setProcesoFacturacionOn(boolean procesoFacturacionOn) {
