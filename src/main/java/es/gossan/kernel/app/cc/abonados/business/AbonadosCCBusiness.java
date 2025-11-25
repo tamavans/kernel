@@ -313,8 +313,12 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                 throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, ClassErrorEnum.ERROR_1005);
             }
 
-            if (original.getCodPassToken() != null && !original.getCodPassToken().equals(dto.getCodPassToken())) {
-                throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_OUTDATED_RECORD));
+            if (original.getCodPassToken() != null) {
+                if (dto.getCodPassToken() == null)
+                    throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
+
+                if (!original.getCodPassToken().equals(dto.getCodPassToken()))
+                    throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_OUTDATED_RECORD);
             }
         }
 
@@ -1685,11 +1689,13 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         if (dto.getAbonadoObs().getMotivo().getId() == null)
             throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_OBS_MOTIVO_ID);
 
-        if (dto.getCodPassToken() == null)
-            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
+        if (oldDto.getCodPassToken() != null) {
+            if (dto.getCodPassToken() == null)
+                throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
 
-        if (oldDto.getCodPassToken() != null && !oldDto.getCodPassToken().equals(dto.getCodPassToken()))
-            throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_OUTDATED_RECORD);
+            if (!oldDto.getCodPassToken().equals(dto.getCodPassToken()))
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_OUTDATED_RECORD);
+        }
 
         ParamGSDTO param = paramGSBusiness.obtenerParametro(FinalParamGSEnum.FECHA_BAJA_MINMES);
         if (param != null && !StringUtils.isBlank(param.getValor())) {
@@ -1938,13 +1944,15 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         if (dto.getId() == null)
             throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
 
-        if (dto.getCodPassToken() == null)
-            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
-
         AbonadosCCDTO dtoBDBeforeAnularBaja = findById(new AbonadosCCDTO(dto.getId()));
 
-        if (dtoBDBeforeAnularBaja.getCodPassToken() != null && !dtoBDBeforeAnularBaja.getCodPassToken().equals(dto.getCodPassToken()))
-            throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_OUTDATED_RECORD);
+        if (dtoBDBeforeAnularBaja.getCodPassToken() != null) {
+            if (dto.getCodPassToken() == null)
+                throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
+
+            if (!dtoBDBeforeAnularBaja.getCodPassToken().equals(dto.getCodPassToken()))
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_OUTDATED_RECORD);
+        }
 
         if (existeTxtTerminal(dtoBDBeforeAnularBaja))
             throw new RuleException(FinalKeyPropertiesEnum.BUSINESS_ABONADO_VALIDAR_TXT_TERMINAL_ANULAR);
@@ -2037,16 +2045,18 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         if (dto.getAbonadoObs().getMotivo().getId() == null)
             throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ABONADO_OBS_MOTIVO_ID);
 
-        if (dto.getCodPassToken() == null)
-            throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
-
         Date fecOperacion = UtilsEnum.instance.limpiarFecha(dto.getAbonadoObs().getFecOperacion());
 
         // recuperamos de BD
         AbonadosCCDTO dtoBD = findById(new AbonadosCCDTO(dto.getId()));
 
-        if (dtoBD.getCodPassToken() != null && !dtoBD.getCodPassToken().equals(dto.getCodPassToken()))
-            throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_OUTDATED_RECORD);
+        if (dtoBD.getCodPassToken() != null) {
+            if (dto.getCodPassToken() == null)
+                throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, GenericErrorEnum.ERROR_0002, COD_PASS_TOKEN);
+
+            if (!dtoBD.getCodPassToken().equals(dto.getCodPassToken()))
+                throw new RuleException(FinalKeyPropertiesEnum.MESSAGE_GENERIC_OUTDATED_RECORD);
+        }
 
         // validaciones de entidad:
         if (dtoBD.getFecBaja() == null)
