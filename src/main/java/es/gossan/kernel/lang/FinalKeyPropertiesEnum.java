@@ -1239,7 +1239,6 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_TOWN_VAL_COUNTRY = "es.gossan.gosbilling.town.validate.field.country";
     public static final String MESSAGE_TOWN_VAL_CPOSTAL = "es.gossan.gosbilling.town.validate.field.cpostal";
     public static final String MESSAGE_TOWN_VAL_NAME = "es.gossan.gosbilling.town.validate.field.name";
-    public static final String MESSAGE_TOWN_VAL_NOT_EXISTS = "es.gossan.gosbilling.town.validate.name.not.exists";
     public static final String MESSAGE_TOWN_VAL_PROV = "es.gossan.gosbilling.town.validate.field.province";
     public static final String MESSAGE_TVPLUS_VAL_CITY = "es.gossan.gosbilling.provision.tvplus.val.city";
     public static final String MESSAGE_TVPLUS_VAL_DNI = "es.gossan.gosbilling.provision.tvplus.val.dni";

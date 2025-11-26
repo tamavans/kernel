@@ -4,6 +4,7 @@ import java.text.DecimalFormat;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.lang.Nullable;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -55,13 +56,13 @@ public class DireccionCCBusiness extends AdapterBasicBusiness<DireccionCCDTO, Di
     protected void beforeCreate(DireccionCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeCreate(dto);
 
-        validarObligatorios(dto);
+        setupData(dto);
 
-        validarOtros(dto);
+        validateData(dto);
 
         formatCodPostal(dto);
 
-        formatTxtNumero(dto);
+        dto.setTxtNumero(formatTxtNumero(dto.getTxtNumero()));
 
         dto.setTxtFormatoCalle(generarCalle(dto, utilsMessages));
     }
@@ -70,13 +71,13 @@ public class DireccionCCBusiness extends AdapterBasicBusiness<DireccionCCDTO, Di
     protected void beforeModify(DireccionCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeModify(dto);
 
-        validarObligatorios(dto);
+        setupData(dto);
 
-        validarOtros(dto);
+        validateData(dto);
 
         formatCodPostal(dto);
 
-        formatTxtNumero(dto);
+        dto.setTxtNumero(formatTxtNumero(dto.getTxtNumero()));
 
         dto.setTxtFormatoCalle(generarCalle(dto, utilsMessages));
     }
@@ -107,7 +108,7 @@ public class DireccionCCBusiness extends AdapterBasicBusiness<DireccionCCDTO, Di
         String result = "";
         String auxToken = "";
 
-        if (!StringUtils.isBlank(dto.getTxtNumero()) && dto.getTxtNumero().replace("0", "").trim().length() > 0) {
+        if (!StringUtils.isBlank(dto.getTxtNumero()) && !dto.getTxtNumero().replace("0", "").trim().isEmpty()) {
             auxToken = utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_DIRECCION_CC_ABREV_NUM);
 
             if (StringUtils.equalsIgnoreCase(DireccionCCDTO.SNUM, dto.getTxtNumero() != null ? dto.getTxtNumero().trim() : "")) {
@@ -176,36 +177,75 @@ public class DireccionCCBusiness extends AdapterBasicBusiness<DireccionCCDTO, Di
         createCodigoPostal(dto);
     }
 
-    private void validarObligatorios(DireccionCCDTO dto) throws ApiException {
+    private void validateData(DireccionCCDTO dto) throws ApiException, RuleException, BusinessException {
         if (dto.getTipoDireccion() == null || dto.getTipoDireccion().getId() == null)
-            throw new ApiException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "tipoDireccion.id"));
+            throw new ApiException(ClassIdEnum.CLASS_DIRECCION_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "tipoDireccion.id");
 
         if (dto.getTipoCalle() == null || dto.getTipoCalle().getId() == null)
-            throw new ApiException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "tipoCalle.id"));
+            throw new ApiException(ClassIdEnum.CLASS_DIRECCION_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "tipoCalle.id");
 
         if (StringUtils.isBlank(dto.getTxtCalle()))
-            throw new ApiException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "txtCalle"));
+            throw new ApiException(ClassIdEnum.CLASS_DIRECCION_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "txtCalle");
 
         if (dto.getLocalidad() == null || dto.getLocalidad().getId() == null)
-            throw new ApiException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "DireccionCCDTO.localidad.id"));
+            throw new ApiException(ClassIdEnum.CLASS_DIRECCION_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "localidad.id");
 
         if (StringUtils.isBlank(dto.getCodPostal()))
-            throw new ApiException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "DireccionCCDTO.codPostal"));
+            throw new ApiException(ClassIdEnum.CLASS_DIRECCION_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "codPostal");
+
+        if (!isValidTxtNumero(dto.getTxtNumero()))
+            throw new ApiException(ClassIdEnum.CLASS_DIRECCION_CC_BUSINESS, GenericErrorEnum.ERROR_0012, "txtNumero");
+
+        // Verificamos que la localidad existe al mismo tiempo que obtenemos los datos de provincia y país.
+        dto.setLocalidad(localidadGEBusiness.findById(dto.getLocalidad()));
     }
 
-    private void validarOtros(DireccionCCDTO dto) throws RuleException, BusinessException, ApiException {
-        // Verificamos que el valor de txtNumero es válido.
-        if (StringUtils.isNotBlank(dto.getTxtNumero()) //
-                && !StringUtils.isNumeric(dto.getTxtNumero()) //
-                && !StringUtils.trim(dto.getTxtNumero()).equals(DireccionCCDTO.SNUM)) {
-            throw new ApiException(ClassIdEnum.CLASS_DIRECCION_CC_BUSINESS, GenericErrorEnum.ERROR_0012, "txtNumero");
+    /**
+     * Valida si el valor del campo {@code txtNumero} cumple con las reglas establecidas.
+     * <p>
+     * Reglas de validación:
+     * <ul>
+     * <li>El valor no debe estar vacío.</li>
+     * <li>Puede contener guiones medios (-), los cuales se eliminan antes de validar.</li>
+     * <li>Debe ser numérico, aunque puede terminar con una letra (ejemplo: "123A").</li>
+     * <li>Si no cumple las reglas, devuelve {@code false}; en caso contrario, {@code true}.</li>
+     * </ul>
+     *
+     * @param txtNumero
+     *            Cadena que representa el número a validar. Puede ser {@code null}.
+     * @return {@code true} si el valor es válido según las reglas; {@code false} en caso contrario.
+     */
+    public static boolean isValidTxtNumero(@Nullable String txtNumero) {
+        // Verifica que el campo txtNumero no esté vacío
+        if (!StringUtils.isBlank(txtNumero)) {
+
+            // Elimina los guiones medios del valor
+            txtNumero = StringUtils.replace(txtNumero, "-", StringUtils.EMPTY);
+
+            try {
+                // Intenta convertir el valor completo a número
+                Integer.parseInt(txtNumero);
+            } catch (Exception ex) {
+                // Si falla, puede ser porque termina con una letra (ej. "123A")
+
+                // Comprueba si el último carácter es una letra (mayúscula o minúscula)
+                if (StringUtils.contains("qwertyuiopasdfghjklñzxcvbnmQWERTYUIOPASDFGHJKLÑZXCVBNM", StringUtils.right(txtNumero, 1))) {
+                    try {
+                        // Intenta convertir la parte numérica (sin la última letra)
+                        Integer.parseInt(StringUtils.left(txtNumero, txtNumero.length() - 1));
+                    } catch (Exception exs) {
+                        // Si también falla, el valor no es válido
+                        return false;
+                    }
+                } else {
+                    // Si no termina con letra y no es numérico, el valor no es válido
+                    return false;
+                }
+            }
         }
 
-        // Verificamos que la localidad existe.
-        dto.setLocalidad(localidadGEBusiness.findById(dto.getLocalidad(), false));
-
-        if (dto.getLocalidad() == null)
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_TOWN_VAL_NOT_EXISTS));
+        // Si pasa todas las validaciones, el valor es válido
+        return true;
     }
 
     /**
@@ -227,33 +267,38 @@ public class DireccionCCBusiness extends AdapterBasicBusiness<DireccionCCDTO, Di
     }
 
     /**
-     * Formatea el txtNumero en un objeto DireccionCCDTO para que tenga exactamente 3 dígitos. <br>
-     * <br>
-     * Si la cadena no está en blanco y es un número, se convierte a entero y se completa con ceros a la izquierda hasta que tenga 3 dígitos.<br>
-     * Si el número es 0, se establece a null.<br>
-     * Si la cadena no es un número, se eliminan los espacios en blanco al principio y al final.
+     * Formatea el valor del campo {@code txtNumero} a un formato numérico de tres dígitos.
+     * <p>
+     * Reglas de funcionamiento:
+     * <ul>
+     * <li>Si el valor no está vacío ni en blanco, intenta convertirlo a número entero.</li>
+     * <li>Si la conversión es exitosa, devuelve el número formateado con tres dígitos (ejemplo: "007", "123").</li>
+     * <li>Si ocurre un error en la conversión (por ejemplo, contiene letras), devuelve el valor original sin modificar.</li>
+     * <li>Si el valor es nulo o vacío, devuelve el mismo valor (nulo o vacío).</li>
+     * </ul>
      *
-     * @param dto
-     *            El objeto DireccionCCDTO que contiene el txtNumero a formatear.
+     * @param txtNumero
+     *            Cadena que representa el número a formatear. Puede ser {@code null}.
+     * @return El número formateado con tres dígitos si es válido, o el valor original en caso contrario.
      */
-    private void formatTxtNumero(DireccionCCDTO dto) {
-        if (StringUtils.isNotBlank(dto.getTxtNumero())) {
-            // Verifica si la longitud de la cadena es menor que 3
-            if (StringUtils.isNumeric(dto.getTxtNumero())) {
-                int numero = (int) Float.parseFloat(dto.getTxtNumero().replace(",", "."));
-
-                if (numero == 0) {
-                    dto.setTxtNumero(null);
-                } else {
-                    // Si es menor que 3, completa con ceros a la izquierda hasta que tenga 3 dígitos
-                    if (dto.getTxtNumero().length() < 3) {
-                        dto.setTxtNumero(String.format("%03d", numero));
-                    }
-                }
-            } else {
-                dto.setTxtNumero(StringUtils.trim(dto.getTxtNumero()));
+    public static String formatTxtNumero(@Nullable String txtNumero) {
+        // Verifica que el valor no esté vacío ni en blanco
+        if (StringUtils.isNotBlank(txtNumero)) {
+            try {
+                // Intenta convertir el valor a entero y formatearlo con tres dígitos
+                return new DecimalFormat("000").format(Integer.parseInt(txtNumero));
+            } catch (Exception ex) {
+                // Si ocurre un error (por ejemplo, contiene letras), devuelve el valor original
+                return txtNumero;
             }
         }
+
+        // Si el valor es nulo o vacío, devuelve el mismo valor
+        return txtNumero;
+    }
+
+    private void setupData(DireccionCCDTO dto) {
+        dto.setTxtNumero(StringUtils.remove(dto.getTxtNumero(), StringUtils.SPACE));
     }
 
     public void setCodigoPostalGEBusiness(ICodigoPostalGEBusiness codigoPostalGEBusiness) {
