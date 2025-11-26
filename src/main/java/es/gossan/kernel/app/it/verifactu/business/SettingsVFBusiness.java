@@ -128,14 +128,10 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             paramGSBusiness.persistirValor(PARAM_PINTAR_QR, dto.isPintarQR() ? "1" : "0");
             paramGSBusiness.persistirValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES, dto.getMailNotificacionExcepciones());
 
-            if (certificado == null) {
-                if (StringUtils.isBlank(dto.getCertificadoNombre())
-                        && obfuscatedFileService.exists(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE))
-                    obfuscatedFileService.delete(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE);
-            } else {
+            if (certificado != null)
                 obfuscatedFileService.save(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE,
                         new ByteArrayInputStream(certificado));
-            }
+
         } catch (GeneralSecurityException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
@@ -206,22 +202,21 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             if (StringUtils.isBlank(dto.getMailNotificacionExcepciones()))
                 dto.setMailNotificacionExcepciones(MAIL_NOTIFICACION_EXCEPCIONES);
 
-            if (certificado != null) {
-                if (StringUtils.isBlank(dto.getCertificadoNombre()))
-                    throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
-                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_NOMBRE);
+            if (StringUtils.isBlank(dto.getCertificadoNombre()))
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_NOMBRE);
 
-                if (StringUtils.isBlank(dto.getCertificadoPass()))
-                    throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
-                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_PASS);
+            if (StringUtils.isBlank(dto.getCertificadoPass()))
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTING_FIELD_CERTIFICADO_PASS);
 
-                if (!UtilsEnum.instance.validPassword(dto.getCertificadoPass(), true, true, true, true, MIN_PASS_LENGTH))
-                    throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1001,
-                            FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, MIN_PASS_LENGTH);
+            if (!UtilsEnum.instance.validPassword(dto.getCertificadoPass(), true, true, true, true, MIN_PASS_LENGTH))
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1001,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, MIN_PASS_LENGTH);
 
-                if (!CertUtils.validatePKCS12(certificado, dto.getCertificadoPass()))
-                    throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1002);
-            }
+            if (certificado != null && !CertUtils.validatePKCS12(certificado, dto.getCertificadoPass()))
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1002);
+
         } catch (KeyStoreException | NoSuchAlgorithmException | CertificateException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         } catch (IOException e) {
