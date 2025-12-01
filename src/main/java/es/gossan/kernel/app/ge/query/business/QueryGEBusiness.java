@@ -270,11 +270,14 @@ public class QueryGEBusiness extends AdapterBasicBusiness<QueryGEDTO, QueryGEMap
                 map.put(f.getName(), f.getValue());
             }
 
-            QueryExecute qth = new QueryExecute(dataSource, Arrays.asList(query), map, utilsMessages, logInformesDDBB, logReportingBusiness,
+            QueryExecute queryExecute = new QueryExecute(dataSource, Arrays.asList(query), map, utilsMessages, logInformesDDBB, logReportingBusiness,
                     contextApp.getUser().getUsername());
-            qth.run((info, dto, estado) -> {
+
+            queryExecute.addListener((info, dto, estado) -> {
                 QueryGEBusiness.this.proceso(rsQuery, info, dto);
             });
+
+            queryExecute.run();
         }
 
         return rsQuery;

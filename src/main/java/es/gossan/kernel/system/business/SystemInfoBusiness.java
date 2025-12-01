@@ -192,10 +192,12 @@ public class SystemInfoBusiness implements ISystemInfoBusiness {
 
                             QueryExecute queryExecute = new QueryExecute(dataSource, listQueryPeriodo, map, utilsMessages);
 
-                            queryExecute.run((query, queryInfo, estado) -> {
+                            queryExecute.addListener((query, queryInfo, estado) -> {
                                 if (queryInfo != null)
                                     listResultadosQuery.add(0, proceso(query, queryInfo, estado, periodosLoop));
                             });
+
+                            queryExecute.run();
                         }
                     }
                 }
@@ -207,10 +209,12 @@ public class SystemInfoBusiness implements ISystemInfoBusiness {
 
                     QueryExecute queryExecute = new QueryExecute(dataSource, listQueryNoPeriodo, map, utilsMessages);
 
-                    queryExecute.run((query, queryInfo, estado) -> {
+                    queryExecute.addListener((query, queryInfo, estado) -> {
                         if (queryInfo != null)
                             listResultadosQuery.add(0, proceso(query, queryInfo, estado, null));
                     });
+
+                    queryExecute.run();
                 }
             }
 
@@ -286,10 +290,12 @@ public class SystemInfoBusiness implements ISystemInfoBusiness {
 
                     QueryExecute queryExecute = new QueryExecute(dataSource, listQuery, map, utilsMessages);
 
-                    queryExecute.run((query, queryInfo, estado) -> {
+                    queryExecute.addListener((query, queryInfo, estado) -> {
                         if (queryInfo != null)
                             listResultadosQuery.add(0, proceso(query, queryInfo, estado, periodo));
                     });
+
+                    queryExecute.run();
                 }
             }
         }

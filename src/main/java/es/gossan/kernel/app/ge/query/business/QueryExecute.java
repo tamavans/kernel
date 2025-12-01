@@ -32,7 +32,7 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 
-public class QueryExecute {
+public class QueryExecute implements Runnable {
 
     private static final Logger logger = LoggerFactory.getLogger(QueryExecute.class);
 
@@ -45,6 +45,7 @@ public class QueryExecute {
     private boolean logInformesDDBB;
     private ILogReportingBusiness logReportingBusiness;
     private String username;
+    private QueryExcuteListener listener;
 
     public QueryExecute(DataSource dataSource, List<QueryGEDTO> list, Map<String, ?> params, IUtilsMessages utilsMessages) {
         this(dataSource, list, params, utilsMessages, false, null, null);
@@ -60,6 +61,8 @@ public class QueryExecute {
         this.logInformesDDBB = log;
         this.logReportingBusiness = logReportingBusiness;
         this.username = username;
+
+        listener = null;
     }
 
     private boolean runQueryParamXML(QueryExcuteListener queryExceteListener, QueryGEDTO query) throws BusinessException {
@@ -297,7 +300,7 @@ public class QueryExecute {
         return error;
     }
 
-    public void run(QueryExcuteListener listener) {
+    public void run() {
         try {
             boolean error = false;
 
@@ -392,5 +395,9 @@ public class QueryExecute {
                 paramPos++;
             }
         }
+    }
+
+    public void addListener(QueryExcuteListener listener) {
+        this.listener = listener;
     }
 }
