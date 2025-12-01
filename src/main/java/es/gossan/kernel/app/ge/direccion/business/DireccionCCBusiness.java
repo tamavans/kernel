@@ -193,59 +193,8 @@ public class DireccionCCBusiness extends AdapterBasicBusiness<DireccionCCDTO, Di
         if (StringUtils.isBlank(dto.getCodPostal()))
             throw new ApiException(ClassIdEnum.CLASS_DIRECCION_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "codPostal");
 
-        if (!isValidTxtNumero(dto.getTxtNumero()))
-            throw new ApiException(ClassIdEnum.CLASS_DIRECCION_CC_BUSINESS, GenericErrorEnum.ERROR_0012, "txtNumero");
-
         // Verificamos que la localidad existe al mismo tiempo que obtenemos los datos de provincia y país.
         dto.setLocalidad(localidadGEBusiness.findById(dto.getLocalidad()));
-    }
-
-    /**
-     * Valida si el valor del campo {@code txtNumero} cumple con las reglas establecidas.
-     * <p>
-     * Reglas de validación:
-     * <ul>
-     * <li>El valor no debe estar vacío.</li>
-     * <li>Puede contener guiones medios (-), los cuales se eliminan antes de validar.</li>
-     * <li>Debe ser numérico, aunque puede terminar con una letra (ejemplo: "123A").</li>
-     * <li>Si no cumple las reglas, devuelve {@code false}; en caso contrario, {@code true}.</li>
-     * </ul>
-     *
-     * @param txtNumero
-     *            Cadena que representa el número a validar. Puede ser {@code null}.
-     * @return {@code true} si el valor es válido según las reglas; {@code false} en caso contrario.
-     */
-    public static boolean isValidTxtNumero(@Nullable String txtNumero) {
-        // Verifica que el campo txtNumero no esté vacío
-        if (!StringUtils.isBlank(txtNumero)) {
-
-            // Elimina los guiones medios del valor
-            txtNumero = StringUtils.replace(txtNumero, "-", StringUtils.EMPTY);
-
-            try {
-                // Intenta convertir el valor completo a número
-                Integer.parseInt(txtNumero);
-            } catch (Exception ex) {
-                // Si falla, puede ser porque termina con una letra (ej. "123A")
-
-                // Comprueba si el último carácter es una letra (mayúscula o minúscula)
-                if (StringUtils.contains("qwertyuiopasdfghjklñzxcvbnmQWERTYUIOPASDFGHJKLÑZXCVBNM", StringUtils.right(txtNumero, 1))) {
-                    try {
-                        // Intenta convertir la parte numérica (sin la última letra)
-                        Integer.parseInt(StringUtils.left(txtNumero, txtNumero.length() - 1));
-                    } catch (Exception exs) {
-                        // Si también falla, el valor no es válido
-                        return false;
-                    }
-                } else {
-                    // Si no termina con letra y no es numérico, el valor no es válido
-                    return false;
-                }
-            }
-        }
-
-        // Si pasa todas las validaciones, el valor es válido
-        return true;
     }
 
     /**
