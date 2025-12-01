@@ -233,6 +233,7 @@
             f.IND_MODIFICADA,
             f.NUM_FACTREF,
             f.TIPO_ABONO,
+            f.COD_PERIODO,
             c.COD_CONCEPTO,
             c.DES_CONCEPTO,
             c.IMP_FACTURABLE,
@@ -288,7 +289,8 @@
 			f.VERIFACTU_REF_REQUERIMIENTO,
 			f.IND_MODIFICADA,
 			f.NUM_FACTREF,
-			f.TIPO_ABONO
+			f.TIPO_ABONO,
+			f.COD_PERIODO
 		FROM BI_FACTURA f
 		<where>
 			<if test="numFactura != null">
@@ -414,7 +416,8 @@
             f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF,
-            f.TIPO_ABONO
+            f.TIPO_ABONO,
+            f.COD_PERIODO
         FROM BI_FACTURA f
         <where>
             <if test="numFactura != null">
@@ -530,7 +533,8 @@
             f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF,
-            f.TIPO_ABONO
+            f.TIPO_ABONO,
+            f.COD_PERIODO
         FROM BI_FACTURA f
         WHERE f.NUM_FACTINTERNO = #{id}
     </select>
@@ -617,7 +621,8 @@
             f.VERIFACTU_REF_REQUERIMIENTO,
             f.IND_MODIFICADA,
             f.NUM_FACTREF,
-            f.TIPO_ABONO
+            f.TIPO_ABONO,
+            f.COD_PERIODO
         FROM BI_FACTURA f
         WHERE f.NUM_FACTINTERNO = ( select NUM_FACTREF 
                                     from bi_factura 

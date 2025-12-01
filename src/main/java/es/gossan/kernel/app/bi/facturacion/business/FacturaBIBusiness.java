@@ -2930,15 +2930,10 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
      *
      * @throws BusinessException
      *             Si ocurre un error interno durante la operación, como la inexistencia o duplicidad del cliente BI.
-     * @throws ApiException
-     *             Si el objeto {@code dto} o alguna de sus propiedades obligatorias es {@code null}.
      */
-    private void pasarFacturaACobrosSetFecEmision(FacturaBIDTO dto) throws BusinessException, ApiException {
-        if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0001);
-
-        if (dto.getCodCliente() == null)
-            throw new ApiException(ClassIdEnum.CLASS_FACTURA_BI_BUSINESS, GenericErrorEnum.ERROR_0002, "codCliente");
+    private void pasarFacturaACobrosSetFecEmision(FacturaBIDTO dto) throws BusinessException, ApiException, RuleException {
+        Objects.requireNonNull(dto, "dto");
+        Objects.requireNonNull(dto.getCodCliente(), "codCliente");
 
         // Fecha de emisión, fecha actual.
         dto.setFecEmision(UtilsEnum.instance.limpiarFecha(new Date()));
@@ -2946,19 +2941,20 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         // Obtenemos el número de días de vencimiento.
         ClientesBIDTO clienteBI = new ClientesBIDTO(dto.getCodCliente());
 
-        if (dto.getCodPeriodo() == null)
-            clienteBI.setFecFind(dto.getFecEmision());
-        else
+        if (dto.getCodPeriodo() == null) { // Factura inmediata, abonos, etc
+            clienteBI = clientesBIBusiness.findById(clienteBI);
+        } else { // Factura cíclica
             clienteBI.setCodPeriodo(dto.getCodPeriodo());
 
-        List<ClientesBIDTO> listClienteBI = clientesBIBusiness.findBasic(clienteBI);
+            List<ClientesBIDTO> listClienteBI = clientesBIBusiness.findBasic(clienteBI);
 
-        if (listClienteBI.isEmpty())
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format("ClienteBI no encontrado: %s", clienteBI));
-        else if (listClienteBI.size() > 1)
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format("Se esperaba solo un ClienteBI: %s", clienteBI));
+            if (listClienteBI.isEmpty())
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format("ClienteBI no encontrado: %s", clienteBI));
+            else if (listClienteBI.size() > 1)
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, String.format("Se esperaba solo un ClienteBI: %s", clienteBI));
 
-        clienteBI = listClienteBI.get(0);
+            clienteBI = listClienteBI.get(0);
+        }
 
         // Establezco la fecha de vencimiento
         dto.setFecVencimiento(UtilsEnum.instance.addDate(dto.getFecEmision(), clienteBI.getNumDiasvenc().intValue()));
