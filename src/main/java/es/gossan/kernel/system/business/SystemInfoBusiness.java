@@ -194,7 +194,7 @@ public class SystemInfoBusiness implements ISystemInfoBusiness {
 
                             queryExecute.addListener((query, queryInfo, estado) -> {
                                 if (queryInfo != null)
-                                    listResultadosQuery.add(0, proceso(query, queryInfo, estado, periodosLoop));
+                                    listResultadosQuery.add(0, proceso(query, queryInfo, periodosLoop));
                             });
 
                             queryExecute.run();
@@ -211,7 +211,7 @@ public class SystemInfoBusiness implements ISystemInfoBusiness {
 
                     queryExecute.addListener((query, queryInfo, estado) -> {
                         if (queryInfo != null)
-                            listResultadosQuery.add(0, proceso(query, queryInfo, estado, null));
+                            listResultadosQuery.add(0, proceso(query, queryInfo, null));
                     });
 
                     queryExecute.run();
@@ -224,7 +224,7 @@ public class SystemInfoBusiness implements ISystemInfoBusiness {
         }
     }
 
-    private ResultadosQuery proceso(QueryGEDTO query, QueryInfoDTO queryInfo, int estado, PeriodosBIDTO periodo) {
+    private ResultadosQuery proceso(QueryGEDTO query, QueryInfoDTO queryInfo, PeriodosBIDTO periodo) {
         ResultadosQuery rsQuery = new ResultadosQuery();
 
         if (periodo == null)
@@ -292,7 +292,7 @@ public class SystemInfoBusiness implements ISystemInfoBusiness {
 
                     queryExecute.addListener((query, queryInfo, estado) -> {
                         if (queryInfo != null)
-                            listResultadosQuery.add(0, proceso(query, queryInfo, estado, periodo));
+                            listResultadosQuery.add(0, proceso(query, queryInfo, periodo));
                     });
 
                     queryExecute.run();
