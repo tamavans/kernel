@@ -227,9 +227,9 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
 
         // Si no existe ningún modo de trabajo el sistema no está trabajando con VeriFactu en la fecha de emisión de la factura.
         if (modoTrabajo == null) {
-            // Todas las facturas emitidas desde del 01/01/2026 tienen que tener un modo de trabajo VeriFactu.
+            // Todas las facturas emitidas desde del 01/01/2027 tienen que tener un modo de trabajo VeriFactu.
             Calendar fecInicioVeriFactu = Calendar.getInstance();
-            fecInicioVeriFactu.set(2026, 0, 1);
+            fecInicioVeriFactu.set(2027, 0, 1);
 
             if (date.compareTo(fecInicioVeriFactu.getTime()) >= 0)
                 throw new RuleException(ClassIdEnum.CLASS_MODOS_TRABAJO_VF_BUSINESS, ClassErrorEnum.ERROR_1001,
