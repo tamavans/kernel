@@ -753,36 +753,32 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
     /**
      * Rehabilitar abonado pasa previamente por la pantalla en gosbilling para validar los datos. Por eso necesitamos utilizar los datos del DTO y
      * además para comprobar si el usuario puede ser rehabilitado. Los datos ya estarían validados si hemos pasadom por la pantalla, si estamos usando
-     * la API vienen de base de datos y tambiñen deberñian ser vñalidos
+     * la API vienen de base de datos y también deberían ser válidos
      */
     @Override
     public void rehabilitarClienteEnBaja(ClienteCCDTO dto) throws BusinessException, RuleException, ApiException {
-
-        if (!gosSecurity.tienePermiso(GosPermisosEnum.REHABILITAR_CLIENTE)) {
-            throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
-        }
-
-        if (dto == null)
-            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
-
-        if (dto.getId() == null)
-            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
-
-        ClienteCCDTO dtoBD = findById(new ClienteCCDTO(dto.getId()));
-
-        if (dtoBD.getFecBaja() == null)
-            throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, ClassErrorEnum.ERROR_1001);
-
         try {
-            if (dto.getCodClienteP() != null) {
+            if (!gosSecurity.tienePermiso(GosPermisosEnum.REHABILITAR_CLIENTE))
+                throw new RuleException(FinalKeyPropertiesEnum.FALTAN_PERMISOS);
+
+            if (dto == null)
+                throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0001);
+
+            if (dto.getId() == null)
+                throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, GenericErrorEnum.ERROR_0002, ID);
+
+            ClienteCCDTO dtoBD = findById(new ClienteCCDTO(dto.getId()));
+
+            if (dtoBD.getFecBaja() == null)
+                throw new ApiException(ClassIdEnum.CLASS_CLIENTE_CC_BUSINESS, ClassErrorEnum.ERROR_1001);
+
+            if (dto.getCodClienteP() != null)
                 getDao().updatePadreRehabilitar(dto);
-            }
 
             dto.setFecBaja(null);
             dto.setFecDesde(UtilsEnum.instance.limpiarFecha(new Date()));
             dto.setFecHasta(null);
-            dto.setCodSec(dto.getCodSec() + 1); // el insert ya lo calcula a partir del último COD_SEC,
-                                                // actualizamos el objeto sincronicar con la bbdd y sevea el valor correcto en el log.
+            dto.setCodSec(null);
 
             configureClienteCCBusiness.setUpForUpdate(dto, dtoBD);
             validarClienteCCBusiness.checkForUpdate(dto, dtoBD);
@@ -794,11 +790,11 @@ public class ClienteCCBusiness extends AdapterBasicBusiness<ClienteCCDTO, Client
             logDTO.setClass(ClienteCCBusiness.class);
             logDTO.setTxtOperacion(ILogCCBusiness.OPERACION.REHABILITAR.name());
             logCCBusiness.create(logDTO);
-        } catch (Exception e) {
+
+            operacionesLogGEBusiness.addOperacion(IOperacionesLogGEBusiness.USERTASK.REHABILITAR_CLIENTE);
+        } catch (SQLException | GossanMapperException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
-
-        operacionesLogGEBusiness.addOperacion(IOperacionesLogGEBusiness.USERTASK.REHABILITAR_CLIENTE);
     }
 
     @Override

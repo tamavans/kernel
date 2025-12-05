@@ -58,7 +58,7 @@ class ConfigureClienteCCBusiness implements IConfigureClienteCCBusiness {
             }
         }
 
-        dto.setCodSec(1l);
+        dto.setCodSec(null);
         dto.setCodTipcliente(0l);
         dto.setFecAlta(new Date());
         dto.setFecDesde(new Date());

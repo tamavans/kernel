@@ -6,6 +6,9 @@
 <mapper namespace="es.gossan.kernel.app.cc.clientes.mapper.ClienteCCMapper">
 
     <insert id="save" parameterType="ClienteCCDTO">
+        <selectKey keyProperty="codSec" resultType="Long" order="BEFORE">
+            SELECT NVL(MAX (COD_SEC),0)+1 FROM CC_CLIENTES WHERE COD_CLIENTE = #{id, javaType=long,jdbcType=NUMERIC}
+        </selectKey>
         INSERT INTO
         CC_CLIENTES
         (COD_CLIENTE, COD_SEC, COD_CLIENTE_P, FEC_ALTA, FEC_BAJA, FEC_DESDE, FEC_HASTA, IND_ALTA,
@@ -18,7 +21,7 @@
         ,COD_PASS_TOKEN)
         VALUES
         ( #{id, javaType=long,jdbcType=NUMERIC},
-        (SELECT NVL(MAX (COD_SEC),0)+1 FROM CC_CLIENTES WHERE COD_CLIENTE = #{id, javaType=long,jdbcType=NUMERIC}) ,
+        #{codSec, javaType=long,jdbcType=NUMERIC},
         #{codClienteP, javaType=long,jdbcType=NUMERIC},
         #{fecAlta, javaType=Date, jdbcType=TIMESTAMP},
         #{fecBaja, javaType=Date, jdbcType=TIMESTAMP},
