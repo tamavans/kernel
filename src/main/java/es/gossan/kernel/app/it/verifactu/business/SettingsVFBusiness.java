@@ -20,7 +20,9 @@ import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
 import es.gossan.common.utils.Constantes;
 import es.gossan.common.utils.UtilsEnum;
 import es.gossan.helpers.cert.CertUtils;
+import es.gossan.helpers.core.utils.CacheUtil;
 import es.gossan.helpers.encryption.SecureEncryptionUtils;
+import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
@@ -96,14 +98,17 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
 
     private final IParamGSBusiness paramGSBusiness;
     private final IObfuscatedFileService obfuscatedFileService;
+    private final IContextApp contextApp;
 
     @Autowired
     public SettingsVFBusiness( //
             IParamGSBusiness paramGSBusiness, //
-            IObfuscatedFileService obfuscatedFileService //
+            IObfuscatedFileService obfuscatedFileService, //
+            IContextApp contextApp //
     ) {
         this.paramGSBusiness = paramGSBusiness;
         this.obfuscatedFileService = obfuscatedFileService;
+        this.contextApp = contextApp;
     }
 
     @Override
@@ -132,6 +137,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
                 obfuscatedFileService.save(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE,
                         new ByteArrayInputStream(certificado));
 
+            persistirToCache(dto);
         } catch (GeneralSecurityException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
@@ -140,31 +146,37 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
     @Override
     public SettingVFDTO recuperar() throws RuleException, BusinessException, ApiException {
         try {
-            SettingVFDTO setting = new SettingVFDTO();
+            SettingVFDTO setting = recuperarFromCache();
 
-            String valor = paramGSBusiness.obtenerValor(PARAM_ENTORNO_PRUEBAS);
+            if (setting == null) {
+                setting = new SettingVFDTO();
 
-            if (StringUtils.isNumeric(valor))
-                setting.setEntornoPruebas(Double.parseDouble(valor) != 0);
-            else
-                setting.setEntornoPruebas(true);
+                String valor = paramGSBusiness.obtenerValor(PARAM_ENTORNO_PRUEBAS);
 
-            setting.setUrlValidarFacturasVerificables(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES));
-            setting.setUrlValidarFacturasVerificablesTest(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST));
-            setting.setUrlValidarFacturasNoVerificables(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES));
-            setting.setUrlValidarFacturasNoVerificablesTest(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST));
-            setting.setCertificadoNombre(paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_NOMBRE));
-            setting.setCertificadoPass(obtenerCertificadoPass());
-            setting.setNumeroInstalacion(paramGSBusiness.obtenerValor(PARAM_NUMERO_INSTALACION));
+                if (StringUtils.isNumeric(valor))
+                    setting.setEntornoPruebas(Double.parseDouble(valor) != 0);
+                else
+                    setting.setEntornoPruebas(true);
 
-            valor = paramGSBusiness.obtenerValor(PARAM_PINTAR_QR);
+                setting.setUrlValidarFacturasVerificables(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES));
+                setting.setUrlValidarFacturasVerificablesTest(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_VERIFICABLES_TEST));
+                setting.setUrlValidarFacturasNoVerificables(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES));
+                setting.setUrlValidarFacturasNoVerificablesTest(paramGSBusiness.obtenerValor(PARAM_URL_VALIDAR_FACTURAS_NO_VERIFICABLES_TEST));
+                setting.setCertificadoNombre(paramGSBusiness.obtenerValor(PARAM_CERTIFICADO_NOMBRE));
+                setting.setCertificadoPass(obtenerCertificadoPass());
+                setting.setNumeroInstalacion(paramGSBusiness.obtenerValor(PARAM_NUMERO_INSTALACION));
 
-            if (StringUtils.isNumeric(valor))
-                setting.setPintarQR(Double.parseDouble(valor) != 0);
-            else
-                setting.setPintarQR(false);
+                valor = paramGSBusiness.obtenerValor(PARAM_PINTAR_QR);
 
-            setting.setMailNotificacionExcepciones(paramGSBusiness.obtenerValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES));
+                if (StringUtils.isNumeric(valor))
+                    setting.setPintarQR(Double.parseDouble(valor) != 0);
+                else
+                    setting.setPintarQR(false);
+
+                setting.setMailNotificacionExcepciones(paramGSBusiness.obtenerValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES));
+
+                persistirToCache(setting);
+            }
 
             return setting;
         } catch (GeneralSecurityException e) {
@@ -245,4 +257,22 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
         else
             return null;
     }
+
+    private SettingVFDTO recuperarFromCache() {
+        return CacheUtil.service.getResource(//
+                contextApp.getUser().getConnectionProfile().name(), //
+                getClass().getName(), //
+                "SettingVFDTO", //
+                SettingVFDTO.class);
+    }
+
+    private void persistirToCache(SettingVFDTO dto) {
+        CacheUtil.service.addResource( //
+                contextApp.getUser().getConnectionProfile().name(), //
+                getClass().getName(), //
+                "SettingVFDTO", //
+                dto, //
+                CacheUtil.MAX_TIME_ALIVE_NO_EXPIRATION);
+    }
+
 }
