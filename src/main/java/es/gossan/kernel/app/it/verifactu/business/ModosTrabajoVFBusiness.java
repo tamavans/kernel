@@ -71,6 +71,8 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
 
     private static final FSync<Long, ModoTrabajoVFDTO, ModoTrabajoVFDTO> createSync = new FSync<>();
 
+    private ISettingsVFBusiness settingsVFBusiness;
+
     @Override
     public void init() {
         // No hacemos nada.
@@ -227,11 +229,8 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
 
         // Si no existe ningún modo de trabajo el sistema no está trabajando con VeriFactu en la fecha de emisión de la factura.
         if (modoTrabajo == null) {
-            // Todas las facturas emitidas desde del 01/01/2027 tienen que tener un modo de trabajo VeriFactu.
-            Calendar fecInicioVeriFactu = Calendar.getInstance();
-            fecInicioVeriFactu.set(2027, 0, 1);
-
-            if (date.compareTo(fecInicioVeriFactu.getTime()) >= 0)
+            // Todas las facturas emitidas desde la fecha inicio de verifactu tienen que tener asociada una empresa con modo de trabajo VeriFactu.
+            if (date.compareTo(settingsVFBusiness.recuperar().getFechaInicio()) >= 0)
                 throw new RuleException(ClassIdEnum.CLASS_MODOS_TRABAJO_VF_BUSINESS, ClassErrorEnum.ERROR_1001,
                         new SimpleDateFormat(Constantes.DateFormat.EU_DATE).format(date));
             else
@@ -280,5 +279,9 @@ public class ModosTrabajoVFBusiness extends AdapterBasicBusiness<ModoTrabajoVFDT
         }
 
         return fechaFinRemisionVoluntaria == null ? null : UtilsEnum.instance.addDate(fechaFinRemisionVoluntaria, -1);
+    }
+
+    public void setSettingsVFBusiness(ISettingsVFBusiness settingsVFBusiness) {
+        this.settingsVFBusiness = settingsVFBusiness;
     }
 }
