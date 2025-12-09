@@ -1398,4 +1398,5 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_TXT_PRESENTADOR_ALTER = "es.gossan.gosbilling.co.formasPago.field.txtPresentadorAlter";
     public static final String ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_SUFIJO_ALTER = "es.gossan.gosbilling.co.formasPago.field.indSufijoAlter";
     public static final String ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_PERSONA_ALTER = "es.gossan.gosbilling.co.formasPago.field.indPersonaAlter";
+    public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_FECHAINICIO = "es.gossan.gosbilling.integration.verifactu.settings.field.fechaInicio";
 }

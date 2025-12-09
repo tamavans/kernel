@@ -7,6 +7,9 @@ import java.security.GeneralSecurityException;
 import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
 import java.security.cert.CertificateException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -92,6 +95,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
     private static final String PARAM_NUMERO_INSTALACION = "VERIFACTU_NUMERO_INSTALACION";
     private static final String PARAM_PINTAR_QR = "VERIFACTU_PINTAR_QR";
     private static final String PARAM_MAIL_NOTIFICACION_EXCEPCIONES = "VERIFACTU_MAIL_NOTIFICACION_EXCEPCIONES";
+    private static final String PARAM_FECHA_INICIO = "VERIFACTU_FECHA_INICIO";
 
     private static final String MAIL_NOTIFICACION_EXCEPCIONES = "mmmadrid@gossan.es, manuel@gossan.es, soporte@gossan.es";
     private static final int MIN_PASS_LENGTH = 15;
@@ -132,6 +136,7 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
             paramGSBusiness.persistirValor(PARAM_NUMERO_INSTALACION, dto.getNumeroInstalacion());
             paramGSBusiness.persistirValor(PARAM_PINTAR_QR, dto.isPintarQR() ? "1" : "0");
             paramGSBusiness.persistirValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES, dto.getMailNotificacionExcepciones());
+            paramGSBusiness.persistirValor(PARAM_FECHA_INICIO, new SimpleDateFormat(Constantes.DateFormat.ISO_DATE).format(dto.getFechaInicio()));
 
             if (certificado != null)
                 obfuscatedFileService.save(SettingsVFBusiness.class.getSimpleName() + PARAM_CERTIFICADO_NOMBRE,
@@ -175,11 +180,21 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
 
                 setting.setMailNotificacionExcepciones(paramGSBusiness.obtenerValor(PARAM_MAIL_NOTIFICACION_EXCEPCIONES));
 
+                valor = paramGSBusiness.obtenerValor(PARAM_FECHA_INICIO);
+
+                if (StringUtils.isBlank(valor)) {
+                    Calendar calendar = Calendar.getInstance();
+                    calendar.set(2027, 0, 1, 0, 0, 0); // Por defecto el 01/01/2027
+                    setting.setFechaInicio(calendar.getTime());
+                } else {
+                    setting.setFechaInicio(new SimpleDateFormat(Constantes.DateFormat.ISO_DATE).parse(valor));
+                }
+
                 persistirToCache(setting);
             }
 
             return setting;
-        } catch (GeneralSecurityException e) {
+        } catch (GeneralSecurityException | ParseException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
@@ -228,6 +243,10 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
 
             if (certificado != null && !CertUtils.validatePKCS12(certificado, dto.getCertificadoPass()))
                 throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1002);
+
+            if (dto.getFechaInicio() == null)
+                throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, GenericErrorEnum.ERROR_0002,
+                        FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_FECHAINICIO);
 
         } catch (KeyStoreException | NoSuchAlgorithmException | CertificateException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
