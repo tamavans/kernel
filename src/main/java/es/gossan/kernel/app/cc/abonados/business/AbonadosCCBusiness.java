@@ -1316,7 +1316,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         rootSubscriber.setTxtTerminal(abonado.getTxtTerminal());
         writeTxtTerminalChilds(txtTerminalChilds, rootSubscriber);
 
-        if (txtTerminalChilds.length() > 0) {
+        if (!txtTerminalChilds.isEmpty()) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.BUSINESS_ABONADO_VALIDAR_DELETE_WITH_CHILDS,
                     abonado.getTxtTerminal() != null ? abonado.getTxtTerminal() : String.valueOf(abonado.getId()), txtTerminalChilds.substring(2)));
         }
@@ -2948,7 +2948,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                 }
             }
 
-            if (!error.toString().isEmpty()) {
+            if (!error.isEmpty()) {
                 throw new ApiException(ClassIdEnum.CLASS_ABONADOS_CC_BUSINESS, ClassErrorEnum.ERROR_1006, error.toString());
             }
         }
