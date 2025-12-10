@@ -164,9 +164,9 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
          */
         ERROR_1005("1005", "No se puede instalar un abonado si está en baja"), //
         /**
-         * Description: Solape de fecha para el servicios: {0}
+         * Description: Solape de fecha para el servicio: {0}
          */
-        ERROR_1006("1006", "Solape de fecha para el servicios: {0}")
+        ERROR_1006("1006", "Solape de fecha para el servicio: {0}")
 
         ;
 
