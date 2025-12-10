@@ -23,6 +23,7 @@ import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.lang.Nullable;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -86,6 +87,7 @@ import es.gossan.kernel.app.co.cobros.business.IIntroCarteraCOBusiness;
 import es.gossan.kernel.app.it.gosresources.GosResourcesConn;
 import es.gossan.kernel.app.it.verifactu.business.IExcepcionesVFBusiness;
 import es.gossan.kernel.app.it.verifactu.business.IModosTrabajoVFBusiness;
+import es.gossan.kernel.app.it.verifactu.business.ISettingsVFBusiness;
 import es.gossan.kernel.app.mk.business.IGRPServicioConceptoBusiness;
 import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.OperationResult;
@@ -106,6 +108,7 @@ import es.gossan.kernel.security.GosSecurity;
 import es.gossan.kernel.security.dto.GosUserDTO;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 import es.gossan.kernel.system.ssh.ISSHBusiness;
+import lombok.Setter;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, FacturaBICriteriaDTO, FacturaBIMapper> implements IFacturaBIBusiness {
@@ -171,31 +174,58 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     private static Object lockProcesosPasoCobrosActivos = new Object();
     private static Integer procesosPasoCobrosActivos = 0;
 
+    @Setter
     private transient IContextApp contextApp;
+    @Setter
     private transient GosSecurity gosSecurity;
+    @Setter
     private IFacturaAbonadoBIBusiness facturaAbonadoBIBusiness;
+    @Setter
     private IFacturaConceptoBIBusiness facturaConceptoBIBusiness;
+    @Setter
     private IConceptosBIBusiness conceptosBIBusiness;
+    @Setter
     private IIntroCarteraCOBusiness introCarteraCOBusiness;
+    @Setter
     private ICarteraCOBusiness carteraCOBusiness;
+    @Setter
     private ICanceladoCOBusiness canceladoCOBusiness;
+    @Setter
     private IImpuestoBIBusiness impuestoBIBusiness;
+    @Setter
     private ILogCCBusiness logCCBusiness;
+    @Setter
     private transient ICollectionCOBusiness collectionCOBusiness;
+    @Setter
     private IFormasPagoCOBusiness formasPagoCOBusiness;
+    @Setter
     private IDatosGeneralesCOBusiness datosGeneralesCOBusiness;
+    @Setter
     private IGRPServicioConceptoBusiness grpServicioConceptoBusiness;
+    @Setter
     private IParamGSBusiness paramGSBusiness;
+    @Setter
     private transient IProcessBusiness processBusiness;
+    @Setter
     private IClientesBIBusiness clientesBIBusiness;
+    @Setter
     private transient ISSHBusiness sshBusiness;
+    @Setter
     private IMessageMQBusiness messageMQBusiness;
+    @Setter
     private transient IBonoSocialBIBusiness bonoSocialBIBusiness;
+    @Setter
     private transient GosResourcesConn gosResourcesConn;
+    @Setter
     private IModosTrabajoVFBusiness modosTrabajoVFBusiness;
+    @Setter
     private IExcepcionesVFBusiness excepcionesVFBusiness;
+    @Setter
     private INumSerieFormatoBIBusiness numSerieFormatoBIBusiness;
+    @Setter
     private INumSerieBIBusiness numSerieBIBusiness;
+    @Setter
+    private transient ISettingsVFBusiness settingsVFBusiness;
 
     @Override
     public void init() {
@@ -1932,20 +1962,25 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
 
     @Override
     public OperationResult<FacturaBIDTO> pasoACobros(FacturaBICriteriaDTO dto) throws BusinessException, RuleException, ApiException {
-        return pasoACobros(dto, new Date());
+        return pasoACobros(dto, true, null);
     }
 
     @Override
-    public OperationResult<FacturaBIDTO> pasoACobros(FacturaBICriteriaDTO dto, Date fechaGeneracion)
+    public OperationResult<FacturaBIDTO> pasoACobros(FacturaBICriteriaDTO dto, boolean asignarFechaGeneracion, @Nullable Date fechaEmision)
             throws BusinessException, RuleException, ApiException {
         Objects.requireNonNull(dto, DTO);
 
         try {
+            if (fechaEmision == null || new Date().compareTo(settingsVFBusiness.recuperar().getFechaInicio()) >= 0)
+                fechaEmision = new Date();
+
+            fechaEmision = UtilsEnum.instance.limpiarFecha(fechaEmision);
+
             if (dto.getId() != null) {
                 if (!gosSecurity.tienePermiso(GosPermisosEnum.PASO_COBROS_FACTURA))
                     throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
 
-                pasarFacturaACobros(getDao().findHeader(dto), fechaGeneracion);
+                pasarFacturaACobros(getDao().findHeader(dto), asignarFechaGeneracion, fechaEmision);
 
                 OperationResult<FacturaBIDTO> operationResult = new OperationResult<>(getDao().findHeader(dto));
 
@@ -1960,7 +1995,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
                     throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.FALTAN_PERMISOS));
 
                 synchronized (FacturaBIBusiness.class) {
-                    pasoACobrosCiclo(dto);
+                    pasoACobrosCiclo(dto, fechaEmision);
                 }
 
                 return null;
@@ -1973,7 +2008,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     /**
      * Pasa a cobro todas las facturas de un derminado ciclo.
      */
-    private void pasoACobrosCiclo(FacturaBICriteriaDTO dto)
+    private void pasoACobrosCiclo(FacturaBICriteriaDTO dto, Date fechaEmision)
             throws SQLException, GossanMapperException, BusinessException, RuleException, ApiException {
         Objects.requireNonNull(dto.getCodPeriodo(), DTO);
         Objects.requireNonNull(dto.getCodPeriodo(), "dto.codPeriodo");
@@ -2009,7 +2044,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
             for (FacturaBIDTO f : listadoFactura) {
                 try {
                     if (f.getTotFactura() != 0)
-                        pasarFacturaACobros(f, new Date());
+                        pasarFacturaACobros(f, true, fechaEmision);
                 } catch (Exception e) {
                     logcc.setDescription(String.format("ERROR PASO A COBRO ID [%s] PERIODO [%s] FACTURA ID [%s] FACTURA NÚMERO [%s]",
                             Thread.currentThread().getId(), dto.getCodPeriodo(), f.getId(), f.getNumFactura()));
@@ -2029,7 +2064,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     /**
      * Pasa una factura a cobro y aplica las propiedades relacionadas con el paso a cobro a la factura.
      */
-    private CarteraCODTO moverFacturaACobros(FacturaBIDTO factura, Date fechaGeneracion) throws BusinessException, ApiException {
+    private CarteraCODTO moverFacturaACobros(FacturaBIDTO factura, boolean asignarFechaGeneracion) throws BusinessException, ApiException {
         CarteraCODTO cartera = null;
 
         TipoDocumentoEnum tdoc = TipoDocumentoEnum.inverse(factura.getTipDocum());
@@ -2040,7 +2075,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         try {
             IntroCarteraCODTO intro = crearIntroCartera(factura);
             introCarteraCOBusiness.create(intro);
-            cartera = carteraCOBusiness.create(crearCartera(intro, factura, fechaGeneracion));
+            cartera = carteraCOBusiness.create(crearCartera(intro, factura, asignarFechaGeneracion));
             factura.setIndPacobros(Constantes.Facturas.EN_COBRO);
 
             createMessagePasoACobros(factura);
@@ -2107,7 +2142,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     /***
      * A partir de una factura y el paso a cobro genera la deuda.
      */
-    private CarteraCODTO crearCartera(IntroCarteraCODTO item, FacturaBIDTO factura, Date fechaGeneracion) {
+    private CarteraCODTO crearCartera(IntroCarteraCODTO item, FacturaBIDTO factura, boolean asignarFechaGeneracion) {
         CarteraCODTO cartera = new CarteraCODTO();
 
         cartera.setId(item.getCodIntroCartera());
@@ -2134,7 +2169,9 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         cartera.setFecEfectividad(new Date());
         cartera.setFecAntiguedad(new Date());
         cartera.setFecVencimiento(factura.getFecVencimiento());
-        cartera.setFecGeneracion(fechaGeneracion);
+
+        if (asignarFechaGeneracion)
+            cartera.setFecGeneracion(new Date());
 
         cartera.setTxtTitular(item.getTxtTitular());
         if (StringUtils.isBlank(cartera.getTxtTitular())) {
@@ -2158,7 +2195,8 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
     /**
      * Pasa una factura a cobro. Si no es un abono y se ha configurado la factura se pagará automáticamente, si no se paga se intenta amortizar.
      */
-    private void pasarFacturaACobros(FacturaBIDTO factura, Date fechaGeneracion) throws BusinessException, ApiException, RuleException {
+    private void pasarFacturaACobros(FacturaBIDTO factura, boolean asignarFechaGeneracion, Date fechaEmision)
+            throws BusinessException, ApiException, RuleException {
         Objects.requireNonNull(factura, "factura");
         Objects.requireNonNull(factura.getId(), "factura.id");
         Objects.requireNonNull(factura.getCodCliente(), "factura.codCliente");
@@ -2191,7 +2229,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         logCCBusiness.create(logcc);
 
         // Asignamos fecha de emisión y vencimiento.
-        pasarFacturaACobrosSetFecEmision(factura);
+        pasarFacturaACobrosSetFecEmision(factura, fechaEmision);
 
         // Asignamos número a la factura.
         pasarFacturaACobrosSetNumFactura(factura);
@@ -2200,7 +2238,7 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         pasarFacturaACobrosVeriFactu(factura);
 
         // Movemos la factura a cobros.
-        CarteraCODTO cartera = moverFacturaACobros(factura, fechaGeneracion);
+        CarteraCODTO cartera = moverFacturaACobros(factura, asignarFechaGeneracion);
 
         // Actualizamos la factura en base de datos para persistir los cambios relacionados con:
         // - Asignación de número de factura.
@@ -2924,19 +2962,19 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
      *            </ul>
      *            Al finalizar la ejecución, se actualizan las siguientes propiedades del objeto:
      *            <ul>
-     *            <li>{@code fecEmision} – Fecha de emisión, establecida con la fecha actual.</li>
+     *            <li>{@code fecEmision} – Fecha de emisión de la factura.</li>
      *            <li>{@code fecVencimiento} – Fecha de vencimiento calculada en función de los días de vencimiento del cliente BI.</li>
      *            </ul>
      *
      * @throws BusinessException
      *             Si ocurre un error interno durante la operación, como la inexistencia o duplicidad del cliente BI.
      */
-    private void pasarFacturaACobrosSetFecEmision(FacturaBIDTO dto) throws BusinessException, ApiException, RuleException {
+    private void pasarFacturaACobrosSetFecEmision(FacturaBIDTO dto, Date fechaEmision) throws BusinessException, ApiException, RuleException {
         Objects.requireNonNull(dto, "dto");
         Objects.requireNonNull(dto.getCodCliente(), "codCliente");
 
-        // Fecha de emisión, fecha actual.
-        dto.setFecEmision(UtilsEnum.instance.limpiarFecha(new Date()));
+        // Fecha de emisión.
+        dto.setFecEmision(fechaEmision);
 
         // Obtenemos el número de días de vencimiento.
         ClientesBIDTO clienteBI = new ClientesBIDTO(dto.getCodCliente());
@@ -2995,103 +3033,4 @@ public class FacturaBIBusiness extends AdapterBasicBusiness<FacturaBIDTO, Factur
         FacturaBIBusiness.procesosPasoCobrosActivos = procesosPasoCobrosActivos;
     }
 
-    public void setContextApp(IContextApp contextApp) {
-        this.contextApp = contextApp;
-    }
-
-    public void setGosSecurity(GosSecurity gosSecurity) {
-        this.gosSecurity = gosSecurity;
-    }
-
-    public void setFacturaAbonadoBIBusiness(IFacturaAbonadoBIBusiness facturaAbonadoBIBusiness) {
-        this.facturaAbonadoBIBusiness = facturaAbonadoBIBusiness;
-    }
-
-    public void setFacturaConceptoBIBusiness(IFacturaConceptoBIBusiness facturaConceptoBIBusiness) {
-        this.facturaConceptoBIBusiness = facturaConceptoBIBusiness;
-    }
-
-    public void setConceptosBIBusiness(IConceptosBIBusiness conceptosBIBusiness) {
-        this.conceptosBIBusiness = conceptosBIBusiness;
-    }
-
-    public void setIntroCarteraCOBusiness(IIntroCarteraCOBusiness introCarteraCOBusiness) {
-        this.introCarteraCOBusiness = introCarteraCOBusiness;
-    }
-
-    public void setCarteraCOBusiness(ICarteraCOBusiness carteraCOBusiness) {
-        this.carteraCOBusiness = carteraCOBusiness;
-    }
-
-    public void setCanceladoCOBusiness(ICanceladoCOBusiness canceladoCOBusiness) {
-        this.canceladoCOBusiness = canceladoCOBusiness;
-    }
-
-    public void setImpuestoBIBusiness(IImpuestoBIBusiness impuestoBIBusiness) {
-        this.impuestoBIBusiness = impuestoBIBusiness;
-    }
-
-    public void setLogCCBusiness(ILogCCBusiness logCCBusiness) {
-        this.logCCBusiness = logCCBusiness;
-    }
-
-    public void setCollectionCOBusiness(ICollectionCOBusiness collectionCOBusiness) {
-        this.collectionCOBusiness = collectionCOBusiness;
-    }
-
-    public void setFormasPagoCOBusiness(IFormasPagoCOBusiness formasPagoCOBusiness) {
-        this.formasPagoCOBusiness = formasPagoCOBusiness;
-    }
-
-    public void setDatosGeneralesCOBusiness(IDatosGeneralesCOBusiness datosGeneralesCOBusiness) {
-        this.datosGeneralesCOBusiness = datosGeneralesCOBusiness;
-    }
-
-    public void setGrpServicioConceptoBusiness(IGRPServicioConceptoBusiness grpServicioConceptoBusiness) {
-        this.grpServicioConceptoBusiness = grpServicioConceptoBusiness;
-    }
-
-    public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {
-        this.paramGSBusiness = paramGSBusiness;
-    }
-
-    public void setProcessBusiness(IProcessBusiness processBusiness) {
-        this.processBusiness = processBusiness;
-    }
-
-    public void setClientesBIBusiness(IClientesBIBusiness clientesBIBusiness) {
-        this.clientesBIBusiness = clientesBIBusiness;
-    }
-
-    public void setSshBusiness(ISSHBusiness sshBusiness) {
-        this.sshBusiness = sshBusiness;
-    }
-
-    public void setMessageMQBusiness(IMessageMQBusiness messageMQBusiness) {
-        this.messageMQBusiness = messageMQBusiness;
-    }
-
-    public void setBonoSocialBIBusiness(IBonoSocialBIBusiness bonoSocialBIBusiness) {
-        this.bonoSocialBIBusiness = bonoSocialBIBusiness;
-    }
-
-    public void setGosResourcesConn(GosResourcesConn gosResourcesConn) {
-        this.gosResourcesConn = gosResourcesConn;
-    }
-
-    public void setModosTrabajoVFBusiness(IModosTrabajoVFBusiness modosTrabajoVFBusiness) {
-        this.modosTrabajoVFBusiness = modosTrabajoVFBusiness;
-    }
-
-    public void setExcepcionesVFBusiness(IExcepcionesVFBusiness excepcionesVFBusiness) {
-        this.excepcionesVFBusiness = excepcionesVFBusiness;
-    }
-
-    public void setNumSerieFormatoBIBusiness(INumSerieFormatoBIBusiness numSerieFormatoBIBusiness) {
-        this.numSerieFormatoBIBusiness = numSerieFormatoBIBusiness;
-    }
-
-    public void setNumSerieBIBusiness(INumSerieBIBusiness numSerieBIBusiness) {
-        this.numSerieBIBusiness = numSerieBIBusiness;
-    }
 }

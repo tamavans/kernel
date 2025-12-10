@@ -119,7 +119,7 @@ public class FacturaInmediataDevolucionDecorator extends DevolucionAbstractDecor
                             UtilsEnum.instance.sleep(1000);
                             List<DatosGeneralesCODTO> listDatosGenerales = datosGeneralesCOBusiness.findAll(null);
                             if (listDatosGenerales.get(0).getIndRemesarDevN19() == 0) {
-                                facturaBIBusiness.pasoACobros(new FacturaBICriteriaDTO(numf), null);
+                                facturaBIBusiness.pasoACobros(new FacturaBICriteriaDTO(numf), false, null);
                             } else {
                                 facturaBIBusiness.pasoACobros(new FacturaBICriteriaDTO(numf));
                             }

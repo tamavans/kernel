@@ -39,6 +39,18 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     void pagar(FacturaBIDTO dto, CodigoProcesoPagoEnum modoPago, String descripcion) throws BusinessException, RuleException;
 
+    /**
+     * Realiza el paso a cobros de una factura o varias facturas utilizando valores por defecto.
+     *
+     * <p>
+     * Este método es una versión simplificada que delega en {@link #pasoACobros(FacturaBICriteriaDTO, boolean, Date)} aplicando las siguientes
+     * reglas:
+     * </p>
+     * <ul>
+     * <li>Se asigna la fecha de generación de la factura ({@code asignarFechaGeneracion = true}).</li>
+     * <li>No se especifica fecha de emisión, por lo que se aplicarán las reglas internas para determinarla.</li>
+     * </ul>
+     */
     OperationResult<FacturaBIDTO> pasoACobros(FacturaBICriteriaDTO dto) throws BusinessException, RuleException, ApiException;
 
     FacturaBIDTO obtenerFacturaDelAbono(FacturaBIDTO dto) throws BusinessException;
@@ -87,7 +99,35 @@ public interface IFacturaBIBusiness extends IBasicBusiness<FacturaBIDTO, Factura
 
     byte[] imprime(FacturaBIDTO factura, int origenPeticion) throws BusinessException, RuleException;
 
-    OperationResult<FacturaBIDTO> pasoACobros(FacturaBICriteriaDTO dto, Date fechaGeneracion) throws BusinessException, RuleException, ApiException;
+    /**
+     * Realiza el paso a cobros de una factura o varias facturas según los criterios indicados.
+     *
+     * <p>
+     * Este método permite procesar una factura individual (cuando se proporciona un identificador) o un conjunto de facturas (cuando no se indica
+     * dicho identificador), aplicando las reglas de negocio correspondientes para la asignación de fechas y validación de permisos.
+     * </p>
+     *
+     * @param dto
+     *            Objeto {@link FacturaBICriteriaDTO} con los criterios necesarios para localizar y procesar la(s) factura(s).<br>
+     *            Propiedades relevantes:
+     *            <ul>
+     *            <li>{@code id} – Identificador único de la factura a procesar (opcional). Si no se proporciona, se procesará un ciclo de facturas
+     *            según los criterios.</li>
+     *            </ul>
+     *
+     * @param asignarFechaGeneracion
+     *            Indicador para establecer (o no) la fecha de generación de la factura en cartera durante el paso a cobros.
+     *
+     * @param fechaEmision
+     *            Fecha de emisión a aplicar durante el proceso. Puede ser {@code null}.<br>
+     *            Si es {@code null}, se aplicarán las reglas internas para determinar la fecha.
+     *
+     * @return Un {@link OperationResult} con la entidad {@link FacturaBIDTO} resultante tras el paso a cobros cuando se procesa una factura
+     *         individual.<br>
+     *         Puede retornar {@code null} en escenarios donde se procese un ciclo de facturas.
+     */
+    OperationResult<FacturaBIDTO> pasoACobros(FacturaBICriteriaDTO dto, boolean asignarFechaGeneracion, Date fechaEmision)
+            throws BusinessException, RuleException, ApiException;
 
     boolean facturacionCiclicaMultiProceso(FacturaBICriteriaDTO factura, boolean simulacion) throws BusinessException, ApiException;
 
