@@ -151,11 +151,20 @@ public class MailSender implements IMailSender {
     public String mergeTemplateIntoString(MailDTO dto) {
         // Determinamos que VelocityEngine tenemos utilizar, Dick o Resources
         VelocityEngine velocityEngine;
+        String templateName;
 
-        if (dto.getTemplate().getName().contains(pathResourcesTemplate)) {
+        templateName = dto.getTemplate().getName();
+
+        if (templateName.contains(pathResourcesTemplate)) {
             velocityEngine = velocityEngineResources;
         } else {
-            velocityEngine = velocityEngineDisk;
+            // Si no existe la pantilla en disco, la tomamos de los recursos
+            if (velocityEngineDisk.resourceExists(templateName)) {
+                velocityEngine = velocityEngineDisk;
+            } else {
+                templateName = pathResourcesTemplate + (StringUtils.endsWith(pathResourcesTemplate, "/") ? StringUtils.EMPTY : "/") + templateName;
+                velocityEngine = velocityEngineResources;
+            }
         }
 
         // Map that contains model names as keys and model objects as values for velocity
@@ -168,11 +177,11 @@ public class MailSender implements IMailSender {
         }
 
         if (dto.getTemplate().getData() == null) {
-            return VelocityEngineUtils.mergeTemplateIntoString(velocityEngine, dto.getTemplate().getName(), StandardCharsets.UTF_8.name(), model);
+            return VelocityEngineUtils.mergeTemplateIntoString(velocityEngine, templateName, StandardCharsets.UTF_8.name(), model);
         } else {
             StringWriter writer = new StringWriter();
 
-            velocityEngine.evaluate(new VelocityContext(model), writer, dto.getTemplate().getName(), new String(dto.getTemplate().getData()));
+            velocityEngine.evaluate(new VelocityContext(model), writer, templateName, new String(dto.getTemplate().getData()));
 
             return writer.toString();
         }
