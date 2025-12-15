@@ -521,7 +521,7 @@ public class VIDsignerBusiness implements IVIDsignerBusiness {
 
         if (StringUtils.isBlank(signer.geteMail())) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTES_CC_FIELD_EMAIL)));
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_CLIENTES_FIELD_EMAIL)));
         }
 
         for (Entry<Integer, Integer> entry : paramSignaturePage.entrySet()) {

@@ -218,7 +218,7 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
                             FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_CERTIFICADO_PASS, MIN_PASS_LENGTH);
 
                 if (!CertUtils.validatePKCS12((byte[]) dto.getUserData(), dto.getCertificadoPass()))
-                    throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1002);
+                    throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, ClassErrorEnum.ERROR_1002);
             }
 
             if (getDao().exists(dto) > 0)
@@ -227,7 +227,7 @@ public class EmpresaBIBusiness extends AdapterBasicBusiness<EmpresaBIDTO, Empres
         } catch (GossanMapperException | SQLException | KeyStoreException | NoSuchAlgorithmException | CertificateException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         } catch (IOException e) {
-            throw new RuleException(ClassIdEnum.CLASS_SETTINGS_VF_BUSINESS, ClassErrorEnum.ERROR_1003);
+            throw new RuleException(ClassIdEnum.CLASS_EMPRESA_BI_BUSINESS, ClassErrorEnum.ERROR_1003);
         }
     }
 

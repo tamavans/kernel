@@ -57,6 +57,7 @@ import es.gossan.kernel.app.sp.data.business.AsignacionesSPBusiness;
 import es.gossan.kernel.app.sp.data.business.AsignacionesUsuariosSPBusiness;
 import es.gossan.kernel.app.sp.incidencias.business.IncidenciasPasosSPBusiness;
 import es.gossan.kernel.core.mail.business.FacturaMailBusiness;
+import es.gossan.kernel.core.mail.business.RecoverPassMailBusiness;
 import es.gossan.kernel.security.business.GossanUserDetailsManager;
 import es.gossan.kernel.system.communication.mail.business.ConfigMailBusiness;
 import es.gossan.kernel.system.communication.mail.business.MailBusiness;
@@ -345,6 +346,11 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link FormasPagoCOBusiness}
      */
     CLASS_FORMAS_PAGO_CO_BUSINESS("0065", FormasPagoCOBusiness.class.getName()),
+
+    /**
+     * Class: {@link RecoverPassMailBusiness}
+     */
+    CLASS_RECOVER_PASS_MAIL_BUSINESS("0066", RecoverPassMailBusiness.class.getName()),
 
     ;
 

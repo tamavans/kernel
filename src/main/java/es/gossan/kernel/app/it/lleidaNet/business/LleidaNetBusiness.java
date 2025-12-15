@@ -239,7 +239,7 @@ public class LleidaNetBusiness implements IlleidaNetBusiness {
 
         if (StringUtils.isBlank(signatory.getEmail())) {
             throw new RuleException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO,
-                    utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_CLIENTES_CC_FIELD_EMAIL)));
+                    utilsMessages.getMessage(FinalKeyPropertiesEnum.ES_GOSSAN_GOSBILLING_CC_CLIENTES_FIELD_EMAIL)));
         }
 
         listSignatory = new ArrayList<>();

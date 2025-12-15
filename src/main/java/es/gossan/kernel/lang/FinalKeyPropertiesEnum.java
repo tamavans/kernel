@@ -551,7 +551,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String MESSAGE_CLIENTES_CC_DIR_REPETIDA = "es.gossan.gosbilling.cc.clientes.edit.direcciones.repetir";
     public static final String MESSAGE_CLIENTES_CC_DNI_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.dni";
     public static final String MESSAGE_CLIENTES_CC_EMAIL_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.email";
-    public static final String MESSAGE_CLIENTES_CC_FIELD_EMAIL = "es.gossan.gosbilling.cc.clientes.field.email";
+    public static final String ES_GOSSAN_GOSBILLING_CC_CLIENTES_FIELD_EMAIL = "es.gossan.gosbilling.cc.clientes.field.email";
     public static final String MESSAGE_CLIENTES_CC_FIELD_TELEFONO1 = "es.gossan.gosbilling.cc.clientes.field.telefono1";
     public static final String MESSAGE_CLIENTES_CC_NIE_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.nie";
     public static final String MESSAGE_CLIENTES_CC_NIF_NVALID = "es.gossan.gosbilling.cc.clientes.validacion.nif";
@@ -791,7 +791,7 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_TIPO_PERSONA = "es.gossan.gosbilling.bi.empresa.field.tipoPersona";
     public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_TIPO_RESIDENCIA = "es.gossan.gosbilling.bi.empresa.field.tipoResidencia";
     public static final String ES_GOSSAN_GOSBILLING_BI_EMPRESA_FIELD_WEB = "es.gossan.gosbilling.bi.empresa.field.web";
-    public static final String MESSAGE_ENVIO_PASS_CLIENTE = "es.gossan.gosbilling.mail.cliente.pass";
+    public static final String ES_GOSSAN_GOSBILLING_BUSINESS_RECOVER_PASS_MAIL_BUSINESS_SUBJECT = "es.gossan.gosbilling.business.recoverPassMailBusiness.subject";
     public static final String MESSAGE_ENVIO_SMS_ERROR_ENVIO = "es.gossan.gosbilling.envio.error";
     public static final String MESSAGE_ENVIO_SMS_EXITO_CREDITO = "es.gossan.gosbilling.envio.sms.credito";
     public static final String MESSAGE_ENVIO_SMS_EXITO_ENVIO = "es.gossan.gosbilling.envio.exito";
@@ -1399,4 +1399,5 @@ public final class FinalKeyPropertiesEnum {
     public static final String ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_SUFIJO_ALTER = "es.gossan.gosbilling.co.formasPago.field.indSufijoAlter";
     public static final String ES_GOSSAN_GOSBILLING_CO_FORMASPAGO_FIELD_IND_PERSONA_ALTER = "es.gossan.gosbilling.co.formasPago.field.indPersonaAlter";
     public static final String ES_GOSSAN_GOSBILLING_INTEGRATION_VERIFACTU_SETTINGS_FIELD_FECHAINICIO = "es.gossan.gosbilling.integration.verifactu.settings.field.fechaInicio";
+    public static final String ES_GOSSAN_GOSBILLING_CC_CLIENTES_FIELD_TX_TUSUARIO_WEB = "es.gossan.gosbilling.cc.clientes.field.txtUsuarioWeb";
 }
