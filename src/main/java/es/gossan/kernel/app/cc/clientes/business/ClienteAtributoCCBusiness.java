@@ -98,7 +98,7 @@ public class ClienteAtributoCCBusiness extends AdapterBasicBusiness<ClienteAtrib
         clienteAtributoBD = findById(clienteAtributoBD, false);
 
         // Si el clienteAtributo es distinto al que existe en la BD realizamos la persistencia
-        if (!dto.equals(clienteAtributoBD)) {
+        if (!dto.equalsProperties(clienteAtributoBD)) {
 
             // Si no existe el clienteAtributo en la BD lo creamos
             if (clienteAtributoBD == null) {

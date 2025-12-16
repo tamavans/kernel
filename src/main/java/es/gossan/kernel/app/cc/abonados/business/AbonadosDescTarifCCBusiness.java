@@ -37,7 +37,7 @@ public class AbonadosDescTarifCCBusiness extends AdapterBasicBusiness<AbonadosDe
     @Override
     protected AbonadosDescTarifCCDTO doModify(AbonadosDescTarifCCDTO dto) throws BusinessInternalException {
         AbonadosDescTarifCCDTO original = doFindById(dto);
-        if (!original.equals(dto)) {
+        if (!original.equalsProperties(dto)) {
             return super.doModify(dto);
         }
         return dto;

@@ -700,7 +700,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
         if (dto.isHistorico()) {
             // /completamos el objeto para no tener problemas con el equals
 
-            if (!original.equals(dto)) {
+            if (!original.equalsProperties(dto)) {
                 // tener en cuenta que si la fecha desde es igual a la fecha de operación no hace con histórico
                 if (original.getFecHasta() == null && UtilsEnum.instance.equalsObject(original.getFecDesde(), dto.getFechaOperacion())) {
                     dto.setHistorico(false);
@@ -721,7 +721,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                 }
             }
         } else {
-            if (!original.equals(dto)) {
+            if (!original.equalsProperties(dto)) {
                 dto = super.doModify(dto);
                 dto.setModificado(Boolean.TRUE);
             } else {
@@ -1012,7 +1012,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                                             String.format("Abonado Servicio BI no encontrado: %s", asbiFindCCMatch.toString()));
 
                                 // comparamso con cc, si ha cambios en cc los aplicamos en bi, en otro caso pasamos...
-                                if (!asccOriginal.equals(ascc)) {
+                                if (!asccOriginal.equalsProperties(ascc)) {
 
                                     asbi.setIndProrrate(asbiOriginal.getIndProrrate());
 

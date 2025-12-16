@@ -54,7 +54,7 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
         abonadoAtributoBD = findById(abonadoAtributoBD, false);
 
         // Si el clienteAtributo es distinto al que existe en la BD realizamos la persistencia
-        if (!dto.equals(abonadoAtributoBD)) {
+        if (!dto.equalsProperties(abonadoAtributoBD)) {
 
             // Si no existe el clienteAtributo en la BD lo creamos
             if (abonadoAtributoBD == null) {
@@ -86,7 +86,8 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
         }
 
         if (!StringUtils.isBlank(dto.getValue()) && dto.getValue().length() > MAX_LENGTH_VALUE) {
-            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0007, "value", dto.getValue().length(), MAX_LENGTH_VALUE);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0007, "value", dto.getValue().length(),
+                    MAX_LENGTH_VALUE);
         }
 
         dto.setCodPassTokenSave(System.currentTimeMillis());
@@ -105,7 +106,8 @@ public class AbonadoAtributoCCBusiness extends AdapterBasicBusiness<AbonadoAtrib
         }
 
         if (!StringUtils.isBlank(dto.getValue()) && dto.getValue().length() > MAX_LENGTH_VALUE) {
-            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0007, "value", dto.getValue().length(), MAX_LENGTH_VALUE);
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_ATRIBUTO_CC_BUSINESS, GenericErrorEnum.ERROR_0007, "value", dto.getValue().length(),
+                    MAX_LENGTH_VALUE);
         }
 
         AbonadoAtributoCCDTO dtoDb = null;
