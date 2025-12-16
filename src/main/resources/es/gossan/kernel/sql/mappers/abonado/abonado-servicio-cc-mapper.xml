@@ -5,8 +5,10 @@
 
 <mapper namespace="es.gossan.kernel.app.cc.abonados.mapper.AbonadoServicioCCMapper">
 
-
     <insert id="save" parameterType="AbonadoServicioCCDTO">
+        <selectKey keyProperty="id" resultType="Long" order="BEFORE">
+            SELECT NVL(MAX(COD_SEC), 0) + 1 FROM CC_ABONADO_SERVICIO WHERE COD_ABONADO = #{abonado.id} AND COD_SERVICIO = #{servicio.id}
+        </selectKey>
         INSERT INTO CC_ABONADO_SERVICIO (
             COD_SEC,
             COD_ABONADO,
@@ -467,15 +469,6 @@
           INNER JOIN MK_SERVICIOS serv ON (abs.cod_servicio = serv.cod_servicio) 
         WHERE
             abs.COD_ABONADO = #{abonado.id}
-    </select>
-    
-    
-    <select id="exsteAbonadoServicio"   parameterType="AbonadoServicioCCDTO"  resultType="long">
-        SELECT  NVL( MAX(abs.COD_SEC),0)
-        FROM CC_ABONADO_SERVICIO abs 
-        WHERE
-            abs.COD_ABONADO = #{abonado.id}
-            AND abs.COD_SERVICIO = #{servicio.id}
     </select>
     
     <select id="obtenerSuspensiones" parameterType="AbonadoServicioCCDTO" resultMap="mapAbonadoServicio">

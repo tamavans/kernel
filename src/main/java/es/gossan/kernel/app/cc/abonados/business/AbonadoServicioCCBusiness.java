@@ -3,6 +3,7 @@ package es.gossan.kernel.app.cc.abonados.business;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import org.apache.commons.lang3.StringUtils;
@@ -11,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.bi.facturacion.AbonadosServicioBIDTO;
 import es.gossan.common.dto.app.cc.abonados.AbonadoServicioCCDTO;
-import es.gossan.common.dto.app.cc.abonados.AbonadosCCDTO;
 import es.gossan.common.dto.app.cc.abonados.TipoDescuentoServicio;
 import es.gossan.common.dto.app.cc.log.LogCCDTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
@@ -39,6 +39,8 @@ import es.gossan.kernel.core.exceptions.BusinessException;
 import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.GossanMapperException;
 import es.gossan.kernel.core.exceptions.RuleException;
+import es.gossan.kernel.error.management.ClassIdEnum;
+import es.gossan.kernel.error.management.GenericErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
 
@@ -70,44 +72,11 @@ public class AbonadoServicioCCBusiness extends AdapterBasicBusiness<AbonadoServi
     protected void beforeCreate(AbonadoServicioCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeCreate(dto);
 
-        validar(dto);
+        initialize(dto);
 
-        if (dto.getIndProrrateo() == null) {
-            dto.setIndProrrateo(1);
-        }
+        validate(dto);
 
-        if (dto.getNumCiclosFact() == null) {
-            dto.setNumCiclosFact(1l);
-        }
-
-        if (dto.getIndFacturable() == null) {
-            dto.setIndFacturable(1);
-        }
-
-        configuracionServicioFacturacionIncial(dto);
-
-        configurarValoresDefectoServicioPaquete(dto);
-
-        if (dto.getFecDesde() != null) {
-            dto.setFecDesde(UtilsEnum.instance.limpiarFecha(dto.getFecDesde()));
-        }
-
-        if (dto.getFecHasta() != null) {
-            dto.setFecHasta(UtilsEnum.instance.limpiarFecha(dto.getFecHasta()));
-        }
-
-        configurarDescuento(dto);
-
-        dto.setFecHasta(getDefaultFecHasta(dto));
-
-        validarSolapeDeFechas(dto);
-
-        // Establecemos el id solo cuando hemos finalizado las validaciones
-        try {
-            dto.setId(getDao().exsteAbonadoServicio(dto) + 1);
-        } catch (Exception e) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-        }
+        afterValidate(dto);
     }
 
     @Override
@@ -143,21 +112,27 @@ public class AbonadoServicioCCBusiness extends AdapterBasicBusiness<AbonadoServi
         }
     }
 
-    private void configurarValoresDefectoServicioPaquete(AbonadoServicioCCDTO dto) throws BusinessException, RuleException, ApiException {
-        if (StringUtils.isBlank(dto.getTxtConcepto()) || dto.getImpPrecio() == null) {
-            PaqueteServicioMKDTO idPaqueteServicio = new PaqueteServicioMKDTO();
-            idPaqueteServicio.setServicio(new ServiciosMKDTO(dto.getServicio().getId()));
-            idPaqueteServicio.setPaquete(new PaquetesMKDTO(dto.getAbonado().getPaquete().getId()));
-
-            PaqueteServicioMKDTO paqueteServicio = paqueteServicioMKBusiness.findById(idPaqueteServicio);
-
-            if (StringUtils.isBlank(dto.getTxtConcepto())) {
-                dto.setTxtConcepto(paqueteServicio.getServicio().getName());
-            }
+    private void configurarImpPrecio(AbonadoServicioCCDTO dto) throws BusinessException {
+        try {
+            Objects.requireNonNull(dto.getServicio(), "servicio");
+            Objects.requireNonNull(dto.getServicio().getId(), "servicio.id");
 
             if (dto.getImpPrecio() == null) {
-                dto.setImpPrecio(paqueteServicio.getImpPrecio());
+                Objects.requireNonNull(dto.getAbonado(), "abonado");
+                Objects.requireNonNull(dto.getAbonado().getPaquete(), "abonado.paquete");
+                Objects.requireNonNull(dto.getAbonado().getPaquete().getId(), "abonado.paquete.id");
+
+                PaqueteServicioMKDTO idPaqueteServicio = new PaqueteServicioMKDTO();
+                idPaqueteServicio.setServicio(new ServiciosMKDTO(dto.getServicio().getId()));
+                idPaqueteServicio.setPaquete(new PaquetesMKDTO(dto.getAbonado().getPaquete().getId()));
+
+                PaqueteServicioMKDTO paqueteServicio = paqueteServicioMKBusiness.findById(idPaqueteServicio);
+
+                if (dto.getImpPrecio() == null)
+                    dto.setImpPrecio(paqueteServicio.getImpPrecio());
             }
+        } catch (RuleException | ApiException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
 
@@ -203,24 +178,11 @@ public class AbonadoServicioCCBusiness extends AdapterBasicBusiness<AbonadoServi
     protected void beforeModify(AbonadoServicioCCDTO dto) throws RuleException, BusinessException, ApiException {
         super.beforeModify(dto);
 
-        validar(dto);
+        initialize(dto);
 
-        if (dto.getNumCiclosFact() == null) {
-            dto.setNumCiclosFact(1l);
-        }
+        validate(dto);
 
-        configuracionServicioFacturacionIncial(dto);
-
-        if (dto.getFecDesde() != null) {
-            dto.setFecDesde(UtilsEnum.instance.limpiarFecha(dto.getFecDesde()));
-        }
-        if (dto.getFecHasta() != null) {
-            dto.setFecHasta(UtilsEnum.instance.limpiarFecha(dto.getFecHasta()));
-        }
-
-        configurarDescuento(dto);
-
-        validarSolapeDeFechas(dto);
+        afterValidate(dto);
     }
 
     @Override
@@ -330,8 +292,6 @@ public class AbonadoServicioCCBusiness extends AdapterBasicBusiness<AbonadoServi
             dto.setIndFacturable(1);
             dto.setIndProrrateo(0);
 
-            dto.setId(nextIdSuspension(dto.getAbonado().getId()));
-
             if (dto.getMotivoOper() == null || dto.getMotivoOper().getId() == null) {
                 dto.setObsMotivoOper(null);
             }
@@ -372,16 +332,6 @@ public class AbonadoServicioCCBusiness extends AdapterBasicBusiness<AbonadoServi
 
         } catch (SQLException | GossanMapperException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
-        }
-    }
-
-    private Long nextIdSuspension(Long codAbonado) throws BusinessException {
-        try {
-            AbonadoServicioCCDTO suspension = new AbonadoServicioCCDTO(new AbonadosCCDTO(codAbonado));
-            suspension.setServicio(new ServiciosMKDTO(Constantes.SUSPENSION_ABONADO, null));
-            return getDao().exsteAbonadoServicio(suspension) + 1;
-        } catch (Exception ex) {
-            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, ex);
         }
     }
 
@@ -710,24 +660,48 @@ public class AbonadoServicioCCBusiness extends AdapterBasicBusiness<AbonadoServi
         }
     }
 
-    private void validar(AbonadoServicioCCDTO dto) throws ApiException {
+    private void validate(AbonadoServicioCCDTO dto) throws ApiException {
         if (dto.getFecDesde() == null)
-            throw new ApiException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "fecDesde"));
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_SERVICIO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "fecDesde");
 
         if (dto.getServicio() == null || dto.getServicio().getId() == null)
-            throw new ApiException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "servicio.id"));
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_SERVICIO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "servicio.id");
 
-        if (dto.getId() == null) { // Creación abonado servicio
+        if (dto.getAbonado() == null || dto.getAbonado().getId() == null)
+            throw new ApiException(ClassIdEnum.CLASS_ABONADO_SERVICIO_CC_BUSINESS, GenericErrorEnum.ERROR_0002, "abonado.id");
+    }
 
-            // Valores requeridos función configurarValoresDefectoServicioPaquete
-            if ((StringUtils.isBlank(dto.getTxtConcepto()) //
-                    || dto.getImpPrecio() == null) //
-                    && (dto.getAbonado() == null //
-                            || dto.getAbonado().getPaquete() == null //
-                            || dto.getAbonado().getPaquete().getId() == null)) {
+    private void initialize(AbonadoServicioCCDTO dto) {
+        if (dto.getIndProrrateo() == null)
+            dto.setIndProrrateo(1);
 
-                throw new ApiException(utilsMessages.getMessage(FinalKeyPropertiesEnum.MESSAGE_GENERIC_VALID_OBLIGATORIO, "abonado.paquete.id"));
-            }
+        if (dto.getNumCiclosFact() == null)
+            dto.setNumCiclosFact(1l);
+
+        if (dto.getIndFacturable() == null)
+            dto.setIndFacturable(1);
+    }
+
+    private void afterValidate(AbonadoServicioCCDTO dto) throws BusinessException {
+        try {
+            configuracionServicioFacturacionIncial(dto);
+
+            configurarImpPrecio(dto);
+
+            if (dto.getFecDesde() != null)
+                dto.setFecDesde(UtilsEnum.instance.limpiarFecha(dto.getFecDesde()));
+
+            if (dto.getId() != null)
+                dto.setFecHasta(getDefaultFecHasta(dto));
+
+            if (dto.getFecHasta() != null)
+                dto.setFecHasta(UtilsEnum.instance.limpiarFecha(dto.getFecHasta()));
+
+            configurarDescuento(dto);
+
+            validarSolapeDeFechas(dto);
+        } catch (RuleException | ApiException e) {
+            throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
 

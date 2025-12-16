@@ -11,6 +11,7 @@ import es.gossan.kernel.app.bi.facturacion.simulacion.business.FacturaSimulacion
 import es.gossan.kernel.app.bi.facturacion.simulacion.business.FacturaSimulacionConceptoBIBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadoArticuloCCBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadoAtributoCCBusiness;
+import es.gossan.kernel.app.cc.abonados.business.AbonadoServicioCCBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadosCCBusiness;
 import es.gossan.kernel.app.cc.abonados.business.AbonadosDescTarifCCBusiness;
 import es.gossan.kernel.app.cc.almacen.business.IVAlmacenCCBusiness;
@@ -351,6 +352,11 @@ public enum ClassIdEnum implements IClassIdEnum {
      * Class: {@link RecoverPassMailBusiness}
      */
     CLASS_RECOVER_PASS_MAIL_BUSINESS("0066", RecoverPassMailBusiness.class.getName()),
+
+    /**
+     * Class: {@link AbonadoServicioCCBusiness}
+     */
+    CLASS_ABONADO_SERVICIO_CC_BUSINESS("0067", AbonadoServicioCCBusiness.class.getName()),
 
     ;
 

@@ -11,8 +11,6 @@ public interface AbonadoServicioCCMapper extends BaseMapperInterface<AbonadoServ
 
     List<AbonadoServicioCCDTO> obtenerServiciosVigentesAbonados(AbonadoServicioCCDTO dto) throws SQLException, GossanMapperException;
 
-    long exsteAbonadoServicio(AbonadoServicioCCDTO abonado) throws SQLException, GossanMapperException;
-
     List<AbonadoServicioCCDTO> obtenerSuspensiones(AbonadoServicioCCDTO dto) throws SQLException, GossanMapperException;
 
     /**
