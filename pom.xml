@@ -81,6 +81,7 @@
 		<lombok-version>1.18.30</lombok-version>
 		<spring-security-version>6.2.1</spring-security-version>
 		<GosSage-version>2.2.0</GosSage-version>
+		<lleida-net-version>2.2.0</lleida-net-version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -505,6 +506,11 @@
 			<groupId>org.mybatis</groupId>
 			<artifactId>mybatis</artifactId>
 			<version>${mybatis-version}</version>
+		</dependency>
+		<dependency>
+			<groupId>es.gossan.it</groupId>
+			<artifactId>lleida-net</artifactId>
+			<version>${lleida-net-version}</version>
 		</dependency>
 	</dependencies>
 	<build>

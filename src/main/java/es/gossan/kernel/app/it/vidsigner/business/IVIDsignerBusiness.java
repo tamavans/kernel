@@ -24,6 +24,6 @@ public interface IVIDsignerBusiness extends Serializable {
 
     void notification(DocumentInfoDTO documentInfo, String docGUI) throws BusinessException, RuleException, ApiException;
 
-    boolean isActivo();
+    boolean isActive();
 
 }

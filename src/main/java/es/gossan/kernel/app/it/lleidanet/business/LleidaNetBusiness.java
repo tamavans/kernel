@@ -1,47 +1,43 @@
-package es.gossan.kernel.app.it.lleidaNet.business;
+package es.gossan.kernel.app.it.lleidanet.business;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.client.RestClientException;
-import org.springframework.web.client.RestTemplate;
 
 import es.gossan.common.dto.app.cc.clientes.ClienteCCDTO;
 import es.gossan.common.dto.app.cc.clientes.EstadosDocumentoEnum;
 import es.gossan.common.dto.app.cc.clientes.GestionDocumentalCCDTO;
 import es.gossan.common.dto.app.gs.param.FinalParamGSEnum;
 import es.gossan.common.dto.app.gs.param.ParamGSDTO;
-import es.gossan.common.dto.app.it.lleidaNet.ConfigDTO;
 import es.gossan.common.dto.core.StreamDTO;
 import es.gossan.common.dto.mq.ConstantesMQ;
 import es.gossan.common.dto.mq.MessageMQDTO;
 import es.gossan.common.dto.mq.QueueMQDTO;
 import es.gossan.common.utils.UtilsEnum;
+import es.gossan.it.lleidanet.LleidaNetDataException;
+import es.gossan.it.lleidanet.LleidaNetService;
+import es.gossan.it.lleidanet.model.ConfigDTO;
+import es.gossan.it.lleidanet.model.Constantes;
+import es.gossan.it.lleidanet.model.DocumentDTO;
+import es.gossan.it.lleidanet.model.FileDTO;
+import es.gossan.it.lleidanet.model.LevelDTO;
+import es.gossan.it.lleidanet.model.NotificationDTO;
+import es.gossan.it.lleidanet.model.RequestGetDocumentDTO;
+import es.gossan.it.lleidanet.model.RequestStarSignatureDTO;
+import es.gossan.it.lleidanet.model.ResponseGetDocumentDTO;
+import es.gossan.it.lleidanet.model.ResponseGetListConfigDTO;
+import es.gossan.it.lleidanet.model.ResponseStarSignatureDTO;
+import es.gossan.it.lleidanet.model.SignatoryDTO;
+import es.gossan.it.lleidanet.model.SignatureDTO;
+import es.gossan.it.lleidanet.model.SignaturePositionDTO;
 import es.gossan.kernel.app.cc.clientes.business.IClienteCCBusiness;
 import es.gossan.kernel.app.cc.clientes.business.IGestionDocumentalCCBusiness;
-import es.gossan.kernel.app.it.lleidaNet.connector.LleidaNetConnector;
-import es.gossan.kernel.app.it.lleidaNet.dto.Constantes;
-import es.gossan.kernel.app.it.lleidaNet.dto.DocumentDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.FileDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.LevelDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.NotificationDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.RequestGetDocumentDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.RequestGetListConfigDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.RequestStarSignatureDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.ResponseGetDocumentDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.ResponseGetListConfigDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.ResponseStarSignatureDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.SignatoryDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.SignatureDTO;
-import es.gossan.kernel.app.it.lleidaNet.dto.SignaturePositionDTO;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
@@ -51,51 +47,42 @@ import es.gossan.kernel.core.utils.IUtilsMessages;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.mq.business.IMessageMQBusiness;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
+import lombok.Setter;
 
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class LleidaNetBusiness implements IlleidaNetBusiness {
 
     private static final String RESPONSE_IS_NULL = "response is null";
-    private static final String LLEIDA_NET_CONNECTOR_IS_NULL = "lleidaNetConnector is null";
+    private static final String LLEIDA_NET_SERVICE_IS_NULL = "lleidaNetService is null";
 
-    private LleidaNetConnector lleidaNetConnector;
-    private RestTemplate restTemplate;
+    @Setter
+    private LleidaNetService lleidaNetService;
+    @Setter
     private IGestionDocumentalCCBusiness gestionDocumentalCCBusiness;
+    @Setter
     private IClienteCCBusiness clienteCCBusiness;
+    @Setter
     private IParamGSBusiness paramGSBusiness;
+    @Setter
     private IMessageMQBusiness messageMQBusiness;
-    protected IUtilsMessages utilsMessages;
+    @Setter
+    private IUtilsMessages utilsMessages;
 
     private static final String PRE_EXTERNAL_ID = "lleidaNet_";
 
     @Override
     public List<ConfigDTO> getConfigList() throws BusinessException {
         try {
-            if (lleidaNetConnector == null)
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, LLEIDA_NET_CONNECTOR_IS_NULL);
+            if (lleidaNetService == null)
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, LLEIDA_NET_SERVICE_IS_NULL);
 
-            RequestGetListConfigDTO request = new RequestGetListConfigDTO();
-            StringBuilder urlServicice = new StringBuilder(lleidaNetConnector.urlService()).append("/")
-                    .append(Constantes.Request.GET_CONFIG_LIST.toLowerCase());
-            ResponseGetListConfigDTO response = null;
+            Optional<ResponseGetListConfigDTO> optionalResponseGetListConfig = lleidaNetService.getConfigList();
 
-            request.setRequest(Constantes.Request.GET_CONFIG_LIST);
-            request.setUser(lleidaNetConnector.getUser());
-            request.setPassword(lleidaNetConnector.getPassword());
-
-            ResponseEntity<ResponseGetListConfigDTO> responseEntity = restTemplate.exchange(urlServicice.toString(), HttpMethod.POST,
-                    new HttpEntity<RequestGetListConfigDTO>(request, lleidaNetConnector.header()), ResponseGetListConfigDTO.class);
-
-            response = responseEntity.getBody();
-
-            if (response == null)
+            if (optionalResponseGetListConfig.isEmpty())
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, RESPONSE_IS_NULL);
 
-            if (!response.getCode().equals(Constantes.Response.StatusCode.SUCCESS))
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, response.getStatus());
-
-            return response.getConfig();
-        } catch (RestClientException e) {
+            return optionalResponseGetListConfig.get().getConfig();
+        } catch (LleidaNetDataException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
@@ -286,68 +273,46 @@ public class LleidaNetBusiness implements IlleidaNetBusiness {
     public void sign(Integer configId, StreamDTO streamContrato, Long codCliente, Long codAbonado)
             throws BusinessException, RuleException, ApiException {
         try {
-            if (lleidaNetConnector == null)
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, LLEIDA_NET_CONNECTOR_IS_NULL);
+            if (lleidaNetService == null)
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, LLEIDA_NET_SERVICE_IS_NULL);
 
             RequestStarSignatureDTO request = new RequestStarSignatureDTO();
-            StringBuilder urlServicice = new StringBuilder(lleidaNetConnector.urlService()).append("/")
-                    .append(Constantes.Request.START_SIGNATURE.toLowerCase());
-            ResponseStarSignatureDTO response = null;
+
             SignatureDTO signature = generateSignature(configId, streamContrato, codCliente);
 
-            request.setRequest(Constantes.Request.START_SIGNATURE);
-            request.setUser(lleidaNetConnector.getUser());
-            request.setPassword(lleidaNetConnector.getPassword());
             request.setSignature(signature);
 
-            ResponseEntity<ResponseStarSignatureDTO> responseEntity = restTemplate.exchange(urlServicice.toString(), HttpMethod.POST,
-                    new HttpEntity<RequestStarSignatureDTO>(request, lleidaNetConnector.header()), ResponseStarSignatureDTO.class);
+            Optional<ResponseStarSignatureDTO> optionalResponseStarSignature = lleidaNetService.startSignature(request);
 
-            response = responseEntity.getBody();
-
-            if (response == null)
+            if (optionalResponseStarSignature.isEmpty())
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, RESPONSE_IS_NULL);
 
-            if (!response.getCode().equals(Constantes.Response.StatusCode.SUCCESS))
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Code: " + response.getCode() + " Status: " + response.getStatus());
+            this.iniDocument(optionalResponseStarSignature.get().getSignature().getSignatureId(), signature.getFile().get(0).getFilename(),
+                    codCliente, codAbonado);
 
-            this.iniDocument(response.getSignature().getSignatureId(), signature.getFile().get(0).getFilename(), codCliente, codAbonado);
-
-            this.createMessageNotificationSignatureNotSigned(response.getSignature().getSignatureId());
-        } catch (RestClientException e) {
+            this.createMessageNotificationSignatureNotSigned(optionalResponseStarSignature.get().getSignature().getSignatureId());
+        } catch (LleidaNetDataException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
 
     private DocumentDTO getDocument(String signatureId, String fileGroup) throws BusinessException {
         try {
-            if (lleidaNetConnector == null)
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, LLEIDA_NET_CONNECTOR_IS_NULL);
+            if (lleidaNetService == null)
+                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, LLEIDA_NET_SERVICE_IS_NULL);
 
             RequestGetDocumentDTO request = new RequestGetDocumentDTO();
-            StringBuilder urlServicice = new StringBuilder(lleidaNetConnector.urlService()).append("/")
-                    .append(Constantes.Request.GET_DOCUMENT.toLowerCase());
-            ResponseGetDocumentDTO response = null;
 
-            request.setRequest(Constantes.Request.GET_DOCUMENT);
-            request.setUser(lleidaNetConnector.getUser());
-            request.setPassword(lleidaNetConnector.getPassword());
             request.setSignatureId(signatureId); // Este valor es devuelto por el sistema al realizar la llamada a la API START_SIGNATURE.
             request.setFileGroup(fileGroup);
 
-            ResponseEntity<ResponseGetDocumentDTO> responseEntity = restTemplate.exchange(urlServicice.toString(), HttpMethod.POST,
-                    new HttpEntity<RequestGetDocumentDTO>(request, lleidaNetConnector.header()), ResponseGetDocumentDTO.class);
+            Optional<ResponseGetDocumentDTO> optionalResponseGetDocument = lleidaNetService.getDocument(request);
 
-            response = responseEntity.getBody();
-
-            if (response == null)
+            if (optionalResponseGetDocument.isEmpty())
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, RESPONSE_IS_NULL);
 
-            if (!response.getCode().equals(Constantes.Response.StatusCode.SUCCESS))
-                throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Code: " + response.getCode() + " Status: " + response.getStatus());
-
-            return response.getDocument();
-        } catch (RestClientException e) {
+            return optionalResponseGetDocument.get().getDocument();
+        } catch (LleidaNetDataException e) {
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, e);
         }
     }
@@ -404,31 +369,8 @@ public class LleidaNetBusiness implements IlleidaNetBusiness {
         }
     }
 
-    public void setLleidaNetConnector(LleidaNetConnector lleidaNetConnector) {
-        this.lleidaNetConnector = lleidaNetConnector;
-    }
-
-    public void setRestTemplate(RestTemplate restTemplate) {
-        this.restTemplate = restTemplate;
-    }
-
-    public void setGestionDocumentalCCBusiness(IGestionDocumentalCCBusiness gestionDocumentalCCBusiness) {
-        this.gestionDocumentalCCBusiness = gestionDocumentalCCBusiness;
-    }
-
-    public void setClienteCCBusiness(IClienteCCBusiness clienteCCBusiness) {
-        this.clienteCCBusiness = clienteCCBusiness;
-    }
-
-    public void setParamGSBusiness(IParamGSBusiness paramGSBusiness) {
-        this.paramGSBusiness = paramGSBusiness;
-    }
-
-    public void setMessageMQBusiness(IMessageMQBusiness messageMQBusiness) {
-        this.messageMQBusiness = messageMQBusiness;
-    }
-
-    public void setUtilsMessages(IUtilsMessages utilsMessages) {
-        this.utilsMessages = utilsMessages;
+    @Override
+    public boolean isActive() {
+        return lleidaNetService != null;
     }
 }

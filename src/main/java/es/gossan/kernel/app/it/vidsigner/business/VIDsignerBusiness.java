@@ -629,7 +629,7 @@ public class VIDsignerBusiness implements IVIDsignerBusiness {
     }
 
     @Override
-    public boolean isActivo() {
+    public boolean isActive() {
         return activo;
     }
 
