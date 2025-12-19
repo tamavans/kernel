@@ -12,12 +12,9 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.Nullable;
-import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.annotation.RequestScope;
 
 import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
 import es.gossan.common.utils.Constantes;
@@ -37,9 +34,8 @@ import es.gossan.kernel.error.management.IClassErrorEnum;
 import es.gossan.kernel.lang.FinalKeyPropertiesEnum;
 import es.gossan.kernel.security.IObfuscatedFileService;
 import es.gossan.kernel.system.param.business.IParamGSBusiness;
+import lombok.Setter;
 
-@Component
-@RequestScope
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class SettingsVFBusiness implements ISettingsVFBusiness {
 
@@ -100,20 +96,12 @@ public class SettingsVFBusiness implements ISettingsVFBusiness {
     private static final String MAIL_NOTIFICACION_EXCEPCIONES = "mmmadrid@gossan.es, manuel@gossan.es, soporte@gossan.es";
     private static final int MIN_PASS_LENGTH = 15;
 
-    private final IParamGSBusiness paramGSBusiness;
-    private final IObfuscatedFileService obfuscatedFileService;
-    private final IContextApp contextApp;
-
-    @Autowired
-    public SettingsVFBusiness( //
-            IParamGSBusiness paramGSBusiness, //
-            IObfuscatedFileService obfuscatedFileService, //
-            IContextApp contextApp //
-    ) {
-        this.paramGSBusiness = paramGSBusiness;
-        this.obfuscatedFileService = obfuscatedFileService;
-        this.contextApp = contextApp;
-    }
+    @Setter
+    private IParamGSBusiness paramGSBusiness;
+    @Setter
+    private IObfuscatedFileService obfuscatedFileService;
+    @Setter
+    private IContextApp contextApp;
 
     @Override
     public void persistir(SettingVFDTO dto, byte[] certificado) throws RuleException, BusinessException, ApiException {

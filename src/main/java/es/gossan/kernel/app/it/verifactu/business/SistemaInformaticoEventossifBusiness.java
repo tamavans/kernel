@@ -2,9 +2,8 @@ package es.gossan.kernel.app.it.verifactu.business;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-import org.springframework.web.context.annotation.RequestScope;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import es.gossan.common.dto.app.bi.facturacion.EmpresaBIDTO;
 import es.gossan.common.dto.app.it.verifactu.SettingVFDTO;
@@ -16,31 +15,23 @@ import es.gossan.kernel.config.IContextApp;
 import es.gossan.kernel.core.exceptions.ApiException;
 import es.gossan.kernel.core.exceptions.BusinessErrorCode;
 import es.gossan.kernel.core.exceptions.BusinessException;
+import es.gossan.kernel.core.exceptions.BusinessInternalException;
 import es.gossan.kernel.core.exceptions.RuleException;
 import es.gossan.kernel.versiones.business.IVersionesBusiness;
 import es.gossan.kernel.versiones.dto.VersionesDTO;
+import lombok.Setter;
 
-@Component
-@RequestScope
+@Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class SistemaInformaticoEventossifBusiness implements ISistemaInformaticoBusiness<SistemaInformaticoType> {
 
-    private final IVersionesBusiness versionesBusiness;
-    private final IEmpresaBIBusiness empresaBIBusiness;
-    private final ISettingsVFBusiness settingsVFBusiness;
-    private final IContextApp contextApp;
-
-    @Autowired
-    public SistemaInformaticoEventossifBusiness(//
-            IVersionesBusiness versionesBusiness, //
-            IEmpresaBIBusiness empresaBIBusiness, //
-            ISettingsVFBusiness settingsVFBusiness, //
-            IContextApp contextApp//
-    ) {
-        this.versionesBusiness = versionesBusiness;
-        this.empresaBIBusiness = empresaBIBusiness;
-        this.settingsVFBusiness = settingsVFBusiness;
-        this.contextApp = contextApp;
-    }
+    @Setter
+    private IVersionesBusiness versionesBusiness;
+    @Setter
+    private IEmpresaBIBusiness empresaBIBusiness;
+    @Setter
+    private ISettingsVFBusiness settingsVFBusiness;
+    @Setter
+    private IContextApp contextApp;
 
     @Override
     public SistemaInformaticoType generar() throws RuleException, BusinessException, ApiException {

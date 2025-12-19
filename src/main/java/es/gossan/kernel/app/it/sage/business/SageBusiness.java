@@ -10,11 +10,8 @@ import org.apache.commons.lang3.StringUtils;
 import org.iban4j.IbanUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.annotation.RequestScope;
 
 import es.gossan.common.dto.app.cc.clientes.AtributosDTO;
 import es.gossan.common.dto.app.cc.clientes.ClienteAtributoCCDTO;
@@ -50,52 +47,35 @@ import es.gossan.sage.dto.SMandatoDTO;
 import es.gossan.sage.exceptions.GSBusinessException;
 import es.gossan.sage.exceptions.GSRuleException;
 import es.gossan.sage.impago.ConsultaImpagoAPIImpl;
+import lombok.Setter;
 
-@Component
-@RequestScope
 @Transactional(rollbackFor = BusinessInternalException.class, propagation = Propagation.REQUIRED)
 public class SageBusiness implements ISageBusiness {
 
     private static final Logger logger = LoggerFactory.getLogger(SageBusiness.class);
 
-    private final IClienteCCBusiness clienteCCBusiness;
-    private final IFormasPagoCOBusiness formasPagoCOBusiness;
-    private final IBancosGEBusiness bancosGEBusiness;
-    private final IClienteAtributoCCBusiness clienteAtributoCCBusiness;
-    private final IReferenciasRemesaCOBusiness referenciasRemesaCOBusiness;
-    private final IParamGSBusiness paramGSBusiness;
-    private final ILogCCBusiness logCCBusiness;
-    private final IProvisionStatus prosionStatus;
-    private final ISystemConfig systemConfig;
-
-    @Autowired
-    public SageBusiness(//
-            IClienteCCBusiness clienteCCBusiness, //
-            IFormasPagoCOBusiness formasPagoCOBusiness, //
-            IBancosGEBusiness bancosGEBusiness, //
-            IClienteAtributoCCBusiness clienteAtributoCCBusiness, //
-            IReferenciasRemesaCOBusiness referenciasRemesaCOBusiness, //
-            IParamGSBusiness paramGSBusiness, //
-            ILogCCBusiness logCCBusiness, //
-            IProvisionStatus prosionStatus, //
-            ISystemConfig systemConfig //
-    ) {
-        super();
-
-        this.clienteCCBusiness = clienteCCBusiness;
-        this.formasPagoCOBusiness = formasPagoCOBusiness;
-        this.bancosGEBusiness = bancosGEBusiness;
-        this.clienteAtributoCCBusiness = clienteAtributoCCBusiness;
-        this.referenciasRemesaCOBusiness = referenciasRemesaCOBusiness;
-        this.paramGSBusiness = paramGSBusiness;
-        this.logCCBusiness = logCCBusiness;
-        this.prosionStatus = prosionStatus;
-        this.systemConfig = systemConfig;
-    }
+    @Setter
+    private IClienteCCBusiness clienteCCBusiness;
+    @Setter
+    private IFormasPagoCOBusiness formasPagoCOBusiness;
+    @Setter
+    private IBancosGEBusiness bancosGEBusiness;
+    @Setter
+    private IClienteAtributoCCBusiness clienteAtributoCCBusiness;
+    @Setter
+    private IReferenciasRemesaCOBusiness referenciasRemesaCOBusiness;
+    @Setter
+    private IParamGSBusiness paramGSBusiness;
+    @Setter
+    private ILogCCBusiness logCCBusiness;
+    @Setter
+    private IProvisionStatus provisionStatus;
+    @Setter
+    private ISystemConfig systemConfig;
 
     @Override
     public String getIdCliente(ClienteCCDTO cliente) throws BusinessException, RuleException, ApiException {
-        if (!prosionStatus.isActive(ProvisionEnum.SAGE))
+        if (!provisionStatus.isActive(ProvisionEnum.SAGE))
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Sage no está activo");
 
         ClienteAtributoCCDTO clienteAtributoSageCodCliente = new ClienteAtributoCCDTO(cliente, new AtributosDTO(Constantes.ATRIBUTO_SAGE_CODCLIENTE));
@@ -110,7 +90,7 @@ public class SageBusiness implements ISageBusiness {
 
     @Override
     public String getNumeroContrato(ClienteCCDTO cliente) throws BusinessException, RuleException, ApiException {
-        if (!prosionStatus.isActive(ProvisionEnum.SAGE))
+        if (!provisionStatus.isActive(ProvisionEnum.SAGE))
             throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Sage no está activo");
 
         ClienteAtributoCCDTO clienteAtributoSageNContrato = new ClienteAtributoCCDTO(cliente, new AtributosDTO(Constantes.ATRIBUTO_SAGE_NCONTRATO));
@@ -126,7 +106,7 @@ public class SageBusiness implements ISageBusiness {
     @Override
     public String alta(ClienteCCDTO cliente) throws RuleException, BusinessException, ApiException {
         try {
-            if (!prosionStatus.isActive(ProvisionEnum.SAGE))
+            if (!provisionStatus.isActive(ProvisionEnum.SAGE))
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Sage no está activo");
 
             cliente = clienteCCBusiness.findById(cliente);
@@ -349,7 +329,7 @@ public class SageBusiness implements ISageBusiness {
     @Override
     public void actualizar(ClienteCCDTO cliente) throws RuleException, BusinessException, ApiException {
         try {
-            if (!prosionStatus.isActive(ProvisionEnum.SAGE))
+            if (!provisionStatus.isActive(ProvisionEnum.SAGE))
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Sage no está activo");
 
             cliente = clienteCCBusiness.findById(cliente);
@@ -415,7 +395,7 @@ public class SageBusiness implements ISageBusiness {
     @Override
     public List<ImpagoDTO> obtenerImpagos() throws BusinessException {
         try {
-            if (!prosionStatus.isActive(ProvisionEnum.SAGE))
+            if (!provisionStatus.isActive(ProvisionEnum.SAGE))
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Sage no está activo");
 
             return getSageContext().obtenerImpagos();
@@ -427,7 +407,7 @@ public class SageBusiness implements ISageBusiness {
     @Override
     public Set<String> obtenerImpagosNew() throws BusinessException {
         try {
-            if (!prosionStatus.isActive(ProvisionEnum.SAGE_IMPAGOS))
+            if (!provisionStatus.isActive(ProvisionEnum.SAGE_IMPAGOS))
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Sage Impagos no está activo");
 
             return getSageImpagosContext().obtenerImpagosNew();
@@ -439,7 +419,7 @@ public class SageBusiness implements ISageBusiness {
     @Override
     public void actualizarImpagos(ImpagoDTO dto) throws BusinessException {
         try {
-            if (!prosionStatus.isActive(ProvisionEnum.SAGE))
+            if (!provisionStatus.isActive(ProvisionEnum.SAGE))
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Sage no está activo");
 
             getSageContext().actualizarImpagos(dto);
@@ -452,7 +432,7 @@ public class SageBusiness implements ISageBusiness {
     @Override
     public int getStatusFactures(String factura) throws BusinessException {
         try {
-            if (!prosionStatus.isActive(ProvisionEnum.SAGE))
+            if (!provisionStatus.isActive(ProvisionEnum.SAGE))
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Sage no está activo");
 
             return getSageContext().getStatusFactures(factura);
@@ -464,7 +444,7 @@ public class SageBusiness implements ISageBusiness {
     @Override
     public int pagarFactura(String factura) throws BusinessException {
         try {
-            if (!prosionStatus.isActive(ProvisionEnum.SAGE))
+            if (!provisionStatus.isActive(ProvisionEnum.SAGE))
                 throw new BusinessException(BusinessErrorCode.ERROR_INTERNO, "Sage no está activo");
 
             String pagoBanc = paramGSBusiness.obtenerValor(FinalParamGSEnum.INTEGRACION_SAGE_PAGO_BANC);
