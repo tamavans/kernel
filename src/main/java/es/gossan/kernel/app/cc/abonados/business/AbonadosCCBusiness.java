@@ -1093,7 +1093,7 @@ public class AbonadosCCBusiness extends AdapterBasicBusiness<AbonadosCCDTO, Abon
                     abonadoServicioCCBusiness.create(ascc);
                 } else {
                     AbonadoServicioCCDTO asccOriginal = abonadoServicioCCBusiness.findById(ascc);
-                    if (!asccOriginal.equals(ascc)) {
+                    if (!asccOriginal.equalsProperties(ascc)) {
                         if (Boolean.TRUE.equals(dto.isHistorico())) {
                             if (Boolean.TRUE.equals(ascc.getFinalizar())) {
                                 asccOriginal.setFecHasta(ascc.getFecHasta());
